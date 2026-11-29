@@ -11,6 +11,9 @@ extends RefCounted
 
 
 static func step(world: SimWorld) -> void:
+	if world.victory_rule == "mission":
+		MissionSystem.step(world)   # objectives decide (P4-04a)
+		return
 	if world.game_over or world.victory_rule == "none" or world.tick % SimWorld.TICK_RATE != 0:
 		return
 	var ids: Array[int] = []

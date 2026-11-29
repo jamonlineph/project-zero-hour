@@ -36,6 +36,7 @@ var supply: SimSupply = null    ## supply sites only
 var drone: SimDrone = null      ## drones only: endurance and launcher (P2-01)
 var jammer: SimJammer = null    ## jamming field and spoofing (P2-03)
 var spotter: bool = false       ## marks targets for kill-chain weapons (P2-04)
+var tag: String = ""            ## a mission's name for it (P4-04a); hashed when set
 var crusher: bool = false       ## hurts enemies it drives over (P3-07); from the def, so not hashed
 var launcher: SimLauncher = null   ## swarm-drone launcher (P3-02c)
 var aircraft: SimAircraft = null   ## ammo and rearming (P3-04a)
@@ -105,6 +106,8 @@ func write_hash(h: SimHash) -> void:
 		launcher.write_hash(h)
 	if aircraft != null:   # only aircraft (P3-04a)
 		aircraft.write_hash(h)
+	if tag != "":   # only mission entities (P4-04a)
+		h.add_string(tag)
 	if interop:   # only while the bonus is on (P3-12c)
 		h.add_bool(interop)
 	if stealth or revealed_until != 0:   # only stealthy units (P3-09)

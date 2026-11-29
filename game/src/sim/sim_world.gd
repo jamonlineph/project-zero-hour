@@ -37,6 +37,7 @@ var players: Dictionary[int, SimPlayer] = {}
 ## "units" (everything gone) or "none". Worlds made without a scenario (tests)
 ## default to "none"; MatchSetup defaults scenarios to "buildings".
 var victory_rule: String = "none"
+var mission: SimMission = null   ## a scripted mission (P4-04a), or null
 var vision: SimVision
 ## Player -> team. Players not listed are on a team of their own (team = id).
 var player_team: Dictionary[int, int] = {}
@@ -369,27 +370,7 @@ func _remove_dead() -> void:
 
 ## Hash of the whole state. Equal hashes on two machines mean they agree.
 func state_hash() -> int:
-	var h := SimHash.new()
-	h.add_int(tick)
-	h.add_int(rng.state)
-	rules.write_hash(h)
-	h.add_bool(game_over)
-	h.add_int(winner_team)
-	map.write_hash(h)
-	vision.write_hash(h)
-	var player_ids: Array[int] = []
-	for pid: int in players:
-		player_ids.append(pid)
-	player_ids.sort()
-	for pid: int in player_ids:
-		players[pid].write_hash(h)
-	h.add_int(entity_ids.size())
-	for id: int in entity_ids:
-		entities[id].write_hash(h)
-	h.add_int(projectiles.size())
-	for p: SimProjectile in projectiles:
-		p.write_hash(h)
-	return h.value
+	return WorldHash.compute(self)
 
 
 func _apply_commands() -> void:

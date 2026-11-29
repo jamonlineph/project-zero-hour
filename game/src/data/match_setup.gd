@@ -57,7 +57,13 @@ static func build_from(content: ContentDb, sc: Dictionary, seed_value: int) -> S
 			var origin: Vector2i = world.footprint_origin(nd, Fx.from_int(int(nb["x"])), Fx.from_int(int(nb["y"])))
 			world.spawn_building(nd, 0, origin.x, origin.y, true)
 	for s: Variant in sc.get("spawns", []):
-		_spawn(world, content, s as Dictionary)
+		if (s as Dictionary).has("tag"):
+			MissionSystem.spawn(world, MissionLoader.spawn_of(s as Dictionary))   # tagged (P4-04a)
+		else:
+			_spawn(world, content, s as Dictionary)
+	if sc.has("mission"):
+		world.mission = MissionLoader.build(sc["mission"])
+		world.victory_rule = "mission"
 	return world
 
 
