@@ -4,7 +4,8 @@ extends RefCounted
 ## (P3-13c):
 ## - infantry squads board our ground transports (IFVs, carriers) while the
 ##   army gathers, so they ride into the attack where they can't be shot and
-##   still fire through the ports;
+##   still fire through the ports, and our transport helicopters, which set
+##   them down at the target once the army is close (airlift);
 ## - aircraft stay parked until they have rearmed and mostly repaired, instead
 ##   of flying out half-loaded every time they land;
 ## - a charged superweapon goes where it hurts most: the enemy building at the
@@ -23,33 +24,140 @@ const SORTIE_HP_PERCENT: int = 75
 const MINE_DISTANCE_M: int = 42
 const MINE_SPACING_M: int = 10
 const MINE_RESERVE: int = 1000
+## A loaded transport helicopter stays over the army until the army's lead
+## is within LIFT_GO_M of the target, then flies in and sets its squads down
+## within DROP_M of it (meters).
+const LIFT_GO_M: int = 60
+const DROP_M: int = 30
+## A transport helicopter counts as home within HOME_M of the rally point (meters).
+const HOME_M: int = 12
 
 
-## Sends idle armed infantry squads into our ground transports nearby that
-## have room. Squads already given a command this think (`busy` ids) are
+## Sends idle armed infantry squads into our transports nearby (vehicles and
+## transport helicopters) that have room. Squads already given a command this think (`busy` ids) are
 ## left alone. Returns the ids sent to board, so attack orders skip them.
 static func mount_up(army: Array[SimEntity], busy: Dictionary, cmds: Array[SimCommand]) -> Dictionary:
 	var boarding: Dictionary = {}
-	var reach_sq: int = Fx.length_sq(MOUNT_REACH_M * Fx.ONE, 0)
 	for t: SimEntity in army:
-		if t.garrison == null or t.building != null or t.mover == null or t.mover.flying:
+		if t.garrison == null or t.building != null or t.mover == null:
 			continue
-		var room: int = t.garrison.capacity - t.garrison.occupants.size()
-		for e: SimEntity in army:
-			if e.order == SimEntity.Order.GARRISON and e.order_target_id == t.id:
-				room -= 1   # already on its way in
-		for e: SimEntity in army:   # army is in id order: deterministic
-			if room <= 0:
-				break
-			if e.armor_class != "infantry" or e.weapons.is_empty() or e.inside_id != 0 \
-					or e.order != SimEntity.Order.IDLE or busy.has(e.id) or boarding.has(e.id):
-				continue
-			if Fx.length_sq(e.x - t.x, e.y - t.y) > reach_sq:
-				continue
-			cmds.append(SimCommand.make_garrison([e.id], t.id))
-			boarding[e.id] = true
-			room -= 1
+		_board(t, army, busy, boarding, cmds)
 	return boarding
+
+
+## Sends idle armed squads within MOUNT_REACH_M into transport `t` while it
+## has room (counting squads already on their way in). Returns how many are
+## on their way in now.
+static func _board(t: SimEntity, army: Array[SimEntity], busy: Dictionary, boarding: Dictionary,
+		cmds: Array[SimCommand]) -> int:
+	var reach_sq: int = Fx.length_sq(MOUNT_REACH_M * Fx.ONE, 0)
+	var coming: int = 0
+	for e: SimEntity in army:
+		if e.order == SimEntity.Order.GARRISON and e.order_target_id == t.id:
+			coming += 1
+	var room: int = t.garrison.capacity - t.garrison.occupants.size() - coming
+	for e: SimEntity in army:   # army is in id order: deterministic
+		if room <= 0:
+			break
+		if e.armor_class != "infantry" or e.weapons.is_empty() or e.inside_id != 0 \
+				or e.order != SimEntity.Order.IDLE or busy.has(e.id) or boarding.has(e.id):
+			continue
+		if Fx.length_sq(e.x - t.x, e.y - t.y) > reach_sq:
+			continue
+		cmds.append(SimCommand.make_garrison([e.id], t.id))
+		boarding[e.id] = true
+		room -= 1
+		coming += 1
+	return coming
+
+
+## Takes the transport helicopters out of `support` while the army is
+## `attacking` (P3-13c): they fly their own way then (airlift) instead of
+## escorting it. Returns them (none when not attacking).
+static func take_lifts(support: Array[SimEntity], attacking: bool = true) -> Array[SimEntity]:
+	var lifts: Array[SimEntity] = []
+	if not attacking:
+		return lifts
+	for e: SimEntity in support:
+		if e.garrison != null and e.mover != null and e.mover.flying:
+			lifts.append(e)
+	for e: SimEntity in lifts:
+		support.erase(e)
+	return lifts
+
+
+## While the army attacks `target`, transport helicopters ferry squads:
+## - at `home` (the rally point, where new squads gather) one picks up idle
+##   squads nearby (from `army`) and waits until they are aboard;
+## - loaded, it stays over the army (`fighters`) until the army's lead is
+##   within LIFT_GO_M of the target, then flies in and sets its squads down
+##   within DROP_M of it, where they join the push;
+## - empty, it flies back home for more.
+## Returns the ids of squads sent to board, so attack orders skip them.
+static func airlift(lifts: Array[SimEntity], target: SimEntity, army: Array[SimEntity], fighters: Array[SimEntity],
+		home: Vector2i, cmds: Array[SimCommand]) -> Dictionary:
+	var boarding: Dictionary = {}
+	var home_sq: int = Fx.length_sq(HOME_M * Fx.ONE, 0)
+	for h: SimEntity in lifts:
+		var at_home: bool = Fx.length_sq(h.x - home.x, h.y - home.y) <= home_sq
+		if at_home and h.garrison.has_room() and _board(h, army, AiArmy.commanded(cmds), boarding, cmds) > 0:
+			continue   # wait for them to get in
+		if h.garrison.occupants.is_empty():
+			if not at_home:
+				_fly(h, home, cmds)
+			continue
+		if target == null or target.dead:
+			continue
+		if Fx.length_sq(h.x - target.x, h.y - target.y) <= Fx.length_sq(DROP_M * Fx.ONE, 0):
+			cmds.append(SimCommand.make_unload(h.id))
+			continue
+		var lead: SimEntity = _nearest(fighters, target.x, target.y)
+		var go: bool = lead == null \
+				or Fx.length_sq(lead.x - target.x, lead.y - target.y) <= Fx.length_sq(LIFT_GO_M * Fx.ONE, 0)
+		_fly(h, Vector2i(target.x, target.y) if go else _middle(fighters), cmds)
+	return boarding
+
+
+## Where the AI's factories send new units: 22 m from the HQ toward the
+## middle of the map.
+static func rally_point(world: SimWorld, hq: SimEntity) -> Vector2i:
+	var dx: int = world.map_width / 2 - hq.x
+	var dy: int = world.map_height / 2 - hq.y
+	var dist: int = maxi(1, Fx.length(dx, dy))
+	return Vector2i(hq.x + (dx * 22 * Fx.ONE) / dist, hq.y + (dy * 22 * Fx.ONE) / dist)
+
+
+## Orders a flight to `to` unless the helicopter is already headed close to it.
+static func _fly(h: SimEntity, to: Vector2i, cmds: Array[SimCommand]) -> void:
+	var near: int = Fx.length_sq(8 * Fx.ONE, 0)
+	if h.mover.has_target and Fx.length_sq(h.mover.target_x - to.x, h.mover.target_y - to.y) <= near:
+		return
+	if not h.mover.has_target and Fx.length_sq(h.x - to.x, h.y - to.y) <= near:
+		return
+	cmds.append(SimCommand.make_move([h.id] as Array[int], to.x, to.y))
+
+
+static func _nearest(units: Array[SimEntity], x: int, y: int) -> SimEntity:
+	var best: SimEntity = null
+	var best_d: int = 0
+	for u: SimEntity in units:
+		var d: int = Fx.length_sq(u.x - x, u.y - y)
+		if best == null or d < best_d:
+			best = u
+			best_d = d
+	return best
+
+
+## The middle of a group (fixed-point meters); (0, 0) for none.
+static func _middle(units: Array[SimEntity]) -> Vector2i:
+	if units.is_empty():
+		return Vector2i.ZERO
+	var x: int = 0
+	var y: int = 0
+	for u: SimEntity in units:
+		x += u.x
+		y += u.y
+	return Vector2i(x / units.size(), y / units.size())
 
 
 ## Ids of every unit the commands so far in this think already move.

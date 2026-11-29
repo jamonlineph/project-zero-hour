@@ -27,7 +27,8 @@
     "ae_swarm_launcher": 1,
     "ae_attack_heli": 1,
     "ae_fighter": 1,
-    "ae_howitzer": 1
+    "ae_howitzer": 1,
+    "ae_transport_heli": 1
   },
   "max_gatherers": 4,
   "max_spotters": 3,

@@ -1,6 +1,7 @@
 extends TestCase
 # The AI's transports, aircraft, superweapons and mines (AiArmy): squads
-# board a transport nearby, aircraft rearm before flying out again, a
+# board a transport nearby (a helicopter too, which sets them down at the
+# target once the army is close), aircraft rearm before flying out again, a
 # superweapon goes to the most valuable cluster (P3-13c), and North Korea
 # lays minefields ahead of its base once its build order is done (P3-10b).
 
@@ -168,3 +169,108 @@ func test_the_north_korean_ai_lays_mines_once_its_base_is_up() -> void:
 	assert_true((built[0] as SimCommand).target_x > hq.x)
 	var rusher: AiPlayer = AiPlayer.from_preset(_content(), "kp_default", 2, "normal", "rusher")
 	assert_eq(rusher.mine_count, 0, "a rusher spends on mines")
+
+
+var _far_home := Vector2i(Fx.from_int(5), Fx.from_int(230))
+
+
+## A transport helicopter of player 1 at (x, y) carrying `squads` rifle squads.
+func _loaded_heli(w: SimWorld, x_m: int, y_m: int, squads: int) -> SimEntity:
+	var heli := _unit(w, "eu_transport_heli", 1, x_m, y_m)
+	var ids: Array[int] = []
+	for i: int in squads:
+		ids.append(_unit(w, "us_rifle_squad", 1, x_m + 2 + i, y_m).id)
+	if not ids.is_empty():
+		_apply(w, [SimCommand.make_garrison(ids, heli.id)] as Array[SimCommand])
+		for i: int in 3 * SimWorld.TICK_RATE:
+			w.step()
+	assert_eq(heli.garrison.occupants.size(), squads, "the squads didn't board")
+	heli.mover.stop()
+	return heli
+
+
+func test_squads_board_a_transport_helicopter_too() -> void:
+	var w := _world()
+	var heli := _unit(w, "eu_transport_heli", 1, 60, 60)
+	var squad := _unit(w, "us_rifle_squad", 1, 70, 60)
+	var cmds: Array[SimCommand] = []
+	var boarding: Dictionary = AiArmy.mount_up([heli, squad] as Array[SimEntity], {}, cmds)
+	assert_true(boarding.has(squad.id), "a squad next to a transport helicopter didn't board it")
+
+
+func test_transport_helicopters_leave_the_escort_while_attacking() -> void:
+	var w := _world()
+	var heli := _unit(w, "eu_transport_heli", 1, 60, 60)
+	var medic := _unit(w, "eu_medics", 1, 62, 60)
+	var support: Array[SimEntity] = [medic, heli]
+	var lifts: Array[SimEntity] = AiArmy.take_lifts(support)
+	assert_eq(lifts, [heli] as Array[SimEntity])
+	assert_eq(support, [medic] as Array[SimEntity])
+
+
+func test_a_loaded_helicopter_waits_over_the_army_then_drops_at_the_target() -> void:
+	var w := _world()
+	var heli := _loaded_heli(w, 40, 40, 2)
+	var target := _building(w, "kp_barracks", 2, 200, 40)
+	var tank := _unit(w, "us_mbt", 1, 60, 40)
+	var fighters: Array[SimEntity] = [tank]
+	var cmds: Array[SimCommand] = []
+	AiArmy.airlift([heli] as Array[SimEntity], target, fighters, fighters, _far_home, cmds)
+	assert_eq(cmds.size(), 1)
+	assert_eq(cmds[0].type, SimCommand.Type.MOVE)
+	assert_eq(Vector2i(cmds[0].target_x, cmds[0].target_y), Vector2i(tank.x, tank.y), "it should stay over the army")
+	# The army's lead is near the target: in it goes.
+	tank.x = target.x - Fx.from_int(AiArmy.LIFT_GO_M - 10)
+	cmds.clear()
+	AiArmy.airlift([heli] as Array[SimEntity], target, fighters, fighters, _far_home, cmds)
+	assert_eq(cmds.size(), 1)
+	assert_eq(Vector2i(cmds[0].target_x, cmds[0].target_y), Vector2i(target.x, target.y), "it should fly to the target")
+	# Close enough: the squads get out.
+	heli.x = target.x - Fx.from_int(AiArmy.DROP_M - 5)
+	heli.y = target.y
+	cmds.clear()
+	AiArmy.airlift([heli] as Array[SimEntity], target, fighters, fighters, _far_home, cmds)
+	assert_eq(cmds.size(), 1)
+	assert_eq(cmds[0].type, SimCommand.Type.UNLOAD, "it didn't set its squads down at the target")
+	_apply(w, cmds)
+	w.step()
+	w.step()
+	assert_true(heli.garrison.occupants.is_empty(), "the squads are still on board")
+
+
+func test_an_empty_helicopter_flies_home_during_an_attack() -> void:
+	var w := _world()
+	var heli := _loaded_heli(w, 150, 150, 0)
+	var hq := _building(w, "us_command_hq", 1, 30, 30)
+	var target := _building(w, "kp_barracks", 2, 200, 200)
+	var cmds: Array[SimCommand] = []
+	AiArmy.airlift([heli] as Array[SimEntity], target, [] as Array[SimEntity], [] as Array[SimEntity], Vector2i(hq.x, hq.y), cmds)
+	assert_eq(cmds.size(), 1)
+	assert_eq(Vector2i(cmds[0].target_x, cmds[0].target_y), Vector2i(hq.x, hq.y), "an empty helicopter should head home")
+	_apply(w, cmds)
+	w.step()
+	cmds.clear()
+	AiArmy.airlift([heli] as Array[SimEntity], target, [] as Array[SimEntity], [] as Array[SimEntity], Vector2i(hq.x, hq.y), cmds)
+	assert_true(cmds.is_empty(), "it was sent home again while already on its way")
+
+
+func test_a_helicopter_at_home_picks_up_new_squads_and_waits_for_them() -> void:
+	var w := _world()
+	var heli := _loaded_heli(w, 100, 100, 0)
+	var fresh := _unit(w, "us_rifle_squad", 1, 110, 100)
+	var target := _building(w, "kp_barracks", 2, 200, 200)
+	var army: Array[SimEntity] = [heli, fresh]
+	var cmds: Array[SimCommand] = []
+	var boarding: Dictionary = AiArmy.airlift([heli] as Array[SimEntity], target, army, [fresh] as Array[SimEntity],
+		Vector2i(heli.x, heli.y), cmds)
+	assert_true(boarding.has(fresh.id), "a new squad at the rally point didn't board")
+	assert_eq(cmds.size(), 1, "it should only call the squad in, not fly off")
+	_apply(w, cmds)
+	for i: int in 3 * SimWorld.TICK_RATE:
+		w.step()
+	assert_eq(heli.garrison.occupants.size(), 1)
+	# Aboard, and nobody else nearby: off it goes with the army.
+	cmds.clear()
+	AiArmy.airlift([heli] as Array[SimEntity], target, army, [] as Array[SimEntity], Vector2i(heli.x, heli.y), cmds)
+	assert_eq(cmds.size(), 1)
+	assert_eq(Vector2i(cmds[0].target_x, cmds[0].target_y), Vector2i(target.x, target.y))

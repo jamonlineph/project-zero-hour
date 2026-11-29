@@ -4,6 +4,17 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-13c the AI uses transport helicopters (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - The UAE, EU and North Korean AIs now build a transport helicopter now and then (weight 1 in their unit mixes; America has none). Squads board it while the army gathers, as they board ground transports.
+  - While the army attacks, the helicopter waits at the rally point and picks up new squads there, then stays over the army until the army's lead is within 60 m of the target. It then flies in, sets its squads down within 30 m, and flies back empty for more (`AiArmy.airlift`).
+  - The rally point is now one shared function (`AiArmy.rally_point`), used by both the factories' rally points and the helicopter's home.
+  - The determinism-check hash was regenerated with `tools/regen_golden_replays.sh`, because that check plays an AI match. The golden replays themselves didn't change.
+- Tests: `test_ai_army` adds 5 tests: squads board a helicopter, helicopters leave the escort while attacking, a loaded one waits over the army and then drops at the target (the squads get out), an empty one flies home without being re-ordered, and one at home picks up a squad, waits for it and then goes. In AI matches: on Riverside (UAE vs North Korea) both sides built one and made 5 drops; in two shorter matches none was built before the end. `tools/run_tests.sh` -> 467 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: whether the airlifts help the AI win; no balance round was run.
+- Next: the AI repairing collapsed bridges (the last P3-13c item).
+- For the owner: none.
+
 ## 2026-11-29: P3-14 rejoining a LAN game (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - A LAN client whose connection dropped can get its seat back. The LAN screen remembers the host's address and the seat, and shows "Rejoin my last game (host X, player N)".

@@ -317,6 +317,8 @@ func _military(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> void:
 			if AiArmy.ready_to_fly(e):   # aircraft rearm before they go again (P3-13c)
 				army_ids.append(e.id)
 	var lead_target: SimEntity = world.get_entity(_target_id) if _attacking else null
+	var lifts: Array[SimEntity] = AiArmy.take_lifts(support, _attacking)   # transport helicopters (P3-13c)
+	var lifting: Dictionary = AiArmy.airlift(lifts, lead_target, mine.army, fighters, AiArmy.rally_point(world, mine.hq), cmds)
 	AiTactics.escort(lead_target, spotters, fighters, cmds)
 	AiTactics.escort(null, support, fighters, cmds)   # medics stay in the middle of the army
 	AiTactics.use_abilities(world, fighters, cmds)
@@ -354,24 +356,18 @@ func _military(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> void:
 	# join the push.
 	var idle: Array[int] = []
 	for e: SimEntity in fighters:
-		if e.order == SimEntity.Order.IDLE and AiArmy.ready_to_fly(e):
+		if e.order == SimEntity.Order.IDLE and AiArmy.ready_to_fly(e) and not lifting.has(e.id):
 			idle.append(e.id)
 	if not idle.is_empty():
 		cmds.append(SimCommand.make_attack_move(idle, target.x, target.y))
 
 
 func _set_rally_points(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> void:
-	var cx: int = world.map_width / 2
-	var cy: int = world.map_height / 2
-	var dx: int = cx - mine.hq.x
-	var dy: int = cy - mine.hq.y
-	var dist: int = maxi(1, Fx.length(dx, dy))
-	var rx: int = mine.hq.x + (dx * 22 * Fx.ONE) / dist
-	var ry: int = mine.hq.y + (dy * 22 * Fx.ONE) / dist
+	var rally: Vector2i = AiArmy.rally_point(world, mine.hq)
 	for b: SimEntity in mine.buildings:
 		if b.building.built and not b.building.produces.is_empty() and not _rally_set.has(b.id):
 			_rally_set[b.id] = true
-			cmds.append(SimCommand.make_rally(b.id, rx, ry))
+			cmds.append(SimCommand.make_rally(b.id, rally.x, rally.y))
 
 
 ## Nearest enemy building to our HQ, then nearest enemy builder (so the
