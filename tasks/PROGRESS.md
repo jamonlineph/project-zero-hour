@@ -4,6 +4,15 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-13c the AI repairs collapsed bridges (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - With its build order done, the AI sends an idle builder to repair the collapsed bridge nearest its HQ, before laying mines or anything else (`AiArmy.repair_bridge`). Repairs are free, and the deck opens again at half health.
+  - The AI itself never attacks bridges, so this matters against players who blow one. AI-vs-AI matches, the golden replays and the determinism hash are unchanged.
+- Tests: `test_ai_army::test_an_idle_builder_repairs_the_collapsed_bridge_nearest_home` (on Riverside: nothing to do while both stand; with both down, the order goes to the nearer one). A manual run: an AI match on Riverside with both bridges collapsed after 6 minutes; within 2 minutes both AIs had builders repairing, and one deck had reopened. `tools/run_tests.sh` -> 468 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: against a person blowing bridges in a real match.
+- Next: the map editor's problem texts in Spanish (they are formatted before translation, so they always show in English), then hills, water and bridges in the editor (P3-16).
+- For the owner: none.
+
 ## 2026-11-29: P3-13c the AI uses transport helicopters (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - The UAE, EU and North Korean AIs now build a transport helicopter now and then (weight 1 in their unit mixes; America has none). Squads board it while the army gathers, as they board ground transports.

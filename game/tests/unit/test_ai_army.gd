@@ -254,6 +254,31 @@ func test_an_empty_helicopter_flies_home_during_an_attack() -> void:
 	assert_true(cmds.is_empty(), "it was sent home again while already on its way")
 
 
+func test_an_idle_builder_repairs_the_collapsed_bridge_nearest_home() -> void:
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, "normal", "kp")
+	var w: SimWorld = MatchSetup.build_from(_content(), sc, 5)
+	var bridges: Array[SimEntity] = []
+	for id: int in w.entity_ids:
+		if w.entities[id].building != null and w.entities[id].building.bridge:
+			bridges.append(w.entities[id])
+	assert_eq(bridges.size(), 2)
+	var hq: SimEntity = null
+	for id: int in w.entity_ids:
+		if w.entities[id].player_id == 1 and w.entities[id].def_id == "us_command_hq":
+			hq = w.entities[id]
+	var builder := w.get_entity(w.spawn_unit(_content().get_unit("us_engineer"), 1, hq.x, hq.y + Fx.from_int(12)))
+	var cmds: Array[SimCommand] = []
+	assert_false(AiArmy.repair_bridge(w, builder, hq, cmds), "nothing to repair while both bridges stand")
+	for b: SimEntity in bridges:
+		w.apply_damage(b, 1000000, "anti_tank", 0)
+		assert_true(b.building.collapsed)
+	assert_true(AiArmy.repair_bridge(w, builder, hq, cmds))
+	assert_eq(cmds[0].type, SimCommand.Type.REPAIR)
+	var near: SimEntity = bridges[0] if Fx.length_sq(bridges[0].x - hq.x, bridges[0].y - hq.y) \
+			<= Fx.length_sq(bridges[1].x - hq.x, bridges[1].y - hq.y) else bridges[1]
+	assert_eq(cmds[0].target_entity, near.id, "it should repair the bridge nearest its HQ")
+
+
 func test_a_helicopter_at_home_picks_up_new_squads_and_waits_for_them() -> void:
 	var w := _world()
 	var heli := _loaded_heli(w, 100, 100, 0)

@@ -197,6 +197,8 @@ func _build(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> int:
 	if next == "":
 		next = _superweapon_to_build(world, mine)
 	var laying: bool = next == ""
+	if laying and AiArmy.repair_bridge(world, idle, mine.hq, cmds):
+		return 0   # a collapsed bridge comes first: the army needs the crossing
 	if laying:
 		next = AiArmy.mine_to_lay(mine_def, mine_count, mine.buildings)
 	if next == "" or idle == null or mine.hq == null:

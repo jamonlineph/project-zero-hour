@@ -12,7 +12,9 @@ extends RefCounted
 ##   center of the most valuable cluster within its blast, not just the
 ##   nearest building;
 ## - with its build order done and money to spare, it lays minefields ahead of
-##   its base, across the way an attack comes in (P3-10b).
+##   its base, across the way an attack comes in (P3-10b);
+## - with its build order done, a builder repairs a collapsed bridge (the
+##   nearest to its HQ) so the army can cross again (BridgeSystem).
 
 ## How far an idle squad walks to board a transport (meters).
 const MOUNT_REACH_M: int = 30
@@ -116,6 +118,28 @@ static func airlift(lifts: Array[SimEntity], target: SimEntity, army: Array[SimE
 				or Fx.length_sq(lead.x - target.x, lead.y - target.y) <= Fx.length_sq(LIFT_GO_M * Fx.ONE, 0)
 		_fly(h, Vector2i(target.x, target.y) if go else _middle(fighters), cmds)
 	return boarding
+
+
+## With its build order done, an idle `builder` repairs the collapsed bridge
+## nearest the HQ (repairs are free; the deck opens at half health). Returns
+## true if it sent the builder.
+static func repair_bridge(world: SimWorld, builder: SimEntity, hq: SimEntity, cmds: Array[SimCommand]) -> bool:
+	if builder == null or hq == null:
+		return false
+	var best: SimEntity = null
+	var best_d: int = 0
+	for id: int in world.entity_ids:
+		var e: SimEntity = world.entities[id]
+		if e.dead or e.building == null or not e.building.bridge or not e.building.collapsed:
+			continue
+		var d: int = Fx.length_sq(e.x - hq.x, e.y - hq.y)
+		if best == null or d < best_d:
+			best = e
+			best_d = d
+	if best == null:
+		return false
+	cmds.append(SimCommand.make_repair([builder.id] as Array[int], best.id))
+	return true
 
 
 ## Where the AI's factories send new units: 22 m from the HQ toward the
