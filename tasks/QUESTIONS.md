@@ -61,3 +61,15 @@ Format:
 - **Update 2026-11-29, later (Claude Code):** separation now checks each nearby pair once, which took the 300-unit battle to a median of 7.4 ms per tick on the development machine (march 7.0 ms). That is under 8 ms here, but a phone is still expected to be 2–3× slower, so the question stands until a phone is measured.
 - **Answer:**
 
+
+### Q-8 · High ground and terrain types: what should they do? — OPEN
+- **Context:** two backlog items wait on a game-design rule only you can set. Maps already have heights (hills, cliffs, river banks), but height changes nothing in a fight, and the ground has no types (road, sand, mud). P3-23 wants a high-ground map, and P3-02d wants the UAE's desert raiders to be fast off-road.
+- **Options for high ground:**
+  - **Sight and range:** units on higher ground see further (for example +25% vision when 2 m or more above the target) and lower units can't see them until they're close. Classic, easy to read.
+  - **Accuracy:** shots uphill do less damage (for example −25%); downhill normal. Simple, but invisible to the player unless the UI shows it.
+  - **None:** heights stay cosmetic and movement-only (today's rule).
+- **Options for terrain types:**
+  - **Roads and rough ground:** maps paint roads (faster for wheeled vehicles, +25%) and rough ground (slower for wheeled vehicles, −25%; tracked and infantry unaffected). The raiders ignore rough ground. Needs a ground-type layer per map and in the editor.
+  - **None:** the raiders get no special rule (at 11.5 m/s they're already the fastest UAE ground unit).
+- **Agent's recommendation:** high ground: sight and range (+25% vision, seen only up close from below); terrain: roads and rough ground, with the raiders ignoring rough ground. Both are integer rules that fit the deterministic sim and the editor.
+- **Answer:**
