@@ -52,4 +52,6 @@ Everyone needs the same game version and mods; the match refuses to start otherw
 - Lets a player who dropped out take their seat back (`NetRejoin`): it asks another player in the room for a snapshot of the match, passes it on, and once the returning player has caught up, picks the tick the seat comes back (the latest batch anyone sent, plus the longest input delay and 3 seconds) and tells everyone.
 - Pings everyone in a room once a second and sends the room the round trips, so each player's input delay can follow their connection (docs/02-architecture.md section 4).
 
-Not yet: rejoining a LAN game, a public relay run by the project, and encryption (ENet traffic is not encrypted; commands carry no personal data).
+LAN games can be rejoined the same way ("Rejoin my last game" on the LAN screen; the host plays the relay's part and must still be in the game).
+
+Not yet: a public relay run by the project, and encryption (ENet traffic is not encrypted; commands carry no personal data).

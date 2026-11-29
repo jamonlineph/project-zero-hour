@@ -15,7 +15,7 @@ const TEST_PORT_RELAY: int = 7353
 
 var _db := ContentDb.new()
 var _failures: PackedStringArray = []
-var _rejoin_finished: bool = false   ## _rejoin ran to its end (a script error would cut it short)
+var _rejoins_finished: int = 0   ## _rejoin runs that reached their end (a script error would cut one short)
 
 
 func _initialize() -> void:
@@ -177,31 +177,39 @@ func _run_relay() -> void:
 		return ra.world.tick >= target * 2, 120000)
 	_check(on and replaced == [2], "relay: no computer took over the player who left (tick %d, %s)" % [ra.world.tick, str(replaced)])
 	if _failures.is_empty():
-		await _rejoin(relay, a, ra)
-		_check(_rejoin_finished, "rejoin: the check stopped early (a script error above)")
+		await _rejoin("relay", [relay, a] as Array[NetSession], [ra] as Array[SimRunner], 2, a.room_code,
+			func(s: NetSession) -> Error: return s.join_relay("127.0.0.1", TEST_PORT_RELAY))
+		_check(_rejoins_finished == 2, "relay rejoin: the check stopped early (a script error above)")
 	for s: NetSession in all:
 		s.close()
 	ra.free()
 	rb.free()
 
 
-## P3-15: player 2 comes back on a new connection, catches up from player
-## 1's snapshot while player 1 plays on (a tick a frame, about real time
-## here), gets the seat back from the computer, and both agree afterwards.
-func _rejoin(relay: NetSession, a: NetSession, ra: SimRunner) -> void:
+## P3-14/15: the player in `seat` comes back on a new connection (made by
+## `connect`), catches up from a snapshot while the others play on (a tick a
+## frame, about real time here), gets the seat back from the computer, and
+## every machine agrees afterwards. `servers`: every session to keep polling.
+func _rejoin(what: String, servers: Array[NetSession], runners: Array[SimRunner], seat: int, code: String,
+		connect: Callable) -> void:
 	var c := NetSession.new()
-	c.name = "OnlineC"
+	c.name = "Rejoin_" + what
 	root.add_child(c)
 	await process_frame
-	var all: Array[NetSession] = [relay, a, c]
-	_check(c.join_relay("127.0.0.1", TEST_PORT_RELAY) == OK, "rejoin: could not connect")
-	_check(await _pump_all(all, func() -> bool: return c.connected(), 5000), "rejoin: no connection")
+	var all: Array[NetSession] = servers.duplicate()
+	all.append(c)
+	_check(connect.call(c) == OK, "%s rejoin: could not connect" % what)
+	_check(await _pump_all(all, func() -> bool: return c.connected() and (code != "" or c.local_player_id != 0), 5000),
+		"%s rejoin: no connection" % what)
 	var snaps: Array[Dictionary] = []
 	c.rejoin.snapshot_received.connect(func(snap: Dictionary) -> void: snaps.append(snap))
-	c.rejoin.rejoin(a.room_code.to_lower(), 2)
+	c.rejoin.rejoin(code.to_lower(), seat)
+	var step_all := func() -> void:
+		for r: SimRunner in runners:
+			r.try_step()
 	_check(await _pump_all(all, func() -> bool:
-		ra.try_step()
-		return not snaps.is_empty(), 5000), "rejoin: no snapshot of the match arrived")
+		step_all.call()
+		return not snaps.is_empty(), 5000), "%s rejoin: no snapshot of the match arrived" % what)
 	if not _failures.is_empty():
 		c.close()
 		return
@@ -209,8 +217,8 @@ func _rejoin(relay: NetSession, a: NetSession, ra: SimRunner) -> void:
 	var rc := SimRunner.new()
 	rc.world = MatchSetup.build_from(_db, sc, int(snaps[0]["seed"]))
 	rc.players = MatchConfig.human_ids(sc)
-	rc.local_players = [2]
-	rc.local_player_id = 2
+	rc.local_players = [seat]
+	rc.local_player_id = seat
 	rc.add_ai_from_scenario(_db, sc)
 	c.attach(rc)
 	rc.start()
@@ -218,34 +226,39 @@ func _rejoin(relay: NetSession, a: NetSession, ra: SimRunner) -> void:
 	catching.session = c
 	catching.begin(rc, snaps[0])
 	var caught: bool = await _pump_all(all, func() -> bool:
-		ra.try_step()
+		step_all.call()
 		catching.advance(900)
 		return catching.done(), 60000)
-	_check(caught, "rejoin: never caught up (at tick %d, the match at %d)" % [rc.world.tick, ra.world.tick])
+	_check(caught, "%s rejoin: never caught up (at tick %d, the match at %d)" % [what, rc.world.tick, runners[0].world.tick])
 	var returned: Array[int] = []
-	a.rejoin.player_returned.connect(func(pid: int) -> void: returned.append(pid))
+	c.rejoin.player_returned.connect(func(pid: int) -> void: returned.append(pid))
 	catching.finish()
 	_check(await _pump_all(all, func() -> bool:
-		ra.try_step()
+		step_all.call()
 		rc.try_step()
-		return returned == [2] and (rc.human_from.has(2) or not rc.ai_from.has(2)), 10000), "rejoin: the seat wasn't handed back")
-	var end_tick: int = ra.world.tick + 6 * SimWorld.TICK_RATE
+		return returned == [seat], 10000), "%s rejoin: the seat wasn't handed back" % what)
+	var everyone: Array[SimRunner] = runners.duplicate()
+	everyone.append(rc)
+	var end_tick: int = runners[0].world.tick + 6 * SimWorld.TICK_RATE
 	var desyncs: Array[int] = []
-	a.desynced.connect(func(t: int, _m: int, _o: int) -> void: desyncs.append(t))
-	c.desynced.connect(func(t: int, _m: int, _o: int) -> void: desyncs.append(t))
+	for s: NetSession in all:
+		s.desynced.connect(func(t: int, _m: int, _o: int) -> void: desyncs.append(t))
 	var on: bool = await _pump_all(all, func() -> bool:
-		for r: SimRunner in [ra, rc]:
+		var there: bool = true
+		for r: SimRunner in everyone:
 			while r.world.tick < end_tick and r.try_step():
 				pass
-		return ra.world.tick >= end_tick and rc.world.tick >= end_tick, 60000)
-	_check(on, "rejoin: stuck at ticks %d and %d after the handback" % [ra.world.tick, rc.world.tick])
-	_check(ra.world.state_hash() == rc.world.state_hash(), "rejoin: the returning player's match differs")
-	_check(desyncs.is_empty(), "rejoin: desync at %s" % str(desyncs))
-	_check(not ra.ai_players.has(2) and not ra.local_players.has(2), "rejoin: player 1's machine still runs a computer in seat 2")
-	_check(not rc.ai_players.has(2), "rejoin: the returning player's machine still runs a computer in their seat")
+			there = there and r.world.tick >= end_tick
+		return there, 60000)
+	_check(on, "%s rejoin: stuck at ticks %s after the handback" % [what, str(everyone.map(func(r: SimRunner) -> int: return r.world.tick))])
+	for r: SimRunner in runners:
+		_check(r.world.state_hash() == rc.world.state_hash(), "%s rejoin: the returning player's match differs" % what)
+		_check(not r.ai_players.has(seat) and not r.local_players.has(seat), "%s rejoin: a computer still plays seat %d" % [what, seat])
+	_check(desyncs.is_empty(), "%s rejoin: desync at %s" % [what, str(desyncs)])
+	_check(not rc.ai_players.has(seat), "%s rejoin: the returning player's machine still runs a computer in their seat" % what)
 	c.close()
 	rc.free()
-	_rejoin_finished = true
+	_rejoins_finished += 1
 
 
 ## P3-14b: host + two clients on a four-start map, the last seat AI-filled.
@@ -317,6 +330,11 @@ func _run_2v2() -> void:
 	for c: Dictionary in runners[0].command_log:
 		ai_orders = ai_orders or (int(c.get("player_id", 0)) == 3 and int(c.get("tick", 0)) > runners[0].ai_from.get(3, 1 << 30))
 	_check(ai_orders, "2v2: the computer in seat 3 gave no orders after the takeover")
+	# P3-14: the player in seat 3 joins the host again and gets the seat back.
+	if _failures.is_empty():
+		await _rejoin("LAN", [sessions[0], sessions[1]] as Array[NetSession], [runners[0], runners[1]] as Array[SimRunner], 3, "",
+			func(s: NetSession) -> Error: return s.join("127.0.0.1", TEST_PORT_2V2))
+		_check(_rejoins_finished == 1, "LAN rejoin: the check stopped early (a script error above)")
 	for s: NetSession in sessions:
 		s.close()
 	for r: SimRunner in runners:

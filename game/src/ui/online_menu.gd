@@ -14,7 +14,6 @@ const SAVE_PATH: String = "user://online.cfg"
 var _relay: LineEdit
 var _code: LineEdit
 var _pending: String = ""   ## "create", "join" or "rejoin": what to do once the relay answers
-var _rejoin_button: Button
 
 
 func _ready() -> void:
@@ -53,12 +52,7 @@ func _ready() -> void:
 	var join_button := _button(join_row, "Join", func() -> void: join_room(_code.text))
 	join_button.name = "Join"
 	join_button.custom_minimum_size = Vector2(170, 50)
-	_rejoin_button = _button(box, "", rejoin_last)
-	_rejoin_button.name = "Rejoin"
-	var last: Array = _last_match()
-	_rejoin_button.visible = not last.is_empty()
-	if not last.is_empty():
-		_rejoin_button.text = Loc.t("Rejoin my last match (room %s, player %d)") % last
+	_add_rejoin_button(box, "Rejoin my last match (room %s, player %d)")
 	_status = Label.new()
 	_status.name = "Status"
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -151,29 +145,17 @@ func _on_relay_connected() -> void:
 	_pending = ""
 
 
-## Remembers the room and seat, so a dropped player can come back.
-func _begin(config: Dictionary) -> void:
-	var cfg := ConfigFile.new()
-	cfg.load(SAVE_PATH)
-	cfg.set_value("online", "last_room", session.room_code)
-	cfg.set_value("online", "last_player", session.local_player_id)
-	cfg.save(SAVE_PATH)
-	MatchConfig.rejoin = config.get("rejoin", {})
-	super._begin(config)
+func _save_path() -> String:
+	return SAVE_PATH
 
 
-## Builds the match from a snapshot and catches up (MatchRejoin, in main.gd).
-func _begin_rejoin(snapshot: Dictionary) -> void:
-	_begin({"scenario": snapshot.get("scenario", {}), "seed": snapshot.get("seed", 0),
-		"content_hash": snapshot.get("content_hash", 0), "rejoin": snapshot})
+func _match_place() -> String:
+	return session.room_code
 
 
-## [room code, player number] of the last online match, or [].
-func _last_match() -> Array:
-	var cfg := ConfigFile.new()
-	if cfg.load(SAVE_PATH) != OK or str(cfg.get_value("online", "last_room", "")) == "":
-		return []
-	return [str(cfg.get_value("online", "last_room")), int(cfg.get_value("online", "last_player", 0))]
+## Online, anyone can come back while the room is playing, player 1 too.
+func _rejoinable() -> bool:
+	return session.room_code != "" and session.local_player_id != 0
 
 
 func _saved_relay() -> String:

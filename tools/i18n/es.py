@@ -245,4 +245,6 @@ T = {
  'Rejoin my last match (room %s, player %d)': 'Volver a mi última partida (sala %s, jugador %d)',
  'Rejoining the match… %d%%': 'Volviendo a la partida… %d%%',
  'That match is over, or someone has the seat.': 'Esa partida ha terminado o alguien ocupa el puesto.',
+ 'Rejoin my last game (host %s, player %d)': 'Volver a mi última partida (anfitrión %s, jugador %d)',
+ 'That game is over, or someone has the seat.': 'Esa partida ha terminado o alguien ocupa el puesto.',
 }

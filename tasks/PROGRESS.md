@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-14 rejoining a LAN game (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - A LAN client whose connection dropped can get its seat back. The LAN screen remembers the host's address and the seat, and shows "Rejoin my last game (host X, player N)".
+  - The host plays the relay's part and is the keeper: it reseats the client if a computer holds that seat and nobody else has it, and sends its own snapshot. Once the client has caught up, the host picks the handback tick from the latest batch it has seen or sealed (`NetRejoin._host_rejoin`, `_host_ready`). If the host leaves, the game is over, so only clients can rejoin.
+  - The shared parts moved to `LanMenu` (remembering the last match, starting from a snapshot), and `OnlineMenu` overrides where the match is found (the room code) and who may come back (anyone, player 1 too). Spanish texts added.
+- Tests: `smoke_lan` drops seat 3 of the three-machine 2v2, brings it back through the host, and checks all three machines agree, no desync, and no computer left in the seat. The relay rejoin runs through the same helper. A counter makes the test fail if either phase stops early. `smoke_menu` checks the LAN and Online screens have their Rejoin controls. `tools/run_tests.sh` -> 462 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: on a real LAN between devices.
+- Next: the AI using transport helicopters (P3-13c).
+- For the owner: none.
+
 ## 2026-11-29: P3-15 rejoining a running online match (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - A player whose connection dropped can get their seat back. The Online screen remembers the last match's room and seat and shows "Rejoin my last match (room X, player N)".

@@ -836,7 +836,7 @@ msgstr ""
 msgid "Get across the canal to the east village"
 msgstr ""
 
-#: game/src/ui/online_menu.gd
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Getting the match so far..."
 msgstr ""
 
@@ -1408,6 +1408,10 @@ msgstr ""
 msgid "Reduced"
 msgstr ""
 
+#: game/src/ui/lan_menu.gd
+msgid "Rejoin my last game (host %s, player %d)"
+msgstr ""
+
 #: game/src/ui/online_menu.gd
 msgid "Rejoin my last match (room %s, player %d)"
 msgstr ""
@@ -1722,6 +1726,10 @@ msgstr ""
 
 #: game/data/ai/personalities.json
 msgid "Tech"
+msgstr ""
+
+#: game/src/ui/lan_menu.gd
+msgid "That game is over, or someone has the seat."
 msgstr ""
 
 #: game/src/ui/online_menu.gd

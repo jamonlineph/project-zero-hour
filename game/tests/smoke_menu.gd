@@ -70,6 +70,14 @@ func _run() -> void:
 				failures.append("the Online screen has no %s control" % n)
 		(online.find_child("Back", true, false) as Button).pressed.emit()
 		await process_frame
+		# LAN (P3-14): host, join by address, start, and rejoin a dropped game.
+		var lan: Control = menu.call("open_lan")
+		await process_frame
+		for n: String in ["Host", "Address", "Join", "Start", "Rejoin"]:
+			if lan.find_child(n, true, false) == null:
+				failures.append("the LAN screen has no %s control" % n)
+		(lan.find_child("Back", true, false) as Button).pressed.emit()
+		await process_frame
 		# Map editor (P3-16): it opens, places a mirrored pair of starts and a
 		# supply site with its tools, the check passes, and undo and redo work.
 		# Nothing is saved.

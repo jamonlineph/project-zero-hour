@@ -12,6 +12,11 @@ extends Node
 ## sent, plus the longest input delay and HANDBACK_MARGIN, so no machine has
 ## run it yet when the news arrives. Everyone hands the seat back at that
 ## tick (SimRunner.hand_back).
+##
+## On a LAN (P3-14) the host plays the relay's part and is the keeper too:
+## the returning client joins the host again, asks for its seat (no room
+## code), and the host sends its own snapshot. This is a helper of
+## NetSession and uses its seats and remote calls directly.
 
 signal snapshot_received(snapshot: Dictionary)
 signal player_returned(player_id: int)
@@ -35,9 +40,12 @@ func ready_to_play() -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func _relay_rejoin(code: String, player_id: int) -> void:
+	var peer: int = multiplayer.get_remote_sender_id()
+	if session.is_host:
+		_host_rejoin(peer, player_id)
+		return
 	if not session.relay_server:
 		return
-	var peer: int = multiplayer.get_remote_sender_id()
 	var rooms: RelayRooms = session.relay_rooms()
 	if not rooms.rejoin(code, player_id, peer):
 		session._room_no.rpc_id(peer)
@@ -61,9 +69,12 @@ func _relay_snapshot(player_id: int, snapshot: Dictionary) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func _relay_ready() -> void:
+	var peer: int = multiplayer.get_remote_sender_id()
+	if session.is_host:
+		_host_ready(peer)
+		return
 	if not session.relay_server:
 		return
-	var peer: int = multiplayer.get_remote_sender_id()
 	var rooms: RelayRooms = session.relay_rooms()
 	var code: String = rooms.room_of(peer)
 	if code == "":
@@ -71,6 +82,37 @@ func _relay_ready() -> void:
 	var tick: int = rooms.latest_tick(code) + DelayTuner.MAX_DELAY + NetSession.INPUT_DELAY + HANDBACK_MARGIN
 	for p: int in rooms.peers(code):
 		_hand_back.rpc_id(p, rooms.player_of(peer), tick)
+
+
+# --- LAN host side (P3-14). -------------------------------------------------
+
+## Gives `peer` the seat of `player_id` back if a computer holds it (its
+## player left) and nobody else has it, and sends the match so far.
+func _host_rejoin(peer: int, player_id: int) -> void:
+	var runner: SimRunner = session.runner
+	var taken: bool = false
+	for p: int in session._seats:
+		taken = taken or (p != peer and session._seats[p] == player_id)
+	if runner == null or taken or not runner.ai_from.has(player_id):
+		session._room_no.rpc_id(peer)
+		return
+	session._seats[peer] = player_id
+	session._assign_seat.rpc_id(peer, player_id)
+	_recv_snapshot.rpc_id(peer, MatchRejoin.snapshot_of(runner))
+
+
+## The returning client has caught up: pick the handback tick past every
+## batch the host has seen or sealed, and tell everyone (here too).
+func _host_ready(peer: int) -> void:
+	var pid: int = session._seats.get(peer, 0)
+	if pid == 0 or session.runner == null:
+		return
+	var latest: int = session.runner.world.tick + DelayTuner.MAX_DELAY
+	for t: Variant in session._last_batch.values():
+		latest = maxi(latest, int(t))
+	var tick: int = latest + DelayTuner.MAX_DELAY + NetSession.INPUT_DELAY + HANDBACK_MARGIN
+	_hand_back.rpc(pid, tick)
+	_hand_back(pid, tick)
 
 
 # --- Client side. ------------------------------------------------------------
