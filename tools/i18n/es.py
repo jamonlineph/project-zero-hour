@@ -198,4 +198,6 @@ T = {
  'Computer players take the other %d seats. Press Start.': 'La computadora ocupa los otros %d puestos. Pulsa Empezar.',
  'A player left the game.': 'Un jugador ha abandonado la partida.',
  'LAN game (2-4 devices)': 'Red local (2-4 dispositivos)',
+ 'Player %d left the game. A computer took over.': 'El jugador %d ha abandonado la partida. La computadora ocupa su puesto.',
+ "The host left the game. The match can't go on.": 'El anfitrión ha abandonado la partida. No se puede continuar.',
 }

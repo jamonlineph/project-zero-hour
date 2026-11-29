@@ -152,10 +152,6 @@ msgstr ""
 msgid "A drone flies across the map through the chosen point, revealing the ground below."
 msgstr ""
 
-#: game/src/main/main.gd
-msgid "A player left the game."
-msgstr ""
-
 #: game/data/scenarios/op_homecoming_1.json
 msgid "A renegade border command has turned its guns on the canal towns it was meant to protect. Loyal forces are ordered to bring it home, or bring it down.\n\nCross the canal to the east village, then silence the renegade artillery dug in to the north-east. No base: what you have is what you bring back."
 msgstr ""
@@ -1132,6 +1128,10 @@ msgstr ""
 msgid "Player %d"
 msgstr ""
 
+#: game/src/main/main.gd
+msgid "Player %d left the game. A computer took over."
+msgstr ""
+
 #: game/data/buildings/kp_power_plant.json
 msgid "Power Plant"
 msgstr ""
@@ -1482,6 +1482,10 @@ msgstr ""
 
 #: game/src/ui/lan_menu.gd
 msgid "The host has different game data or mods. Use the same version and mods on both devices."
+msgstr ""
+
+#: game/src/main/main.gd
+msgid "The host left the game. The match can't go on."
 msgstr ""
 
 #: game/data/scenarios/op_sandglass_1.json

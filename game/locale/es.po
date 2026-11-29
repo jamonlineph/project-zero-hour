@@ -105,10 +105,6 @@ msgstr ". Requiere rango de comandante %d."
 msgid "2v2 with ally"
 msgstr "2c2 con aliado"
 
-#: game/src/main/main.gd
-msgid "A player left the game."
-msgstr "Un jugador ha abandonado la partida."
-
 #: game/src/ui/gauntlet_menu.gd
 msgid "All seven commanders beaten. Well done, commander."
 msgstr "Los siete comandantes, derrotados. Bien hecho, comandante."
@@ -505,6 +501,10 @@ msgstr "Jugar"
 msgid "Player %d"
 msgstr "Jugador %d"
 
+#: game/src/main/main.gd
+msgid "Player %d left the game. A computer took over."
+msgstr "El jugador %d ha abandonado la partida. La computadora ocupa su puesto."
+
 #: game/src/ui/settings_menu.gd
 msgid "Press a key..."
 msgstr "Pulsa una tecla..."
@@ -652,6 +652,10 @@ msgstr "Tecnológico"
 #: game/src/ui/lan_menu.gd
 msgid "The host has different game data or mods. Use the same version and mods on both devices."
 msgstr "El anfitrión tiene otros datos de juego o mods. Usa la misma versión y los mismos mods en los dos dispositivos."
+
+#: game/src/main/main.gd
+msgid "The host left the game. The match can't go on."
+msgstr "El anfitrión ha abandonado la partida. No se puede continuar."
 
 #: game/src/ui/command_menus.gd
 msgid "Then tap or click the far end of the route"

@@ -4,6 +4,22 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-14b a computer takes over a player who leaves; P3-23e side-bias checks (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - When a client leaves a LAN match, a computer takes over its seat and the match goes on.
+    - The host picks the tick after the last batch it got from that player and tells everyone. Clients only get each other's batches through the host, so nobody has more.
+    - Each machine's runner gives the seat empty batches for input_delay + 1 ticks, then lets a computer seal them (`SimRunner.take_over`, `NetSession._take_over`).
+    - Everyone sees "Player N left the game. A computer took over."; if the host leaves, the clients are told the match can't go on.
+  - Side bias (P3-23e), measured:
+    - On Twin Ridge, 80 mirrored AI games split 41-39.
+    - Mirrored armies with no AI won by layout, not by side (east 11, west 7, 2 draws over 20 layouts, the same whichever player was west).
+    - Mirrored paths are equally long on all seven 1v1 maps.
+    - So the west lean seen on Riverside and Old Frontier comes from something on those maps; still open.
+- Tests: `tools/run_tests.sh` -> 439 tests, 0 failed, smoke main/menu/lan ok. `smoke_lan` drops a client from the three-machine 2v2: the other two play 20 s more in step, and the computer in its seat gives orders.
+- Not verified: on a real network.
+- Next: rejoining a running match and adaptive input delay (P3-14); more maps.
+- For the owner: none.
+
 ## 2026-11-29: P4-02 incremental vision (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - `SimVision.update` keeps, for each team, how many sight circles cover each cell. A cell is visible while its count is above zero, and explored once it has been.

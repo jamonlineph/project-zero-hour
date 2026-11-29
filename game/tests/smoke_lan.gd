@@ -4,7 +4,9 @@ extends SceneTree
 ## player is an AI; after 40 s of play both machines must agree tick for
 ## tick, with no desync reported. Then (P3-14b) a 2v2 over three machines:
 ## the host and two clients, the fourth seat a computer player every machine
-## runs; all three must agree. Run by tools/run_tests.sh.
+## runs; all three must agree. Then one client drops out and a computer
+## takes its seat on the other two, which must stay in step. Run by
+## tools/run_tests.sh.
 
 const TEST_PORT: int = 7351
 const TEST_PORT_2V2: int = 7352
@@ -154,6 +156,26 @@ func _run_2v2() -> void:
 	for c: Dictionary in runners[0].command_log:
 		filled = filled or int(c.get("player_id", 0)) == 4
 	_check(filled, "2v2: the computer in seat 4 gave no orders")
+	# P3-14b: the second client (seat 3) drops out; a computer takes the seat
+	# on both remaining machines from the same tick, and they play on in step.
+	var replaced: Array[int] = []
+	sessions[1].player_replaced.connect(func(pid: int) -> void: replaced.append(pid))
+	sessions[2].close()
+	var left: Array[NetSession] = [sessions[0], sessions[1]]
+	var target2: int = target + 20 * SimWorld.TICK_RATE
+	var resumed: bool = await _pump_all(left, func() -> bool:
+		for r: SimRunner in [runners[0], runners[1]]:
+			while r.world.tick < target2 and r.try_step():
+				pass
+		return runners[0].world.tick >= target2 and runners[1].world.tick >= target2, 180000)
+	_check(resumed, "2v2: stuck after a player left, at ticks %d and %d" % [runners[0].world.tick, runners[1].world.tick])
+	_check(replaced == [3], "2v2: the client wasn't told seat 3 was taken over (%s)" % str(replaced))
+	_check(runners[0].world.state_hash() == runners[1].world.state_hash(), "2v2: out of step after the takeover")
+	_check(desyncs.is_empty(), "2v2: desync after the takeover at %s" % str(desyncs))
+	var ai_orders: bool = false
+	for c: Dictionary in runners[0].command_log:
+		ai_orders = ai_orders or (int(c.get("player_id", 0)) == 3 and int(c.get("tick", 0)) > runners[0].ai_from.get(3, 1 << 30))
+	_check(ai_orders, "2v2: the computer in seat 3 gave no orders after the takeover")
 	for s: NetSession in sessions:
 		s.close()
 	for r: SimRunner in runners:

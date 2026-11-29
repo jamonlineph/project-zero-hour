@@ -90,7 +90,11 @@ func _ready() -> void:
 			# NetSession kept the evidence (P3-14b): this machine's replay.
 			hud.show_notice(Loc.t("Out of sync with the other player at tick %d. A replay was saved to %s: please send it with a bug report.") \
 				% [t, ProjectSettings.globalize_path(net.last_desync_replay)], 15.0))
-		net.peer_left.connect(func() -> void: hud.show_notice(Loc.t("A player left the game."), 12.0))
+		net.player_replaced.connect(func(pid: int) -> void:
+			hud.show_notice(Loc.t("Player %d left the game. A computer took over.") % pid, 12.0))
+		net.peer_left.connect(func() -> void:
+			if not net.is_host and not net.connected():
+				hud.show_notice(Loc.t("The host left the game. The match can't go on."), 15.0))
 	runner.add_ai_from_scenario(content, scenario)
 	runner.scenario_data = scenario
 	runner.start()

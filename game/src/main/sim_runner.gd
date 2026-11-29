@@ -27,6 +27,9 @@ var players: Array[int] = []
 var local_players: Array[int] = []
 ## AI controllers by player id; each must also be in local_players.
 var ai_players: Dictionary[int, AiPlayer] = {}
+## A seat a computer took over (P3-14b): player id -> the first tick its AI
+## seals. Earlier ticks come from the player who left (or are empty).
+var ai_from: Dictionary[int, int] = {}
 var input_delay: int = 1
 var paused: bool = false
 ## For saving a replay: what this match was built from.
@@ -186,6 +189,8 @@ func _seal_local_batches() -> void:
 	for p: int in local_players:
 		if _batches.has(t) and (_batches[t] as Dictionary).has(p):
 			continue
+		if ai_from.has(p) and t < ai_from[p]:
+			continue   # still the departed player's ticks (take_over)
 		var cmds: Array[SimCommand] = []
 		if ai_players.has(p):
 			var seq: int = 0
@@ -200,6 +205,25 @@ func _seal_local_batches() -> void:
 			_outbox.clear()
 		_store(p, t, cmds)
 		batch_sealed.emit(p, t, cmds)
+
+
+## A computer takes over a player who left a LAN game (P3-14b). The player's
+## batches up to `from_tick` - 1 still count; ticks from `from_tick` on are
+## empty for a gap of input_delay + 1, after which `ai` seals them. Every
+## machine calls this with the same tick (the host picks it), so they stay
+## in step: none can have run `from_tick` without the departed player.
+func take_over(player_id: int, from_tick: int, ai: AiPlayer) -> void:
+	var gap: int = input_delay + 1
+	for t: int in range(from_tick, from_tick + gap):
+		_store(player_id, t, [] as Array[SimCommand])
+	for t: int in _batches.keys():
+		if t >= from_tick + gap and (_batches[t] as Dictionary).has(player_id):
+			(_batches[t] as Dictionary).erase(player_id)   # never sent by them; the AI fills these
+	ai_from[player_id] = from_tick + gap
+	if ai != null:
+		ai_players[player_id] = ai
+	if not local_players.has(player_id):
+		local_players.append(player_id)
 
 
 func _store(player_id: int, tick: int, cmds: Array[SimCommand]) -> void:

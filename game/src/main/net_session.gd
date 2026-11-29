@@ -13,6 +13,12 @@ extends Node
 ##   players, which every machine runs for itself (they are deterministic).
 ## - Clients' messages to each other go through the host (SceneMultiplayer's
 ##   server relay).
+## - When a client leaves during a match, a computer takes over its seat
+##   (P3-14b): the host picks the tick right after the last batch it got
+##   from that player (everything clients get from each other comes through
+##   the host, so nobody has more) and tells everyone; each machine's runner
+##   switches the seat to its AI at that tick. If the host leaves, the
+##   clients can't go on.
 ## - Everyone sends their state hash every second (SimRunner.hash_logged); a
 ##   mismatch with any other player is a desync (`desynced`), which means a
 ##   determinism bug. The first one saves this machine's replay (P3-14b) to
@@ -26,6 +32,7 @@ signal match_received(config: Dictionary)
 signal desynced(tick: int, mine: int, theirs: int)
 signal peer_left()
 signal seat_assigned(player_id: int)   ## a client learned its player number
+signal player_replaced(player_id: int)  ## a computer took over a player who left (P3-14b)
 
 const PORT: int = 7340
 const INPUT_DELAY: int = 3   ## ticks (200 ms): room for the batch to cross a LAN
@@ -37,6 +44,7 @@ var runner: SimRunner
 var _api: SceneMultiplayer
 var _their_hashes: Dictionary[int, Dictionary] = {}   ## tick -> {player: hash}
 var _seats: Dictionary[int, int] = {}   ## host: peer id -> player number
+var _last_batch: Dictionary[int, int] = {}   ## host: player -> latest tick it sent a batch for
 var _early: Array[Array] = []   ## batches that arrived before attach(): [player, tick, cmds]
 var replay_dir: String = "user://replays"
 var last_desync_replay: String = ""   ## where the replay of the first desync went, or ""
@@ -47,9 +55,7 @@ func _enter_tree() -> void:
 	_api = SceneMultiplayer.new()
 	get_tree().set_multiplayer(_api, get_path())
 	_api.peer_connected.connect(_on_peer_connected)
-	_api.peer_disconnected.connect(func(id: int) -> void:
-		_seats.erase(id)
-		peer_left.emit())
+	_api.peer_disconnected.connect(_on_peer_disconnected)
 
 
 func _process(_delta: float) -> void:
@@ -94,6 +100,28 @@ func human_players() -> Array[int]:
 		out.append(pid)
 	out.sort()
 	return out
+
+
+## A peer left. Host, mid-match: a computer takes over its seat everywhere.
+func _on_peer_disconnected(peer_id: int) -> void:
+	var pid: int = _seats.get(peer_id, 0)
+	_seats.erase(peer_id)
+	if is_host and runner != null and pid != 0:
+		var from_tick: int = _last_batch.get(pid, runner.world.tick) + 1
+		_take_over.rpc(pid, from_tick)
+		_take_over(pid, from_tick)
+	peer_left.emit()
+
+
+@rpc("authority", "call_remote", "reliable")
+func _take_over(player_id: int, from_tick: int) -> void:
+	if runner == null or player_id == local_player_id:
+		return
+	var p: SimPlayer = runner.world.get_player(player_id)
+	var ai: AiPlayer = AiPlayer.from_preset(runner.world.content, p.faction + "_default", player_id) \
+			if runner.world.content != null else null
+	runner.take_over(player_id, from_tick, ai)
+	player_replaced.emit(player_id)
 
 
 ## Host: a client joined; give it the lowest free player number.
@@ -162,9 +190,13 @@ func _recv_batch(player_id: int, tick: int, dicts: Array) -> void:
 	var cmds: Array[SimCommand] = []
 	for d: Variant in dicts:
 		cmds.append(SimCommand.from_dict(d as Dictionary))
+	if is_host:
+		_last_batch[player_id] = maxi(_last_batch.get(player_id, -1), tick)
 	if runner == null:
 		_early.append([player_id, tick, cmds])   # the match is still being built here
 		return
+	if runner.ai_from.has(player_id) and tick >= runner.ai_from[player_id] - (runner.input_delay + 1):
+		return   # from the takeover tick on, a computer has this seat (take_over)
 	runner.receive_batch(player_id, tick, cmds)
 
 
