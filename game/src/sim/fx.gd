@@ -63,7 +63,20 @@ static func sqrt_fx(value: int) -> int:
 
 ## Length of the fixed-point vector (dx, dy), returned as fixed.
 static func length(dx: int, dy: int) -> int:
-	return isqrt(dx * dx + dy * dy)
+	# isqrt(dx * dx + dy * dy), exactly: Newton's method gives the same
+	# floor(sqrt(n)) from any start at or above it, and |dx| + |dy| is one
+	# that is never more than 1.42 times too big, so it needs fewer steps than
+	# isqrt's general start (P4-02).
+	var n: int = dx * dx + dy * dy
+	if n < 2:
+		return n
+	var x: int = absi(dx) + absi(dy)
+	while true:
+		var y: int = (x + n / x) >> 1
+		if y >= x:
+			return x
+		x = y
+	return x
 
 
 ## Squared length as a raw int. Compare distances without a square root:
@@ -127,6 +140,27 @@ static func cos_a(angle: int) -> int:
 	return sin_a(angle + ANGLE_QUARTER)
 
 
+## atan2_a's first guess (P4-02): for r = 0.._ATAN_STEPS, the largest octant
+## angle theta with tan(theta) <= r / _ATAN_STEPS, built once from the sine
+## table with the same integer test. For a ratio small / big, the guess at
+## floor(small * _ATAN_STEPS / big) is never above the answer, so atan2_a
+## gives exactly what the old 9-step binary search gave, in fewer steps.
+const _ATAN_STEPS: int = 1024
+static var _atan_guess: PackedInt32Array = _build_atan_guess()
+
+
+static func _build_atan_guess() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	out.resize(_ATAN_STEPS + 1)
+	var theta: int = 0
+	for r: int in _ATAN_STEPS + 1:
+		while theta < _OCTANT and TrigTable.SINE_QUARTER[theta + 1] * _ATAN_STEPS \
+				<= TrigTable.SINE_QUARTER[ANGLE_QUARTER - theta - 1] * r:
+			theta += 1
+		out[r] = theta
+	return out
+
+
 ## Binary angle of the vector (dx, dy), within 1 unit of the true angle.
 ## Inputs are any ints (fixed or raw) within MAX_ABS. atan2_a(0, 0) is 0.
 static func atan2_a(dy: int, dx: int) -> int:
@@ -137,17 +171,12 @@ static func atan2_a(dy: int, dx: int) -> int:
 	# Angle in the first octant: theta = atan(small / big), 0..512.
 	var small: int = mini(ax, ay)
 	var big: int = maxi(ax, ay)
-	var lo: int = 0
-	var hi: int = _OCTANT
-	# Largest theta with tan(theta) <= small / big, found without division:
-	# sin(theta) * big <= cos(theta) * small.
-	while lo < hi:
-		var mid: int = (lo + hi + 1) >> 1
-		if TrigTable.SINE_QUARTER[mid] * big <= TrigTable.SINE_QUARTER[ANGLE_QUARTER - mid] * small:
-			lo = mid
-		else:
-			hi = mid - 1
-	var theta: int = lo
+	# Largest theta with tan(theta) <= small / big, tested without division:
+	# sin(theta) * big <= cos(theta) * small. The table's guess for the ratio
+	# rounded down is never above it (P4-02), so a step or two up finds it.
+	var theta: int = _atan_guess[(small * _ATAN_STEPS) / big]
+	while theta < _OCTANT and TrigTable.SINE_QUARTER[theta + 1] * big <= TrigTable.SINE_QUARTER[ANGLE_QUARTER - theta - 1] * small:
+		theta += 1
 	# Round to the nearer of theta and theta + 1.
 	if theta < _OCTANT:
 		var err_lo: int = small * TrigTable.SINE_QUARTER[ANGLE_QUARTER - theta] - big * TrigTable.SINE_QUARTER[theta]

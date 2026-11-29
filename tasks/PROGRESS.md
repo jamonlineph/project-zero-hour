@@ -4,6 +4,19 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P4-02 faster square roots and angles (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - `Fx.length` starts Newton's method at |dx| + |dy|, never more than 1.42 times too big, instead of going through `isqrt`'s power-of-two start.
+  - `Fx.atan2_a` starts from a 1025-entry table built once from the sine table with the same integer test, then steps up once or twice, instead of a 9-step binary search.
+  - Both give exactly the old results, so golden replays and the determinism hash are unchanged.
+- Measured (`run_perf.gd --profile`, battle_300): movement 1.36 → 0.63 ms, combat 2.2 → 1.3 ms, order 0.7 → 0.4 ms.
+  - Whole tick: battle_300 normalized 0.877 → 0.78–0.81 (median 7.0–7.2 ms), march_300 0.811 → 0.70–0.72. Baseline re-recorded.
+  - The view scenarios read up to +46% in two runs and normal (0.25) in the third, with the view code unchanged: noise.
+- Tests: `tools/run_tests.sh` -> 438 tests, 0 failed, smoke main/menu/lan ok. New: `Fx.length` equals `isqrt` on 20000 random vectors; `atan2_a` equals a copy of the old search on 20000 random vectors.
+- Not verified: on a phone.
+- Next: combat's target search (`_acquire`, about 8 µs a call), vision, the order system.
+- For the owner: none.
+
 ## 2026-11-29: P4-02 faster separation (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - `SeparationSystem` visits each nearby pair once: every occupied bucket with its own later members and its 4 forward neighbors (east, south-west, south, south-east). Before, every unit scanned all 9 buckets around it and skipped half the pairs by id.

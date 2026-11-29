@@ -1,36 +1,36 @@
 {
-  "calibration_ms": 8.637,
+  "calibration_ms": 8.828,
   "scenarios": {
     "battle_300": {
       "entities": 201,
-      "max_ms": 30.044,
-      "median_ms": 7.576,
-      "median_norm": 0.8772,
-      "p95_ms": 10.298,
+      "max_ms": 29.995,
+      "median_ms": 7.157,
+      "median_norm": 0.8107,
+      "p95_ms": 10.971,
       "samples": 450
     },
     "effects_50": {
       "entities": 298,
-      "max_ms": 3.71,
-      "median_ms": 2.181,
-      "median_norm": 0.2525,
-      "p95_ms": 2.407,
+      "max_ms": 10.194,
+      "median_ms": 2.218,
+      "median_norm": 0.2512,
+      "p95_ms": 3.223,
       "samples": 180
     },
     "march_300": {
       "entities": 304,
-      "max_ms": 18.143,
-      "median_ms": 7.008,
-      "median_norm": 0.8114,
-      "p95_ms": 9.401,
+      "max_ms": 19.928,
+      "median_ms": 6.404,
+      "median_norm": 0.7254,
+      "p95_ms": 10.214,
       "samples": 450
     },
     "view_300": {
       "entities": 298,
-      "max_ms": 4.917,
-      "median_ms": 2.44,
-      "median_norm": 0.2825,
-      "p95_ms": 3.509,
+      "max_ms": 4.98,
+      "median_ms": 2.202,
+      "median_norm": 0.2494,
+      "p95_ms": 3.997,
       "samples": 120
     }
   }
