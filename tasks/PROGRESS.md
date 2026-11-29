@@ -4,6 +4,19 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P4-02 faster separation; P3-24 F-Droid metadata (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Separation, still the most expensive system, does less per unit with exactly the same results: neighbor buckets are looked up once per bucket, a unit's position and size are read once into locals, the square root is skipped when only the boxes' corners touch, and pushed units are listed with a flag (`SimEntity.sep_listed`, not hashed) instead of a dictionary write per pair.
+  - A first try used a per-tick stamp instead of the flag. An isolated benchmark caught it, because its checksum changed: the step ran several times at the same tick and the stamp never cleared. The flag is cleared when the push is applied, so it doesn't depend on ticks.
+  - F-Droid store text (`fastlane/metadata/android/en-US/`: title, short and full description, changelog 1) is generated from `docs/store/listing.md` by `tools/gen_store_metadata.py`, and `check_repo` fails when it is stale. The listing now mentions rejoining and the editor's hills, rivers and bridges.
+- Tests:
+  - `tools/run_tests.sh` -> 472 tests, 0 failed, smoke main/menu/lan ok; golden replays unchanged.
+  - Benchmark: frozen march and battle states, positions restored before every run, best of 15. Old against new, 5 rounds each, the checksums are equal. On this shared machine the times vary by ±15%; averaged, separation takes about 9% less in the march and 12% less in the battle.
+  - `check_repo` ok. It caught the edited listing until I reran the generator.
+- Not verified: on a phone. The march's cost is mostly the number of overlapping pairs (about 4 per unit in tight groups); cutting that would change behaviour and the replays, so I didn't.
+- Next: the remaining P4-02 work needs a phone measurement (owner); otherwise balance (P4-01) with this session's new features.
+- For the owner: when the name is cleared, F-Droid's metadata is ready apart from the screenshots and icon (placeholder art).
+
 ## 2026-11-29: P3-16 map editor hills, water and bridges; problem texts translated (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - The map editor has Hill (click: a 2 m rise, 14 m across), Water (drag: deep water, banks sloping over 6 m) and Bridge (drag a deck across water) tools, mirrored like the rest. Erase and undo cover them.

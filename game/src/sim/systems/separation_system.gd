@@ -33,15 +33,17 @@ static func step(world: SimWorld) -> void:
 		var e: SimEntity = world.entities[id]
 		if e.mover == null or e.mover.flying or e.inside_id != 0:
 			continue   # flyers and garrisoned units don't push or get pushed
-		var k: int = _bucket_of(e, cols, rows)
-		if buckets.has(k):
-			buckets[k].append(e)
-		else:
+		# The bucket worked out inline, and one lookup instead of two (P4-02).
+		var k: int = clampi(e.y / BUCKET, 0, rows - 1) * cols + clampi(e.x / BUCKET, 0, cols - 1)
+		var cell: Variant = buckets.get(k)
+		if cell == null:
 			buckets[k] = [e]
+		else:
+			(cell as Array).append(e)
 	# Pushes are added up from where everyone stood at the start of the step
 	# and applied together at the end (P3-23e): the order pairs come up in
 	# no longer changes anything, so mirrored situations split as mirrors.
-	var moved: Dictionary[int, SimEntity] = {}
+	var moved: Array[SimEntity] = []   ## each pushed unit once, in the order first pushed
 	# Every pair once (P4-02): each bucket, in the order it was first filled,
 	# with its own later members and with its 4 forward neighbors (east, then
 	# the row below: south-west, south, south-east). Before, every unit
@@ -50,32 +52,39 @@ static func step(world: SimWorld) -> void:
 		var cell: Array = buckets[k]
 		var bx: int = k % cols
 		var by: int = k / cols
+		# The forward neighbors are looked up once per bucket, not per unit.
+		var near: Array = []
+		for d: int in 4:
+			var nx: int = bx + FORWARD_X[d]
+			var ny: int = by + FORWARD_Y[d]
+			if nx >= 0 and nx < cols and ny < rows:
+				var other: Variant = buckets.get(ny * cols + nx)
+				if other != null:
+					near.append(other)
 		var n: int = cell.size()
 		for i: int in n:
 			var a: SimEntity = cell[i]
-			# The box test is written out in both loops (P4-02): a call per
-			# candidate cost more than the test. _pair runs only on overlaps.
+			# a's position and size in locals, and the box test written out
+			# in both loops (P4-02): member reads and a call per candidate
+			# cost more than the test. _pair runs only on overlaps.
+			var ax: int = a.x
+			var ay: int = a.y
+			var ar: int = a.radius
 			for j: int in range(i + 1, n):
 				var b: SimEntity = cell[j]
-				var reach: int = a.radius + b.radius
-				if absi(b.x - a.x) < reach and absi(b.y - a.y) < reach:
+				var reach: int = ar + b.radius
+				if absi(b.x - ax) < reach and absi(b.y - ay) < reach:
 					_pair(a, b, moved)
-			for d: int in 4:
-				var nx: int = bx + FORWARD_X[d]
-				var ny: int = by + FORWARD_Y[d]
-				if nx < 0 or nx >= cols or ny >= rows:
-					continue
-				var other: Variant = buckets.get(ny * cols + nx)
-				if other == null:
-					continue
+			for other: Array in near:
 				for b: SimEntity in other:
-					var reach: int = a.radius + b.radius
-					if absi(b.x - a.x) < reach and absi(b.y - a.y) < reach:
+					var reach: int = ar + b.radius
+					if absi(b.x - ax) < reach and absi(b.y - ay) < reach:
 						_pair(a, b, moved)
-	for e: SimEntity in moved.values():
+	for e: SimEntity in moved:
 		_try_move(world, e, e.x + e.sep_dx, e.y + e.sep_dy)
 		e.sep_dx = 0
 		e.sep_dy = 0
+		e.sep_listed = false
 
 
 ## The forward half of the 8 neighbor buckets: east, south-west, south,
@@ -86,29 +95,24 @@ const FORWARD_Y: Array[int] = [0, 1, 1, 1]
 
 ## The push for a pair whose boxes overlap; the lower id always comes first,
 ## so a pair splits the same way whichever bucket it came up in.
-static func _pair(a: SimEntity, b: SimEntity, moved: Dictionary[int, SimEntity]) -> void:
+static func _pair(a: SimEntity, b: SimEntity, moved: Array[SimEntity]) -> void:
 	if a.id < b.id:
 		_separate(a, b, moved)
 	else:
 		_separate(b, a, moved)
 
 
-static func _bucket_of(e: SimEntity, cols: int, rows: int) -> int:
-	var bx: int = clampi(e.x / BUCKET, 0, cols - 1)
-	var by: int = clampi(e.y / BUCKET, 0, rows - 1)
-	return by * cols + bx
-
-
-## Adds a's and b's shares of the push apart to their pending moves.
-static func _separate(a: SimEntity, b: SimEntity, moved: Dictionary[int, SimEntity]) -> void:
+## Adds a's and b's shares of the push apart to their pending moves. The
+## callers have already checked that the boxes around them overlap.
+static func _separate(a: SimEntity, b: SimEntity, moved: Array[SimEntity]) -> void:
 	var min_dist: int = a.radius + b.radius
 	var dx: int = b.x - a.x
 	var dy: int = b.y - a.y
-	if absi(dx) >= min_dist or absi(dy) >= min_dist:
+	# The circles don't touch (only the boxes' corners do): no square root.
+	# floor(sqrt(n)) >= m exactly when n >= m * m, so nothing else changes.
+	if dx * dx + dy * dy >= min_dist * min_dist:
 		return
 	var dist: int = _length(dx, dy)
-	if dist >= min_dist:
-		return
 	var ux: int
 	var uy: int
 	if dist == 0:
@@ -137,8 +141,13 @@ static func _separate(a: SimEntity, b: SimEntity, moved: Dictionary[int, SimEnti
 	a.sep_dy -= (uy * a_push) / Fx.ONE
 	b.sep_dx += (ux * b_push) / Fx.ONE
 	b.sep_dy += (uy * b_push) / Fx.ONE
-	moved[a.id] = a
-	moved[b.id] = b
+	# Listed once each, without a dictionary write per pair (P4-02).
+	if not a.sep_listed:
+		a.sep_listed = true
+		moved.append(a)
+	if not b.sep_listed:
+		b.sep_listed = true
+		moved.append(b)
 
 
 ## Fx.length(dx, dy), exactly: Newton's method for the integer square root

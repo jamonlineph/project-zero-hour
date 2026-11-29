@@ -60,6 +60,7 @@ var inside_id: int = 0          ## the structure this unit is garrisoned in (P3-
 ## SeparationSystem's pending push (P3-23e): always 0 between steps, so not hashed.
 var sep_dx: int = 0
 var sep_dy: int = 0
+var sep_listed: bool = false    ## SeparationSystem: has a push waiting this step (not hashed)
 
 var order: Order = Order.IDLE
 var order_target_id: int = 0    ## ATTACK: the entity to destroy; GUARD: the entity to protect
