@@ -4,6 +4,27 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: localization, accessibility, desync replays, scenery, performance (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **P3-18 localization:** gettext with the English text as the id, `Loc.t()` for text built in code and for data names, `tools/extract_strings.py` producing `game/locale/messages.pot`, language tables in `tools/i18n/<code>.py` built into `.po` files, and a Language choice in Settings. A first Spanish translation covers the menus, settings and HUD (machine-assisted). `check_repo` keeps the template and translations current. See `docs/localization.md`.
+  - **P3-20 accessibility:** a Sell button for your buildings, with "Confirm before selling" (on by default: a second tap within 3 s). Camera shake on big blasts, with a "Camera shake: Full/Reduced/Off" setting.
+  - **P3-14b:** the first LAN desync saves this machine's replay and the notice says where; the LAN smoke test forces a desync and checks the file.
+  - **P3-23d scenery:** procedural ground grain in the terrain shader, and props by biome (bushes, stones, palms by water, snowdrifts, firs) that keep clear of bases and buildings.
+  - **P4-02 performance (started):**
+    - Systems are skipped when the kind of entity they work on isn't present (`WorldPresence`); results are unchanged.
+    - Integer square roots are about 2.5× faster.
+    - The profiler now lists every system.
+    - The Phase 1 perf baseline was re-recorded, because the check passed or failed at random in CI.
+- Tests: `tools/run_tests.sh` -> 406 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok. Golden replays and the determinism check unchanged by the performance work.
+- Not verified:
+  - The Spanish needs a native speaker's review.
+  - Performance on a real phone.
+- **The sim is over its phone budget:** a 300-unit battle takes about 12.5 ms per tick on the development machine, against the 8 ms budget for a mid-range phone. Biggest costs: separation, combat, movement and vision (see P4-02).
+- Next: P4-02 hot-system optimization (separation in crowds, combat target search, vision), P3-10b tank obstacles (needs a second passability grid for vehicles in the pathfinder), P3-13c AI transports.
+- For the owner:
+  - Whether the sim may use a float square root with an integer correction step. It would be exact, but the current rules forbid floats in the sim, so it needs an ADR (docs/decisions/).
+  - A native Spanish review.
+
 ## 2026-11-28: laser shield, second doctrine, transport helicopters, balance sheets, mods, credits, Gauntlet (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **P3-02f laser shield** (UAE, rank 3): for 30 s, air-defense sites in a 60 m area burn down enemy shells, rockets and missiles that come within 35 m, and hurt drones there (`LaserShield`).
