@@ -83,6 +83,11 @@ def main():
     if current != gen_credits.text():
         problems.append("game/data/credits.json is out of date: run python3 tools/gen_credits.py")
 
+    # F-Droid's store text comes from the store listing (P3-24).
+    import gen_store_metadata
+    for path in gen_store_metadata.stale():
+        problems.append("%s is out of date: run python3 tools/gen_store_metadata.py" % path)
+
     # The translation template and the built translations (P3-18).
     import extract_strings
     pot = os.path.join(REPO, "game", "locale", "messages.pot")

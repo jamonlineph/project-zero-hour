@@ -24,8 +24,8 @@ Project Zero Hour is a free, open-source real-time strategy game in the classic 
 - Skirmish against the computer on 12 maps (9 for 1v1, 3 for 2v2), with three difficulties and five commander styles.
 - Operations: a short story campaign for each faction in one fictional 2026 crisis.
 - The Gauntlet: beat seven computer commanders in a row.
-- LAN games for up to four players, and online games through a relay server. Computer players fill empty seats, and take over for anyone who leaves.
-- A map editor: draw your own maps, mirrored for fairness, and play them at once.
+- LAN games for up to four players, and online games through a relay server. Computer players fill empty seats and take over for anyone who leaves, and a player whose connection drops can rejoin and take their seat back.
+- A map editor: draw your own maps with hills, rivers and bridges, mirrored for fairness, and play them at once.
 - Mods: change the numbers or add units, buildings and maps with plain data files.
 
 **Made for phones, tablets and PCs**
@@ -33,6 +33,8 @@ Touch controls with a command grid and gestures, or mouse and keyboard; resizabl
 
 **Free and open**
 No ads, no purchases, no accounts. The code and art are open source: anyone can read, change and share them.
+
+F-Droid reads the title and descriptions from `fastlane/metadata/android/en-US/`: after editing this page, run `python3 tools/gen_store_metadata.py` (`check_repo` fails while they differ).
 
 ## Screenshots (16:9, from `docs/screenshots/`)
 
