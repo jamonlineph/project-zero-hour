@@ -4,6 +4,18 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-04b jet strafing passes; P4-08 launch checklist (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Jets no longer hover over a target. Once it is in range they fly through and on past it (`pass_cm` in the unit data, 30 m for all four jets), turn, and come back for another pass, firing as they go (`JetPasses`).
+  - This covers attack, attack-move, patrol, guard, and targets an idle jet finds by itself. An attack-move or patrol flies on to its destination once nothing is left to hit.
+  - Jets got a turn rate (100 to 130 degrees a second), so they swing round at the end of a pass instead of flipping. Helicopters still stop to fire.
+  - `tools/launch_check.py` (P4-08) checks the launch items it can from the repo: one name everywhere, placeholder assets, credits, store text limits and screenshots, a privacy policy, Android target API level 36 (the Godot 4.7 templates) and version, release builds. It reads the owner's boxes, now marked "(owner)", in the checklist in `docs/08-testing-and-qa.md`. `--strict` is for release day; it is not in CI.
+  - A draft privacy policy for the owner (`docs/store/privacy-policy.md`): the game collects nothing; LAN and relay games exchange only game commands; the relay sees IP addresses. The check reports it as not done until the draft note and the `<...>` parts are gone.
+- Tests: `test_jets` adds 5 tests: jets make at least 2 passes, fly 25 m or more past the target and never stand still a second; a helicopter still hovers; a strafing attack-move kills an IFV on the way and flies on to its destination; an idle jet strafes what it finds; every jet has a pass distance and a turn rate. `tools/run_tests.sh` -> 453 tests, 0 failed, smoke main/menu/lan ok; golden replays unchanged (they have no jets in combat); `python3 tools/check_repo.py` ok; `launch_check.py` -> 4 of 6 automated items ok (placeholder art and the draft policy are left), 5 owner items open.
+- Not verified: how the passes look in the 3D view (the screenshots are stills). The AI-vs-AI balance with strafing jets wasn't rerun.
+- Next: P3-14/15 rejoining a running match, P3-16 editor hills, water and undo, or a balance round (P4-01) with the strafing jets.
+- For the owner: review the draft privacy policy, add a contact address, and publish it (P4-07). `REQUIRED_TARGET_SDK` in `launch_check.py` is 36; check Play's current requirement before a release.
+
 ## 2026-11-29: P3-12b air-assault squads arrive by helicopter (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - A finished EU air-assault squad doesn't walk out of the barracks. A helicopter (strike `eu_assault_helicopter`) flies it from the EU's map edge to the barracks' rally point, or the barracks without one, and drops it there.

@@ -54,10 +54,10 @@ These are placeholder-art captures from a software renderer without a GPU. Repla
 - Violence: military units fight; no blood, no people shown up close, no gore.
 - No user-generated content shared through the game; mods and maps are local files.
 - Online play: players exchange only game commands through a relay; there is no chat.
-- No data collection, no ads, no in-app purchases. The privacy policy (P4-07) must say so.
+- No data collection, no ads, no in-app purchases. The draft privacy policy (`privacy-policy.md`, P4-07) says so.
 
 ## Still to do (owner)
 
-- The name check (P0-10, P4-07) and a privacy policy page.
+- The name check (P0-10, P4-07), and a review and a public page for the draft privacy policy (`privacy-policy.md`).
 - A feature graphic (1024×500) and an icon (512×512) made from the final art.
 - A short trailer. Captured in game, like the screenshots, once the final art is in.

@@ -80,12 +80,23 @@ Replay or screenshot: <attach if possible>
 
 ## Launch checklist (Phase 4)
 
-- [ ] Final name cleared (trademark search) and used everywhere.
-- [ ] Every asset in the manifest is final (no "placeholder" notes) or knowingly kept.
-- [ ] Credits screen lists contributors, third-party assets and the Godot license.
-- [ ] Store listing, screenshots, privacy policy, Data safety form and content rating done.
-- [ ] Target API level and 16 KB page-size checks pass on Play.
-- [ ] F-Droid metadata merged; GitHub release with APK and desktop builds.
-- [ ] Crash-free rate in open beta ≥ 99%.
+`python3 tools/launch_check.py` checks every item it can from the repo and prints each as `ok`, `TODO` or `OWNER` (P4-08). With `--strict` it exits 1 unless everything is done: run it that way right before a release. It is not part of CI, since a repo before launch is expected to fail it.
+
+Checked by the script:
+
+- The game's name is the same in `project.godot`, the Android preset, the store listing and the README.
+- No asset in the manifest is marked "placeholder", unless it is listed in `docs/store/kept_placeholders.txt` (kept knowingly).
+- The credits screen's list (`game/data/credits.json`) matches the manifest; the screen also shows the Godot license.
+- The store listing (`docs/store/listing.md`): title up to 30 characters, short description up to 80, full description up to 4,000; every screenshot it names exists; a privacy policy at `docs/store/privacy-policy.md`.
+- Android: the target API level meets Play's minimum (`REQUIRED_TARGET_SDK` in the script: raise it when Play does, every August), a 64-bit ARM build, a version name and code, a valid package id.
+- The release export script and CI workflow exist.
+
+Ticked here by the owner (the script reads these boxes; keep "(owner)" in the text):
+
+- [ ] Final name cleared (trademark search, P0-10 and P4-07) (owner)
+- [ ] Data safety form and content rating filled in on the Play console (owner)
+- [ ] 16 KB page-size and pre-launch report checks pass on Play (owner)
+- [ ] F-Droid metadata merged; GitHub release with APK and desktop builds (owner)
+- [ ] Crash-free rate in open beta at least 99% (owner)
 
 For store screenshots, `-- --hide-help` hides the HUD's keyboard and touch help text (P4-05).
