@@ -4,6 +4,19 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P4-01 Riverside round-robin: the UAE wins 94% (Claude Code, branch claude/phase-0-wrapup)
+- Done: measured, no numbers changed.
+  - The Riverside round-robin (every ordered pair, 6 games each, seed 1200) had the UAE winning 34 of 36: 0-12 for the EU, 0-12 for North Korea, 2-10 for America against it. The others are closer to each other: America 17-19, North Korea 12-24, the EU 9-27.
+  - Two causes ruled out:
+    - The AI's new transport helicopters: UAE-EU was still 12-0 with them taken out of every mix.
+    - Factory count alone: a second vehicle factory for the other AIs only moved UAE-EU and UAE-North Korea to 11-1. I reverted that.
+  - In two UAE-EU games with `stats`, the UAE built 116 units to 94, and 42 vehicles to 19. Its procurement office works as a second vehicle line (30% premium, flown in), and the sovereign fund adds income.
+  - Candidate levers for a playtest are listed in P4-01.
+- Tests: none changed. The AI presets are back as committed.
+- Not verified: other maps. 6 games per pair is a small sample, but 34 of 36 is far outside noise.
+- Next: a playtest of the UAE's procurement premium and fund rate, or an owner call on them.
+- For the owner: the UAE is far ahead in AI-vs-AI play. Before balancing by numbers, decide whether its procurement (a second production line at a premium) should be throttled. P4-01 lists the levers.
+
 ## 2026-11-29: P4-02 faster separation; P3-24 F-Droid metadata (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Separation, still the most expensive system, does less per unit with exactly the same results: neighbor buckets are looked up once per bucket, a unit's position and size are read once into locals, the square root is skipped when only the boxes' corners touch, and pushed units are listed with a flag (`SimEntity.sep_listed`, not hashed) instead of a dictionary write per pair.
