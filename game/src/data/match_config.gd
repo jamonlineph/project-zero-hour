@@ -86,19 +86,23 @@ static func skirmish(content: ContentDb, map_id: String, faction: String, credit
 ## of `enemy`'s faction (players 2 and 4). Player n starts at start n, so on
 ## a mirrored 2v2 map the odd players are west and the even ones east.
 static func skirmish_2v2(content: ContentDb, map_id: String, faction: String, credits: int, watch_only: bool = false,
-		difficulty: String = "normal", enemy: String = "", personality: String = "balanced") -> Dictionary:
+		difficulty: String = "normal", enemy: String = "", personality: String = "balanced",
+		ally: String = "", enemy2: String = "") -> Dictionary:
 	var map: MapDef = content.get_map(map_id)
 	if enemy == "":
 		enemy = default_enemy(faction)
+	# Each seat's faction: you, the enemy, your ally, the second enemy (P3-23b).
+	var factions: Array[String] = [faction, enemy, ally if ally != "" else faction, enemy2 if enemy2 != "" else enemy]
 	var players: Array = []
 	for pid: int in [1, 2, 3, 4]:
 		var mine: bool = pid % 2 == 1
-		var p: Dictionary = {"id": pid, "team": 1 if mine else 2, "faction": faction if mine else enemy, "credits": credits}
+		var f: String = factions[pid - 1]
+		var p: Dictionary = {"id": pid, "team": 1 if mine else 2, "faction": f, "credits": credits}
 		if pid == 3 or (pid == 1 and watch_only):
-			p["ai"] = faction + "_default"
+			p["ai"] = f + "_default"
 			p["difficulty"] = "normal"
 		elif not mine:
-			p["ai"] = enemy + "_default"
+			p["ai"] = f + "_default"
 			p["difficulty"] = difficulty
 			p["personality"] = personality
 		players.append(p)

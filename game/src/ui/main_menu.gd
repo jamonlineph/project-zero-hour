@@ -14,6 +14,8 @@ var credits_index: int = 1
 var difficulty: String = "normal"   ## the computer opponent (P2-11)
 var personality: String = "random"   ## its style (P3-13b, AiPersonality)
 var team_mode: bool = false   ## 2v2 with a computer ally (P3-23b)
+var ally: String = ""     ## 2v2: the computer ally's faction; "" = the same as yours
+var enemy2: String = ""   ## 2v2: the second enemy's faction; "" = the same as the first
 var map_id: String = DEFAULT_MAP
 var _map_button: Button
 var _difficulty_button: Button
@@ -22,6 +24,9 @@ var _faction_button: Button
 var _enemy_button: Button
 var _credits_button: Button
 var _mode_button: Button
+var _team_row: HBoxContainer   ## Ally and Enemy 2: shown in 2v2 only
+var _ally_button: Button
+var _enemy2_button: Button
 
 
 func _ready() -> void:
@@ -42,9 +47,15 @@ func _ready() -> void:
 	bg.color = Color(0.10, 0.13, 0.11)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	# The menu scrolls when the window is too short for it (the 2v2 row).
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
 	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(center)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)   # fits 720p with the map and LAN rows
 	center.add_child(box)
@@ -72,9 +83,16 @@ func _ready() -> void:
 	_faction_button.name = "Faction"
 	_enemy_button = _button(sides, "", _cycle_enemy)
 	_enemy_button.name = "Enemy"
-	for b: Button in [_faction_button, _enemy_button]:
-		b.custom_minimum_size = Vector2(206, 46)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_share_row([_faction_button, _enemy_button], 206)
+	# In 2v2, the ally's and the second enemy's factions (P3-23b).
+	_team_row = HBoxContainer.new()
+	_team_row.add_theme_constant_override("separation", 8)
+	box.add_child(_team_row)
+	_ally_button = _button(_team_row, "", _cycle_ally)
+	_ally_button.name = "Ally"
+	_enemy2_button = _button(_team_row, "", _cycle_enemy2)
+	_enemy2_button.name = "Enemy2"
+	_share_row([_ally_button, _enemy2_button], 206)
 	# Credits and 1v1/2v2 share a row.
 	var setup := HBoxContainer.new()
 	setup.add_theme_constant_override("separation", 8)
@@ -82,9 +100,7 @@ func _ready() -> void:
 	_credits_button = _button(setup, "", _cycle_credits)
 	_mode_button = _button(setup, "", _cycle_mode)
 	_mode_button.name = "Mode"
-	for b: Button in [_credits_button, _mode_button]:
-		b.custom_minimum_size = Vector2(206, 46)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_share_row([_credits_button, _mode_button], 206)
 	# Difficulty and style share a row, like the two sides.
 	var computer := HBoxContainer.new()
 	computer.add_theme_constant_override("separation", 8)
@@ -93,9 +109,7 @@ func _ready() -> void:
 	_difficulty_button.name = "Difficulty"
 	_style_button = _button(computer, "", _cycle_style)
 	_style_button.name = "Style"
-	for b: Button in [_difficulty_button, _style_button]:
-		b.custom_minimum_size = Vector2(206, 46)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_share_row([_difficulty_button, _style_button], 206)
 	_button(box, "Start skirmish vs computer", start_skirmish).name = "StartSkirmish"
 	_button(box, "Watch computer vs computer", start_watch).name = "Watch"
 	# LAN (P3-14) and online through a relay (P3-15) share a row.
@@ -104,18 +118,14 @@ func _ready() -> void:
 	box.add_child(net)
 	_button(net, "LAN game", open_lan).name = "Lan"
 	_button(net, "Online game", open_online).name = "Online"
-	for b: Node in net.get_children():
-		(b as Button).custom_minimum_size = Vector2(206, 46)
-		(b as Button).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_share_row(net.get_children(), 206)
 	# Operations (P4-04b) and the Gauntlet (P4-03) share a row.
 	var modes := HBoxContainer.new()
 	modes.add_theme_constant_override("separation", 8)
 	box.add_child(modes)
 	_button(modes, "Operations", open_operations).name = "Operations"
 	_button(modes, "Gauntlet", open_gauntlet).name = "Gauntlet"
-	for b: Node in modes.get_children():
-		(b as Button).custom_minimum_size = Vector2(206, 46)
-		(b as Button).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_share_row(modes.get_children(), 206)
 	# Load and the sandbox share a row (P4-03 made room for the Gauntlet).
 	var extra := HBoxContainer.new()
 	extra.add_theme_constant_override("separation", 8)
@@ -123,18 +133,14 @@ func _ready() -> void:
 	_button(extra, "Load game", open_load).name = "LoadGame"
 	_button(extra, "Sandbox", start_sandbox).name = "Sandbox"
 	_button(extra, "Map editor", open_map_editor).name = "MapEditor"   # P3-16
-	for b: Node in extra.get_children():
-		(b as Button).custom_minimum_size = Vector2(134, 46)
-		(b as Button).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_share_row(extra.get_children(), 134)
 	# Settings and credits share a row (P4-06).
 	var more := HBoxContainer.new()
 	more.add_theme_constant_override("separation", 8)
 	box.add_child(more)
 	_button(more, "Settings", open_settings).name = "Settings"
 	_button(more, "Credits", open_credits).name = "Credits"
-	for b: Node in more.get_children():
-		(b as Button).custom_minimum_size = Vector2(206, 46)
-		(b as Button).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_share_row(more.get_children(), 206)
 	_button(box, "Quit", func() -> void: get_tree().quit())
 	_refresh_labels()
 	DevCapture.attach_if_requested(self)
@@ -160,6 +166,8 @@ func _ready() -> void:
 			open_operations.call_deferred()
 		elif arg == "--open=editor":
 			open_map_editor.call_deferred()
+		elif arg == "--mode=2v2":   # the 2v2 setup (screenshots)
+			_cycle_mode.call_deferred()
 		elif arg == "--open=editor-saved":   # with the first saved map open (screenshots)
 			(func() -> void: open_map_editor().open_next()).call_deferred()
 		# `-- --watch=<map> [--side=<faction>]` starts computer vs computer on
@@ -189,7 +197,7 @@ func _scenario(watch: bool) -> Dictionary:
 	var credits: int = content.skirmish_credits[credits_index]
 	if team_mode:
 		return MatchConfig.skirmish_2v2(content, map_id, faction, credits, watch,
-			"normal" if watch else difficulty, enemy, "balanced" if watch else personality)
+			"normal" if watch else difficulty, enemy, "balanced" if watch else personality, ally, enemy2)
 	if watch:
 		return MatchConfig.skirmish(content, map_id, faction, credits, true, "normal", enemy)
 	return MatchConfig.skirmish(content, map_id, faction, credits, false, difficulty, enemy, personality)
@@ -298,6 +306,18 @@ func _cycle_enemy() -> void:
 	_refresh_labels()
 
 
+func _cycle_ally() -> void:
+	var ids: Array = MatchConfig.FACTIONS.keys()
+	ally = ids[(ids.find(ally if ally != "" else faction) + 1) % ids.size()]
+	_refresh_labels()
+
+
+func _cycle_enemy2() -> void:
+	var ids: Array = MatchConfig.FACTIONS.keys()
+	enemy2 = ids[(ids.find(enemy2 if enemy2 != "" else enemy) + 1) % ids.size()]
+	_refresh_labels()
+
+
 ## Maps offered for skirmish (MapDef.skirmish) in the current mode, in id
 ## order: 1v1 maps have two start positions, 2v2 maps four (P3-23b).
 func skirmish_maps() -> Array[String]:
@@ -352,8 +372,18 @@ func _refresh_labels() -> void:
 	_enemy_button.text = Loc.t("Enemy: %s") % Loc.t(MatchConfig.FACTIONS[enemy])
 	_credits_button.text = Loc.t("Credits: %d") % content.skirmish_credits[credits_index]
 	_mode_button.text = Loc.t("Mode: %s") % (Loc.t("2v2 with ally") if team_mode else "1v1")
+	_team_row.visible = team_mode
+	_ally_button.text = Loc.t("Ally: %s") % Loc.t(MatchConfig.FACTIONS[ally if ally != "" else faction])
+	_enemy2_button.text = Loc.t("Enemy 2: %s") % Loc.t(MatchConfig.FACTIONS[enemy2 if enemy2 != "" else enemy])
 	_difficulty_button.text = Loc.t("Computer: %s") % Loc.t(difficulty.capitalize())
 	_style_button.text = Loc.t("Style: %s") % Loc.t(personality.capitalize())
+
+
+## Buttons sharing a row: each at least `width` wide, all stretched alike.
+func _share_row(buttons: Array, width: int) -> void:
+	for b: Variant in buttons:
+		(b as Button).custom_minimum_size = Vector2(width, 46)
+		(b as Button).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 
 func _button(parent: Control, text: String, action: Callable) -> Button:

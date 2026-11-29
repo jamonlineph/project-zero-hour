@@ -117,6 +117,10 @@ msgstr "Aeródromo"
 msgid "All seven commanders beaten. Well done, commander."
 msgstr "Los siete comandantes, derrotados. Bien hecho, comandante."
 
+#: game/src/ui/main_menu.gd
+msgid "Ally: %s"
+msgstr "Aliado: %s"
+
 #: game/src/data/match_config.gd
 msgid "America"
 msgstr "Estados Unidos"
@@ -296,6 +300,10 @@ msgstr "UE"
 #: game/src/ui/main_menu.gd
 msgid "Easy"
 msgstr "Fácil"
+
+#: game/src/ui/main_menu.gd
+msgid "Enemy 2: %s"
+msgstr "Enemigo 2: %s"
 
 #: game/src/ui/main_menu.gd
 msgid "Enemy: %s"

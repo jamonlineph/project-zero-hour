@@ -220,6 +220,10 @@ msgstr ""
 msgid "All seven commanders beaten. Well done, commander."
 msgstr ""
 
+#: game/src/ui/main_menu.gd
+msgid "Ally: %s"
+msgstr ""
+
 #: game/src/data/match_config.gd
 msgid "America"
 msgstr ""
@@ -686,6 +690,10 @@ msgstr ""
 
 #: game/data/powers/ae_emergency_procurement.json
 msgid "Emergency Procurement"
+msgstr ""
+
+#: game/src/ui/main_menu.gd
+msgid "Enemy 2: %s"
 msgstr ""
 
 #: game/data/powers/kp_gps_jamming.json

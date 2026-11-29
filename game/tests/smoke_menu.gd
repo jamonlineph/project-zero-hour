@@ -114,7 +114,18 @@ func _run() -> void:
 		var map4: MapDef = menu.get("content").get_map(str(menu.get("map_id")))
 		if not menu.get("team_mode") or map4 == null or map4.start_positions.size() != 4:
 			failures.append("the mode button didn't switch to a 2v2 map")
+		# In 2v2 the ally's and the second enemy's factions can be picked.
+		var ally_button: Button = menu.find_child("Ally", true, false)
+		if ally_button == null or not ally_button.is_visible_in_tree():
+			failures.append("2v2 shows no Ally button")
+		else:
+			var before: String = ally_button.text
+			ally_button.pressed.emit()
+			if ally_button.text == before or str(menu.get("ally")) == "":
+				failures.append("the Ally button didn't change the ally's faction")
 		mode_button.pressed.emit()
+		if ally_button != null and ally_button.is_visible_in_tree():
+			failures.append("1v1 still shows the Ally button")
 		# Cycle on round to Riverside, however many maps there are.
 		for i: int in 20:
 			if menu.get("map_id") == "riverside":

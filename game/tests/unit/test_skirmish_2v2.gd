@@ -73,6 +73,27 @@ func test_four_computers_play_a_2v2() -> void:
 	runner.free()
 
 
+func test_the_ally_and_the_second_enemy_can_be_other_factions() -> void:
+	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000, false, "normal", "kp",
+		"balanced", "eu", "ae")
+	var factions: Array = (sc["players"] as Array).map(func(p: Dictionary) -> String: return p["faction"])
+	assert_eq(factions, ["us", "kp", "eu", "ae"], "seats 1-4 should be you, the enemy, your ally, the second enemy")
+	assert_eq(sc["players"][2]["ai"], "eu_default", "the ally plays its own faction's preset")
+	assert_eq(sc["players"][3]["ai"], "ae_default")
+	assert_false(sc["players"][0].has("ai"), "your seat got a computer")
+	# Each seat's base is its own faction's.
+	var w: SimWorld = MatchSetup.build_from(_content(), sc, 5)
+	var hqs: Dictionary[int, String] = {}
+	for id: int in w.entity_ids:
+		var e: SimEntity = w.entities[id]
+		if e.def_id.ends_with("_command_hq"):
+			hqs[e.player_id] = e.def_id
+	assert_eq(hqs, {1: "us_command_hq", 2: "kp_command_hq", 3: "eu_command_hq", 4: "ae_command_hq"} as Dictionary[int, String])
+	# Left out, they follow your faction and the first enemy's, as before.
+	var plain: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000, false, "normal", "kp")
+	assert_eq((plain["players"] as Array).map(func(p: Dictionary) -> String: return p["faction"]), ["us", "kp", "us", "kp"])
+
+
 ## LAN 2v2 (P3-14b): the seats with a person have no computer preset; the
 ## rest are filled by normal computers. Team 1 plays the host's faction.
 func test_lan_2v2_fills_empty_seats_with_computers() -> void:

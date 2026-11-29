@@ -257,4 +257,6 @@ T = {
  'Hill': 'Colina',
  'Water': 'Agua',
  'Bridge': 'Puente',
+ 'Ally: %s': 'Aliado: %s',
+ 'Enemy 2: %s': 'Enemigo 2: %s',
 }

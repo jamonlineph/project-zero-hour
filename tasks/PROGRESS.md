@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-23b pick the ally's and second enemy's factions in 2v2 (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - In 2v2 mode the main menu shows "Ally" and "Enemy 2" buttons, which cycle the computer ally's and the second enemy's factions. Each plays its own faction's computer preset. Left alone, they follow yours and the first enemy's, as before (`MatchConfig.skirmish_2v2` takes `ally` and `enemy2`).
+  - The main menu now scrolls when the window is too short (the 2v2 row makes it just fit 720p). A `_share_row` helper replaced six copies of the same sizing loop, which keeps `main_menu.gd` under 400 lines.
+  - `--mode=2v2` opens the menu in 2v2 mode (for screenshots). Spanish texts added.
+- Tests: `test_skirmish_2v2::test_the_ally_and_the_second_enemy_can_be_other_factions` (seats are you, enemy, ally, enemy 2; each base is its own faction's; the defaults are unchanged). `smoke_menu` checks the Ally button appears in 2v2, changes the faction, and hides in 1v1. Screenshots of both menus at 720p. `tools/run_tests.sh` -> 473 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: the menu's scrolling on a phone.
+- Next: "Ally: attack here", a call the computer ally answers (the last P3-23b item besides more 2v2 maps).
+- For the owner: none.
+
 ## 2026-11-29: P4-01 Riverside round-robin: the UAE wins 94% (Claude Code, branch claude/phase-0-wrapup)
 - Done: measured, no numbers changed.
   - The Riverside round-robin (every ordered pair, 6 games each, seed 1200) had the UAE winning 34 of 36: 0-12 for the EU, 0-12 for North Korea, 2-10 for America against it. The others are closer to each other: America 17-19, North Korea 12-24, the EU 9-27.
