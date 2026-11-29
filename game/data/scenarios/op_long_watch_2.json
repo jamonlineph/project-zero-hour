@@ -1,0 +1,90 @@
+{
+  "id": "op_long_watch_2",
+  "name": "Operation Long Watch 2: Glass Mountain",
+  "map": "pine_ridge",
+  "victory": "mission",
+  "players": [
+    {
+      "id": 1,
+      "team": 1,
+      "faction": "eu",
+      "credits": 10000
+    },
+    {
+      "id": 2,
+      "team": 2,
+      "faction": "kp",
+      "credits": 6000,
+      "ai": "kp_default",
+      "difficulty": "normal",
+      "personality": "balanced"
+    }
+  ],
+  "spawns": [
+    {
+      "def": "eu_command_hq",
+      "player": 1,
+      "x_m": 40,
+      "y_m": 100,
+      "tag": "hq"
+    },
+    {
+      "def": "eu_engineer",
+      "player": 1,
+      "x_m": 52,
+      "y_m": 94
+    },
+    {
+      "def": "eu_logistics_truck",
+      "player": 1,
+      "x_m": 52,
+      "y_m": 100
+    },
+    {
+      "def": "kp_command_hq",
+      "player": 2,
+      "x_m": 344,
+      "y_m": 100
+    },
+    {
+      "def": "kp_engineer",
+      "player": 2,
+      "x_m": 332,
+      "y_m": 94
+    },
+    {
+      "def": "kp_logistics_truck",
+      "player": 2,
+      "x_m": 332,
+      "y_m": 100
+    }
+  ],
+  "mission": {
+    "title": "Glass Mountain",
+    "briefing": "The columns that hit the harbor came from a base dug into the pine ridge across the valley. It has to go before the thaw.\n\nChoose your battlegroup doctrine early, build up, and destroy every building the rogue command has on the ridge.",
+    "objectives": [
+      {
+        "id": "base",
+        "text": "Destroy the rogue command's base on the ridge",
+        "kind": "eliminate",
+        "player": 2
+      },
+      {
+        "id": "hq",
+        "text": "Keep your command HQ standing",
+        "kind": "protect",
+        "tag": "hq"
+      }
+    ],
+    "triggers": [
+      {
+        "at_s": 3,
+        "message": "Command: your doctrine is in the Commander panel. Heavy armor breaks bases; air defense keeps their jets off you."
+      },
+      {
+        "after": "base",
+        "message": "The ridge is clear. Operation Long Watch is complete."
+      }
+    ]
+  }
+}

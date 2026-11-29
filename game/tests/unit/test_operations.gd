@@ -1,7 +1,8 @@
 extends TestCase
-# Operations (P4-04b/c): every mission of every operation builds with all of
-# its spawns placed and every objective pointing at something real, progress
-# moves on one mission at a time, and the first mission can be won.
+# Operations (P4-04b-d): every mission of every operation builds with all of
+# its spawns and waves placed and every objective pointing at something
+# real, progress moves on one mission at a time, and the first mission can
+# be won.
 
 var _db: ContentDb
 
@@ -31,6 +32,36 @@ func test_every_mission_builds_completely() -> void:
 					assert_false(MissionSystem._matching(w, o).is_empty(), "%s: objective %s points at nothing" % [id, o.id])
 				if o.kind == "eliminate":
 					assert_true(w.players.has(o.player), "%s: objective %s names a missing player" % [id, o.id])
+
+
+## Every wave a trigger sends places all of its units, and every area to
+## reach lies on the map.
+func test_every_wave_and_area_fits() -> void:
+	for op: Dictionary in Operations.all():
+		for i: int in (op["missions"] as Array).size():
+			var sc: Dictionary = Operations.scenario(_content(), op, i)
+			var id: String = str(op["missions"][i])
+			var w: SimWorld = MatchSetup.build_from(_content(), sc, 3)
+			for t: Dictionary in (sc["mission"] as Dictionary).get("triggers", []):
+				for s: Dictionary in t.get("spawn", []):
+					var before: int = _count(w, str(s["def"]), int(s["player"]))
+					MissionSystem.spawn(w, MissionLoader.spawn_of(s))
+					var placed: int = _count(w, str(s["def"]), int(s["player"])) - before
+					assert_eq(placed, int(s.get("count", 1)), "%s: a wave of %s didn't fit" % [id, s["def"]])
+			for o: SimMission.Objective in w.mission.objectives:
+				if o.kind == "reach":
+					var r: PackedInt64Array = o.rect   # x, y, w, h
+					assert_true(r[0] >= 0 and r[1] >= 0 and r[0] + r[2] <= w.map_width and r[1] + r[3] <= w.map_height,
+						"%s: objective %s is off the map" % [id, o.id])
+
+
+func _count(w: SimWorld, def_id: String, player: int) -> int:
+	var n: int = 0
+	for eid: int in w.entity_ids:
+		var e: SimEntity = w.entities[eid]
+		if e.def_id == def_id and e.player_id == player:
+			n += 1
+	return n
 
 
 ## Every spawn entry placed all of its units or buildings.

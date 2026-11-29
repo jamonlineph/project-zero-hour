@@ -429,6 +429,18 @@ msgstr "Sí"
 msgid "Operation Clear Sky"
 msgstr "Operación Cielo Despejado"
 
+#: game/data/operations.json
+msgid "Operation Homecoming"
+msgstr "Operación Regreso"
+
+#: game/data/operations.json
+msgid "Operation Long Watch"
+msgstr "Operación Larga Guardia"
+
+#: game/data/operations.json
+msgid "Operation Sandglass"
+msgstr "Operación Reloj de Arena"
+
 #: game/src/ui/operations_menu.gd
 msgid "Operation complete."
 msgstr "Operación completada."

@@ -4,6 +4,25 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P4-04d Operations for the EU, the UAE and North Korea (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Three more operations in the same fictional 2026 crisis, two missions each (`game/data/operations.json`, `game/data/scenarios/op_*.json`):
+    - **Operation Long Watch (EU):** Harbor Lights (Frostwood: hold the supply depot for eight minutes through four timed waves) and Glass Mountain (Pine Ridge: destroy the base behind the attacks).
+    - **Operation Sandglass (UAE):** Oil and Water (Desert Crossroads: take an oil field, then destroy a drone launch site) and Procurement (Twin Ridge: destroy a rushing command post while the procurement office stands).
+    - **Operation Homecoming (North Korea, loyal forces against a renegade command):** Ferry Crossing (Three Bridges: a small force with no base crosses the canal and silences the artillery) and The Last Gun (Riverside: destroy the renegade base).
+  - `test_operations.gd` also checks that every wave a trigger sends fits on the map and that every area to reach lies on it.
+  - Mission texts are in the translation template; the operation names are in Spanish.
+- Play-tests: an AI (hard) played the player's side headless, with the computer enemy as written.
+  - Oil and Water: won in 4 min. Procurement: won in 3.5 min.
+  - The Last Gun: lost at 10000 enemy credits, so the enemy now starts with 6000; then won on both seeds tried.
+  - Glass Mountain: lost at 10000; at 6000 neither side finished in 15 min (the map is big). A human should do better than the AI here.
+  - Harbor Lights: lost the depot to the third wave, so the waves are smaller, the player starts with 8000 credits and one bunker; then won on all three seeds.
+  - Ferry Crossing has no base, so the AI can't play it; its placement is covered by the tests.
+- Tests: unit tests -> 419 tests, 0 failed before the tuning; `test_operations` again after it -> 4 tests, 0 failed; `check_repo` ok. The full `tools/run_tests.sh` run is in the next entry.
+- Not verified: the missions with a human player; difficulty is tuned only against the AI.
+- Next: P4-04e, play-testing every mission with a human and tuning waves and credits.
+- For the owner: the story direction. North Korea's operation is loyal forces against a renegade command, so no faction is the villain; say if you want a different tone.
+
 ## 2026-11-29: P4-04a–c Operations campaign: mission system, UI and Operation Clear Sky (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **P4-04a mission system (sim):**

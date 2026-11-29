@@ -190,7 +190,13 @@
     "res://data/scenarios/skirmish_vs_ai.json",
     "res://data/scenarios/op_clear_sky_1.json",
     "res://data/scenarios/op_clear_sky_2.json",
-    "res://data/scenarios/op_clear_sky_3.json"
+    "res://data/scenarios/op_clear_sky_3.json",
+    "res://data/scenarios/op_long_watch_1.json",
+    "res://data/scenarios/op_long_watch_2.json",
+    "res://data/scenarios/op_sandglass_1.json",
+    "res://data/scenarios/op_sandglass_2.json",
+    "res://data/scenarios/op_homecoming_1.json",
+    "res://data/scenarios/op_homecoming_2.json"
   ],
   "ai_personalities": "res://data/ai/personalities.json",
   "ai": [

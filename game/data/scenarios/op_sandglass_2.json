@@ -1,0 +1,104 @@
+{
+  "id": "op_sandglass_2",
+  "name": "Operation Sandglass 2: Procurement",
+  "map": "twin_ridge",
+  "victory": "mission",
+  "players": [
+    {
+      "id": 1,
+      "team": 1,
+      "faction": "ae",
+      "credits": 8000
+    },
+    {
+      "id": 2,
+      "team": 2,
+      "faction": "kp",
+      "credits": 6000,
+      "ai": "kp_default",
+      "difficulty": "normal",
+      "personality": "rusher"
+    }
+  ],
+  "spawns": [
+    {
+      "def": "ae_command_hq",
+      "player": 1,
+      "x_m": 20,
+      "y_m": 46,
+      "tag": "hq"
+    },
+    {
+      "def": "ae_engineer",
+      "player": 1,
+      "x_m": 32,
+      "y_m": 40
+    },
+    {
+      "def": "ae_logistics_truck",
+      "player": 1,
+      "x_m": 32,
+      "y_m": 46
+    },
+    {
+      "def": "ae_procurement_office",
+      "player": 1,
+      "x_m": 30,
+      "y_m": 82,
+      "tag": "office"
+    },
+    {
+      "def": "kp_command_hq",
+      "player": 2,
+      "x_m": 108,
+      "y_m": 46,
+      "tag": "enemy_hq"
+    },
+    {
+      "def": "kp_engineer",
+      "player": 2,
+      "x_m": 96,
+      "y_m": 40
+    },
+    {
+      "def": "kp_logistics_truck",
+      "player": 2,
+      "x_m": 96,
+      "y_m": 46
+    }
+  ],
+  "mission": {
+    "title": "Procurement",
+    "briefing": "A rogue command post has dug in on the far ridge, close enough to shell the airfield where the coalition's supplies land.\n\nYou have a procurement office: off-map orders arrive by air in thirty seconds, for a premium. Keep it standing, and destroy the command post. Their commander rushes: be ready early.",
+    "objectives": [
+      {
+        "id": "post",
+        "text": "Destroy the rogue command post",
+        "kind": "destroy",
+        "tag": "enemy_hq"
+      },
+      {
+        "id": "office",
+        "text": "Keep the procurement office standing",
+        "kind": "protect",
+        "tag": "office"
+      },
+      {
+        "id": "hq",
+        "text": "Keep your command HQ standing",
+        "kind": "protect",
+        "tag": "hq"
+      }
+    ],
+    "triggers": [
+      {
+        "at_s": 3,
+        "message": "Command: order tanks at the procurement office while your factories go up. Emergency Procurement halves the wait."
+      },
+      {
+        "after": "post",
+        "message": "The command post is down. Operation Sandglass is complete."
+      }
+    ]
+  }
+}

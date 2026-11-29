@@ -184,4 +184,7 @@ T = {
  'Play': 'Jugar',
  'Operation complete.': 'Operación completada.',
  'Operation Clear Sky': 'Operación Cielo Despejado',
+ 'Operation Long Watch': 'Operación Larga Guardia',
+ 'Operation Sandglass': 'Operación Reloj de Arena',
+ 'Operation Homecoming': 'Operación Regreso',
 }

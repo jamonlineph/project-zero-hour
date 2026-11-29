@@ -152,6 +152,14 @@ msgstr ""
 msgid "A drone flies across the map through the chosen point, revealing the ground below."
 msgstr ""
 
+#: game/data/scenarios/op_homecoming_1.json
+msgid "A renegade border command has turned its guns on the canal towns it was meant to protect. Loyal forces are ordered to bring it home, or bring it down.\n\nCross the canal to the east village, then silence the renegade artillery dug in to the north-east. No base: what you have is what you bring back."
+msgstr ""
+
+#: game/data/scenarios/op_sandglass_2.json
+msgid "A rogue command post has dug in on the far ridge, close enough to shell the airfield where the coalition's supplies land.\n\nYou have a procurement office: off-map orders arrive by air in thirty seconds, for a premium. Keep it standing, and destroy the command post. Their commander rushes: be ready early."
+msgstr ""
+
 #: game/data/upgrades/ae_ifv_aps_kit.json game/data/upgrades/eu_ifv_aps_kit.json game/data/upgrades/us_ifv_aps_kit.json
 msgid "Active Protection Kit"
 msgstr ""
@@ -202,6 +210,10 @@ msgstr ""
 
 #: game/data/units/kp_at_team.json
 msgid "Anti-Tank Missile Team"
+msgstr ""
+
+#: game/data/scenarios/op_sandglass_1.json
+msgid "Armor coming from the north."
 msgstr ""
 
 #: game/data/units/us_engineer.json
@@ -356,8 +368,32 @@ msgstr ""
 msgid "Command: infantry can capture the data center. Garrisoned houses around the square will fight back: clear them or go round."
 msgstr ""
 
+#: game/data/scenarios/op_sandglass_1.json
+msgid "Command: infantry can take the oil field west of the base. Banked credits earn interest in the sovereign fund."
+msgstr ""
+
+#: game/data/scenarios/op_sandglass_2.json
+msgid "Command: order tanks at the procurement office while your factories go up. Emergency Procurement halves the wait."
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_1.json
+msgid "Command: the first column is a minute out. One bunker covers the depot's east side; build more, and keep tanks close."
+msgstr ""
+
+#: game/data/scenarios/op_homecoming_1.json
+msgid "Command: the middle bridge is the short way. Their guns can reach it: move fast."
+msgstr ""
+
 #: game/data/scenarios/op_clear_sky_1.json
 msgid "Command: the site is on the east bank, just past the north bridge. Lead with the tank, keep the missile team close."
+msgstr ""
+
+#: game/data/scenarios/op_homecoming_2.json
+msgid "Command: trench lines are cheap and the river is wide. Make them come to you first."
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_2.json
+msgid "Command: your doctrine is in the Commander panel. Heavy armor breaks bases; air defense keeps their jets off you."
 msgstr ""
 
 #: game/src/ui/power_bar.gd
@@ -386,6 +422,10 @@ msgstr ""
 
 #: game/src/ui/lan_menu.gd
 msgid "Connecting to %s..."
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_1.json
+msgid "Contact east: infantry and carriers."
 msgstr ""
 
 #: game/data/units/ae_logistics_truck.json
@@ -476,12 +516,28 @@ msgstr ""
 msgid "Destroy the air-defense site at the north bridge"
 msgstr ""
 
+#: game/data/scenarios/op_sandglass_1.json
+msgid "Destroy the drone launch site in the north-east"
+msgstr ""
+
 #: game/data/scenarios/op_clear_sky_2.json
 msgid "Destroy the enemy airstrip on the east bank"
 msgstr ""
 
+#: game/data/scenarios/op_homecoming_2.json
+msgid "Destroy the renegade base across the river"
+msgstr ""
+
+#: game/data/scenarios/op_sandglass_2.json
+msgid "Destroy the rogue command post"
+msgstr ""
+
 #: game/data/scenarios/op_clear_sky_3.json
 msgid "Destroy the rogue command's base"
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_2.json
+msgid "Destroy the rogue command's base on the ridge"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -536,6 +592,10 @@ msgstr ""
 msgid "Drone Swarm Strike"
 msgstr ""
 
+#: game/data/scenarios/op_sandglass_1.json
+msgid "Drone teams heading for the base!"
+msgstr ""
+
 #: game/data/powers/us_wingman_patrol.json
 msgid "Drone-Wingman Patrol"
 msgstr ""
@@ -580,6 +640,10 @@ msgstr ""
 msgid "Engineering Vehicle"
 msgstr ""
 
+#: game/data/scenarios/op_long_watch_1.json
+msgid "Every shell and every litre of fuel for the coalition comes through the depot at the frozen harbor. The rogue command knows it, and its columns are already moving through the forest.\n\nHold the depot until the convoy season ends: eight minutes. Build defenses, keep your armor close, and don't let them reach the depot."
+msgstr ""
+
 #: game/src/ui/command_menus.gd
 msgid "Everyone inside comes out"
 msgstr ""
@@ -602,6 +666,10 @@ msgstr ""
 
 #: game/data/upgrades/kp_extended_range_shells.json
 msgid "Extended-Range Shells"
+msgstr ""
+
+#: game/data/scenarios/op_homecoming_1.json
+msgid "Ferry Crossing"
 msgstr ""
 
 #: game/data/gauntlet.json
@@ -672,8 +740,16 @@ msgstr ""
 msgid "Gauntlet: seven commanders"
 msgstr ""
 
+#: game/data/scenarios/op_homecoming_1.json
+msgid "Get across the canal to the east village"
+msgstr ""
+
 #: game/data/gauntlet.json
 msgid "Glacier fights by the book in the pine forests. No tricks, no mistakes."
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_2.json
+msgid "Glass Mountain"
 msgstr ""
 
 #: game/src/ui/command_menus.gd
@@ -694,6 +770,10 @@ msgstr ""
 
 #: game/data/gauntlet.json
 msgid "Hammer storms the old town street by street. Fast, relentless and well supplied."
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_1.json
+msgid "Harbor Lights"
 msgstr ""
 
 #: game/src/ui/main_menu.gd
@@ -718,6 +798,10 @@ msgstr ""
 
 #: game/src/ui/command_menus.gd
 msgid "Hold"
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_1.json
+msgid "Hold the depot for eight minutes"
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_1.json
@@ -772,8 +856,16 @@ msgstr ""
 msgid "Join"
 msgstr ""
 
-#: game/data/scenarios/op_clear_sky_2.json game/data/scenarios/op_clear_sky_3.json
+#: game/data/scenarios/op_sandglass_2.json
+msgid "Keep the procurement office standing"
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_2.json game/data/scenarios/op_clear_sky_3.json game/data/scenarios/op_homecoming_2.json game/data/scenarios/op_long_watch_1.json game/data/scenarios/op_long_watch_2.json game/data/scenarios/op_sandglass_1.json game/data/scenarios/op_sandglass_2.json
 msgid "Keep your command HQ standing"
+msgstr ""
+
+#: game/data/scenarios/op_homecoming_1.json
+msgid "Keep your force in the fight"
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_1.json
@@ -928,6 +1020,10 @@ msgstr ""
 msgid "Oil Field"
 msgstr ""
 
+#: game/data/scenarios/op_sandglass_1.json
+msgid "Oil and Water"
+msgstr ""
+
 #: game/data/maps/old_town/map.json
 msgid "Old Town"
 msgstr ""
@@ -940,8 +1036,24 @@ msgstr ""
 msgid "On"
 msgstr ""
 
+#: game/data/scenarios/op_long_watch_1.json
+msgid "One last push. Hold on."
+msgstr ""
+
 #: game/data/operations.json
 msgid "Operation Clear Sky"
+msgstr ""
+
+#: game/data/operations.json
+msgid "Operation Homecoming"
+msgstr ""
+
+#: game/data/operations.json
+msgid "Operation Long Watch"
+msgstr ""
+
+#: game/data/operations.json
+msgid "Operation Sandglass"
 msgstr ""
 
 #: game/src/ui/operations_menu.gd
@@ -1010,6 +1122,10 @@ msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "Press a key..."
+msgstr ""
+
+#: game/data/scenarios/op_sandglass_2.json
+msgid "Procurement"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -1136,6 +1252,10 @@ msgstr ""
 msgid "Save replay"
 msgstr ""
 
+#: game/data/scenarios/op_sandglass_1.json
+msgid "Secure an oil field"
+msgstr ""
+
 #: game/data/upgrades/us_self_driving_trucks.json
 msgid "Self-Driving Logistics"
 msgstr ""
@@ -1166,6 +1286,10 @@ msgstr ""
 
 #: game/data/units/us_shorad.json
 msgid "Short-Range Air Defense"
+msgstr ""
+
+#: game/data/scenarios/op_homecoming_1.json
+msgid "Silence the renegade artillery"
 msgstr ""
 
 #: game/data/units/us_sniper_team.json
@@ -1202,6 +1326,14 @@ msgstr ""
 
 #: game/data/operations.json
 msgid "Spring 2026: a coalition task force reopens a canal corridor that a rogue border command has closed to every aircraft."
+msgstr ""
+
+#: game/data/operations.json
+msgid "Spring 2026: drones from the desert are hitting the coast's water plants. Find their source, and protect the supply line."
+msgstr ""
+
+#: game/data/operations.json
+msgid "Spring 2026: loyal forces are sent to bring a renegade border command home, or bring it down."
 msgstr ""
 
 #: game/data/powers/ae_standoff_strike.json
@@ -1264,6 +1396,10 @@ msgstr ""
 msgid "Take the field hospital"
 msgstr ""
 
+#: game/data/scenarios/op_long_watch_1.json
+msgid "Tanks in the forest, coming down the north road."
+msgstr ""
+
 #: game/src/ui/touch_bar.gd
 msgid "Tap: select group %d. Hold: store the selection as group %d"
 msgstr ""
@@ -1272,8 +1408,24 @@ msgstr ""
 msgid "Tech"
 msgstr ""
 
+#: game/data/scenarios/op_homecoming_2.json
+msgid "The Last Gun"
+msgstr ""
+
 #: game/data/scenarios/op_clear_sky_2.json
 msgid "The airstrip is burning. Their air arm is finished."
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_2.json
+msgid "The columns that hit the harbor came from a base dug into the pine ridge across the valley. It has to go before the thaw.\n\nChoose your battlegroup doctrine early, build up, and destroy every building the rogue command has on the ridge."
+msgstr ""
+
+#: game/data/scenarios/op_sandglass_2.json
+msgid "The command post is down. Operation Sandglass is complete."
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_1.json
+msgid "The convoys are through. The harbor held."
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_3.json
@@ -1284,8 +1436,16 @@ msgstr ""
 msgid "The corridor is open, but strike jets are flying from a hardened airstrip across the canal, and they will close it again.\n\nLand on the west bank, build a base and destroy the airstrip. Three bridges cross the canal; the enemy will try to hold them. If a bridge is in your way, an attack order brings it down, and engineers can rebuild it."
 msgstr ""
 
+#: game/data/scenarios/op_homecoming_1.json
+msgid "The guns are silent. The towns are safe tonight."
+msgstr ""
+
 #: game/src/ui/lan_menu.gd
 msgid "The host has different game data or mods. Use the same version and mods on both devices."
+msgstr ""
+
+#: game/data/scenarios/op_sandglass_1.json
+msgid "The launch site is gone. The coast can breathe again."
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_1.json
@@ -1296,6 +1456,10 @@ msgstr ""
 msgid "The next off-map order from the procurement office arrives in half the time."
 msgstr ""
 
+#: game/data/scenarios/op_sandglass_1.json
+msgid "The oil is flowing. Now the launch site: it's well defended against aircraft, so go in on the ground."
+msgstr ""
+
 #: game/src/ui/lan_menu.gd
 msgid "The other player is here."
 msgstr ""
@@ -1304,8 +1468,20 @@ msgstr ""
 msgid "The other player left."
 msgstr ""
 
+#: game/data/scenarios/op_homecoming_2.json
+msgid "The renegade command is finished. Operation Homecoming is complete."
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_2.json
+msgid "The ridge is clear. Operation Long Watch is complete."
+msgstr ""
+
 #: game/data/scenarios/op_clear_sky_3.json
 msgid "The rogue command has fallen back to the old town by the canal, where its jamming net is run from the data center on the square.\n\nTake the data center to see through their defenses, then destroy their base. Their commander fights like a turtle: bunkers, air defense and patience. Bring artillery, and don't let them strike your HQ."
+msgstr ""
+
+#: game/data/scenarios/op_sandglass_1.json
+msgid "The rogue command's drones have been flying from the desert in the north-east, hitting the desalination plants the whole coast drinks from.\n\nThe fund pays for what you build here: secure an oil field to keep the money coming, then find and destroy the drone launch site."
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_1.json
@@ -1314,6 +1490,14 @@ msgstr ""
 
 #: game/data/powers/ae_unlock_fund.json
 msgid "The sovereign fund pays up to twice as much interest each minute."
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_1.json
+msgid "The supply depot must stand"
+msgstr ""
+
+#: game/data/scenarios/op_long_watch_1.json
+msgid "Their main force: armor, infantry and a gun battery."
 msgstr ""
 
 #: game/src/ui/command_menus.gd
@@ -1448,12 +1632,24 @@ msgstr ""
 msgid "We can see their whole base now. Finish it."
 msgstr ""
 
+#: game/data/scenarios/op_homecoming_2.json
+msgid "What is left of the renegade command has gathered at the river crossing, with everything it could carry. It will throw it all at you early.\n\nSurvive their first rush, then destroy their base. Both bridges matter: hold one, and you choose where the fight happens."
+msgstr ""
+
 #: game/data/units/us_wingman_drone.json
 msgid "Wingman Drone"
 msgstr ""
 
+#: game/data/operations.json
+msgid "Winter 2026: the coalition's supply depot at the frozen harbor must hold, and the base behind the attacks must fall."
+msgstr ""
+
 #: game/src/ui/operations_menu.gd
 msgid "Won"
+msgstr ""
+
+#: game/data/scenarios/op_homecoming_1.json
+msgid "You're across. The guns are north-east of the village. Their tanks are coming down from the south."
 msgstr ""
 
 #: game/src/ui/main_menu.gd
