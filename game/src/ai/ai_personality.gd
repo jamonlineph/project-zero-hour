@@ -35,7 +35,7 @@ static func apply(ai: AiPlayer, content: ContentDb, faction: String, personality
 		var def: UnitDef = content.get_unit(u)
 		if def != null and boost.has(def.armor_class):
 			ai.unit_mix[u] *= int(boost[def.armor_class])
-	var defenses: Array[String] = defensive_buildings(content, faction)
+	var defenses: Array[String] = buildable_defenses(content, faction, ai.build_order)
 	for i: int in int(p.get("extra_defenses", 0)):
 		for id: String in defenses:
 			ai.build_order.append(id)
@@ -69,4 +69,30 @@ static func defensive_buildings(content: ContentDb, faction: String) -> Array[St
 		if b.faction == faction and not b.weapons.is_empty() and b.produces.is_empty() and b.cost > 0:
 			out.append(id)
 	out.sort()
+	return out
+
+
+## The defensive buildings a build order can reach: every building each one
+## requires is in the order or in the start kit (P3-01: a defense behind a
+## tech building the AI never builds would stall the order for good).
+static func buildable_defenses(content: ContentDb, faction: String, build_order: PackedStringArray) -> Array[String]:
+	var have: PackedStringArray = build_order.duplicate()
+	have.append_array(start_buildings(content, faction))
+	var out: Array[String] = []
+	for id: String in defensive_buildings(content, faction):
+		var ok: bool = true
+		for req: String in content.buildings[id].requires:
+			ok = ok and have.has(req)
+		if ok:
+			out.append(id)
+	return out
+
+
+## Buildings every player starts with (the rules' start kit, e.g. the HQ).
+static func start_buildings(content: ContentDb, faction: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for item: Variant in content.start_kit:
+		var id: String = str((item as Array)[0]).replace("{f}", faction)
+		if content.buildings.has(id):
+			out.append(id)
 	return out

@@ -211,3 +211,30 @@ func test_spoof_command_round_trips() -> void:
 	var back := SimCommand.from_dict(c.to_dict())
 	assert_eq(back.type, SimCommand.Type.SPOOF)
 	assert_eq(back.target_x, Fx.from_int(10))
+
+
+## P3-01: North Korea's jamming station jams like the EW vehicle, but only
+## while it is finished and powered.
+func test_a_powered_jamming_station_jams_drones() -> void:
+	var def: BuildingDef = _content().get_building("kp_ew_station")
+	assert_eq(def.jam_radius, Fx.from_int(50))
+	var w := _world()
+	w.player_team[1] = 1
+	w.player_team[2] = 2
+	var plant: BuildingDef = _content().get_building("kp_power_plant")
+	var o: Vector2i = w.footprint_origin(plant, Fx.from_int(140), Fx.from_int(140))
+	var plant_id: int = w.spawn_building(plant, 2, o.x, o.y, true)
+	var so: Vector2i = w.footprint_origin(def, Fx.from_int(100), Fx.from_int(100))
+	var station: SimEntity = w.get_entity(w.spawn_building(def, 2, so.x, so.y, true))
+	assert_true(station.jammer != null, "the station has no jamming field")
+	var drone: SimEntity = _spawn(w, "us_recon_drone", 1, 70, 100)   # 30 m away: inside
+	drone.drone.endurance = 100000
+	_run(w, 3)
+	assert_true(drone.drone.jammed, "a drone 30 m from a powered station isn't jammed")
+	# Without power the station is silent.
+	w.apply_damage(w.get_entity(plant_id), 1000000, "anti_tank", 0)
+	_run(w, 3)
+	var free: SimEntity = _spawn(w, "us_recon_drone", 1, 80, 120)
+	free.drone.endurance = 100000
+	_run(w, 3)
+	assert_false(free.drone.jammed, "an unpowered station still jams")

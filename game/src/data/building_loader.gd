@@ -48,6 +48,10 @@ static func load_building(db: ContentDb, path: String) -> void:
 	b.spotter = bool(src.get("spotter", false))
 	b.walkable = bool(src.get("walkable", false))
 	b.blocks_vehicles = bool(src.get("blocks_vehicles", false))
+	var jam: Variant = src.get("jammer", null)
+	if jam is Dictionary:
+		b.jam_radius = Fx.from_ratio(db.req_int(jam, "radius_cm", path, 1), 100)
+		b.jam_strength = maxi(1, int((jam as Dictionary).get("strength", 1)))
 	b.bridge = bool(src.get("bridge", false))
 	b.stealth = bool(src.get("stealth", false))
 	if src.get("mine", null) is Dictionary:

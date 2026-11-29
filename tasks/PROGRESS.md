@@ -4,6 +4,28 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-01 America and North Korea rosters complete (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Units:
+    - America: light tactical vehicle `us_light_vehicle` (fast, roof machine gun, carries one squad; vehicle depot) and loitering munition team `us_loitering_team` (barracks).
+    - North Korea: light utility truck `kp_light_truck` (cheap, carries two squads) and heavy rocket launcher `kp_rocket_artillery` (unguided, wide splash, no spotter needed; vehicle plant).
+    - New weapons `vehicle_mg`, `us_loitering_munition`, `kp_heavy_rockets`.
+  - Buildings:
+    - America: battle network center (researches Networked Fires: +15% range for rocket artillery and loitering teams), space operations center (sees 120 m), point defense turret (drones and aircraft).
+    - North Korea: artillery command post (90 m counter-battery radar; researches Massed Fires), jamming station, hardened gun position (a dug-in long-range gun), anti-aircraft gun nest.
+    - Buildings can now carry a jamming field (`jammer` in building data), active while finished and powered.
+  - AI:
+    - America's preset builds the light vehicle and North Korea's the light truck and heavy rockets. America's loitering team stayed out of its mix: in the barracks it slowed early infantry, and the AI lost its first army in the duel test.
+    - Turtles add only the defenses their build order can reach (`AiPersonality.buildable_defenses`). Otherwise the gun position, which needs an artillery post, would have stalled the order.
+  - Placeholder art for all 11 (Blender); the roster table in docs/design/units-and-buildings.md is up to date, including ticks it was missing.
+- Tests: `tools/run_tests.sh` -> 445 tests, 0 failed, smoke main/menu/lan ok.
+  - New: a powered jamming station jams drones and an unpowered one doesn't; turtles never queue a building they can't reach.
+  - Upgrade and defense lists updated for the new content. The determinism check hash is regenerated (the AI's unit mix changed).
+- AI games (Riverside, normal, 12 games America vs North Korea): 6-6; the AI built 5–6 light vehicles a game.
+- Not verified: balance of the new units with people.
+- Next: AI use of the tech and radar buildings; the UAE and EU rosters' remaining entries.
+- For the owner: none.
+
 ## 2026-11-29: P3-15 online play through a relay server (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - The relay is the game run headless: `godot --headless --path game --script res://src/main/relay_main.gd -- --port=7341` (`docs/relay-server.md`, with a systemd example).

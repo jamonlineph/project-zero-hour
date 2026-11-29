@@ -1,0 +1,29 @@
+{
+  "id": "kp_ew_station",
+  "faction": "kp",
+  "name": "Jamming Station",
+  "description": "Jams enemy drones within 50 m and sees 80 m around it, while powered.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 1300,
+  "cost": 1600,
+  "footprint_cells": [
+    3,
+    3
+  ],
+  "build_time_ms": 20000,
+  "power": -4,
+  "vision_cm": 8000,
+  "requires": [
+    "kp_drone_launch_site"
+  ],
+  "produces": [],
+  "jammer": {
+    "radius_cm": 5000,
+    "strength": 1
+  },
+  "visual": {
+    "model": "res://assets/models/buildings/kp_ew_station.glb",
+    "icon": "res://assets/icons/buildings/kp_ew_station.png"
+  }
+}

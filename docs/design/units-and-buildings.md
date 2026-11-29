@@ -17,19 +17,19 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 | Basic infantry | Rifle squad `rifle_squad` ✓ | Rifle squad `rifle_squad` ✓ | Infantry squad `infantry_squad` ✓ (cheap, mass) | Rifle squad `rifle_squad` ✓ |
 | Anti-tank infantry | Top-attack missile team `at_team` ✓ | Missile team `at_team` ✓ | Missile team `at_team` ✓ (Bulsae-class) | Missile team `at_team` ✓ |
 | Specialist | Sniper team `sniper_team` ✓: spots for the kill chain, detects stealth | Special forces team `sf_team` ✓: calls precision strikes, disables buildings | Infiltration team `infiltrators` ✓: stealthy, sabotage | Combat medic team `medics` ✓: heals infantry |
-| Elite (limit 1) | Special recon team `recon_team`: marks targets for every long-range weapon | Presidential guard detachment `guard_unit` ✓: elite assault infantry | Artillery spotter officer `spotter_officer`: doubles artillery accuracy nearby | Doctrine unit (see below) |
-| Light vehicle | JLTV-class `light_vehicle` (carries 4) | Desert raider buggy `raider` ✓ (fast off-road) | Light utility truck `light_truck` | Boxer-class 8×8 `apc` ✓ |
+| Elite (limit 1) | Special recon team `recon_team` ✓: marks targets for every long-range weapon | Presidential guard detachment `guard_unit` ✓: elite assault infantry | Artillery spotter officer `spotter_officer` ✓: doubles artillery accuracy nearby | Doctrine unit (see below) |
+| Light vehicle | JLTV-class `light_vehicle` ✓ (roof machine gun, carries one squad; P3-01) | Desert raider buggy `raider` ✓ (fast off-road) | Light utility truck `light_truck` ✓ (cheap, carries two squads; P3-01) | Boxer-class 8×8 `apc` ✓ |
 | Armored transport | Bradley-class IFV `ifv` ✓ | Rabdan-class 8×8 IFV `ifv` ✓ | VTT-323-class IFV `ifv` ✓ | CV90-class IFV `ifv` ✓ |
 | Main battle tank | Abrams-class `mbt` ✓ + active protection | Leclerc-class `mbt` ✓ | Chonma-class `mbt` ✓ + cage armor | Leopard 2A8-class `mbt` ✓ |
-| Artillery | HIMARS-class `rocket_artillery` ✓ (shoot and scoot) | Jobaria-class rocket launcher `rocket_artillery` ✓; G6-class wheeled howitzer `howitzer` | Koksan-class long-range gun `howitzer` ✓; heavy rocket launcher `rocket_artillery` (KN-25-class) | CAESAR-class truck howitzer `howitzer` ✓ (fast to deploy) |
+| Artillery | HIMARS-class `rocket_artillery` ✓ (shoot and scoot) | Jobaria-class rocket launcher `rocket_artillery` ✓; G6-class wheeled howitzer `howitzer` | Koksan-class long-range gun `howitzer` ✓; heavy rocket launcher `rocket_artillery` ✓ (KN-25-class; unguided, wide splash, no spotter needed; P3-01) | CAESAR-class truck howitzer `howitzer` ✓ (fast to deploy) |
 | Anti-air | M-SHORAD-class `shorad` ✓ | Pantsir-class `shorad` ✓ | Pongae-class missile vehicle `shorad` ✓ | IRIS-T-class `shorad` ✓ |
 | Counter-drone | Laser vehicle `laser_cuas` ✓ | Laser vehicle `laser_cuas` ✓ | Jamming vehicle `ew_vehicle` ✓ (jamming field) | Gun-drone interceptor truck `cuas_truck` ✓ |
 | Recon drone | Small recon drone `recon_drone` ✓ | Recon drone `recon_drone` ✓ | Recon drone `recon_drone` ✓ | Eurodrone-class MALE drone `recon_drone` ✓ |
-| Strike drones | Loitering munition team `loitering_team` | Swarm-drone truck `swarm_launcher` ✓ (Hunter-class) | Loitering munition team `loitering_team` ✓ | Loitering munition team `loitering_team` ✓ |
-| Attack helicopter | Apache-class `attack_heli` (launches drones) | Apache-class `attack_heli` | — | Tiger-class `attack_heli` |
+| Strike drones | Loitering munition team `loitering_team` ✓ (from the barracks; P3-01) | Swarm-drone truck `swarm_launcher` ✓ (Hunter-class) | Loitering munition team `loitering_team` ✓ | Loitering munition team `loitering_team` ✓ |
+| Attack helicopter | Apache-class `attack_heli` ✓ | Apache-class `attack_heli` ✓ | — | Tiger-class `attack_heli` ✓ |
 | Air transport | MV-75-class tiltrotor `tiltrotor` ✓ | Chinook-class `transport_heli` ✓ | Old transport helicopter `transport_heli` ✓ | NH90-class `transport_heli` ✓ |
 | Fighter / strike | F-35-class `stealth_fighter` ✓ + drone wingmen `wingman_drone` | Rafale-class `fighter` ✓ | Old strike jet `strike_jet` ✓ (cheap, fragile; from the hardened airstrip `kp_airstrip`) | Eurofighter-class `fighter` ✓ |
-| Deception | — | — | Inflatable decoys `decoy_team` | — |
+| Deception | — | — | Inflatable decoys: the Decoy Deployment power ✓ (`kp_decoy_tank`) | — |
 
 **EU doctrine units** (one per doctrine, chosen at match start): Heavy Armor → breakthrough tank `heavy_mbt`; Air Mobile → air-assault squad `air_assault` (dropped by helicopter); Integrated Air Defense → long-range air-defense vehicle `lr_sam` (SAMP/T-class). In the game since P3-12b: `eu_heavy_mbt` (1,700 hp, 130 mm gun, crushes, 1,800 credits), `eu_air_assault` (rifles and anti-tank missiles, 450; walks until air transports exist) and `eu_lr_sam` (120 m anti-air missiles, 1,600). Each needs its doctrine (`requires_unlock`). **Transport helicopters (P3-04b):** each faction's airfield builds one (America and the UAE carry 3 squads, the EU 3, North Korea's old one 2). Infantry board it like an IFV, ride over rivers and cliffs, and get out on the nearest open ground with Unload; shot down, everyone aboard is lost. The EU's air-assault squads ride theirs into battle.
 
@@ -42,14 +42,14 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 | Infantry | Barracks `barracks` ✓ | Barracks `barracks` ✓ | Barracks `barracks` ✓ (more barracks, cheaper squads) | Barracks `barracks` ✓ |
 | Supply drop-off | Logistics hub `logistics_hub` ✓ | Logistics hub `logistics_hub` ✓ | Logistics hub `logistics_hub` ✓ | Logistics hub `logistics_hub` ✓ |
 | Vehicles | Vehicle depot `vehicle_depot` ✓ | Vehicle depot `vehicle_depot` ✓ | Vehicle plant `vehicle_plant` ✓ | Vehicle works `vehicle_works` ✓ |
-| Air | Airbase `airbase` (rearm pads) | Airbase `airbase` | Hardened airstrip `airstrip` | Airbase `airbase` |
+| Air | Airbase `airbase` ✓ (rearm pads) | Airbase `airbase` ✓ | Hardened airstrip `airstrip` ✓ | Airbase `airbase` ✓ |
 | Drones | Drone operations center `drone_center` ✓ | Drone industry complex `drone_complex` ✓ | Drone launch site `drone_launch_site` ✓ | Drone center `drone_center` ✓ |
-| Tech and upgrades | Battle network center `network_center` | Defense procurement office `procurement_office` (off-map orders) | Artillery command post `artillery_post` (counter-battery radar) | Joint command center `joint_command` |
-| Radar and intel | Space operations center `space_ops` | Intelligence center `intel_center` | Jamming station `ew_station` (jamming dome, GPS jamming) | Satellite ground station `sat_station` |
-| Special | — | Landing pad `landing_pad` (Procurement deliveries) | Hardened gun position `gun_position` (artillery shelter) | Field hospital `field_hospital` |
+| Tech and upgrades | Battle network center `network_center` ✓ (researches Networked Fires: +15% range for rocket artillery and loitering teams) | Defense procurement office `procurement_office` ✓ (off-map orders) | Artillery command post `artillery_post` ✓ (90 m counter-battery radar; researches Massed Fires: +15% range for heavy rockets) | Joint command center `joint_command` |
+| Radar and intel | Space operations center `space_ops` ✓ (sees 120 m) | Intelligence center `intel_center` | Jamming station `ew_station` ✓ (jams drones within 50 m while powered; sees 80 m) | Satellite ground station `sat_station` |
+| Special | — | Landing pad `landing_pad` (Procurement deliveries) | Hardened gun position `gun_position` ✓ (a dug-in long-range gun, 2,600 hp) | Field hospital `field_hospital` |
 | Ground defense | Hardened bunker `bunker` ✓ (can be garrisoned) | Fortified post `fortified_post` ✓ | Trench line `trench_line` ✓, tank obstacles `tank_obstacles` ✓, minefields `minefield` ✓ (engineer-built) | Bunker `bunker` ✓ |
 | Air defense | Long-range air-defense site `sam_site` ✓ | THAAD-class site `sam_site` ✓ (best against missiles) | Air-defense site `sam_site` ✓ | SAMP/T-class site `sam_site` ✓ (shares targets) |
-| Close-in defense | Gun + laser turret `point_defense` | Laser turret `point_defense` | Anti-aircraft gun nest `aa_guns` | Gun-missile turret `point_defense` |
+| Close-in defense | Gun turret `point_defense` ✓ (drones and aircraft) | Laser turret `point_defense` | Anti-aircraft gun nest `aa_guns` ✓ | Gun-missile turret `point_defense` |
 | Superweapon | Hypersonic battery `hypersonic_battery` ✓ | Strike package airfield `strike_package` ✓ | Heavy missile site `heavy_missile_site` ✓ | Cruise missile battery `cruise_battery` ✓ |
 
 ## Superweapons (one per faction, countdown visible to everyone)

@@ -1,0 +1,17 @@
+{
+  "id": "kp_massed_fires",
+  "faction": "kp",
+  "name": "Massed Fires",
+  "scope": "global",
+  "cost": 1400,
+  "research_time_ms": 45000,
+  "researched_at": "kp_artillery_post",
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "kp_rocket_artillery"
+  ],
+  "effects": {
+    "range_percent": 15
+  }
+}

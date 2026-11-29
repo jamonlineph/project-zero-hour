@@ -46,6 +46,10 @@ var delivery_strike: String = ""
 var walkable: bool = false
 ## Stops ground vehicles only; infantry walk through (tank obstacles, P3-10b).
 var blocks_vehicles: bool = false
+## A jamming field around the building while it is finished and powered
+## (North Korea's jamming station, P3-01); 0 = none.
+var jam_radius: int = 0
+var jam_strength: int = 1
 ## A map bridge (P3-11): collapses at 0 hp instead of dying; builders repair it.
 var bridge: bool = false
 var stealth: bool = false

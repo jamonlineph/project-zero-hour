@@ -20,7 +20,8 @@
     "us_rifle_squad",
     "us_at_team",
     "us_recon_team",
-    "us_sniper_team"
+    "us_sniper_team",
+    "us_loitering_team"
   ],
   "visual": {
     "model": "res://assets/models/buildings/us_barracks.glb",

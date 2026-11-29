@@ -1,0 +1,28 @@
+{
+  "id": "us_point_defense",
+  "faction": "us",
+  "name": "Point Defense Turret",
+  "description": "A fast-firing gun that shoots down drones, helicopters and missiles close to your base.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 900,
+  "cost": 800,
+  "footprint_cells": [
+    2,
+    2
+  ],
+  "build_time_ms": 10000,
+  "power": -2,
+  "vision_cm": 5000,
+  "requires": [
+    "us_barracks"
+  ],
+  "produces": [],
+  "weapons": [
+    "point_defense_gun"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/us_point_defense.glb",
+    "icon": "res://assets/icons/buildings/us_point_defense.png"
+  }
+}

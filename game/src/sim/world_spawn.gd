@@ -104,6 +104,10 @@ static func make_building(def: BuildingDef, id: int, player_id: int, cx: int, cy
 	b.walkable = def.walkable
 	b.bridge = def.bridge
 	b.blocks_vehicles = def.blocks_vehicles
+	if def.jam_radius > 0:   # a jamming station (P3-01)
+		e.jammer = SimJammer.new()
+		e.jammer.radius = def.jam_radius
+		e.jammer.strength = def.jam_strength
 	b.total = def.build_ticks * 2
 	b.progress = b.total if built else 0
 	b.power = def.power

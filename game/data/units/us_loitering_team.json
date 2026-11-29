@@ -1,0 +1,22 @@
+{
+  "id": "us_loitering_team",
+  "faction": "us",
+  "role": "strike_drone",
+  "name": "Loitering Munition Team",
+  "armor_class": "infantry",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 180,
+  "cost": 650,
+  "speed_cm_per_s": 340,
+  "radius_cm": 140,
+  "vision_cm": 4000,
+  "build_time_ms": 10000,
+  "requires": [],
+  "weapons": [
+    "us_loitering_munition"
+  ],
+  "visual": {
+    "model": "res://assets/models/units/us_loitering_team.glb",
+    "icon": "res://assets/icons/units/us_loitering_team.png"
+  }
+}

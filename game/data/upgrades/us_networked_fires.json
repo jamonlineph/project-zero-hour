@@ -1,0 +1,18 @@
+{
+  "id": "us_networked_fires",
+  "faction": "us",
+  "name": "Networked Fires",
+  "scope": "global",
+  "cost": 1500,
+  "research_time_ms": 45000,
+  "researched_at": "us_network_center",
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "us_rocket_artillery",
+    "us_loitering_team"
+  ],
+  "effects": {
+    "range_percent": 15
+  }
+}

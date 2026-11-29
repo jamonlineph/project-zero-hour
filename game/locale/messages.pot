@@ -152,6 +152,14 @@ msgstr ""
 msgid "A drone flies across the map through the chosen point, revealing the ground below."
 msgstr ""
 
+#: game/data/buildings/us_point_defense.json
+msgid "A fast-firing gun that shoots down drones, helicopters and missiles close to your base."
+msgstr ""
+
+#: game/data/buildings/kp_gun_position.json
+msgid "A long-range gun dug in under concrete: slow, tough and hard to silence."
+msgstr ""
+
 #: game/src/editor/map_editor.gd
 msgid "A map has at most 4 starts. Erase one first."
 msgstr ""
@@ -216,6 +224,10 @@ msgstr ""
 msgid "An off-map battery fires 12 precision shells on an area. Air defense can shoot them down."
 msgstr ""
 
+#: game/data/buildings/kp_aa_guns.json
+msgid "Anti-Aircraft Gun Nest"
+msgstr ""
+
 #: game/data/units/kp_at_team.json
 msgid "Anti-Tank Missile Team"
 msgstr ""
@@ -226,6 +238,10 @@ msgstr ""
 
 #: game/data/units/us_engineer.json
 msgid "Armored Engineer Vehicle"
+msgstr ""
+
+#: game/data/buildings/kp_artillery_post.json
+msgid "Artillery Command Post"
 msgstr ""
 
 #: game/data/units/kp_spotter_officer.json
@@ -274,6 +290,10 @@ msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "Battery saver (30 fps, lower resolution, no shadows)"
+msgstr ""
+
+#: game/data/buildings/us_network_center.json
+msgid "Battle Network Center"
 msgstr ""
 
 #: game/src/ui/gauntlet_menu.gd
@@ -326,6 +346,10 @@ msgstr ""
 
 #: game/data/buildings/cell_tower.json
 msgid "Cell Tower"
+msgstr ""
+
+#: game/data/buildings/kp_aa_guns.json
+msgid "Cheap twin guns against drones and helicopters."
 msgstr ""
 
 #: game/src/editor/map_editor.gd
@@ -478,6 +502,10 @@ msgstr ""
 
 #: game/src/editor/map_editor.gd
 msgid "Couldn't save the map."
+msgstr ""
+
+#: game/data/buildings/kp_artillery_post.json
+msgid "Counter-battery radar sees 90 m around it. Researches Massed Fires: longer range for heavy rocket launchers."
 msgstr ""
 
 #: game/src/ui/online_menu.gd
@@ -840,12 +868,20 @@ msgstr ""
 msgid "Hardened Bunker"
 msgstr ""
 
+#: game/data/buildings/kp_gun_position.json
+msgid "Hardened Gun Position"
+msgstr ""
+
 #: game/data/upgrades/eu_heavy_armor_doctrine.json
 msgid "Heavy Armor Doctrine"
 msgstr ""
 
 #: game/data/buildings/kp_heavy_missile_site.json
 msgid "Heavy Missile Site"
+msgstr ""
+
+#: game/data/units/kp_rocket_artillery.json
+msgid "Heavy Rocket Launcher"
 msgstr ""
 
 #: game/src/ui/command_menus.gd
@@ -904,6 +940,14 @@ msgstr ""
 msgid "Interface size"
 msgstr ""
 
+#: game/data/buildings/kp_ew_station.json
+msgid "Jamming Station"
+msgstr ""
+
+#: game/data/buildings/kp_ew_station.json
+msgid "Jams enemy drones within 50 m and sees 80 m around it, while powered."
+msgstr ""
+
 #: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Join"
 msgstr ""
@@ -960,6 +1004,14 @@ msgstr ""
 msgid "License: %s\n"
 msgstr ""
 
+#: game/data/units/us_light_vehicle.json
+msgid "Light Tactical Vehicle"
+msgstr ""
+
+#: game/data/units/kp_light_truck.json
+msgid "Light Utility Truck"
+msgstr ""
+
 #: game/src/ui/load_menu.gd game/src/ui/main_menu.gd
 msgid "Load game"
 msgstr ""
@@ -984,7 +1036,7 @@ msgstr ""
 msgid "Logistics Truck"
 msgstr ""
 
-#: game/data/units/eu_loitering_team.json game/data/units/kp_loitering_team.json
+#: game/data/units/eu_loitering_team.json game/data/units/kp_loitering_team.json game/data/units/us_loitering_team.json
 msgid "Loitering Munition Team"
 msgstr ""
 
@@ -1028,6 +1080,10 @@ msgstr ""
 msgid "Map: %s   (tap to change)"
 msgstr ""
 
+#: game/data/upgrades/kp_massed_fires.json
+msgid "Massed Fires"
+msgstr ""
+
 #: game/src/ui/hud.gd
 msgid "Menu"
 msgstr ""
@@ -1062,6 +1118,10 @@ msgstr ""
 
 #: game/data/units/ae_fighter.json
 msgid "Multirole Fighter"
+msgstr ""
+
+#: game/data/upgrades/us_networked_fires.json
+msgid "Networked Fires"
 msgstr ""
 
 #: game/src/ui/mission_ui.gd
@@ -1218,6 +1278,10 @@ msgstr ""
 
 #: game/src/main/main.gd
 msgid "Player %d left the game. A computer took over."
+msgstr ""
+
+#: game/data/buildings/us_point_defense.json
+msgid "Point Defense Turret"
 msgstr ""
 
 #: game/data/buildings/kp_power_plant.json
@@ -1388,6 +1452,10 @@ msgstr ""
 msgid "Satellite Recon Pass"
 msgstr ""
 
+#: game/data/buildings/us_space_ops.json
+msgid "Satellite links: sees 120 m around it."
+msgstr ""
+
 #: game/src/editor/map_editor.gd
 msgid "Save"
 msgstr ""
@@ -1462,6 +1530,10 @@ msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "Sound"
+msgstr ""
+
+#: game/data/buildings/us_space_ops.json
+msgid "Space Operations Center"
 msgstr ""
 
 #: game/data/units/ae_sf_team.json
@@ -1682,6 +1754,10 @@ msgstr ""
 
 #: game/data/maps/three_bridges/map.json
 msgid "Three Bridges"
+msgstr ""
+
+#: game/data/buildings/us_network_center.json
+msgid "Ties sensors and shooters together. Researches Networked Fires: longer range for rocket artillery and loitering munitions."
 msgstr ""
 
 #: game/data/units/us_tiltrotor.json

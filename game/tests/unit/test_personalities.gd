@@ -46,9 +46,18 @@ func test_a_turtle_builds_extra_defenses_and_attacks_late() -> void:
 	var turtle := _ai("turtle", "kp")
 	assert_true(turtle.first_attack_tick > plain.first_attack_tick)
 	assert_true(turtle.attack_wave_size > plain.attack_wave_size)
-	var extra: Array[String] = AiPersonality.defensive_buildings(_content(), "kp")
-	assert_eq(extra, ["kp_sam_site", "kp_trench_line"] as Array[String])
+	assert_eq(AiPersonality.defensive_buildings(_content(), "kp"),
+		["kp_aa_guns", "kp_gun_position", "kp_sam_site", "kp_trench_line"] as Array[String])
+	# Only defenses the order can reach: the gun position needs an artillery
+	# post the preset never builds, so a turtle adding it would stall (P3-01).
+	var extra: Array[String] = AiPersonality.buildable_defenses(_content(), "kp", plain.build_order)
+	assert_eq(extra, ["kp_aa_guns", "kp_sam_site", "kp_trench_line"] as Array[String])
 	assert_eq(turtle.build_order.size(), plain.build_order.size() + 2 * extra.size())
+	var starting: PackedStringArray = AiPersonality.start_buildings(_content(), "kp")
+	assert_true(starting.has("kp_command_hq"))
+	for id: String in turtle.build_order:
+		for req: String in _content().buildings[id].requires:
+			assert_true(turtle.build_order.has(req) or starting.has(req), "%s needs %s, which the turtle never builds" % [id, req])
 
 
 func test_tech_researches_every_upgrade_of_its_faction() -> void:
