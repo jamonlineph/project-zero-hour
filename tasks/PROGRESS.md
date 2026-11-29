@@ -4,6 +4,30 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-13c AI transports, aircraft and superweapons; P3-10b tank obstacles and AI minefields (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **P3-13c, AI** (`game/src/ai/ai_army.gd`, `AiArmy`):
+    - While the army gathers, idle armed infantry squads within 30 m of a ground transport with room board it, so they ride into the attack protected and firing through the ports. Squads given another order in the same think (town houses, captures) stay out.
+    - Squads riding in transports no longer count as "garrisoned" in town houses.
+    - Aircraft flying home empty, or parked and still rearming or under 75% health, aren't sent out again until they're ready.
+    - A charged superweapon aims at the enemy building whose surroundings, within the blast, hold the most enemy value (buildings and visible units; HQ, factories and superweapons count double), less twice the value of the AI's own units there. Before, it fired at the nearest building (with noise).
+    - `_nearest_threat` moved from `AiPlayer` to `AiArmy` to keep `ai_player.gd` under 400 lines.
+  - **P3-10b, tank obstacles:**
+    - North Korea's `kp_tank_obstacles`: 150 credits, 2x2 cells, 1400 hp, built by engineers after the barracks. Placeholder art uses the new `teeth` building style.
+    - New building flag `blocks_vehicles`: ground vehicles path on their own grid (`SimMap.vehicles`) with their own pathfinder (`SimWorld.vehicle_pathfinder`, picked by `pathfinder_for`).
+    - That grid is made when the first obstacle goes down and mirrors every later map change, so maps without obstacles behave and hash exactly as before.
+    - Separation won't push a vehicle onto an obstacle; nothing can be built on top (`SimMap.is_open`); destroying it reopens the way. Vehicle-only cells are in the state hash.
+  - **P3-10b, AI minefields:** the North Korean preset (`mines` in `kp_default.json`) lays up to 3 minefields across the line from its HQ to the middle of the map, about 42 m out. It does this only after its build order and superweapon, and only with 1000 credits to spare. Rushers don't lay mines (personality `mines: false`).
+  - Test runner: `run_tests.gd -- only=test_a,test_b` runs just those files.
+- Tests: `tools/run_tests.sh` -> 431 tests, 0 failed, smoke main/menu/lan ok (golden replays and the determinism check hash unchanged); `check_repo` ok. New: `test_ai_army.gd` (7), `test_tank_obstacles.gd` (5).
+  - AI-vs-AI on Riverside, normal: 8 games America vs North Korea before the minefields (all ended, 6.7–15.7 min; America 3, North Korea 5); 6 games North Korea vs America with them (all ended, 9.9–11.0 min; 3–3; the North Korean AI laid minefields and lost 5 of them).
+- Not verified:
+  - Whether boarding transports makes the AI stronger or weaker over many games; there was no balance run against the old AI.
+  - Tank obstacles on a real map in a full match.
+  - Placeholder art only.
+- Next: P4-02 (performance; Q-7 is the owner's call), P3-23c (more maps), or P3-14b (4-player LAN).
+- For the owner: none.
+
 ## 2026-11-29: P4-04d Operations for the EU, the UAE and North Korea (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Three more operations in the same fictional 2026 crisis, two missions each (`game/data/operations.json`, `game/data/scenarios/op_*.json`):

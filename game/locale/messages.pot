@@ -1224,6 +1224,10 @@ msgstr ""
 msgid "Rocket Launcher"
 msgstr ""
 
+#: game/data/buildings/kp_tank_obstacles.json
+msgid "Rows of concrete blocks. Stops every ground vehicle; infantry walk between them."
+msgstr ""
+
 #: game/src/ui/commander_panel.gd
 msgid "Ruled out"
 msgstr ""
@@ -1394,6 +1398,10 @@ msgstr ""
 
 #: game/data/scenarios/op_clear_sky_3.json
 msgid "Take the field hospital"
+msgstr ""
+
+#: game/data/buildings/kp_tank_obstacles.json
+msgid "Tank Obstacles"
 msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json

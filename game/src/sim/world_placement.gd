@@ -9,7 +9,7 @@ extends RefCounted
 static func can_place(world: SimWorld, def: BuildingDef, origin: Vector2i) -> bool:
 	for y: int in range(origin.y, origin.y + def.footprint_h):
 		for x: int in range(origin.x, origin.x + def.footprint_w):
-			if not world.map.is_passable(x, y):
+			if not world.map.is_open(x, y):
 				return false
 	for id: int in world.entity_ids:
 		var u: SimEntity = world.entities[id]

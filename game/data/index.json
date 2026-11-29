@@ -170,6 +170,7 @@
     "res://data/buildings/ae_airbase.json",
     "res://data/buildings/eu_airbase.json",
     "res://data/buildings/kp_minefield.json",
+    "res://data/buildings/kp_tank_obstacles.json",
     "res://data/buildings/bridge.json",
     "res://data/buildings/kp_airstrip.json",
     "res://data/buildings/ae_procurement_office.json"

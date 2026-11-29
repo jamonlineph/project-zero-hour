@@ -23,6 +23,10 @@ var padded_width: int = 0
 ## Every cell rectangle whose walkability changed, in order. The pathfinder
 ## reads new entries to update its lookup tables.
 var change_log: Array[Rect2i] = []
+## Ground vehicles' own grid (P3-10b): this map plus the obstacles that stop
+## only vehicles (tank obstacles), made when the first one is placed, so maps
+## without them pay nothing. Every later change to this map is repeated on it.
+var vehicles: SimMap = null
 
 
 func _init(width_m: int = 256, height_m: int = 256) -> void:
@@ -84,6 +88,12 @@ func is_passable(cx: int, cy: int) -> bool:
 	return _blocked[i] == 0 and _footprint[i] == 0
 
 
+## Open to everyone: passable here and on the vehicles' grid. Buildings need
+## this, so nothing is built on top of tank obstacles.
+func is_open(cx: int, cy: int) -> bool:
+	return is_passable(cx, cy) and (vehicles == null or vehicles.is_passable(cx, cy))
+
+
 func footprint_owner(cx: int, cy: int) -> int:
 	return _footprint[index(cx, cy)] if in_bounds(cx, cy) else 0
 
@@ -138,6 +148,8 @@ func _block_cell(cx: int, cy: int) -> void:
 	_blocked[index(cx, cy)] = 1
 	walk[padded_index(cx, cy)] = 0
 	change_log.append(Rect2i(cx, cy, 1, 1))
+	if vehicles != null:
+		vehicles._block_cell(cx, cy)
 
 
 ## Blocks every cell that overlaps the rectangle (meters, from its corner).
@@ -151,6 +163,8 @@ func add_obstacle_m(x_m: int, y_m: int, w_m: int, h_m: int) -> void:
 			_blocked[index(cx, cy)] = 1
 			walk[padded_index(cx, cy)] = 0
 	change_log.append(Rect2i(x0, y0, x1 - x0 + 1, y1 - y0 + 1))
+	if vehicles != null:
+		vehicles.add_obstacle_m(x_m, y_m, w_m, h_m)
 
 
 ## Claims a w x h cell rectangle for an entity. Fails (claims nothing) unless
@@ -159,14 +173,42 @@ func place_footprint(cx: int, cy: int, w: int, h: int, entity_id: int) -> bool:
 	assert(entity_id > 0, "SimMap.place_footprint: entity id must be positive")
 	for y: int in range(cy, cy + h):
 		for x: int in range(cx, cx + w):
-			if not is_passable(x, y):
+			if not is_open(x, y):
 				return false
 	for y: int in range(cy, cy + h):
 		for x: int in range(cx, cx + w):
 			_footprint[index(x, y)] = entity_id
 			walk[padded_index(x, y)] = 0
 	change_log.append(Rect2i(cx, cy, w, h))
+	if vehicles != null:
+		vehicles.place_footprint(cx, cy, w, h, entity_id)
 	return true
+
+
+## Claims a w x h cell rectangle that stops ground vehicles only (tank
+## obstacles, P3-10b): infantry still walk through it. Fails (claims nothing)
+## unless every cell is open to everyone. Makes the vehicles' grid on first use.
+func place_vehicle_block(cx: int, cy: int, w: int, h: int, entity_id: int) -> bool:
+	for y: int in range(cy, cy + h):
+		for x: int in range(cx, cx + w):
+			if not is_open(x, y):
+				return false
+	if vehicles == null:
+		vehicles = _copy()
+	return vehicles.place_footprint(cx, cy, w, h, entity_id)
+
+
+## A copy of this grid with no change history (for the vehicles' grid).
+func _copy() -> SimMap:
+	var m := SimMap.new(1, 1)
+	m.width_cells = width_cells
+	m.height_cells = height_cells
+	m._blocked = _blocked.duplicate()
+	m._footprint = _footprint.duplicate()
+	m._heights = _heights.duplicate()
+	m.walk = walk.duplicate()
+	m.padded_width = padded_width
+	return m
 
 
 ## Claims the passable cells of a w x h rectangle for an entity, skipping
@@ -180,6 +222,8 @@ func claim_passable(cx: int, cy: int, w: int, h: int, entity_id: int) -> int:
 				walk[padded_index(x, y)] = 0
 				n += 1
 	change_log.append(Rect2i(cx, cy, w, h))
+	if vehicles != null:
+		vehicles.claim_passable(cx, cy, w, h, entity_id)
 	return n
 
 
@@ -197,6 +241,8 @@ func clear_footprint(entity_id: int) -> int:
 				walk[padded_index(cell.x, cell.y)] = 1
 	if released > 0:
 		change_log.append(area)
+	if vehicles != null:
+		released = maxi(released, vehicles.clear_footprint(entity_id))   # tank obstacles are only there
 	return released
 
 
@@ -217,3 +263,8 @@ func write_hash(h: SimHash) -> void:
 		if _footprint[i] != 0:
 			h.add_int(i)
 			h.add_int(_footprint[i])
+	if vehicles != null:   # obstacles only vehicles see (P3-10b)
+		for i: int in _footprint.size():
+			if vehicles._footprint[i] != 0 and _footprint[i] == 0:
+				h.add_int(-i)
+				h.add_int(vehicles._footprint[i])

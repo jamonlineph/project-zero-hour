@@ -35,6 +35,8 @@ var counters: Dictionary[String, PackedStringArray] = {}
 var power_priority: PackedStringArray = []
 var research: PackedStringArray = []
 var superweapon: String = ""   ## building built after the build order once the rank allows (P3-03)
+var mine_def: String = ""      ## minefield laid ahead of the base once the build order is done (P3-10b)
+var mine_count: int = 0
 var personality: String = "balanced"   ## AiPersonality (P3-13b); "random" is picked at the first think
 
 var _attacking: bool = false
@@ -81,6 +83,9 @@ static func from_preset(content: ContentDb, id: String, player: int, level: Stri
 	for r: Variant in p.get("research", []):
 		ai.research.append(str(r))
 	ai.superweapon = str(p.get("superweapon", ""))
+	var mines: Dictionary = p.get("mines", {})
+	ai.mine_def = str(mines.get("def", ""))
+	ai.mine_count = int(mines.get("count", 0))
 	AiPersonality.apply_difficulty(ai, level)
 	if style == "random":
 		ai.personality = style
@@ -136,7 +141,9 @@ class _Mine:
 			if e.player_id != pid or e.dead:
 				continue
 			if e.inside_id != 0:
-				garrisoned += 1
+				var holder: SimEntity = world.get_entity(e.inside_id)
+				if holder != null and holder.building != null:
+					garrisoned += 1   # riding in a transport doesn't count (P3-13c)
 				continue
 			if e.building != null and e.garrison != null and e.garrison.neutral:
 				continue   # a town house we hold isn't part of our base
@@ -189,14 +196,24 @@ func _build(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> int:
 	var next: String = _next_in_build_order(mine)
 	if next == "":
 		next = _superweapon_to_build(world, mine)
+	var laying: bool = next == ""
+	if laying:
+		next = AiArmy.mine_to_lay(mine_def, mine_count, mine.buildings)
 	if next == "" or idle == null or mine.hq == null:
 		return 0
 	var def: BuildingDef = world.content.get_building(next)
 	if def == null or not world.has_requirements(player_id, def.requires):
 		return 0
-	if world.get_player(player_id).credits < def.cost:
+	if laying:   # minefields only from money the army doesn't need (P3-10b)
+		if world.get_player(player_id).credits < def.cost + AiArmy.MINE_RESERVE:
+			return 0
+	elif world.get_player(player_id).credits < def.cost:
 		return def.cost
-	var spot: Vector2i = _find_spot(world, def, mine.hq)
+	var spot: Vector2i
+	if laying:
+		spot = AiArmy.mine_spot(world, def, mine.hq, AiArmy.count_of(mine.buildings, next))
+	else:
+		spot = _find_spot(world, def, mine.hq)
 	if spot.x >= 0:
 		cmds.append(SimCommand.make_build([idle.id], def.id, spot.x, spot.y))
 	return 0
@@ -281,9 +298,9 @@ func _military(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> void:
 	if mine.hq == null:
 		return
 	_set_rally_points(world, mine, cmds)
-	# Only when one is charged: _pick_target draws on the AI's random numbers.
-	if AiTactics.superweapon_ready(world, mine.buildings):
-		AiTactics.fire_superweapons(world, mine.buildings, _pick_target(world, mine.hq), cmds)
+	if AiTactics.superweapon_ready(world, mine.buildings):   # at the richest cluster (P3-13c)
+		var radius: int = AiArmy.strike_radius(world, mine.buildings)
+		AiTactics.fire_superweapons(world, mine.buildings, AiArmy.strike_point(world, player_id, radius), cmds)
 	# Armed units fight; unarmed spotters (recon drones) hover over the army
 	# instead of leading the charge, where rifles shot them down (P2-11e).
 	var army_ids: Array[int] = []
@@ -297,7 +314,8 @@ func _military(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> void:
 			support.append(e)
 		else:
 			fighters.append(e)
-			army_ids.append(e.id)
+			if AiArmy.ready_to_fly(e):   # aircraft rearm before they go again (P3-13c)
+				army_ids.append(e.id)
 	var lead_target: SimEntity = world.get_entity(_target_id) if _attacking else null
 	AiTactics.escort(lead_target, spotters, fighters, cmds)
 	AiTactics.escort(null, support, fighters, cmds)   # medics stay in the middle of the army
@@ -307,7 +325,7 @@ func _military(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> void:
 		_army_size = 0
 		_grew_at = world.tick
 		return
-	var threat: SimEntity = _nearest_threat(world, mine)
+	var threat: SimEntity = AiArmy.nearest_threat(world, player_id, mine.buildings, defend_radius)
 	if threat != null and not _attacking:
 		cmds.append(SimCommand.make_attack_move(army_ids, threat.x, threat.y))
 		return
@@ -321,6 +339,7 @@ func _military(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> void:
 	if not _attacking:
 		AiTactics.occupy_town(world, mine.hq, mine.army, mine.garrisoned, cmds)
 		AiTactics.capture(world, player_id, mine.hq, mine.army, cmds)
+		AiArmy.mount_up(mine.army, AiArmy.commanded(cmds), cmds)   # infantry ride to the attack (P3-13c)
 		return
 	var target: SimEntity = world.get_entity(_target_id)
 	var retarget: bool = target == null or target.dead
@@ -335,7 +354,7 @@ func _military(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> void:
 	# join the push.
 	var idle: Array[int] = []
 	for e: SimEntity in fighters:
-		if e.order == SimEntity.Order.IDLE:
+		if e.order == SimEntity.Order.IDLE and AiArmy.ready_to_fly(e):
 			idle.append(e.id)
 	if not idle.is_empty():
 		cmds.append(SimCommand.make_attack_move(idle, target.x, target.y))
@@ -353,23 +372,6 @@ func _set_rally_points(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) ->
 		if b.building.built and not b.building.produces.is_empty() and not _rally_set.has(b.id):
 			_rally_set[b.id] = true
 			cmds.append(SimCommand.make_rally(b.id, rx, ry))
-
-
-## The visible enemy unit closest to one of our buildings, within defend range.
-func _nearest_threat(world: SimWorld, mine: _Mine) -> SimEntity:
-	var best: SimEntity = null
-	var best_d: int = 0
-	for b: SimEntity in mine.buildings:
-		for e: SimEntity in world.query_radius(b.x, b.y, defend_radius):
-			if e.dead or e.mover == null or not world.are_enemies(player_id, e.player_id):
-				continue
-			if not world.can_see(player_id, e.x, e.y):
-				continue
-			var d: int = Fx.length(e.x - b.x, e.y - b.y)
-			if best == null or d < best_d or (d == best_d and e.id < best.id):
-				best = e
-				best_d = d
-	return best
 
 
 ## Nearest enemy building to our HQ, then nearest enemy builder (so the

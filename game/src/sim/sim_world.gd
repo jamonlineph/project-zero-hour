@@ -20,6 +20,8 @@ var map_width: int = 0      ## fixed-point meters
 var map_height: int = 0
 var map: SimMap             ## passability grid (see SimMap)
 var pathfinder: Pathfinder  ## A* over `map`, shared by all movers
+## Over `map.vehicles` once tank obstacles exist (P3-10b); null until then.
+var vehicle_pathfinder: Pathfinder = null
 ## Stealthy entity id -> teams that can see it this tick (StealthSystem, P3-09).
 var stealth_seen: Dictionary[int, Dictionary] = {}
 var entities: Dictionary[int, SimEntity] = {}
@@ -72,6 +74,7 @@ static func from_map(seed_value: int, def: MapDef) -> SimWorld:
 func set_map(new_map: SimMap) -> void:
 	map = new_map
 	pathfinder = Pathfinder.new(new_map)
+	vehicle_pathfinder = null
 	map_width = new_map.width_cells * SimMap.CELL
 	map_height = new_map.height_cells * SimMap.CELL
 	vision = SimVision.new(map_width, map_height)
@@ -169,14 +172,27 @@ func get_player(player_id: int) -> SimPlayer:
 ## or 0 if the footprint is blocked. Unbuilt buildings start at 10% health.
 func spawn_building(def: BuildingDef, player_id: int, cx: int, cy: int, built: bool) -> int:
 	var id: int = _next_id
+	if def.blocks_vehicles:   # tank obstacles (P3-10b): only vehicles are stopped
+		if not map.place_vehicle_block(cx, cy, def.footprint_w, def.footprint_h, id):
+			return 0
+		if vehicle_pathfinder == null:
+			vehicle_pathfinder = Pathfinder.new(map.vehicles)
 	# Walkable buildings (minefields, P3-10a) leave the map open.
-	if not def.walkable and not map.place_footprint(cx, cy, def.footprint_w, def.footprint_h, id):
+	elif not def.walkable and not map.place_footprint(cx, cy, def.footprint_w, def.footprint_h, id):
 		return 0
 	_next_id += 1
 	add_entity(WorldSpawn.make_building(def, id, player_id, cx, cy, built))
 	if built:
 		AbilitySystem.start_charge(self, entities[id])   # a superweapon placed finished (P3-03)
 	return id
+
+
+## The pathfinder for a ground unit: ground vehicles get their own once tank
+## obstacles exist (P3-10b); infantry walk through those.
+func pathfinder_for(e: SimEntity) -> Pathfinder:
+	if vehicle_pathfinder != null and e.armor_class != "infantry":
+		return vehicle_pathfinder
+	return pathfinder
 
 
 ## True if the footprint at `origin` is open terrain with no building on it and

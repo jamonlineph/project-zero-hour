@@ -66,7 +66,7 @@ static func _fly(world: SimWorld, e: SimEntity) -> void:
 
 static func _plan(world: SimWorld, e: SimEntity) -> void:
 	var m: SimMover = e.mover
-	m.path = world.pathfinder.find_path(e.x, e.y, m.target_x, m.target_y)
+	m.path = world.pathfinder_for(e).find_path(e.x, e.y, m.target_x, m.target_y)
 	m.path_index = 0
 	m.needs_path = false
 	m.follow_leader = 0
@@ -81,16 +81,19 @@ static func _plan(world: SimWorld, e: SimEntity) -> void:
 static func _copy_leader_path(world: SimWorld, e: SimEntity, leader: SimEntity) -> bool:
 	var m: SimMover = e.mover
 	var shared: Array[Vector2i] = leader.mover.path
-	var slot: Vector2i = world.pathfinder.nearest_open_point(m.target_x, m.target_y)
+	var finder: Pathfinder = world.pathfinder_for(e)
+	if finder != world.pathfinder_for(leader):
+		return false   # a tank can't follow an infantry leader through tank obstacles (P3-10b)
+	var slot: Vector2i = finder.nearest_open_point(m.target_x, m.target_y)
 	var path: Array[Vector2i] = []
 	for i: int in shared.size() - 1:
 		path.append(shared[i])
 	var first: Vector2i = path[0] if path.size() > 0 else slot
-	if not world.pathfinder.has_line_of_sight(e.x, e.y, first.x, first.y):
+	if not finder.has_line_of_sight(e.x, e.y, first.x, first.y):
 		return false
 	if path.size() > 0:
 		var last_turn: Vector2i = path[path.size() - 1]
-		if not world.pathfinder.has_line_of_sight(last_turn.x, last_turn.y, slot.x, slot.y):
+		if not finder.has_line_of_sight(last_turn.x, last_turn.y, slot.x, slot.y):
 			return false
 	path.append(slot)
 	m.path = path

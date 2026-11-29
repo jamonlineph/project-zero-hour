@@ -28,6 +28,8 @@ static func apply(ai: AiPlayer, content: ContentDb, faction: String, personality
 					ai.research.append(id)
 	if not bool(p.get("superweapon", true)):
 		ai.superweapon = ""
+	if not bool(p.get("mines", true)):
+		ai.mine_count = 0
 	var boost: Dictionary = p.get("mix_boost", {})
 	for u: String in ai.unit_mix.keys():
 		var def: UnitDef = content.get_unit(u)

@@ -57,6 +57,7 @@ game/assets/icons/buildings/kp_logistics_hub.png,Project Zero Hour contributors,
 game/assets/icons/buildings/kp_minefield.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_minefield)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/kp_power_plant.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_power_plant)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/kp_sam_site.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_sam_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_tank_obstacles.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_tank_obstacles)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/kp_trench_line.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_trench_line)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/kp_vehicle_plant.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_vehicle_plant)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/oil_field.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: oil_field)",CC-BY-SA-4.0,script,placeholder
@@ -174,6 +175,7 @@ game/assets/models/buildings/kp_logistics_hub.glb,Project Zero Hour contributors
 game/assets/models/buildings/kp_minefield.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_minefield)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/kp_power_plant.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_power_plant)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/kp_sam_site.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_sam_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_tank_obstacles.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_tank_obstacles)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/kp_trench_line.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_trench_line)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/kp_vehicle_plant.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_vehicle_plant)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/oil_field.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: oil_field)",CC-BY-SA-4.0,script,placeholder

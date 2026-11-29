@@ -47,7 +47,7 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 | Tech and upgrades | Battle network center `network_center` | Defense procurement office `procurement_office` (off-map orders) | Artillery command post `artillery_post` (counter-battery radar) | Joint command center `joint_command` |
 | Radar and intel | Space operations center `space_ops` | Intelligence center `intel_center` | Jamming station `ew_station` (jamming dome, GPS jamming) | Satellite ground station `sat_station` |
 | Special | — | Landing pad `landing_pad` (Procurement deliveries) | Hardened gun position `gun_position` (artillery shelter) | Field hospital `field_hospital` |
-| Ground defense | Hardened bunker `bunker` ✓ (can be garrisoned) | Fortified post `fortified_post` ✓ | Trench line `trench_line` ✓, tank obstacles, minefields (engineer-built) | Bunker `bunker` ✓ |
+| Ground defense | Hardened bunker `bunker` ✓ (can be garrisoned) | Fortified post `fortified_post` ✓ | Trench line `trench_line` ✓, tank obstacles `tank_obstacles` ✓, minefields `minefield` ✓ (engineer-built) | Bunker `bunker` ✓ |
 | Air defense | Long-range air-defense site `sam_site` ✓ | THAAD-class site `sam_site` ✓ (best against missiles) | Air-defense site `sam_site` ✓ | SAMP/T-class site `sam_site` ✓ (shares targets) |
 | Close-in defense | Gun + laser turret `point_defense` | Laser turret `point_defense` | Anti-aircraft gun nest `aa_guns` | Gun-missile turret `point_defense` |
 | Superweapon | Hypersonic battery `hypersonic_battery` ✓ | Strike package airfield `strike_package` ✓ | Heavy missile site `heavy_missile_site` ✓ | Cruise missile battery `cruise_battery` ✓ |

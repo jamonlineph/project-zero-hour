@@ -44,6 +44,8 @@ var delivery_strike: String = ""
 ## Minefields (P3-10a): units walk over it (no footprint on the map), it is
 ## hidden from enemies, and it goes off under an enemy ground unit.
 var walkable: bool = false
+## Stops ground vehicles only; infantry walk through (tank obstacles, P3-10b).
+var blocks_vehicles: bool = false
 ## A map bridge (P3-11): collapses at 0 hp instead of dying; builders repair it.
 var bridge: bool = false
 var stealth: bool = false

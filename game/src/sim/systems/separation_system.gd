@@ -6,8 +6,9 @@ extends RefCounted
 ##   first, neighbor buckets in a fixed order), so every machine agrees.
 ## - A moving unit pushing an idle unit moves the idle one most of the way
 ##   ("excuse me"); two moving or two idle units share the push equally.
-## - A push that would put a unit on a blocked cell (rock, building) is
-##   skipped for that unit, so buildings and rocks block movement.
+## - A push that would put a unit on a blocked cell (rock, building; for
+##   vehicles also tank obstacles) is skipped for that unit, so buildings and
+##   rocks block movement.
 ## - Exactly stacked units are split in a direction derived from their ids.
 
 const BUCKET: int = 8 * Fx.ONE
@@ -98,6 +99,8 @@ static func _try_move(world: SimWorld, e: SimEntity, nx: int, ny: int) -> void:
 	# Same as map.is_passable(cell_of(nx, ny)): `walk` is 0 for blocked,
 	# claimed and out-of-bounds cells (positions are >= 0 here).
 	var map: SimMap = world.map
+	if map.vehicles != null and e.armor_class != "infantry":
+		map = map.vehicles   # tank obstacles stop vehicles only (P3-10b)
 	if map.walk[(ny / SimMap.CELL + 1) * map.padded_width + nx / SimMap.CELL + 1] == 0:
 		return
 	e.x = nx

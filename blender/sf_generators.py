@@ -305,7 +305,22 @@ def _sam(spec, m, w, d, h):
     box("radar_panel", (w * 0.25, 0.08, h * 0.3), (w * 0.4, d * 0.36, 0.3 + h * 0.85), m["dark"], base)
 
 
-STYLES = {"bunker": _bunker, "trench": _trench, "sam": _sam}
+def _teeth(spec, m, w, d, h):
+    """Tank obstacles (P3-10b): rows of stepped concrete blocks on gravel,
+    close enough to stop a vehicle, far enough apart for a soldier."""
+    base = box("base", (w, d, 0.08), (0, 0, 0.04), m["dark"])
+    rows = max(2, int(d // 1.6))
+    cols = max(2, int(w // 1.6))
+    for r in range(rows):
+        for c in range(cols):
+            x = -w / 2 + (c + 0.5) * w / cols + (0.3 if r % 2 else -0.3)
+            y = -d / 2 + (r + 0.5) * d / rows
+            block = box(f"tooth_{r}_{c}", (0.8, 0.8, h * 0.55), (x, y, 0.08 + h * 0.275), m["body"], base)
+            box(f"tooth_top_{r}_{c}", (0.5, 0.5, h * 0.45), (x, y, 0.08 + h * 0.775), m["body"], block)
+    box("team_post", (0.15, 0.15, h * 1.3), (w * 0.46, d * 0.46, 0.08 + h * 0.65), m["team"], base)
+
+
+STYLES = {"bunker": _bunker, "trench": _trench, "sam": _sam, "teeth": _teeth}
 
 
 def _extras(spec, m, parent, width, length, top):
