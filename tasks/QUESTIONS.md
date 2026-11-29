@@ -55,5 +55,8 @@ Format:
   - **C++ GDExtension** for separation, movement and vision (same integer rules, same tests and golden replays). Fastest, but adds a C++ toolchain, including the Android NDK, to CI and to anyone building from source.
   - **Stay in GDScript** and cut work: for example, run separation every other tick, or cap units at about 200 on phones. Simpler, but it changes the game rules or the scale.
 - **Agent's recommendation:** first measure on a real mid-range phone (P0-12 and P1-36). If it misses the budget there, approve the C++ route for separation and movement only.
+- **Update 2026-11-29 (Claude Code):** with Phases 2 and 3 in (more systems, tougher units), a 300-unit battle takes about 12.5 ms per tick on the development machine (P4-02 has the breakdown). Two smaller options to weigh too:
+  - allow one float operation in the sim, `sqrt`, followed by an integer correction step so the result is exactly `floor(sqrt(n))` on every platform. IEEE square roots are correctly rounded, so this is safe, but golden rule 2 forbids floats in the sim, so it needs an ADR;
+  - accept a lower unit cap on phones.
 - **Answer:**
 
