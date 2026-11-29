@@ -58,5 +58,6 @@ Format:
 - **Update 2026-11-29 (Claude Code):** with Phases 2 and 3 in (more systems, tougher units), a 300-unit battle takes about 12.5 ms per tick on the development machine (P4-02 has the breakdown). Two smaller options to weigh too:
   - allow one float operation in the sim, `sqrt`, followed by an integer correction step so the result is exactly `floor(sqrt(n))` on every platform. IEEE square roots are correctly rounded, so this is safe, but golden rule 2 forbids floats in the sim, so it needs an ADR;
   - accept a lower unit cap on phones.
+- **Update 2026-11-29, later (Claude Code):** separation now checks each nearby pair once, which took the 300-unit battle to a median of 7.4 ms per tick on the development machine (march 7.0 ms). That is under 8 ms here, but a phone is still expected to be 2–3× slower, so the question stands until a phone is measured.
 - **Answer:**
 

@@ -208,3 +208,24 @@ func test_a_mixed_group_moves_at_its_slowest_members_pace() -> void:
 	_run(world, 2)
 	assert_eq(f.group_speed, 0)
 	assert_eq(f.current_speed(), Fx.from_int(2))
+
+
+## P4-02: separation's own square root starts Newton's method nearer the
+## answer, but must give exactly Fx.length's result (lockstep depends on it).
+func test_separation_length_matches_fx_length() -> void:
+	var rng := SimRng.new(99)
+	for i: int in 5000:
+		var dx: int = rng.range_int(16 * Fx.ONE) - 8 * Fx.ONE
+		var dy: int = rng.range_int(16 * Fx.ONE) - 8 * Fx.ONE
+		assert_eq(SeparationSystem._length(dx, dy), Fx.length(dx, dy), "lengths differ for (%d, %d)" % [dx, dy])
+	for v: Array in [[0, 0], [1, 0], [0, 1], [1, 1], [-3, 4], [65536, 0], [65535, 65535], [-524288, 524288]]:
+		assert_eq(SeparationSystem._length(v[0], v[1]), Fx.length(v[0], v[1]))
+
+
+## Every overlapping pair is pushed apart once per tick, wherever the two
+## units fall in the bucket grid (P4-02: each pair is checked from one side).
+func test_dense_blocks_spread_out_across_bucket_edges() -> void:
+	var world := _sandbox_world()
+	var ids: Array[int] = _spawn_block(world, 30, 30, 8, 8, 1)   # 1 m apart, crossing 8 m buckets
+	_run(world, 6 * SimWorld.TICK_RATE)
+	_assert_no_big_overlaps(world, ids)

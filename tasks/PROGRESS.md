@@ -4,6 +4,18 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P4-02 faster separation (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - `SeparationSystem` visits each nearby pair once: every occupied bucket with its own later members and its 4 forward neighbors (east, south-west, south, south-east). Before, every unit scanned all 9 buckets around it and skipped half the pairs by id.
+  - The cheap box test is written out in the loops, so a function is only called for real overlaps.
+  - The push writes out `Fx.mul`/`Fx.div` and uses its own exact square root (Newton's method from |dx| + |dy|, same result as `Fx.length`; a test checks 5000 random pairs).
+  - Pushes now happen in a different order, so units end up in slightly different spots: golden replays and the determinism check hash are regenerated, and the perf baseline is re-recorded.
+- Measured (`run_perf.gd --profile`, separation alone): battle_300 3.7 → 1.6 ms, march_300 8.0 → 3.6 ms. Whole tick (`tools/run_perf.sh`): battle_300 median 7.4 ms (normalized −9%), march_300 7.0 ms (−21%).
+- Tests: `tools/run_tests.sh` -> 436 tests, 0 failed, smoke main/menu/lan ok; new: `test_separation_length_matches_fx_length`, `test_dense_blocks_spread_out_across_bucket_edges`.
+- Not verified: on a phone.
+- Next: combat targeting (about 2 ms in the battle), movement and vision.
+- For the owner: Q-7 updated (the battle is now under 8 ms on the development machine; a phone still needs measuring).
+
 ## 2026-11-29: P3-14b LAN for up to 4 players, computers in empty seats (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - `NetSession`:
