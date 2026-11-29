@@ -28,6 +28,7 @@ var terrain: TerrainView
 var pointer: PointerFeedback
 var _game_over_shown: bool = false
 var director: CameraDirector
+var mission_ui: MissionUi   ## briefing and objectives of a scripted mission (P4-04b)
 ## Loading a saved game (P3-22): fast-forwarding until done.
 var loader: SaveLoader
 var _loading_label: Label
@@ -166,6 +167,10 @@ func _ready() -> void:
 	pause_menu.setup(runner)
 	hud.add_child(pause_menu)
 	hud.menu_requested.connect(pause_menu.toggle)
+	if world.mission != null:
+		mission_ui = MissionUi.new()   # briefing and objectives (P4-04b)
+		hud.add_child(mission_ui)
+		mission_ui.setup(runner, runner.scenario_data, loader == null)   # no briefing when loading a save
 
 
 ## F9 saves the match so far as a replay in user://replays/.
@@ -194,10 +199,14 @@ func _process(_delta: float) -> void:
 		pause_menu.open_game_over("Draw" if world.winner_team == 0 else ("Victory" if won else "Defeat"))
 		if won and _gauntlet_step >= 0:
 			Gauntlet.record_win(_gauntlet_step)   # the next commander unlocks (P4-03)
+		if mission_ui != null:
+			mission_ui.finished(won)   # the next mission of the operation unlocks (P4-04b)
 	game_view.play_events(runner.pending_events)
 	_shake_for(runner.pending_events)
 	if director != null:
 		director.observe(runner.pending_events)
+	if mission_ui != null:
+		mission_ui.observe(runner.pending_events, hud)
 	runner.pending_events.clear()
 
 

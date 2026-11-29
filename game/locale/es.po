@@ -29,6 +29,10 @@ msgstr "  (+%d fondo)"
 msgid "  Credits %d%s     Power %d / %d%s     Rank %s     %d:%02d"
 msgstr "  Créditos %d%s     Energía %d / %d%s     Rango %s     %d:%02d"
 
+#: game/src/ui/mission_ui.gd
+msgid " (optional)"
+msgstr " (opcional)"
+
 #: game/src/ui/selection_text.gd
 msgid " + %d more"
 msgstr " + %d más"
@@ -113,7 +117,7 @@ msgstr "Estados Unidos"
 msgid "Attack-move"
 msgstr "Avanzar atacando"
 
-#: game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/settings_menu.gd
+#: game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
 msgid "Back"
 msgstr "Volver"
 
@@ -128,6 +132,10 @@ msgstr "Ahorro de batería (30 fps, menos resolución, sin sombras)"
 #: game/src/ui/gauntlet_menu.gd
 msgid "Beaten"
 msgstr "Derrotado"
+
+#: game/src/ui/mission_ui.gd
+msgid "Begin"
+msgstr "Empezar"
 
 #: game/src/ui/lan_menu.gd
 msgid "Both devices must be on the same network."
@@ -297,7 +305,11 @@ msgstr "Completo"
 msgid "Game saved"
 msgstr "Partida guardada"
 
-#: game/src/ui/gauntlet_menu.gd game/src/ui/main_menu.gd
+#: game/src/ui/main_menu.gd
+msgid "Gauntlet"
+msgstr "Desafío"
+
+#: game/src/ui/gauntlet_menu.gd
 msgid "Gauntlet: seven commanders"
 msgstr "Desafío: siete comandantes"
 
@@ -357,7 +369,7 @@ msgstr "Cargar partida"
 msgid "Loading saved game… %d%%"
 msgstr "Cargando partida guardada… %d%%"
 
-#: game/src/ui/gauntlet_menu.gd
+#: game/src/ui/gauntlet_menu.gd game/src/ui/operations_menu.gd
 msgid "Locked"
 msgstr "Bloqueado"
 
@@ -373,6 +385,10 @@ msgstr "Menú"
 msgid "Mode: %s"
 msgstr "Modo: %s"
 
+#: game/src/ui/mission_ui.gd
+msgid "New objective: %s"
+msgstr "Nuevo objetivo: %s"
+
 #: game/src/ui/load_menu.gd
 msgid "No saved games yet. Save from the pause menu during a match."
 msgstr "Aún no hay partidas guardadas. Guarda desde el menú de pausa durante una partida."
@@ -385,6 +401,18 @@ msgstr "Normal"
 msgid "North Korea"
 msgstr "Corea del Norte"
 
+#: game/src/ui/mission_ui.gd
+msgid "Objective complete: %s"
+msgstr "Objetivo cumplido: %s"
+
+#: game/src/ui/mission_ui.gd
+msgid "Objective failed: %s"
+msgstr "Objetivo fallido: %s"
+
+#: game/src/ui/mission_ui.gd
+msgid "Objectives"
+msgstr "Objetivos"
+
 #: game/src/ui/settings_menu.gd
 msgid "Off"
 msgstr "No"
@@ -396,6 +424,18 @@ msgstr "Casco Antiguo"
 #: game/src/ui/settings_menu.gd
 msgid "On"
 msgstr "Sí"
+
+#: game/data/operations.json
+msgid "Operation Clear Sky"
+msgstr "Operación Cielo Despejado"
+
+#: game/src/ui/operations_menu.gd
+msgid "Operation complete."
+msgstr "Operación completada."
+
+#: game/src/ui/main_menu.gd game/src/ui/operations_menu.gd
+msgid "Operations"
+msgstr "Operaciones"
 
 #: game/src/main/main.gd
 msgid "Out of sync with the other player at tick %d. A replay was saved to %s: please send it with a bug report."
@@ -424,6 +464,10 @@ msgstr "Cresta de Pinos (2c2)"
 #: game/src/ui/hud.gd
 msgid "Place"
 msgstr "Colocar"
+
+#: game/src/ui/operations_menu.gd
+msgid "Play"
+msgstr "Jugar"
 
 #: game/src/ui/superweapon_timers.gd
 msgid "Player %d"
@@ -636,6 +680,10 @@ msgstr "Victoria"
 #: game/src/ui/main_menu.gd
 msgid "Watch computer vs computer"
 msgstr "Ver ordenador contra ordenador"
+
+#: game/src/ui/operations_menu.gd
+msgid "Won"
+msgstr "Ganada"
 
 #: game/src/ui/main_menu.gd
 msgid "You: %s"

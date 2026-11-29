@@ -99,7 +99,15 @@ func _ready() -> void:
 	_button(box, "Start skirmish vs computer", start_skirmish).name = "StartSkirmish"
 	_button(box, "Watch computer vs computer", start_watch).name = "Watch"
 	_button(box, "LAN game (two devices)", open_lan).name = "Lan"
-	_button(box, "Gauntlet: seven commanders", open_gauntlet).name = "Gauntlet"
+	# Operations (P4-04b) and the Gauntlet (P4-03) share a row.
+	var modes := HBoxContainer.new()
+	modes.add_theme_constant_override("separation", 8)
+	box.add_child(modes)
+	_button(modes, "Operations", open_operations).name = "Operations"
+	_button(modes, "Gauntlet", open_gauntlet).name = "Gauntlet"
+	for b: Node in modes.get_children():
+		(b as Button).custom_minimum_size = Vector2(206, 46)
+		(b as Button).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Load and the sandbox share a row (P4-03 made room for the Gauntlet).
 	var extra := HBoxContainer.new()
 	extra.add_theme_constant_override("separation", 8)
@@ -137,6 +145,8 @@ func _ready() -> void:
 			open_credits.call_deferred()
 		elif arg == "--open=gauntlet":
 			open_gauntlet.call_deferred()
+		elif arg == "--open=operations":
+			open_operations.call_deferred()
 		# `-- --watch=<map> [--side=<faction>]` starts computer vs computer on
 		# that map; --side picks player 1's faction (the HUD's point of view).
 		elif arg.begins_with("--watch="):
@@ -194,6 +204,14 @@ func open_load() -> LoadMenu:
 func load_game(data: Dictionary) -> void:
 	MatchConfig.load_save = data
 	_start(data.get("scenario_data", {}))
+
+
+func open_operations() -> OperationsMenu:
+	var o := OperationsMenu.new()
+	o.name = "OperationsMenu"
+	o.menu = self
+	add_child(o)
+	return o
 
 
 func open_gauntlet() -> GauntletMenu:

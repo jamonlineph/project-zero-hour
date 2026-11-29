@@ -145,8 +145,16 @@ func show_notice(text: String, seconds: float = 6.0) -> void:
 		_notice.name = "Notice"
 		_notice.add_theme_color_override("font_color", UiTheme.ACCENT)
 		_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_notice.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-		_notice.position.y = 96
+		# A band across the middle 60% of the screen; long messages wrap
+		# (mission messages, P4-04b) instead of running off the edge.
+		_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_notice.anchor_left = 0.2
+		_notice.anchor_right = 0.8
+		_notice.offset_left = 0.0
+		_notice.offset_right = 0.0
+		_notice.offset_top = 96.0
+		_notice.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+		_notice.add_theme_constant_override("outline_size", 5)
 		add_child(_notice)
 	_notice.text = text
 	_notice.modulate.a = 1.0

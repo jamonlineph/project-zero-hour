@@ -97,6 +97,21 @@ def _from_data(found):
     with open(os.path.join(data, "gauntlet.json"), encoding="utf-8") as f:
         for c in json.load(f).get("commanders", []):
             _add(found, c.get("intro", ""), "game/data/gauntlet.json")
+    # Operations and their missions (P4-04): names, briefings, objectives, messages.
+    with open(os.path.join(data, "operations.json"), encoding="utf-8") as f:
+        for op in json.load(f).get("operations", []):
+            _add(found, op.get("name", ""), "game/data/operations.json")
+            _add(found, op.get("summary", ""), "game/data/operations.json")
+    for res in index.get("scenarios", []):
+        rel = "game/data/" + res.replace("res://data/", "")
+        with open(os.path.join(data, res.replace("res://data/", "")), encoding="utf-8") as f:
+            m = json.load(f).get("mission", {})
+        for key in ("title", "briefing"):
+            _add(found, m.get(key, ""), rel)
+        for o in m.get("objectives", []):
+            _add(found, o.get("text", ""), rel)
+        for t in m.get("triggers", []):
+            _add(found, t.get("message", ""), rel)
     cfg = open(os.path.join(ROOT, "game", "src", "data", "match_config.gd"), encoding="utf-8").read()
     m = re.search(r"const FACTIONS: Dictionary = \{([^}]*)\}", cfg)
     if m:

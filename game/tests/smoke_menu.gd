@@ -54,6 +54,14 @@ func _run() -> void:
 			failures.append("the credits don't show the engine's license")
 		credits.queue_free()
 		await process_frame
+		# Operations (P4-04b): the screen lists the first mission, ready to play.
+		var ops: Control = menu.call("open_operations")
+		await process_frame
+		var play: Button = ops.find_child("Play_clear_sky_0", true, false)
+		if play == null or play.disabled:
+			failures.append("the Operations screen has no playable first mission")
+		ops.queue_free()
+		await process_frame
 		# Gauntlet (P4-03): the screen lists seven commanders; the next one can be fought.
 		var gauntlet: Control = menu.call("open_gauntlet")
 		await process_frame

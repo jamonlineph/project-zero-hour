@@ -28,6 +28,10 @@ msgstr ""
 msgid "  Credits %d%s     Power %d / %d%s     Rank %s     %d:%02d"
 msgstr ""
 
+#: game/src/ui/mission_ui.gd
+msgid " (optional)"
+msgstr ""
+
 #: game/src/ui/selection_text.gd
 msgid " + %d more"
 msgstr ""
@@ -220,7 +224,7 @@ msgstr ""
 msgid "Attacks early and often with infantry and light vehicles; skips research and superweapons."
 msgstr ""
 
-#: game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/settings_menu.gd
+#: game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
 msgid "Back"
 msgstr ""
 
@@ -256,6 +260,10 @@ msgstr ""
 msgid "Beaten"
 msgstr ""
 
+#: game/src/ui/mission_ui.gd
+msgid "Begin"
+msgstr ""
+
 #: game/src/ui/lan_menu.gd
 msgid "Both devices must be on the same network."
 msgstr ""
@@ -266,6 +274,10 @@ msgstr ""
 
 #: game/data/buildings/bridge.json
 msgid "Bridge"
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_2.json
+msgid "Bridgehead"
 msgstr ""
 
 #: game/data/buildings/eu_bunker.json
@@ -304,6 +316,10 @@ msgstr ""
 msgid "Circuit researches everything and fills the sky with aircraft. Bring anti-air."
 msgstr ""
 
+#: game/data/scenarios/op_clear_sky_3.json
+msgid "Clear Sky"
+msgstr ""
+
 #: game/src/ui/commander_panel.gd
 msgid "Close"
 msgstr ""
@@ -330,6 +346,18 @@ msgstr ""
 
 #: game/data/buildings/ae_command_hq.json game/data/buildings/kp_command_hq.json game/data/buildings/us_command_hq.json
 msgid "Command HQ"
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_2.json
+msgid "Command: build power, a barracks and a vehicle depot first. Air defense will matter once their jets are up."
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_3.json
+msgid "Command: infantry can capture the data center. Garrisoned houses around the square will fight back: clear them or go round."
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_1.json
+msgid "Command: the site is on the east bank, just past the north bridge. Lead with the tank, keep the missile team close."
 msgstr ""
 
 #: game/src/ui/power_bar.gd
@@ -442,6 +470,18 @@ msgstr ""
 
 #: game/data/units/ae_raider.json
 msgid "Desert Raider"
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_1.json
+msgid "Destroy the air-defense site at the north bridge"
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_2.json
+msgid "Destroy the enemy airstrip on the east bank"
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_3.json
+msgid "Destroy the rogue command's base"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -580,6 +620,10 @@ msgstr ""
 msgid "Fight"
 msgstr ""
 
+#: game/data/scenarios/op_clear_sky_1.json
+msgid "First Light"
+msgstr ""
+
 #: game/data/ai/personalities.json
 msgid "Follows its faction's plan."
 msgstr ""
@@ -620,7 +664,11 @@ msgstr ""
 msgid "Game saved"
 msgstr ""
 
-#: game/src/ui/gauntlet_menu.gd game/src/ui/main_menu.gd
+#: game/src/ui/main_menu.gd
+msgid "Gauntlet"
+msgstr ""
+
+#: game/src/ui/gauntlet_menu.gd
 msgid "Gauntlet: seven commanders"
 msgstr ""
 
@@ -672,6 +720,10 @@ msgstr ""
 msgid "Hold"
 msgstr ""
 
+#: game/data/scenarios/op_clear_sky_1.json
+msgid "Hold the north bridge for 90 seconds"
+msgstr ""
+
 #: game/src/ui/lan_menu.gd
 msgid "Host a game on this device"
 msgstr ""
@@ -708,12 +760,24 @@ msgstr ""
 msgid "Integrated Air Defense Doctrine"
 msgstr ""
 
+#: game/data/scenarios/op_clear_sky_2.json
+msgid "Intelligence: the enemy is preparing a strike from the airstrip. Get air defense up."
+msgstr ""
+
 #: game/src/ui/settings_menu.gd
 msgid "Interface size"
 msgstr ""
 
 #: game/src/ui/lan_menu.gd
 msgid "Join"
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_2.json game/data/scenarios/op_clear_sky_3.json
+msgid "Keep your command HQ standing"
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_1.json
+msgid "Keep your task force in the fight"
 msgstr ""
 
 #: game/src/ui/lan_menu.gd
@@ -756,7 +820,7 @@ msgstr ""
 msgid "Loading saved game… %d%%"
 msgstr ""
 
-#: game/src/ui/gauntlet_menu.gd
+#: game/src/ui/gauntlet_menu.gd game/src/ui/operations_menu.gd
 msgid "Locked"
 msgstr ""
 
@@ -828,6 +892,10 @@ msgstr ""
 msgid "Multirole Fighter"
 msgstr ""
 
+#: game/src/ui/mission_ui.gd
+msgid "New objective: %s"
+msgstr ""
+
 #: game/src/ui/load_menu.gd
 msgid "No saved games yet. Save from the pause menu during a match."
 msgstr ""
@@ -838,6 +906,18 @@ msgstr ""
 
 #: game/src/data/match_config.gd
 msgid "North Korea"
+msgstr ""
+
+#: game/src/ui/mission_ui.gd
+msgid "Objective complete: %s"
+msgstr ""
+
+#: game/src/ui/mission_ui.gd
+msgid "Objective failed: %s"
+msgstr ""
+
+#: game/src/ui/mission_ui.gd
+msgid "Objectives"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -858,6 +938,18 @@ msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "On"
+msgstr ""
+
+#: game/data/operations.json
+msgid "Operation Clear Sky"
+msgstr ""
+
+#: game/src/ui/operations_menu.gd
+msgid "Operation complete."
+msgstr ""
+
+#: game/src/ui/main_menu.gd game/src/ui/operations_menu.gd
+msgid "Operations"
 msgstr ""
 
 #: game/src/main/main.gd
@@ -890,6 +982,10 @@ msgstr ""
 
 #: game/src/ui/hud.gd
 msgid "Place"
+msgstr ""
+
+#: game/src/ui/operations_menu.gd
+msgid "Play"
 msgstr ""
 
 #: game/src/ui/superweapon_timers.gd
@@ -1100,6 +1196,14 @@ msgstr ""
 msgid "Spoof"
 msgstr ""
 
+#: game/data/scenarios/op_clear_sky_1.json
+msgid "Spring 2026. A rogue border command has seized the canal country and switched on a web of jammers and air defenses that has closed the corridor to every aircraft, civilian or not.\n\nYour task force is the first in. Cross the north bridge, destroy the air-defense site on the far bank, and hold the bridge until the main force can follow. No base, no reinforcements until then: bring your people home."
+msgstr ""
+
+#: game/data/operations.json
+msgid "Spring 2026: a coalition task force reopens a canal corridor that a rogue border command has closed to every aircraft."
+msgstr ""
+
 #: game/data/powers/ae_standoff_strike.json
 msgid "Stand-off Missile Strike"
 msgstr ""
@@ -1152,6 +1256,14 @@ msgstr ""
 msgid "Swarm-Drone Truck"
 msgstr ""
 
+#: game/data/scenarios/op_clear_sky_3.json
+msgid "Take the data center on the town square"
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_3.json
+msgid "Take the field hospital"
+msgstr ""
+
 #: game/src/ui/touch_bar.gd
 msgid "Tap: select group %d. Hold: store the selection as group %d"
 msgstr ""
@@ -1160,8 +1272,24 @@ msgstr ""
 msgid "Tech"
 msgstr ""
 
+#: game/data/scenarios/op_clear_sky_2.json
+msgid "The airstrip is burning. Their air arm is finished."
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_3.json
+msgid "The corridor is clear and the sky is open. Operation Clear Sky is complete."
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_2.json
+msgid "The corridor is open, but strike jets are flying from a hardened airstrip across the canal, and they will close it again.\n\nLand on the west bank, build a base and destroy the airstrip. Three bridges cross the canal; the enemy will try to hold them. If a bridge is in your way, an attack order brings it down, and engineers can rebuild it."
+msgstr ""
+
 #: game/src/ui/lan_menu.gd
 msgid "The host has different game data or mods. Use the same version and mods on both devices."
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_1.json
+msgid "The main force is on the bridge. Well done, commander: the sky is opening."
 msgstr ""
 
 #: game/data/powers/ae_emergency_procurement.json
@@ -1174,6 +1302,14 @@ msgstr ""
 
 #: game/src/ui/lan_menu.gd
 msgid "The other player left."
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_3.json
+msgid "The rogue command has fallen back to the old town by the canal, where its jamming net is run from the data center on the square.\n\nTake the data center to see through their defenses, then destroy their base. Their commander fights like a turtle: bunkers, air defense and patience. Bring artillery, and don't let them strike your HQ."
+msgstr ""
+
+#: game/data/scenarios/op_clear_sky_1.json
+msgid "The site is down. Enemy armor is coming for the bridge: hold it!"
 msgstr ""
 
 #: game/data/powers/ae_unlock_fund.json
@@ -1308,8 +1444,16 @@ msgstr ""
 msgid "Watch computer vs computer"
 msgstr ""
 
+#: game/data/scenarios/op_clear_sky_3.json
+msgid "We can see their whole base now. Finish it."
+msgstr ""
+
 #: game/data/units/us_wingman_drone.json
 msgid "Wingman Drone"
+msgstr ""
+
+#: game/src/ui/operations_menu.gd
+msgid "Won"
 msgstr ""
 
 #: game/src/ui/main_menu.gd

@@ -187,7 +187,10 @@
   "scenarios": [
     "res://data/scenarios/sandbox.json",
     "res://data/scenarios/ai_duel.json",
-    "res://data/scenarios/skirmish_vs_ai.json"
+    "res://data/scenarios/skirmish_vs_ai.json",
+    "res://data/scenarios/op_clear_sky_1.json",
+    "res://data/scenarios/op_clear_sky_2.json",
+    "res://data/scenarios/op_clear_sky_3.json"
   ],
   "ai_personalities": "res://data/ai/personalities.json",
   "ai": [
