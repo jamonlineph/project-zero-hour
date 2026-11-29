@@ -58,6 +58,11 @@ static func load_map(db: ContentDb, path: String) -> void:
 			m.neutral_buildings.append({"def": str(nb[0]), "x": int(nb[1]), "y": int(nb[2])})
 		else:
 			db.errors.append("%s: neutral buildings must be [building_id, x_m, y_m]" % path)
+	for gp: Variant in src.get("ground_patches_m", []):
+		if gp is Array and (gp as Array).size() == 5 and Color.html_is_valid(str(gp[4])):
+			m.ground_patches.append({"rect": Rect2i(int(gp[0]), int(gp[1]), int(gp[2]), int(gp[3])), "color": str(gp[4])})
+		else:
+			db.errors.append("%s: ground patches must be [x_m, y_m, w_m, h_m, \"#rrggbb\"]" % path)
 	m.biome = str(src.get("biome", "temperate"))
 	if not MapDef.BIOMES.has(m.biome):
 		db.errors.append("%s: unknown biome '%s' (temperate, desert or winter)" % [path, m.biome])

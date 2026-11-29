@@ -32,6 +32,10 @@ var skirmish: bool = false
 var neutral_buildings: Array[Dictionary] = []
 ## The look (P3-23): "temperate", "desert" or "winter" (view only, Biomes).
 var biome: String = "temperate"
+## Ground colored differently (view only, P3-23c), such as a salt flat:
+## [{"rect": Rect2i in meters, "color": "#rrggbb"}]; TerrainView blends each
+## in over a soft edge.
+var ground_patches: Array[Dictionary] = []
 ## The looks a map can pick (the view styles each one: Biomes, P3-23).
 const BIOMES: PackedStringArray = ["temperate", "desert", "winter"]
 

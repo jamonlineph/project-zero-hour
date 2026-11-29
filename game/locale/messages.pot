@@ -416,6 +416,10 @@ msgstr ""
 msgid "Computer: %s"
 msgstr ""
 
+#: game/data/buildings/concrete_barrier.json
+msgid "Concrete Barrier"
+msgstr ""
+
 #: game/src/ui/settings_menu.gd
 msgid "Confirm before selling a building"
 msgstr ""
@@ -1024,12 +1028,20 @@ msgstr ""
 msgid "Oil and Water"
 msgstr ""
 
+#: game/data/maps/old_frontier/map.json
+msgid "Old Frontier"
+msgstr ""
+
 #: game/data/maps/old_town/map.json
 msgid "Old Town"
 msgstr ""
 
 #: game/data/units/kp_transport_heli.json
 msgid "Old Transport Helicopter"
+msgstr ""
+
+#: game/data/buildings/concrete_barrier.json
+msgid "Old concrete tank obstacles. Vehicles can't cross them; infantry walk between them. An attack order can blow them open."
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -1238,6 +1250,10 @@ msgstr ""
 
 #: game/data/ai/personalities.json
 msgid "Rusher"
+msgstr ""
+
+#: game/data/maps/salt_flats/map.json
+msgid "Salt Flats (2v2)"
 msgstr ""
 
 #: game/src/ui/main_menu.gd

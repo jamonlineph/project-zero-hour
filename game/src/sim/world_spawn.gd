@@ -103,6 +103,7 @@ static func make_building(def: BuildingDef, id: int, player_id: int, cx: int, cy
 	e.stealth = def.stealth   # minefields (P3-10a)
 	b.walkable = def.walkable
 	b.bridge = def.bridge
+	b.blocks_vehicles = def.blocks_vehicles
 	b.total = def.build_ticks * 2
 	b.progress = b.total if built else 0
 	b.power = def.power

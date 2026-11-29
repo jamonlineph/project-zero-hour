@@ -29,16 +29,21 @@ func test_the_config_has_two_teams_of_two() -> void:
 
 
 func test_every_player_starts_at_its_own_start() -> void:
-	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000)
+	for map_id: String in ["pine_ridge", "salt_flats"]:   # every 2v2 map (P3-23b/c)
+		_check_starts(map_id)
+
+
+func _check_starts(map_id: String) -> void:
+	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), map_id, "us", 10000)
 	var world: SimWorld = MatchSetup.build_from(_content(), sc, 3)
-	var map: MapDef = _content().get_map("pine_ridge")
+	var map: MapDef = _content().get_map(map_id)
 	for pid: int in [1, 2, 3, 4]:
 		var hq: SimEntity = null
 		for id: int in world.entity_ids:
 			var e: SimEntity = world.entities[id]
 			if e.player_id == pid and e.def_id.ends_with("_command_hq"):
 				hq = e
-		assert_true(hq != null, "player %d has no HQ" % pid)
+		assert_true(hq != null, "%s: player %d has no HQ" % [map_id, pid])
 		var start: Vector2i = map.start_positions[pid - 1]
 		assert_true(Fx.length(hq.x - Fx.from_int(start.x), hq.y - Fx.from_int(start.y)) < Fx.from_int(10),
 			"player %d's HQ is far from its start" % pid)
@@ -66,3 +71,4 @@ func test_four_computers_play_a_2v2() -> void:
 	for pid: int in [1, 2, 3, 4]:
 		assert_true(built.get(pid, 0) >= 3, "player %d built only %d buildings" % [pid, built.get(pid, 0)])
 	runner.free()
+

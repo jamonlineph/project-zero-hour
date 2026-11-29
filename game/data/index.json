@@ -166,6 +166,7 @@
     "res://data/buildings/data_center.json",
     "res://data/buildings/rail_depot.json",
     "res://data/buildings/cell_tower.json",
+    "res://data/buildings/concrete_barrier.json",
     "res://data/buildings/us_airbase.json",
     "res://data/buildings/ae_airbase.json",
     "res://data/buildings/eu_airbase.json",
@@ -183,7 +184,9 @@
     "res://data/maps/frostwood/map.json",
     "res://data/maps/three_bridges/map.json",
     "res://data/maps/old_town/map.json",
-    "res://data/maps/pine_ridge/map.json"
+    "res://data/maps/old_frontier/map.json",
+    "res://data/maps/pine_ridge/map.json",
+    "res://data/maps/salt_flats/map.json"
   ],
   "scenarios": [
     "res://data/scenarios/sandbox.json",

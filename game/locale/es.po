@@ -417,6 +417,10 @@ msgstr "Objetivos"
 msgid "Off"
 msgstr "No"
 
+#: game/data/maps/old_frontier/map.json
+msgid "Old Frontier"
+msgstr "Vieja Frontera"
+
 #: game/data/maps/old_town/map.json
 msgid "Old Town"
 msgstr "Casco Antiguo"
@@ -552,6 +556,10 @@ msgstr "En curso %d%%"
 #: game/data/ai/personalities.json
 msgid "Rusher"
 msgstr "Asaltante"
+
+#: game/data/maps/salt_flats/map.json
+msgid "Salt Flats (2v2)"
+msgstr "Salinas (2c2)"
 
 #: game/src/ui/main_menu.gd
 msgid "Sandbox"

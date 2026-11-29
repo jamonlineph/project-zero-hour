@@ -17,9 +17,17 @@ static func standing(t: SimEntity) -> bool:
 	return t.building != null and t.building.bridge and not t.building.collapsed and not t.dead
 
 
-## True if `e` may fire at bridge `t`: only on an explicit attack order.
+## Neutral things an explicit attack order may target: standing bridges, and
+## a map's concrete barriers (neutral tank obstacles, P3-23c).
+static func order_target(t: SimEntity) -> bool:
+	if standing(t):
+		return true
+	return t.building != null and t.player_id == 0 and t.building.blocks_vehicles and not t.dead
+
+
+## True if `e` may fire at neutral `t`: only on an explicit attack order.
 static func attackable(e: SimEntity, t: SimEntity) -> bool:
-	return standing(t) and e.order == SimEntity.Order.ATTACK and e.order_target_id == t.id
+	return order_target(t) and e.order == SimEntity.Order.ATTACK and e.order_target_id == t.id
 
 
 ## Called by WorldDamage when a bridge reaches 0 hp.

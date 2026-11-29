@@ -164,6 +164,8 @@ T = {
  'Three Bridges': 'Tres Puentes',
  'Old Town': 'Casco Antiguo',
  'Pine Ridge (2v2)': 'Cresta de Pinos (2c2)',
+ 'Old Frontier': 'Vieja Frontera',
+ 'Salt Flats (2v2)': 'Salinas (2c2)',
  'Camera shake': 'Temblor de cámara',
  'Reduced': 'Reducido',
  'Full': 'Completo',

@@ -4,6 +4,31 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-23c maps Old Frontier and Salt Flats (2v2), neutral concrete barriers (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Old Frontier** (`game/data/maps/old_frontier`; 1v1, temperate, 256×256 m, mirrored), an old fortified line:
+    - A rock ridge runs north-south through the middle. Vehicles cross only through a gate in the north or the south.
+    - In the middle, a 24 m stretch of six neutral concrete barriers lets infantry take the short way, past a customs village (3 houses) on each side.
+    - Cell towers overlook the north gate, field hospitals the south one; oil fields and solar farms sit by the bases.
+  - **Salt Flats (2v2)** (`game/data/maps/salt_flats`; desert, 384×384 m, mirrored, four starts):
+    - Two allied bases a side, with a mesa between each pair.
+    - The middle is a salt flat with no cover: a data center at its center and a cell tower on each edge.
+    - The covered ways round are oases in the north and south, each a pond (deep water) with a small town; a field hospital and a rail depot sit by them.
+  - Map option `ground_patches_m` (view only): ground colored differently over a rectangle with a soft edge. Salt Flats uses it for the white salt.
+  - `concrete_barrier`: a neutral tank obstacle (P3-10b's `blocks_vehicles`), placed from a map's `neutral_buildings`, 1400 hp.
+    - Like bridges, nothing shoots it on its own, but an attack order (A, then click it) targets it. `BridgeSystem.order_target` covers both.
+  - Tests:
+    - `test_maps.gd`: both maps are mirrored and fully reachable; Old Frontier's barriers stop vehicles (which reach the other base through a gate) but not infantry.
+    - `test_skirmish_2v2.gd` checks the starts of every 2v2 map.
+- Tests: `tools/run_tests.sh` -> 433 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- AI-vs-AI games (normal):
+  - Old Frontier, America mirror, 32 runs both ways: west 21, east 10, 1 draw. Riverside leans west the same way (P3-23e), so the cause is probably in the AI or the sim rather than this map.
+  - Old Frontier, North Korea vs the EU: North Korea won 12 of 15 decided games from either side, and the same with its AI's minefields off (noted in P4-01).
+  - Salt Flats 2v2, America (west) vs North Korea (east): North Korea's team won all 6, in 8.4–9.6 min. With the sides swapped, the first two games split 1–1, one lasting 29 min. That's too few to tell a side bias from a faction edge (P3-23e).
+- Not verified: the maps with human players.
+- Next: P3-14b (4-player LAN and AI fill), P4-02 (performance), more maps toward 12 (high ground needs a sim rule first).
+- For the owner: none.
+
 ## 2026-11-29: P3-13c AI transports, aircraft and superweapons; P3-10b tank obstacles and AI minefields (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **P3-13c, AI** (`game/src/ai/ai_army.gd`, `AiArmy`):

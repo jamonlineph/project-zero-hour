@@ -9,8 +9,9 @@ extends RefCounted
 ## Runs the pending order at `screen_pos`. Returns true if one was pending.
 static func handle(sel: SelectionController, screen_pos: Vector2) -> bool:
 	if sel.attack_move_armed:
-		# Attack on a standing bridge targets it: the one way to blow one (P3-11).
-		var bridge: int = sel.pick_entity(screen_pos, func(e: SimEntity) -> bool: return BridgeSystem.standing(e))
+		# Attack on a standing bridge or a map barrier targets it: the one way to
+		# blow one (P3-11, P3-23c).
+		var bridge: int = sel.pick_entity(screen_pos, func(e: SimEntity) -> bool: return BridgeSystem.order_target(e))
 		if bridge != 0:
 			sel.attack_move_armed = false
 			sel.order_attack(bridge)

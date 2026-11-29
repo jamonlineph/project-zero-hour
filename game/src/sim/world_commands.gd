@@ -134,8 +134,8 @@ static func _attack(world: SimWorld, c: SimCommand) -> void:
 	var t: SimEntity = world.get_entity(c.target_entity)
 	if t == null or t.dead or not world.can_see(c.player_id, t.x, t.y):
 		return
-	if not world.are_enemies(c.player_id, t.player_id) and not BridgeSystem.standing(t):
-		return   # bridges are the one neutral target (P3-11)
+	if not world.are_enemies(c.player_id, t.player_id) and not BridgeSystem.order_target(t):
+		return   # bridges and map barriers are the only neutral targets (P3-11, P3-23c)
 	for e: SimEntity in owned(world, c):
 		var able: bool = false
 		for w: SimWeapon in e.weapons:

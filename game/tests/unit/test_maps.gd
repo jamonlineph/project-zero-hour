@@ -1,6 +1,6 @@
 extends TestCase
 # Skirmish maps (P2-11b, P2-12, P3-23): exact mirror fairness, reachability,
-# biomes, and Riverside's river, bridges and town.
+# biomes, Riverside's river, bridges and town, and Old Frontier's barriers.
 
 var _content: ContentDb
 
@@ -43,6 +43,8 @@ func test_riverside_and_twin_ridge_are_skirmish_maps() -> void:
 	assert_true(ids.has("three_bridges"))
 	assert_true(ids.has("old_town"))
 	assert_true(ids.has("pine_ridge"))
+	assert_true(ids.has("old_frontier"))
+	assert_true(ids.has("salt_flats"))
 	assert_false(ids.has("sandbox"), "the sandbox is not mirror-fair")
 
 
@@ -189,6 +191,46 @@ func test_houses_block_movement() -> void:
 	assert_eq(houses, m.civilian_buildings_m.size(), "not every house was placed")
 	var h: PackedInt32Array = m.civilian_buildings_m[0]
 	assert_false(w.map.is_passable((h[0] + h[2] / 2) / 2, (h[1] + h[3] / 2) / 2), "a house doesn't block")
+
+
+## Old Frontier (P3-23c): the concrete barriers across the middle stretch
+## stop vehicles, which go round through a gate, while infantry walk through.
+func test_old_frontier_barriers_stop_vehicles_only() -> void:
+	var sc: Dictionary = {"id": "t", "map": "old_frontier", "spawns": [],
+		"players": [{"id": 1, "team": 1, "faction": "us"}, {"id": 2, "team": 2, "faction": "kp"}]}
+	var w: SimWorld = MatchSetup.build_from(_db(), sc, 3)
+	var barriers: int = 0
+	for id: int in w.entity_ids:
+		if w.entities[id].def_id == "concrete_barrier":
+			barriers += 1
+			assert_eq(w.entities[id].player_id, 0, "a barrier belongs to a player")
+	assert_eq(barriers, 6, "not every barrier was placed")
+	assert_true(w.map.vehicles != null, "the barriers made no vehicle grid")
+	var middle: Vector2i = w.map.cell_of(Fx.from_int(128), Fx.from_int(128))
+	assert_true(w.map.is_passable(middle.x, middle.y), "infantry can't cross the barrier stretch")
+	assert_false(w.map.vehicles.is_passable(middle.x, middle.y), "vehicles can cross the barrier stretch")
+	var west: Vector2i = w.map.cell_of(Fx.from_int(52), Fx.from_int(128))
+	var east: Vector2i = w.map.cell_of(Fx.from_int(204), Fx.from_int(128))
+	assert_true(_flood(w.map.vehicles, west).has(east), "vehicles can't reach the east base through a gate")
+	var path: Array[Vector2i] = w.vehicle_pathfinder.find_path(Fx.from_int(100), Fx.from_int(128), Fx.from_int(156), Fx.from_int(128))
+	var via_gate: bool = false
+	for p: Vector2i in path:
+		if p.y < Fx.from_int(60) or p.y > Fx.from_int(196):
+			via_gate = true
+	assert_true(via_gate, "a vehicle's path across the middle didn't go through a gate")
+
+
+## Ground patches (view only, P3-23c): Salt Flats' salt is loaded, mirrored,
+## and the ground in its middle comes out much lighter than the desert sand.
+func test_salt_flats_ground_patch() -> void:
+	var m: MapDef = _db().get_map("salt_flats")
+	assert_eq(m.ground_patches.size(), 1)
+	var r: Rect2i = m.ground_patches[0]["rect"]
+	assert_eq(r.position.x, m.width_m - r.end.x, "the salt flat isn't mirrored")
+	var pal: Dictionary = Biomes.palette(m.biome)
+	var inside: Color = TerrainView._color(m, 192.0, 192.0, m.height_at_m(192.0, 192.0), 0.0, 4.0, pal)
+	var outside: Color = TerrainView._color(m, 40.0, 140.0, m.height_at_m(40.0, 140.0), 0.0, 4.0, pal)
+	assert_true(inside.get_luminance() > outside.get_luminance() + 0.1, "the salt flat isn't lighter than the sand")
 
 
 func _flood(map: SimMap, from: Vector2i) -> Dictionary[Vector2i, bool]:

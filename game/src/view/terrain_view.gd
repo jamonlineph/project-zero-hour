@@ -4,8 +4,11 @@ extends MeshInstance3D
 ## (MapDef.heights_cm): one vertex per 2 m cell center, plus a border ring so
 ## the mesh reaches the map edges. Vertex colors from the map's biome
 ## (Biomes, P3-23): ground on flat land, rock on steep slopes, darker earth in
-## hollows, mud by water. The material darkens under the
+## hollows, mud by water, and the map's ground patches (a salt flat, P3-23c)
+## blended in over GROUND_PATCH_EDGE_M. The material darkens under the
 ## fog of war (FogOfWar.make_material). View only.
+
+const GROUND_PATCH_EDGE_M: float = 14.0
 
 
 var map_def: MapDef
@@ -73,6 +76,19 @@ func height_at(x: float, z: float) -> float:
 
 static func _color(def: MapDef, x: float, z: float, y: float, low: float, high: float,
 		pal: Dictionary = Biomes.TEMPERATE) -> Color:
+	var c: Color = _ground_color(def, x, z, y, low, high, pal)
+	for p: Dictionary in def.ground_patches:
+		var r: Rect2i = p["rect"]
+		var out_x: float = maxf(maxf(r.position.x - x, x - r.end.x), 0.0)
+		var out_z: float = maxf(maxf(r.position.y - z, z - r.end.y), 0.0)
+		var weight: float = 1.0 - smoothstep(0.0, GROUND_PATCH_EDGE_M, Vector2(out_x, out_z).length())
+		if weight > 0.0:
+			c = c.lerp(Color.html(str(p["color"])), weight * 0.85)
+	return c
+
+
+static func _ground_color(def: MapDef, x: float, z: float, y: float, low: float, high: float,
+		pal: Dictionary) -> Color:
 	var dx: float = def.height_at_m(x + 1.0, z) - def.height_at_m(x - 1.0, z)
 	var dz: float = def.height_at_m(x, z + 1.0) - def.height_at_m(x, z - 1.0)
 	var slope: float = clampf(Vector2(dx, dz).length() / 2.0, 0.0, 1.0)   # rise per meter

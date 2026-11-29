@@ -36,6 +36,7 @@ game/assets/icons/buildings/ae_sam_site.png,Project Zero Hour contributors,"blen
 game/assets/icons/buildings/ae_strike_package.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_strike_package)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/ae_vehicle_depot.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_vehicle_depot)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/cell_tower.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cell_tower)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/concrete_barrier.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: concrete_barrier)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/data_center.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: data_center)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/eu_airbase.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_airbase)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/eu_barracks.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_barracks)",CC-BY-SA-4.0,script,placeholder
@@ -154,6 +155,7 @@ game/assets/models/buildings/ae_sam_site.glb,Project Zero Hour contributors,"ble
 game/assets/models/buildings/ae_strike_package.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_strike_package)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/ae_vehicle_depot.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_vehicle_depot)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/cell_tower.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cell_tower)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/concrete_barrier.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: concrete_barrier)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/data_center.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: data_center)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/eu_airbase.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_airbase)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/eu_barracks.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_barracks)",CC-BY-SA-4.0,script,placeholder

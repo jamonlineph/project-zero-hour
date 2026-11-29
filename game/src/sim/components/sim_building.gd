@@ -31,6 +31,7 @@ var disabled_until: int = 0
 var capture_ticks: int = 0
 var walkable: bool = false       ## no footprint on the map; doesn't keep a player alive (P3-10a)
 var bridge: bool = false         ## from the def (P3-11); not hashed
+var blocks_vehicles: bool = false   ## tank obstacles, from the def (P3-10b); not hashed
 var collapsed: bool = false      ## a bridge at 0 hp: its deck is blocked until repaired (P3-11)
 var capture_player: int = 0
 var capture_progress: int = 0
