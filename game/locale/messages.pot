@@ -156,6 +156,10 @@ msgstr ""
 msgid "A fast-firing gun that shoots down drones, helicopters and missiles close to your base."
 msgstr ""
 
+#: game/data/buildings/eu_point_defense.json
+msgid "A gun and short-range missiles against drones and aircraft."
+msgstr ""
+
 #: game/data/buildings/kp_gun_position.json
 msgid "A long-range gun dug in under concrete: slow, tough and hard to silence."
 msgstr ""
@@ -324,6 +328,10 @@ msgstr ""
 msgid "Bunker"
 msgstr ""
 
+#: game/data/buildings/ae_point_defense.json
+msgid "Burns drones and aircraft out of the sky close to your base."
+msgstr ""
+
 #: game/src/ui/upgrade_menu.gd
 msgid "Buy %s for %d selected unit(s)"
 msgstr ""
@@ -482,6 +490,10 @@ msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "Controls"
+msgstr ""
+
+#: game/data/buildings/eu_joint_command.json
+msgid "Coordinates the coalition's fires. Researches Joint Fires: longer range for howitzers."
 msgstr ""
 
 #: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
@@ -752,7 +764,7 @@ msgstr ""
 msgid "Ferryman holds the canal. Three bridges, and every one of them is covered."
 msgstr ""
 
-#: game/data/buildings/field_hospital.json
+#: game/data/buildings/eu_field_hospital.json game/data/buildings/field_hospital.json
 msgid "Field Hospital"
 msgstr ""
 
@@ -848,6 +860,10 @@ msgstr ""
 msgid "Gun-Missile Air Defense"
 msgstr ""
 
+#: game/data/buildings/eu_point_defense.json
+msgid "Gun-Missile Turret"
+msgstr ""
+
 #: game/data/gauntlet.json
 msgid "Hammer storms the old town street by street. Fast, relentless and well supplied."
 msgstr ""
@@ -870,6 +886,10 @@ msgstr ""
 
 #: game/data/buildings/kp_gun_position.json
 msgid "Hardened Gun Position"
+msgstr ""
+
+#: game/data/buildings/eu_field_hospital.json
+msgid "Heals your infantry within 30 m, 3% of their health a second."
 msgstr ""
 
 #: game/data/upgrades/eu_heavy_armor_doctrine.json
@@ -932,6 +952,10 @@ msgstr ""
 msgid "Integrated Air Defense Doctrine"
 msgstr ""
 
+#: game/data/buildings/ae_intel_center.json
+msgid "Intelligence Center"
+msgstr ""
+
 #: game/data/scenarios/op_clear_sky_2.json
 msgid "Intelligence: the enemy is preparing a strike from the airstrip. Get air defense up."
 msgstr ""
@@ -958,6 +982,14 @@ msgstr ""
 
 #: game/src/ui/online_menu.gd
 msgid "Joined room %s as player %d (team %d). Waiting for player 1 to start."
+msgstr ""
+
+#: game/data/buildings/eu_joint_command.json
+msgid "Joint Command Center"
+msgstr ""
+
+#: game/data/upgrades/eu_joint_fires.json
+msgid "Joint Fires"
 msgstr ""
 
 #: game/data/scenarios/op_sandglass_2.json
@@ -990,6 +1022,10 @@ msgstr ""
 
 #: game/data/powers/ae_laser_shield.json
 msgid "Laser Shield"
+msgstr ""
+
+#: game/data/buildings/ae_point_defense.json
+msgid "Laser Turret"
 msgstr ""
 
 #: game/data/units/ae_laser_cuas.json
@@ -1448,8 +1484,16 @@ msgstr ""
 msgid "Sandbox"
 msgstr ""
 
+#: game/data/buildings/eu_sat_station.json
+msgid "Satellite Ground Station"
+msgstr ""
+
 #: game/data/powers/ae_satellite_pass.json game/data/powers/us_satellite_pass.json
 msgid "Satellite Recon Pass"
+msgstr ""
+
+#: game/data/buildings/ae_intel_center.json
+msgid "Satellite and signals intelligence: sees 120 m around it."
 msgstr ""
 
 #: game/data/buildings/us_space_ops.json
@@ -1474,6 +1518,10 @@ msgstr ""
 
 #: game/data/scenarios/op_sandglass_1.json
 msgid "Secure an oil field"
+msgstr ""
+
+#: game/data/buildings/eu_sat_station.json
+msgid "Sees 120 m around it."
 msgstr ""
 
 #: game/data/upgrades/us_self_driving_trucks.json
@@ -1882,6 +1930,10 @@ msgstr ""
 
 #: game/data/scenarios/op_homecoming_2.json
 msgid "What is left of the renegade command has gathered at the river crossing, with everything it could carry. It will throw it all at you early.\n\nSurvive their first rush, then destroy their base. Both bridges matter: hold one, and you choose where the fight happens."
+msgstr ""
+
+#: game/data/units/ae_howitzer.json
+msgid "Wheeled Howitzer"
 msgstr ""
 
 #: game/data/units/us_wingman_drone.json

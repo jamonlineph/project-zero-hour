@@ -1,0 +1,17 @@
+{
+  "id": "eu_joint_fires",
+  "faction": "eu",
+  "name": "Joint Fires",
+  "scope": "global",
+  "cost": 1500,
+  "research_time_ms": 45000,
+  "researched_at": "eu_joint_command",
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "eu_howitzer"
+  ],
+  "effects": {
+    "range_percent": 15
+  }
+}

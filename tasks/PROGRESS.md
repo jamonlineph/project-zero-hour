@@ -4,6 +4,17 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: UAE and EU roster completion (P3-02, P3-12) (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - UAE: wheeled howitzer `ae_howitzer` (G6-class role, fast; vehicle depot; in the AI's mix; weapon `ae_howitzer_155`), intelligence center (sees 120 m), laser turret (`pd_laser`, drones and aircraft).
+  - EU: joint command center (researches Joint Fires: +15% howitzer range), satellite ground station (sees 120 m), gun-missile turret (gun plus short-range missiles), field hospital `eu_field_hospital` (heals infantry within 30 m, 3%/s).
+  - The UAE's landing pad isn't needed: procurement deliveries already land by the office.
+  - Placeholder art for all 7. Every role in docs/design/units-and-buildings.md is now filled for all four factions.
+- Tests: `tools/run_tests.sh` -> 446 tests, 0 failed, smoke main/menu/lan ok. New: the EU field hospital has a healing aura; the upgrade count is updated.
+- Not verified: balance of the new entries.
+- Next: the AI using tech and radar buildings; P4 polish.
+- For the owner: none.
+
 ## 2026-11-29: P3-01 America and North Korea rosters complete (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Units:

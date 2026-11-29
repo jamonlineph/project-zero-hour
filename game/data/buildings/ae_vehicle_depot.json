@@ -23,7 +23,8 @@
     "ae_ifv",
     "ae_rocket_artillery",
     "ae_laser_cuas",
-    "ae_shorad"
+    "ae_shorad",
+    "ae_howitzer"
   ],
   "visual": {
     "model": "res://assets/models/buildings/ae_vehicle_depot.glb",

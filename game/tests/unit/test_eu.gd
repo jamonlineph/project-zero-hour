@@ -155,3 +155,9 @@ func test_the_ai_uses_field_repair_on_its_damaged_vehicles() -> void:
 	assert_eq(cmds[0].type, SimCommand.Type.USE_POWER)
 	assert_eq(cmds[0].target_x, tank.x)
 
+
+
+## The EU's own field hospital (P3-12) heals its infantry like the neutral one.
+func test_the_eu_field_hospital_heals_infantry() -> void:
+	var def: BuildingDef = _content().get_building("eu_field_hospital")
+	assert_true(def != null and def.heal_radius > 0 and def.heal_classes.has("infantry"), "no healing aura")

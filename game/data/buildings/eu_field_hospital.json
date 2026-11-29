@@ -1,0 +1,32 @@
+{
+  "id": "eu_field_hospital",
+  "faction": "eu",
+  "name": "Field Hospital",
+  "description": "Heals your infantry within 30 m, 3% of their health a second.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-02, P3-12)",
+  "max_hp": 1300,
+  "cost": 1200,
+  "footprint_cells": [
+    4,
+    4
+  ],
+  "build_time_ms": 15000,
+  "power": -2,
+  "vision_cm": 3500,
+  "requires": [
+    "eu_barracks"
+  ],
+  "produces": [],
+  "heal_aura": {
+    "radius_cm": 3000,
+    "percent_per_s": 3,
+    "classes": [
+      "infantry"
+    ]
+  },
+  "visual": {
+    "model": "res://assets/models/buildings/eu_field_hospital.glb",
+    "icon": "res://assets/icons/buildings/eu_field_hospital.png"
+  }
+}
