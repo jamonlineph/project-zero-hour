@@ -172,8 +172,27 @@ static func angle_diff(from: int, to: int) -> int:
 
 
 static func _bit_length(n: int) -> int:
+	# Binary search over the bits (P4-02): the same answer as shifting one
+	# bit at a time, in six steps instead of up to 48 for a squared distance.
+	if n <= 0:
+		return 0
 	var bits: int = 0
-	while n > 0:
+	if n >= 1 << 32:
+		n >>= 32
+		bits += 32
+	if n >= 1 << 16:
+		n >>= 16
+		bits += 16
+	if n >= 1 << 8:
+		n >>= 8
+		bits += 8
+	if n >= 1 << 4:
+		n >>= 4
+		bits += 4
+	if n >= 1 << 2:
+		n >>= 2
+		bits += 2
+	if n >= 1 << 1:
 		n >>= 1
 		bits += 1
-	return bits
+	return bits + n
