@@ -4,6 +4,23 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-14b LAN for up to 4 players, computers in empty seats (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - `NetSession`:
+    - The host takes up to 3 clients and gives each its player number as it joins (2, 3, then 4; signal `seat_assigned`). `human_players()` lists who has joined.
+    - Clients' messages to each other go through the host (SceneMultiplayer's server relay).
+    - Hashes carry the sender's player number and are compared with every other player's.
+  - `MatchConfig.lan_2v2`: on a four-start map, the joined players get seats 1–4 (1 and 3 against 2 and 4) and computer players (normal) fill the rest. `MatchConfig.human_ids` lists a scenario's human seats.
+    - The runner waits only for those; computer seats run on every machine, so their commands never cross the network.
+  - LAN screen ("LAN game (2-4 devices)"):
+    - The host sees how many players have joined, and is told when there are more than the map has room for.
+    - A joiner sees its player number and team.
+    - Start builds a 1v1 or a 2v2 from the main menu's map. New texts are in Spanish.
+- Tests: `smoke_lan` also plays a three-machine 2v2 on Pine Ridge (host and two clients, seats 2 and 3, seat 4 a computer): 20 s, all three agree, no desync, and the computer gave orders. `test_skirmish_2v2` checks the LAN 2v2 seats. `tools/run_tests.sh` -> 434 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: on a real network with several devices (all checks run on localhost in one process).
+- Next: P3-14 left: adaptive input delay and reconnecting; P4-02 performance.
+- For the owner: none.
+
 ## 2026-11-29: P3-23c maps Old Frontier and Salt Flats (2v2), neutral concrete barriers (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Old Frontier** (`game/data/maps/old_frontier`; 1v1, temperate, 256×256 m, mirrored), an old fortified line:

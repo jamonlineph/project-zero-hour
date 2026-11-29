@@ -72,3 +72,18 @@ func test_four_computers_play_a_2v2() -> void:
 		assert_true(built.get(pid, 0) >= 3, "player %d built only %d buildings" % [pid, built.get(pid, 0)])
 	runner.free()
 
+
+## LAN 2v2 (P3-14b): the seats with a person have no computer preset; the
+## rest are filled by normal computers. Team 1 plays the host's faction.
+func test_lan_2v2_fills_empty_seats_with_computers() -> void:
+	var humans: Array[int] = [1, 2]
+	var sc: Dictionary = MatchConfig.lan_2v2(_content(), "salt_flats", "eu", "ae", 10000, humans)
+	assert_eq(MatchConfig.human_ids(sc), [1, 2])
+	for p: Dictionary in sc["players"]:
+		var pid: int = int(p["id"])
+		assert_eq(str(p["faction"]), "eu" if pid % 2 == 1 else "ae", "player %d has the wrong faction" % pid)
+		if pid > 2:
+			assert_eq(str(p.get("ai", "")), str(p["faction"]) + "_default", "seat %d wasn't filled" % pid)
+			assert_eq(str(p.get("difficulty", "")), "normal")
+	var all_humans: Array[int] = [1, 2, 3, 4]
+	assert_eq(MatchConfig.human_ids(MatchConfig.lan_2v2(_content(), "pine_ridge", "us", "kp", 10000, all_humans)), [1, 2, 3, 4])

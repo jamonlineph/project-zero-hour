@@ -32,6 +32,31 @@ static func lan(content: ContentDb, map_id: String, host_faction: String, client
 	return sc
 
 
+## A LAN 2v2 (P3-14b) on a four-start map: the players in `humans` have a
+## person at the controls, every other seat is a computer player (normal).
+## Team 1 (players 1 and 3) plays the host's faction, team 2 the other one.
+static func lan_2v2(content: ContentDb, map_id: String, host_faction: String, client_faction: String, credits: int,
+		humans: Array[int]) -> Dictionary:
+	var sc: Dictionary = skirmish_2v2(content, map_id, host_faction, credits, false, "normal", client_faction)
+	for p: Dictionary in sc["players"]:
+		if humans.has(int(p["id"])):
+			p.erase("ai")
+			p.erase("difficulty")
+			p.erase("personality")
+	sc["id"] = "lan"
+	sc["name"] = "LAN game 2v2"
+	return sc
+
+
+## The players a person controls in a scenario: those with no "ai" preset.
+static func human_ids(sc: Dictionary) -> Array[int]:
+	var out: Array[int] = []
+	for p: Variant in sc.get("players", []):
+		if not (p as Dictionary).has("ai"):
+			out.append(int(p["id"]))
+	return out
+
+
 ## A 1v1 skirmish: player 1 (human, or AI when watching) against an AI.
 ## `enemy` is the computer's faction (default_enemy when empty); a mirror
 ## match (same faction) is allowed.

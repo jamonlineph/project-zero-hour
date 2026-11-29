@@ -189,4 +189,13 @@ T = {
  'Operation Long Watch': 'Operación Larga Guardia',
  'Operation Sandglass': 'Operación Reloj de Arena',
  'Operation Homecoming': 'Operación Regreso',
+ 'Every device must be on the same network.': 'Todos los dispositivos deben estar en la misma red.',
+ 'Hosting. Other players join with: %s': 'Partida creada. Los demás jugadores se unen con: %s',
+ 'Joined as player %d (team %d). Waiting for the host to start.': 'Unido como jugador %d (equipo %d). Esperando a que el anfitrión empiece.',
+ 'Everyone else left. Waiting for players to join.': 'Los demás se han ido. Esperando a que se unan jugadores.',
+ '%d players are here, but this map has room for %d. Pick a 2v2 map in the main menu.': 'Hay %d jugadores, pero este mapa tiene sitio para %d. Elige un mapa 2c2 en el menú principal.',
+ '%d players are here (you are player 1).': 'Hay %d jugadores (tú eres el jugador 1).',
+ 'Computer players take the other %d seats. Press Start.': 'La computadora ocupa los otros %d puestos. Pulsa Empezar.',
+ 'A player left the game.': 'Un jugador ha abandonado la partida.',
+ 'LAN game (2-4 devices)': 'Red local (2-4 dispositivos)',
 }

@@ -98,7 +98,7 @@ func _ready() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_button(box, "Start skirmish vs computer", start_skirmish).name = "StartSkirmish"
 	_button(box, "Watch computer vs computer", start_watch).name = "Watch"
-	_button(box, "LAN game (two devices)", open_lan).name = "Lan"
+	_button(box, "LAN game (2-4 devices)", open_lan).name = "Lan"
 	# Operations (P4-04b) and the Gauntlet (P4-03) share a row.
 	var modes := HBoxContainer.new()
 	modes.add_theme_constant_override("separation", 8)

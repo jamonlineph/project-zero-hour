@@ -36,16 +36,16 @@ msgstr ""
 msgid " + %d more"
 msgstr ""
 
-#: game/src/ui/lan_menu.gd
-msgid " Press Start."
-msgstr ""
-
-#: game/src/ui/lan_menu.gd
-msgid " Waiting for the host to start."
-msgstr ""
-
 #: game/src/ui/settings_menu.gd
 msgid "%d fps"
+msgstr ""
+
+#: game/src/ui/lan_menu.gd
+msgid "%d players are here (you are player 1)."
+msgstr ""
+
+#: game/src/ui/lan_menu.gd
+msgid "%d players are here, but this map has room for %d. Pick a 2v2 map in the main menu."
 msgstr ""
 
 #: game/src/ui/selection_text.gd
@@ -150,6 +150,10 @@ msgstr ""
 
 #: game/data/powers/kp_drone_sweep.json
 msgid "A drone flies across the map through the chosen point, revealing the ground below."
+msgstr ""
+
+#: game/src/main/main.gd
+msgid "A player left the game."
 msgstr ""
 
 #: game/data/scenarios/op_homecoming_1.json
@@ -274,10 +278,6 @@ msgstr ""
 
 #: game/src/ui/mission_ui.gd
 msgid "Begin"
-msgstr ""
-
-#: game/src/ui/lan_menu.gd
-msgid "Both devices must be on the same network."
 msgstr ""
 
 #: game/data/units/eu_heavy_mbt.json
@@ -410,6 +410,10 @@ msgstr ""
 
 #: game/data/upgrades/us_composite_armor.json
 msgid "Composite Armor"
+msgstr ""
+
+#: game/src/ui/lan_menu.gd
+msgid "Computer players take the other %d seats. Press Start."
 msgstr ""
 
 #: game/src/ui/main_menu.gd
@@ -644,8 +648,16 @@ msgstr ""
 msgid "Engineering Vehicle"
 msgstr ""
 
+#: game/src/ui/lan_menu.gd
+msgid "Every device must be on the same network."
+msgstr ""
+
 #: game/data/scenarios/op_long_watch_1.json
 msgid "Every shell and every litre of fuel for the coalition comes through the depot at the frozen harbor. The rogue command knows it, and its columns are already moving through the forest.\n\nHold the depot until the convoy season ends: eight minutes. Build defenses, keep your armor close, and don't let them reach the depot."
+msgstr ""
+
+#: game/src/ui/lan_menu.gd
+msgid "Everyone else left. Waiting for players to join."
 msgstr ""
 
 #: game/src/ui/command_menus.gd
@@ -821,7 +833,7 @@ msgid "Host address, e.g. 192.168.1.20"
 msgstr ""
 
 #: game/src/ui/lan_menu.gd
-msgid "Hosting. The other player joins with: %s"
+msgid "Hosting. Other players join with: %s"
 msgstr ""
 
 #: game/data/buildings/civilian_house.json
@@ -860,6 +872,10 @@ msgstr ""
 msgid "Join"
 msgstr ""
 
+#: game/src/ui/lan_menu.gd
+msgid "Joined as player %d (team %d). Waiting for the host to start."
+msgstr ""
+
 #: game/data/scenarios/op_sandglass_2.json
 msgid "Keep the procurement office standing"
 msgstr ""
@@ -881,7 +897,7 @@ msgid "LAN game"
 msgstr ""
 
 #: game/src/ui/main_menu.gd
-msgid "LAN game (two devices)"
+msgid "LAN game (2-4 devices)"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -1482,14 +1498,6 @@ msgstr ""
 
 #: game/data/scenarios/op_sandglass_1.json
 msgid "The oil is flowing. Now the launch site: it's well defended against aircraft, so go in on the ground."
-msgstr ""
-
-#: game/src/ui/lan_menu.gd
-msgid "The other player is here."
-msgstr ""
-
-#: game/src/ui/lan_menu.gd
-msgid "The other player left."
 msgstr ""
 
 #: game/data/scenarios/op_homecoming_2.json

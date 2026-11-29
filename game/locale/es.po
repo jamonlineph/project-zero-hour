@@ -37,17 +37,17 @@ msgstr " (opcional)"
 msgid " + %d more"
 msgstr " + %d más"
 
-#: game/src/ui/lan_menu.gd
-msgid " Press Start."
-msgstr " Pulsa Empezar."
-
-#: game/src/ui/lan_menu.gd
-msgid " Waiting for the host to start."
-msgstr " Esperando a que el anfitrión empiece."
-
 #: game/src/ui/settings_menu.gd
 msgid "%d fps"
 msgstr "%d fps"
+
+#: game/src/ui/lan_menu.gd
+msgid "%d players are here (you are player 1)."
+msgstr "Hay %d jugadores (tú eres el jugador 1)."
+
+#: game/src/ui/lan_menu.gd
+msgid "%d players are here, but this map has room for %d. Pick a 2v2 map in the main menu."
+msgstr "Hay %d jugadores, pero este mapa tiene sitio para %d. Elige un mapa 2c2 en el menú principal."
 
 #: game/src/ui/selection_text.gd
 msgid "%d selected: %s%s"
@@ -105,6 +105,10 @@ msgstr ". Requiere rango de comandante %d."
 msgid "2v2 with ally"
 msgstr "2c2 con aliado"
 
+#: game/src/main/main.gd
+msgid "A player left the game."
+msgstr "Un jugador ha abandonado la partida."
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "All seven commanders beaten. Well done, commander."
 msgstr "Los siete comandantes, derrotados. Bien hecho, comandante."
@@ -136,10 +140,6 @@ msgstr "Derrotado"
 #: game/src/ui/mission_ui.gd
 msgid "Begin"
 msgstr "Empezar"
-
-#: game/src/ui/lan_menu.gd
-msgid "Both devices must be on the same network."
-msgstr "Los dos dispositivos deben estar en la misma red."
 
 #: game/src/ui/upgrade_menu.gd
 msgid "Buy %s for %d selected unit(s)"
@@ -180,6 +180,10 @@ msgstr "Comandante: rango %d, %d punto%s por gastar"
 #: game/src/ui/power_bar.gd
 msgid "Commander\n%d point%s"
 msgstr "Comandante\n%d punto%s"
+
+#: game/src/ui/lan_menu.gd
+msgid "Computer players take the other %d seats. Press Start."
+msgstr "La computadora ocupa los otros %d puestos. Pulsa Empezar."
 
 #: game/src/ui/main_menu.gd
 msgid "Computer: %s"
@@ -273,6 +277,14 @@ msgstr "Enemigo: %s"
 msgid "Engine licenses"
 msgstr "Licencias del motor"
 
+#: game/src/ui/lan_menu.gd
+msgid "Every device must be on the same network."
+msgstr "Todos los dispositivos deben estar en la misma red."
+
+#: game/src/ui/lan_menu.gd
+msgid "Everyone else left. Waiting for players to join."
+msgstr "Los demás se han ido. Esperando a que se unan jugadores."
+
 #: game/src/ui/command_menus.gd
 msgid "Everyone inside comes out"
 msgstr "Todos los de dentro salen"
@@ -334,8 +346,8 @@ msgid "Host address, e.g. 192.168.1.20"
 msgstr "Dirección del anfitrión, p. ej. 192.168.1.20"
 
 #: game/src/ui/lan_menu.gd
-msgid "Hosting. The other player joins with: %s"
-msgstr "Partida creada. El otro jugador se une con: %s"
+msgid "Hosting. Other players join with: %s"
+msgstr "Partida creada. Los demás jugadores se unen con: %s"
 
 #: game/src/ui/settings_menu.gd
 msgid "Interface size"
@@ -346,12 +358,16 @@ msgid "Join"
 msgstr "Unirse"
 
 #: game/src/ui/lan_menu.gd
+msgid "Joined as player %d (team %d). Waiting for the host to start."
+msgstr "Unido como jugador %d (equipo %d). Esperando a que el anfitrión empiece."
+
+#: game/src/ui/lan_menu.gd
 msgid "LAN game"
 msgstr "Partida en red local"
 
 #: game/src/ui/main_menu.gd
-msgid "LAN game (two devices)"
-msgstr "Red local (dos dispositivos)"
+msgid "LAN game (2-4 devices)"
+msgstr "Red local (2-4 dispositivos)"
 
 #: game/src/ui/settings_menu.gd
 msgid "Language"
@@ -636,14 +652,6 @@ msgstr "Tecnológico"
 #: game/src/ui/lan_menu.gd
 msgid "The host has different game data or mods. Use the same version and mods on both devices."
 msgstr "El anfitrión tiene otros datos de juego o mods. Usa la misma versión y los mismos mods en los dos dispositivos."
-
-#: game/src/ui/lan_menu.gd
-msgid "The other player is here."
-msgstr "El otro jugador está aquí."
-
-#: game/src/ui/lan_menu.gd
-msgid "The other player left."
-msgstr "El otro jugador se ha ido."
 
 #: game/src/ui/command_menus.gd
 msgid "Then tap or click the far end of the route"

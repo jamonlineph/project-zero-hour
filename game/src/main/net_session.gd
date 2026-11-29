@@ -5,13 +5,18 @@ extends Node
 ## needs every player's command batch (SimRunner), so each side sends the
 ## batches it seals and feeds the other side's into its runner.
 ##
-## - The host listens; a client joins by address. The host is player 1, the
-##   client player 2. The host sends the match (scenario and seed) with
-##   start_match(); both then build the same world.
-## - Both send their state hash every second (SimRunner.hash_logged); a
-##   mismatch is a desync (`desynced`), which means a determinism bug. The
-##   first one saves this machine's replay (P3-14b) to `replay_dir`, so it
-##   can be compared with the other machine's.
+## - The host listens; up to MAX_CLIENTS clients join by address (P3-14b).
+##   The host is player 1 and gives each client its player number as it
+##   joins: 2, then 3, then 4 (in a 2v2, players 1 and 3 are a team). The
+##   host sends the match (scenario and seed) with start_match(); everyone
+##   then builds the same world. Seats nobody took are played by computer
+##   players, which every machine runs for itself (they are deterministic).
+## - Clients' messages to each other go through the host (SceneMultiplayer's
+##   server relay).
+## - Everyone sends their state hash every second (SimRunner.hash_logged); a
+##   mismatch with any other player is a desync (`desynced`), which means a
+##   determinism bug. The first one saves this machine's replay (P3-14b) to
+##   `replay_dir`, so it can be compared with the other machine's.
 ## - The session gets its own MultiplayerAPI rooted at itself, so two
 ##   sessions can live in one process (the loopback test) and it survives
 ##   scene changes when kept under the tree root.
@@ -20,15 +25,18 @@ signal peer_joined()
 signal match_received(config: Dictionary)
 signal desynced(tick: int, mine: int, theirs: int)
 signal peer_left()
+signal seat_assigned(player_id: int)   ## a client learned its player number
 
 const PORT: int = 7340
 const INPUT_DELAY: int = 3   ## ticks (200 ms): room for the batch to cross a LAN
+const MAX_CLIENTS: int = 3   ## a 2v2 (P3-14b)
 
 var is_host: bool = false
 var local_player_id: int = 1
 var runner: SimRunner
 var _api: SceneMultiplayer
-var _their_hashes: Dictionary[int, int] = {}
+var _their_hashes: Dictionary[int, Dictionary] = {}   ## tick -> {player: hash}
+var _seats: Dictionary[int, int] = {}   ## host: peer id -> player number
 var _early: Array[Array] = []   ## batches that arrived before attach(): [player, tick, cmds]
 var replay_dir: String = "user://replays"
 var last_desync_replay: String = ""   ## where the replay of the first desync went, or ""
@@ -38,8 +46,10 @@ var last_desync_replay: String = ""   ## where the replay of the first desync we
 func _enter_tree() -> void:
 	_api = SceneMultiplayer.new()
 	get_tree().set_multiplayer(_api, get_path())
-	_api.peer_connected.connect(func(_id: int) -> void: peer_joined.emit())
-	_api.peer_disconnected.connect(func(_id: int) -> void: peer_left.emit())
+	_api.peer_connected.connect(_on_peer_connected)
+	_api.peer_disconnected.connect(func(id: int) -> void:
+		_seats.erase(id)
+		peer_left.emit())
 
 
 func _process(_delta: float) -> void:
@@ -54,7 +64,7 @@ func poll() -> void:
 
 func host(port: int = PORT) -> Error:
 	var peer := ENetMultiplayerPeer.new()
-	var err: Error = peer.create_server(port, 1)
+	var err: Error = peer.create_server(port, MAX_CLIENTS)
 	if err == OK:
 		_api.multiplayer_peer = peer
 		is_host = true
@@ -68,12 +78,40 @@ func join(address: String, port: int = PORT) -> Error:
 	if err == OK:
 		_api.multiplayer_peer = peer
 		is_host = false
-		local_player_id = 2
+		local_player_id = 0   # the host assigns it (_assign_seat)
 	return err
 
 
 func connected() -> bool:
 	return _api != null and _api.multiplayer_peer != null and not _api.get_peers().is_empty()
+
+
+## The players with a person at the controls: the host's view of who has
+## joined (player 1 and every client's seat), in order.
+func human_players() -> Array[int]:
+	var out: Array[int] = [1]
+	for pid: int in _seats.values():
+		out.append(pid)
+	out.sort()
+	return out
+
+
+## Host: a client joined; give it the lowest free player number.
+func _on_peer_connected(peer_id: int) -> void:
+	if is_host:
+		var taken: Array[int] = human_players()
+		for pid: int in range(2, MAX_CLIENTS + 2):
+			if not taken.has(pid):
+				_seats[peer_id] = pid
+				_assign_seat.rpc_id(peer_id, pid)
+				break
+	peer_joined.emit()
+
+
+@rpc("authority", "call_remote", "reliable")
+func _assign_seat(player_id: int) -> void:
+	local_player_id = player_id
+	seat_assigned.emit(player_id)
 
 
 func close() -> void:
@@ -110,7 +148,7 @@ func _on_batch_sealed(player_id: int, tick: int, cmds: Array[SimCommand]) -> voi
 
 
 func _on_hash_logged(tick: int, hash_value: int) -> void:
-	_recv_hash.rpc(tick, hash_value)
+	_recv_hash.rpc(local_player_id, tick, hash_value)
 	_check_hash(tick)
 
 
@@ -131,20 +169,31 @@ func _recv_batch(player_id: int, tick: int, dicts: Array) -> void:
 
 
 @rpc("any_peer", "call_remote", "reliable")
-func _recv_hash(tick: int, hash_value: int) -> void:
-	_their_hashes[tick] = hash_value
+func _recv_hash(player_id: int, tick: int, hash_value: int) -> void:
+	if not _their_hashes.has(tick):
+		_their_hashes[tick] = {}
+	_their_hashes[tick][player_id] = hash_value
 	_check_hash(tick)
 
 
+## Compares this machine's hash for `tick` with every other player's that
+## has arrived, each once.
 func _check_hash(tick: int) -> void:
 	if runner == null or not runner.hash_log.has(tick) or not _their_hashes.has(tick):
 		return
 	var mine: int = runner.hash_log[tick]
-	var theirs: int = _their_hashes[tick]
+	var theirs_by_player: Dictionary = _their_hashes[tick]
 	_their_hashes.erase(tick)
-	if mine != theirs:
-		if last_desync_replay == "" and runner != null:
-			DirAccess.make_dir_recursive_absolute(replay_dir)
-			var path: String = replay_dir.path_join("desync_tick%d_p%d.json" % [tick, local_player_id])
-			last_desync_replay = path if runner.make_replay().save(path) == OK else ""
-		desynced.emit(tick, mine, theirs)
+	for pid: int in theirs_by_player:
+		var theirs: int = theirs_by_player[pid]
+		if mine != theirs:
+			_report_desync(tick, mine, theirs)
+			return
+
+
+func _report_desync(tick: int, mine: int, theirs: int) -> void:
+	if last_desync_replay == "" and runner != null:
+		DirAccess.make_dir_recursive_absolute(replay_dir)
+		var path: String = replay_dir.path_join("desync_tick%d_p%d.json" % [tick, local_player_id])
+		last_desync_replay = path if runner.make_replay().save(path) == OK else ""
+	desynced.emit(tick, mine, theirs)

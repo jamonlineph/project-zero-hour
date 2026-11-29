@@ -2,9 +2,12 @@ extends SceneTree
 ## LAN multiplayer smoke test (P3-14a): two NetSessions in one process,
 ## connected over ENet on localhost. The host sends the match; each side's
 ## player is an AI; after 40 s of play both machines must agree tick for
-## tick, with no desync reported. Run by tools/run_tests.sh.
+## tick, with no desync reported. Then (P3-14b) a 2v2 over three machines:
+## the host and two clients, the fourth seat a computer player every machine
+## runs; all three must agree. Run by tools/run_tests.sh.
 
 const TEST_PORT: int = 7351
+const TEST_PORT_2V2: int = 7352
 
 var _db := ContentDb.new()
 var _failures: PackedStringArray = []
@@ -98,7 +101,90 @@ func _run() -> void:
 	client.close()
 	ra.free()
 	rb.free()
+	await _run_2v2()
 	_finish()
+
+
+## P3-14b: host + two clients on a four-start map, the last seat AI-filled.
+func _run_2v2() -> void:
+	var sessions: Array[NetSession] = []
+	for i: int in 3:
+		var s := NetSession.new()
+		s.name = "Session2v2_%d" % i
+		root.add_child(s)
+		sessions.append(s)
+	await process_frame
+	_check(sessions[0].host(TEST_PORT_2V2) == OK, "2v2: could not host")
+	var seats: Array[int] = []
+	for i: int in [1, 2]:
+		sessions[i].seat_assigned.connect(func(pid: int) -> void: seats.append(pid))
+		_check(sessions[i].join("127.0.0.1", TEST_PORT_2V2) == OK, "2v2: could not join")
+		# One at a time, so the seats go in join order.
+		_check(await _pump_all(sessions, func() -> bool: return seats.size() == i, 5000), "2v2: client %d got no seat" % i)
+	_check(seats == [2, 3], "2v2: seats %s, not [2, 3]" % str(seats))
+	_check(sessions[0].human_players() == [1, 2, 3], "2v2: the host sees players %s" % str(sessions[0].human_players()))
+	var sc: Dictionary = MatchConfig.lan_2v2(_db, "pine_ridge", "us", "kp", 10000, sessions[0].human_players())
+	_check(MatchConfig.human_ids(sc) == [1, 2, 3], "2v2: humans %s in the config" % str(MatchConfig.human_ids(sc)))
+	var received: Array[Dictionary] = []
+	for i: int in [1, 2]:
+		sessions[i].match_received.connect(func(cfg: Dictionary) -> void: received.append(cfg))
+	sessions[0].start_match({"scenario": sc, "seed": 777})
+	_check(await _pump_all(sessions, func() -> bool: return received.size() == 2, 5000), "2v2: a client never got the match")
+	if not _failures.is_empty():
+		return
+	var desyncs: Array[int] = []
+	var runners: Array[SimRunner] = []
+	for i: int in 3:
+		sessions[i].desynced.connect(func(t: int, _m: int, _o: int) -> void: desyncs.append(t))
+		var me: int = sessions[i].local_player_id
+		runners.append(_side_2v2(sessions[i], sc if i == 0 else received[i - 1]["scenario"], me))
+	var target: int = 20 * SimWorld.TICK_RATE
+	var done: bool = await _pump_all(sessions, func() -> bool:
+		var all_there: bool = true
+		for r: SimRunner in runners:
+			while r.world.tick < target and r.try_step():
+				pass
+			all_there = all_there and r.world.tick >= target
+		return all_there, 180000)
+	_check(done, "2v2: stuck at ticks %s" % str(runners.map(func(r: SimRunner) -> int: return r.world.tick)))
+	var h: int = runners[0].world.state_hash()
+	_check(runners[1].world.state_hash() == h and runners[2].world.state_hash() == h, "2v2: the three machines disagree")
+	_check(desyncs.is_empty(), "2v2: desync reported at %s" % str(desyncs))
+	var filled: bool = false
+	for c: Dictionary in runners[0].command_log:
+		filled = filled or int(c.get("player_id", 0)) == 4
+	_check(filled, "2v2: the computer in seat 4 gave no orders")
+	for s: NetSession in sessions:
+		s.close()
+	for r: SimRunner in runners:
+		r.free()
+
+
+## A machine in the 2v2: an AI plays its human seat; seat 4 is a computer
+## player that every machine runs (add_ai_from_scenario).
+func _side_2v2(session: NetSession, sc: Dictionary, me: int) -> SimRunner:
+	var r := SimRunner.new()
+	r.world = MatchSetup.build_from(_db, sc, 777)
+	r.players = MatchConfig.human_ids(sc)
+	r.local_players = [me]
+	r.local_player_id = me
+	var faction: String = str((sc["players"] as Array)[me - 1]["faction"])
+	r.ai_players[me] = AiPlayer.from_preset(_db, faction + "_default", me)
+	r.add_ai_from_scenario(_db, sc)
+	session.attach(r)
+	r.start()
+	return r
+
+
+func _pump_all(sessions: Array[NetSession], until: Callable, max_ms: int) -> bool:
+	var start: int = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < max_ms:
+		for s: NetSession in sessions:
+			s.poll()
+		if until.call():
+			return true
+		await process_frame
+	return false
 
 
 func _finish() -> void:

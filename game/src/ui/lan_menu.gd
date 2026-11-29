@@ -1,8 +1,10 @@
 class_name LanMenu
 extends Control
-## LAN game setup (P3-14a): host a game or join one by address. The host
-## uses the main menu's map, credits and sides ("You" plays the host,
-## "Enemy" the other player) and starts the match for both machines.
+## LAN game setup (P3-14a/b): host a game or join one by address. The host
+## uses the main menu's map, credits and sides ("You" plays the host's team,
+## "Enemy" the other) and starts the match for every machine. On a 1v1 map
+## one other player can join; on a 2v2 map (four starts) up to three, and
+## computer players take the seats nobody took.
 
 const GAME_SCENE: String = "res://scenes/main.tscn"
 
@@ -47,7 +49,7 @@ func _ready() -> void:
 	_status.name = "Status"
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.custom_minimum_size = Vector2(560, 60)
-	_status.text = "Both devices must be on the same network."
+	_status.text = "Every device must be on the same network."
 	box.add_child(_status)
 	_start = _button(box, "Start the match", start_match)
 	_start.name = "Start"
@@ -66,9 +68,10 @@ func _session() -> NetSession:
 		session.name = "NetSession"
 		# Under the tree root, so it survives the change to the match scene.
 		get_tree().root.add_child(session)
-		session.peer_joined.connect(func() -> void:
-			_status.text = "The other player is here." + (" Press Start." if session.is_host else " Waiting for the host to start."))
-		session.peer_left.connect(func() -> void: _status.text = "The other player left.")
+		session.peer_joined.connect(_show_players)
+		session.peer_left.connect(_show_players)
+		session.seat_assigned.connect(func(pid: int) -> void:
+			_status.text = Loc.t("Joined as player %d (team %d). Waiting for the host to start.") % [pid, 2 - pid % 2])
 		session.match_received.connect(_begin)
 	return session
 
@@ -82,7 +85,7 @@ func host() -> void:
 	for a: String in IP.get_local_addresses():
 		if a.count(".") == 3 and not a.begins_with("127."):
 			addresses.append(a)
-	_status.text = Loc.t("Hosting. The other player joins with: %s") % (", ".join(addresses) if not addresses.is_empty() else "this device's address")
+	_status.text = Loc.t("Hosting. Other players join with: %s") % (", ".join(addresses) if not addresses.is_empty() else "this device's address")
 
 
 func join(address: String) -> void:
@@ -95,13 +98,48 @@ func join(address: String) -> void:
 	_status.text = Loc.t("Connecting to %s...") % address
 
 
-## Host: sends the match to the other player and starts it here too.
+## Host: who has joined so far.
+func _show_players() -> void:
+	if session == null or not session.is_host:
+		return
+	var humans: Array[int] = session.human_players()
+	if humans.size() < 2:
+		_status.text = "Everyone else left. Waiting for players to join."
+		return
+	var seats: int = _seats()
+	if humans.size() > seats:
+		_status.text = Loc.t("%d players are here, but this map has room for %d. Pick a 2v2 map in the main menu.") % [humans.size(), seats]
+		return
+	_status.text = Loc.t("%d players are here (you are player 1).") % humans.size()
+	if seats == 4:
+		_status.text += " " + Loc.t("Computer players take the other %d seats. Press Start.") % (4 - humans.size())
+	else:
+		_status.text += " Press Start."
+
+
+## How many players the main menu's map has room for.
+func _seats() -> int:
+	var content: ContentDb = menu.get("content") if menu != null else null
+	var map: MapDef = content.get_map(str(menu.get("map_id"))) if content != null else null
+	return 4 if map != null and map.start_positions.size() >= 4 else 2
+
+
+## Host: sends the match to the other players and starts it here too.
 func start_match() -> void:
 	if session == null or not session.is_host or not session.connected():
 		return
+	var humans: Array[int] = session.human_players()
+	if humans.size() > _seats():
+		_show_players()
+		return
 	var content: ContentDb = menu.get("content")
-	var sc: Dictionary = MatchConfig.lan(content, str(menu.get("map_id")), str(menu.get("faction")),
-		str(menu.get("enemy")), content.skirmish_credits[int(menu.get("credits_index"))])
+	var credits: int = content.skirmish_credits[int(menu.get("credits_index"))]
+	var sc: Dictionary
+	if _seats() == 4:
+		sc = MatchConfig.lan_2v2(content, str(menu.get("map_id")), str(menu.get("faction")), str(menu.get("enemy")),
+			credits, humans)
+	else:
+		sc = MatchConfig.lan(content, str(menu.get("map_id")), str(menu.get("faction")), str(menu.get("enemy")), credits)
 	var config: Dictionary = {"scenario": sc, "seed": int(Time.get_unix_time_from_system()) % 1000000,
 		"content_hash": content.content_hash}
 	session.start_match(config)

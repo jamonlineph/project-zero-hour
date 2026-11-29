@@ -81,15 +81,16 @@ func _ready() -> void:
 	runner.process_priority = -10   # step the sim before the view reads it
 	add_child(runner)
 	if net != null:
-		# LAN (P3-14a): both humans must deliver every tick's batch.
-		runner.players = [1, 2]
+		# LAN (P3-14a/b): every human must deliver every tick's batch; the
+		# computer seats are added below and run on every machine.
+		runner.players = MatchConfig.human_ids(scenario)
 		runner.local_players = [local_player]
 		net.attach(runner)
 		net.desynced.connect(func(t: int, _m: int, _o: int) -> void:
 			# NetSession kept the evidence (P3-14b): this machine's replay.
 			hud.show_notice(Loc.t("Out of sync with the other player at tick %d. A replay was saved to %s: please send it with a bug report.") \
 				% [t, ProjectSettings.globalize_path(net.last_desync_replay)], 15.0))
-		net.peer_left.connect(func() -> void: hud.show_notice("The other player left the game.", 12.0))
+		net.peer_left.connect(func() -> void: hud.show_notice(Loc.t("A player left the game."), 12.0))
 	runner.add_ai_from_scenario(content, scenario)
 	runner.scenario_data = scenario
 	runner.start()
