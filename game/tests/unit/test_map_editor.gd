@@ -1,7 +1,7 @@
 extends TestCase
 # The map editor's model (P3-16, MapDoc): mirrored placement, erasing,
 # playability checks, a saved map that loads as a mod and hosts a skirmish,
-# and undo and redo (MapHistory).
+# undo and redo (MapHistory), and hills, water and bridges (MapTerrain).
 
 const ROOT: String = "user://test_map_editor"
 
@@ -156,3 +156,75 @@ func test_history_keeps_the_last_steps_only() -> void:
 		undone += 1
 	assert_eq(undone, MapHistory.MAX_STEPS)
 	assert_eq(doc.supply.size(), 2 + 2 * 5, "the oldest steps should be gone, not the newest")
+
+
+func test_problems_come_in_the_players_language() -> void:
+	var doc := MapDoc.new()
+	doc.mirror = false
+	doc.add_start(Vector2i(40, 128))   # one start: not enough
+	TranslationServer.set_locale("es")
+	var spanish: PackedStringArray = doc.problems(_content())
+	TranslationServer.set_locale("en")
+	var english: PackedStringArray = doc.problems(_content())
+	assert_eq(english[0], "Place 2 or 4 start positions (now 1).")
+	assert_eq(spanish[0], "Coloca 2 o 4 posiciones de inicio (ahora 1).", "the problem stayed in English")
+
+
+## A river down the middle with one bridge across it, and a hill a side.
+func _river_doc(with_bridge: bool) -> MapDoc:
+	var doc := MapDoc.new()
+	doc.id = "test_river"
+	doc.name = "Test River"
+	doc.add_start(Vector2i(40, 128))
+	doc.add_water(Vector2i(118, 0), Vector2i(137, 255))   # across the middle: its own mirror
+	if with_bridge:
+		doc.add_bridge(Vector2i(112, 60), Vector2i(143, 77))
+	doc.add_hill(Vector2i(70, 200))
+	return doc
+
+
+func test_water_cuts_the_map_and_a_bridge_crosses_it() -> void:
+	var cut: MapDoc = _river_doc(false)
+	assert_eq(cut.terrain.water.size(), 1, "the river on the middle line was mirrored onto itself twice")
+	assert_eq(cut.terrain.hills.size(), 2, "the hill wasn't mirrored")
+	var problems: PackedStringArray = cut.problems(null)
+	assert_true(problems.size() > 0 and problems[0].contains("Start 2"), "a river with no bridge didn't cut the starts apart: %s" % str(problems))
+	var crossed: MapDoc = _river_doc(true)
+	assert_true(crossed.problems(null).is_empty(), "the bridge didn't connect the banks: %s" % str(crossed.problems(null)))
+	var map: SimMap = crossed.to_map_def().make_sim_map()
+	assert_false(map.is_passable(64, 64), "the river's middle should be deep water")
+	assert_true(map.is_passable(64, 34), "the bridge's middle should be passable")
+
+
+func test_hills_raise_the_ground_and_the_map_stays_mirrored() -> void:
+	var doc: MapDoc = _river_doc(true)
+	var m: MapDef = doc.to_map_def()
+	var n: int = doc.size_m / 2
+	var ground: int = m.heights_cm[10 * n + 10]
+	var hill: int = m.heights_cm[100 * n + 35]   # the cell at (70, 200)
+	assert_eq(ground, roundi(MapTerrain.BASE_M * 100), "flat ground should be at the base height")
+	assert_true(hill > ground + 150, "the hill isn't raised (%d cm vs %d)" % [hill, ground])
+	for row: int in [20, 64, 100]:
+		for col: int in [5, 35, 60]:
+			assert_eq(m.heights_cm[row * n + col], m.heights_cm[row * n + n - 1 - col], "not mirrored at row %d col %d" % [row, col])
+
+
+func test_terrain_saves_with_its_height_file_and_reads_back() -> void:
+	var doc: MapDoc = _river_doc(true)
+	var again: MapDoc = MapDoc.from_json(doc.to_json())
+	assert_eq(again.to_json(), doc.to_json(), "reading the map.json back changed the terrain")
+	assert_eq(again.terrain.water.size(), 1, "the water came back cut up by the bridge")
+	var dir: String = doc.save(ROOT)
+	var db := ContentDb.new()
+	assert_true(db.load_all(ContentDb.INDEX_PATH, PackedStringArray([dir])), ", ".join(db.errors))
+	var m: MapDef = db.get_map("test_river")
+	assert_true(m != null and m.has_water(), "the saved map has no water")
+	assert_eq(m.heights_cm, doc.to_map_def().heights_cm, "the game reads different heights than the editor checked")
+	assert_eq(m.bridges_m.size(), 1)
+	var w: SimWorld = MatchSetup.build_from(db, MatchConfig.skirmish(db, "test_river", "us", 10000, true, "normal", "kp"), 2)
+	var bridges: int = 0
+	for id: int in w.entity_ids:
+		if w.entities[id].building != null and w.entities[id].building.bridge:
+			bridges += 1
+	assert_eq(bridges, 1, "a skirmish on the map has no bridge to blow or cross")
+	_remove_tree(ProjectSettings.globalize_path(ROOT))

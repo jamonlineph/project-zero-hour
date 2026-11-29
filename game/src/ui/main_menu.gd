@@ -160,6 +160,8 @@ func _ready() -> void:
 			open_operations.call_deferred()
 		elif arg == "--open=editor":
 			open_map_editor.call_deferred()
+		elif arg == "--open=editor-saved":   # with the first saved map open (screenshots)
+			(func() -> void: open_map_editor().open_next()).call_deferred()
 		# `-- --watch=<map> [--side=<faction>]` starts computer vs computer on
 		# that map; --side picks player 1's faction (the HUD's point of view).
 		elif arg.begins_with("--watch="):

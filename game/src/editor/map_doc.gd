@@ -4,8 +4,9 @@ extends RefCounted
 ## map.json holds (docs/design/maps-and-modes.md) as plain lists, mirrors
 ## what is placed across the middle (x = size / 2) while `mirror` is on, checks
 ## that the map can be played, and saves it as a mod (docs/modding.md) so the
-## game picks it up like any other map. No terrain heights: edited maps are
-## flat. Positions are whole meters; rectangles snap to the 2 m grid.
+## game picks it up like any other map. Hills, water and bridges live in
+## `terrain` (MapTerrain). Positions are whole meters; rectangles snap to the
+## 2 m grid.
 
 const SIZES: Array[int] = [128, 192, 256, 384]
 ## Neutral buildings the editor can place (P3-08, P3-23c).
@@ -29,6 +30,7 @@ var starts: Array[Vector2i] = []
 var supply: Array[Vector3i] = []            ## x, y, credits
 var neutrals: Array[Dictionary] = []        ## {"def", "x", "y"}
 var houses: Array[Rect2i] = []
+var terrain := MapTerrain.new()   ## hills, water and bridges
 
 
 ## A rock or forest (impassable) over the rectangle between two corners.
@@ -76,6 +78,34 @@ func add_house(p: Vector2i) -> void:
 		houses.append(_mirror_rect(r))
 
 
+## A hill centered on the point.
+func add_hill(p: Vector2i) -> void:
+	p = _clamp(p)
+	terrain.hills.append(p)
+	if mirror and _mirror_point(p) != p:
+		terrain.hills.append(_mirror_point(p))
+
+
+## Water (a river or lake, impassable but for bridges) between two corners.
+func add_water(a: Vector2i, b: Vector2i) -> void:
+	_add_rect(terrain.water, a, b)
+
+
+## A bridge deck between two corners, across water: a dry gap units cross
+## until the bridge is blown.
+func add_bridge(a: Vector2i, b: Vector2i) -> void:
+	_add_rect(terrain.bridges, a, b)
+
+
+func _add_rect(list: Array[Rect2i], a: Vector2i, b: Vector2i) -> void:
+	var r: Rect2i = _snap_rect(a, b)
+	if r.size.x <= 0 or r.size.y <= 0:
+		return
+	list.append(r)
+	if mirror and _mirror_rect(r) != r:
+		list.append(_mirror_rect(r))
+
+
 ## Removes what is at the point (a point feature within ERASE_REACH, else a
 ## rectangle under it), and its mirror while mirroring. True if anything went.
 func erase_at(p: Vector2i) -> bool:
@@ -97,6 +127,7 @@ func resize(new_size: int) -> void:
 	starts.assign(starts.filter(func(s: Vector2i) -> bool: return bounds.has_point(s)))
 	supply.assign(supply.filter(func(s: Vector3i) -> bool: return bounds.has_point(Vector2i(s.x, s.y))))
 	neutrals.assign(neutrals.filter(func(n: Dictionary) -> bool: return bounds.has_point(Vector2i(n["x"], n["y"]))))
+	terrain.resize(size_m)
 
 
 ## The map.json for this map.
@@ -112,6 +143,7 @@ func to_json() -> Dictionary:
 		"start_positions_m": starts.map(func(s: Vector2i) -> Array: return [s.x, s.y]),
 		"supply_sites_m": supply.map(func(s: Vector3i) -> Array: return [s.x, s.y, s.z]),
 	}
+	terrain.write_json(d, size_m)
 	return d
 
 
@@ -132,6 +164,7 @@ static func from_json(d: Dictionary) -> MapDoc:
 		doc.starts.append(Vector2i(int(s[0]), int(s[1])))
 	for s: Variant in d.get("supply_sites_m", []):
 		doc.supply.append(Vector3i(int(s[0]), int(s[1]), int(s[2])))
+	doc.terrain = MapTerrain.from_json(d)
 	return doc
 
 
@@ -153,36 +186,42 @@ func to_map_def() -> MapDef:
 	m.start_positions.assign(starts)
 	for s: Vector3i in supply:
 		m.supply_sites.append(PackedInt32Array([s.x, s.y, s.z]))
+	for r: Rect2i in terrain.bridges:
+		m.bridges_m.append(PackedInt32Array([r.position.x, r.position.y, r.size.x, r.size.y]))
+	if not terrain.is_flat():
+		m.heights_cm = terrain.heights_cm(size_m)
+		m.max_step_cm = MapTerrain.MAX_STEP_CM
+		m.water_level_cm = MapTerrain.WATER_LEVEL_CM
 	return m
 
 
-## Problems that would spoil a match on this map, in plain words; empty if
-## none. Checks the start count, that every start can reach the others and
+## Problems that would spoil a match on this map, in plain words (in the
+## player's language); empty if none. Checks the start count, that every start can reach the others and
 ## every supply site, building and house can be reached on foot, and that a
 ## skirmish can be set up on it (every start's base fits).
 func problems(content: ContentDb) -> PackedStringArray:
 	var out := PackedStringArray()
 	if not (starts.size() == 2 or starts.size() == 4):
-		out.append("Place 2 or 4 start positions (now %d)." % starts.size())
+		out.append(Loc.t("Place 2 or 4 start positions (now %d).") % starts.size())
 		return out
 	var map: SimMap = to_map_def().make_sim_map()
 	var first: Vector2i = map.cell_of(Fx.from_int(starts[0].x), Fx.from_int(starts[0].y))
 	if not map.is_passable(first.x, first.y):
-		out.append("Start 1 is on blocked ground.")
+		out.append(Loc.t("Start 1 is on blocked ground."))
 		return out
 	var reached: Dictionary = _flood(map, first)
 	for i: int in range(1, starts.size()):
 		if not reached.has(map.cell_of(Fx.from_int(starts[i].x), Fx.from_int(starts[i].y))):
-			out.append("Start %d can't be reached from start 1." % (i + 1))
+			out.append(Loc.t("Start %d can't be reached from start 1.") % (i + 1))
 	for s: Vector3i in supply:
 		if not _near(reached, map.cell_of(Fx.from_int(s.x), Fx.from_int(s.y)), 3):
-			out.append("The supply site at (%d, %d) can't be reached." % [s.x, s.y])
+			out.append(Loc.t("The supply site at (%d, %d) can't be reached.") % [s.x, s.y])
 	for n: Dictionary in neutrals:
 		if not _near(reached, map.cell_of(Fx.from_int(n["x"]), Fx.from_int(n["y"])), 6):
-			out.append("The %s at (%d, %d) can't be reached." % [n["def"], n["x"], n["y"]])
+			out.append(Loc.t("The %s at (%d, %d) can't be reached.") % [_building_name(content, str(n["def"])), n["x"], n["y"]])
 	for h: Rect2i in houses:
 		if not _near(reached, map.cell_of(Fx.from_int(h.get_center().x), Fx.from_int(h.get_center().y)), 6):
-			out.append("The house at (%d, %d) can't be reached." % [h.position.x, h.position.y])
+			out.append(Loc.t("The house at (%d, %d) can't be reached.") % [h.position.x, h.position.y])
 	if out.is_empty() and content != null:
 		out.append_array(_setup_problems(content))
 	return out
@@ -207,6 +246,12 @@ func save(root: String = ModLoader.ROOT) -> String:
 			return ""
 		f.store_string(JSON.stringify(files[path], "  ") + "\n")
 		f.close()
+	if not terrain.is_flat():
+		var hf := FileAccess.open(map_dir.path_join(MapTerrain.HEIGHT_FILE), FileAccess.WRITE)
+		if hf == null:
+			return ""
+		hf.store_buffer(terrain.height_file(size_m))
+		hf.close()
 	return dir
 
 
@@ -238,12 +283,18 @@ func _setup_problems(content: ContentDb) -> PackedStringArray:
 		for eid: int in w.entity_ids:
 			hq = hq or (w.entities[eid].player_id == pid and w.entities[eid].def_id.ends_with("_command_hq"))
 		if not hq:
-			out.append("There is no room for player %d's base at start %d." % [pid, pid])
+			out.append(Loc.t("There is no room for player %d's base at start %d.") % [pid, pid])
 	if had:
 		content.maps[id] = old
 	else:
 		content.maps.erase(id)
 	return out
+
+
+## A building's name in the player's language (its id without content).
+static func _building_name(content: ContentDb, def_id: String) -> String:
+	var def: BuildingDef = content.get_building(def_id) if content != null else null
+	return Loc.t(def.name) if def != null else def_id
 
 
 func _erase_one(p: Vector2i) -> bool:
@@ -265,7 +316,7 @@ func _erase_one(p: Vector2i) -> bool:
 			if list[i].has_point(p):
 				list.remove_at(i)
 				return true
-	return false
+	return terrain.erase_at(p)
 
 
 func _snap(v: int) -> int:

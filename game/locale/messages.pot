@@ -312,7 +312,7 @@ msgstr ""
 msgid "Breakthrough Tank"
 msgstr ""
 
-#: game/data/buildings/bridge.json
+#: game/data/buildings/bridge.json game/src/editor/map_editor.gd
 msgid "Bridge"
 msgstr ""
 
@@ -908,6 +908,10 @@ msgstr ""
 msgid "Heavy Rocket Launcher"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "Hill"
+msgstr ""
+
 #: game/src/ui/command_menus.gd
 msgid "Hold"
 msgstr ""
@@ -1312,8 +1316,12 @@ msgstr ""
 msgid "Place"
 msgstr ""
 
+#: game/src/editor/map_doc.gd
+msgid "Place 2 or 4 start positions (now %d)."
+msgstr ""
+
 #: game/src/editor/map_editor.gd
-msgid "Place two or four starts, then rocks, supply sites and buildings. Right-click (or the Erase tool) removes."
+msgid "Place two or four starts, then rocks, supply sites and buildings; hills, water and bridges shape the ground. Right-click (or the Erase tool) removes."
 msgstr ""
 
 #: game/src/editor/map_editor.gd game/src/ui/operations_menu.gd
@@ -1652,6 +1660,14 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
+#: game/src/editor/map_doc.gd
+msgid "Start %d can't be reached from start 1."
+msgstr ""
+
+#: game/src/editor/map_doc.gd
+msgid "Start 1 is on blocked ground."
+msgstr ""
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "Start over"
 msgstr ""
@@ -1736,6 +1752,10 @@ msgstr ""
 msgid "That match is over, or someone has the seat."
 msgstr ""
 
+#: game/src/editor/map_doc.gd
+msgid "The %s at (%d, %d) can't be reached."
+msgstr ""
+
 #: game/data/scenarios/op_homecoming_2.json
 msgid "The Last Gun"
 msgstr ""
@@ -1774,6 +1794,10 @@ msgstr ""
 
 #: game/src/main/main.gd
 msgid "The host left the game. The match can't go on."
+msgstr ""
+
+#: game/src/editor/map_doc.gd
+msgid "The house at (%d, %d) can't be reached."
 msgstr ""
 
 #: game/data/scenarios/op_sandglass_1.json
@@ -1820,6 +1844,10 @@ msgstr ""
 msgid "The supply depot must stand"
 msgstr ""
 
+#: game/src/editor/map_doc.gd
+msgid "The supply site at (%d, %d) can't be reached."
+msgstr ""
+
 #: game/data/scenarios/op_long_watch_1.json
 msgid "Their main force: armor, infantry and a gun battery."
 msgstr ""
@@ -1838,6 +1866,10 @@ msgstr ""
 
 #: game/src/ui/command_menus.gd
 msgid "Then tap or click: enemy drones there fly off course and may attack their own side"
+msgstr ""
+
+#: game/src/editor/map_doc.gd
+msgid "There is no room for player %d's base at start %d."
 msgstr ""
 
 #: game/data/maps/three_bridges/map.json
@@ -1966,6 +1998,10 @@ msgstr ""
 
 #: game/src/ui/main_menu.gd
 msgid "Watch computer vs computer"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Water"
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_3.json

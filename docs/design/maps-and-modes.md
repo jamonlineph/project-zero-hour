@@ -46,6 +46,9 @@ Main menu, "Map editor" (desktop first; taps work too). A top-down view of the m
 - **Supply:** a supply site of 20,000 credits.
 - **Building:** a neutral building; tap the button again to change the kind (oil field, solar farm, field hospital, data center, cell tower, rail depot, concrete barrier).
 - **House:** a garrisonable town house.
+- **Hill:** a gentle rise of 2 m, 14 m across (`MapTerrain`). Units see and drive over it.
+- **Water:** drag a rectangle of deep water: a river or a lake. Nothing crosses it on the ground, and its banks slope down over 6 m.
+- **Bridge:** drag a deck across water. The water under it isn't carved, so the deck is a way across, until someone blows the bridge (P3-11; builders repair it for free).
 - **Erase:** removes what you tap; a right-click also erases.
 
 While **Mirror** is on, everything is copied across the middle line, so the map is fair for 1v1 and 2v2. **Size** (128 to 384 m) and **Look** (temperate, desert, winter) cycle through their choices.
@@ -54,7 +57,7 @@ While **Mirror** is on, everything is copied across the middle line, so the map 
 
 **Check** lists what would spoil a match: not 2 or 4 starts, a start, supply site, building or house that can't be reached, or no room for a base at a start. **Save** writes the map as a mod in `user://mods/map_<id>/` (docs/modding.md), so it appears in the skirmish map list at once and on every later start; copy that folder to share the map. **Play** checks, saves and starts a skirmish on it, or a 2v2 with four starts. **Open a saved map** cycles through the maps saved so far.
 
-Edited maps are flat (no hills or water) for now. The model is `MapDoc` (`game/src/editor/map_doc.gd`), the undo history `MapHistory` (snapshots of the map's JSON), the screen `MapEditor` and its drawing `MapCanvas`; tested by `test_map_editor.gd` and `smoke_menu.gd`.
+A map with hills or water is saved with a height file (`height.r16`) built from its `terrain_gen` block, the same way `tools/make_heightmap.py` builds the game's own maps, and the check above uses those heights, so a river with no bridge shows up as starts that can't reach each other. The model is `MapDoc` (`game/src/editor/map_doc.gd`), the undo history `MapHistory` (snapshots of the map's JSON), the screen `MapEditor` and its drawing `MapCanvas`; tested by `test_map_editor.gd` and `smoke_menu.gd`.
 
 ## Map design rules
 

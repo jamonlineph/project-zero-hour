@@ -145,6 +145,10 @@ msgstr "Derrotado"
 msgid "Begin"
 msgstr "Empezar"
 
+#: game/data/buildings/bridge.json game/src/editor/map_editor.gd
+msgid "Bridge"
+msgstr "Puente"
+
 #: game/src/editor/map_editor.gd
 msgid "Building: %s"
 msgstr "Edificio: %s"
@@ -373,6 +377,10 @@ msgstr "Escoltar"
 msgid "Hard"
 msgstr "Difícil"
 
+#: game/src/editor/map_editor.gd
+msgid "Hill"
+msgstr "Colina"
+
 #: game/src/ui/command_menus.gd
 msgid "Hold"
 msgstr "Mantener posición"
@@ -593,9 +601,13 @@ msgstr "Cresta de Pinos (2c2)"
 msgid "Place"
 msgstr "Colocar"
 
+#: game/src/editor/map_doc.gd
+msgid "Place 2 or 4 start positions (now %d)."
+msgstr "Coloca 2 o 4 posiciones de inicio (ahora %d)."
+
 #: game/src/editor/map_editor.gd
-msgid "Place two or four starts, then rocks, supply sites and buildings. Right-click (or the Erase tool) removes."
-msgstr "Coloca dos o cuatro inicios, luego rocas, suministros y edificios. El clic derecho (o la herramienta Borrar) quita."
+msgid "Place two or four starts, then rocks, supply sites and buildings; hills, water and bridges shape the ground. Right-click (or the Erase tool) removes."
+msgstr "Coloca dos o cuatro inicios, luego rocas, suministros y edificios; las colinas, el agua y los puentes dan forma al terreno. El clic derecho (o la herramienta Borrar) quita."
 
 #: game/src/editor/map_editor.gd game/src/ui/operations_menu.gd
 msgid "Play"
@@ -777,6 +789,14 @@ msgstr "Engañar"
 msgid "Start"
 msgstr "Inicio"
 
+#: game/src/editor/map_doc.gd
+msgid "Start %d can't be reached from start 1."
+msgstr "No se puede llegar al inicio %d desde el inicio 1."
+
+#: game/src/editor/map_doc.gd
+msgid "Start 1 is on blocked ground."
+msgstr "El inicio 1 está en terreno bloqueado."
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "Start over"
 msgstr "Empezar de nuevo"
@@ -821,6 +841,10 @@ msgstr "Esa partida ha terminado o alguien ocupa el puesto."
 msgid "That match is over, or someone has the seat."
 msgstr "Esa partida ha terminado o alguien ocupa el puesto."
 
+#: game/src/editor/map_doc.gd
+msgid "The %s at (%d, %d) can't be reached."
+msgstr "No se puede llegar a: %s en (%d, %d)."
+
 #: game/src/ui/lan_menu.gd
 msgid "The host has different game data or mods. Use the same version and mods on both devices."
 msgstr "El anfitrión tiene otros datos de juego o mods. Usa la misma versión y los mismos mods en los dos dispositivos."
@@ -828,6 +852,14 @@ msgstr "El anfitrión tiene otros datos de juego o mods. Usa la misma versión y
 #: game/src/main/main.gd
 msgid "The host left the game. The match can't go on."
 msgstr "El anfitrión ha abandonado la partida. No se puede continuar."
+
+#: game/src/editor/map_doc.gd
+msgid "The house at (%d, %d) can't be reached."
+msgstr "No se puede llegar a la casa en (%d, %d)."
+
+#: game/src/editor/map_doc.gd
+msgid "The supply site at (%d, %d) can't be reached."
+msgstr "No se puede llegar al punto de suministro en (%d, %d)."
 
 #: game/src/ui/command_menus.gd
 msgid "Then tap or click the far end of the route"
@@ -844,6 +876,10 @@ msgstr "Luego toca o haz clic en la unidad o el edificio que escoltar (tecla G)"
 #: game/src/ui/command_menus.gd
 msgid "Then tap or click: enemy drones there fly off course and may attack their own side"
 msgstr "Luego toca o haz clic: los drones enemigos de esa zona pierden el rumbo y pueden atacar a su propio bando"
+
+#: game/src/editor/map_doc.gd
+msgid "There is no room for player %d's base at start %d."
+msgstr "No hay sitio para la base del jugador %d en el inicio %d."
 
 #: game/data/maps/three_bridges/map.json
 msgid "Three Bridges"
@@ -896,6 +932,10 @@ msgstr "Victoria"
 #: game/src/ui/main_menu.gd
 msgid "Watch computer vs computer"
 msgstr "Ver ordenador contra ordenador"
+
+#: game/src/editor/map_editor.gd
+msgid "Water"
+msgstr "Agua"
 
 #: game/src/ui/operations_menu.gd
 msgid "Won"

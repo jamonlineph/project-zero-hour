@@ -45,7 +45,7 @@ The kinds are the same as in `game/data/index.json`: `weapons`, `units`, `buildi
 
 ## Maps from the map editor
 
-The map editor (main menu, "Map editor") saves each map as a mod of its own, `mods/map_<id>/`, with a `mod.json`, an `index.json` and `maps/<id>/map.json`. Copy that folder to another device's `mods/` to share the map; for a LAN game, every player needs it.
+The map editor (main menu, "Map editor") saves each map as a mod of its own, `mods/map_<id>/`, with a `mod.json`, an `index.json` and `maps/<id>/map.json` (plus `maps/<id>/height.r16` when the map has hills or water). Copy that folder to another device's `mods/` to share the map; for a LAN game, every player needs it.
 
 ## Models and icons
 

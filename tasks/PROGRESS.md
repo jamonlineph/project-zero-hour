@@ -4,6 +4,19 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-16 map editor hills, water and bridges; problem texts translated (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - The map editor has Hill (click: a 2 m rise, 14 m across), Water (drag: deep water, banks sloping over 6 m) and Bridge (drag a deck across water) tools, mirrored like the rest. Erase and undo cover them.
+  - `MapTerrain` holds them. Saved, they become a `terrain_gen` block, `bridges_m` and a `height.r16` file, built in GDScript the same way `tools/make_heightmap.py` builds the game's own maps. The water under a bridge stays dry, as on Riverside, so the deck is the way across until it is blown. The water is also kept as drawn (`_editor_water_m`), so the map reopens as it was. A symmetric map is mirrored exactly (`mirror_x`).
+  - The playability check uses the heights, so a river with no bridge shows up as starts that can't reach each other.
+  - The side panel scrolls on short screens, and Undo and Redo sit on their own row.
+  - Bug fix: the editor's problem messages were formatted before translation, so they always showed in English. They are now translated, then formatted, and building names come in the player's language too.
+  - `--open=editor-saved` opens the editor with the first saved map (for screenshots). Spanish texts added.
+- Tests: `test_map_editor` adds 4 tests: problems come in Spanish; a river cuts the starts apart and a bridge joins them (deep water impassable, the deck passable); hills raise the ground and the heights are exactly mirrored; terrain saves with its height file, the game reads the same heights the editor checked, and a skirmish on the map has its bridge. A screenshot of a match on an editor-made river map showed the water and the bridge deck rendered. `tools/run_tests.sh` -> 472 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: drawing hills and water by touch on a phone.
+- Next: editing the game's own maps in the editor (their terrain uses more varied hills than the editor's), or the low-end performance pass (P4-02).
+- For the owner: none.
+
 ## 2026-11-29: P3-13c the AI repairs collapsed bridges (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - With its build order done, the AI sends an idle builder to repair the collapsed bridge nearest its HQ, before laying mines or anything else (`AiArmy.repair_bridge`). Repairs are free, and the deck opens again at half health.

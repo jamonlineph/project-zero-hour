@@ -52,7 +52,7 @@ func _gui_input(event: InputEvent) -> void:
 		if pressed:
 			editor.erase(to_map(pos))
 		return
-	if editor.tool == "Rock":
+	if MapEditor.DRAG_TOOLS.has(editor.tool):
 		if pressed:
 			_drag_from = to_map(pos)
 			_drag_to = _drag_from
@@ -75,6 +75,14 @@ func _draw() -> void:
 	if doc.mirror:
 		draw_dashed_line(o + Vector2(doc.size_m / 2.0, 0) * s, o + Vector2(doc.size_m / 2.0, doc.size_m) * s,
 			Color(1, 1, 1, 0.35), 2.0, 8.0)
+	for h: Vector2i in doc.terrain.hills:   # a darker green, fading out
+		for ring: int in 3:
+			draw_circle(o + Vector2(h) * s, MapTerrain.HILL_RADIUS_M * s * (1.0 - ring * 0.3), Color(0.0, 0.12, 0.0, 0.12))
+	for r: Rect2i in doc.terrain.water:
+		draw_rect(Rect2(o + Vector2(r.position) * s, Vector2(r.size) * s), Color(0.2, 0.42, 0.62))
+	for r: Rect2i in doc.terrain.bridges:
+		draw_rect(Rect2(o + Vector2(r.position) * s, Vector2(r.size) * s), Color(0.55, 0.45, 0.32))
+		draw_rect(Rect2(o + Vector2(r.position) * s, Vector2(r.size) * s), Color(0.25, 0.2, 0.15), false, 2.0)
 	for r: Rect2i in doc.obstacles:
 		draw_rect(Rect2(o + Vector2(r.position) * s, Vector2(r.size) * s), pal["rock"])
 	for r: Rect2i in doc.houses:

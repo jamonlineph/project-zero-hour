@@ -10,7 +10,9 @@ extends Control
 ## (MapHistory). Works with a mouse and with touch.
 
 ## The tools, by the name on their buttons (translated in _refresh).
-const TOOLS: Array[String] = ["Rock", "Start", "Supply", "Building", "House", "Erase"]
+const TOOLS: Array[String] = ["Rock", "Start", "Supply", "Building", "House", "Hill", "Water", "Bridge", "Erase"]
+## Tools placed by dragging a rectangle (a tap makes a small one).
+const DRAG_TOOLS: Array[String] = ["Rock", "Water", "Bridge"]
 
 var menu: Control   ## the main menu (content, and starting a skirmish)
 var doc := MapDoc.new()
@@ -45,10 +47,14 @@ func _ready() -> void:
 	for side: String in ["margin_left", "margin_top", "margin_bottom"]:
 		margin.add_theme_constant_override(side, 12)
 	row.add_child(margin)
+	var scroll := ScrollContainer.new()   # the panel scrolls on short screens
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(312, 0)
+	margin.add_child(scroll)
 	var panel := VBoxContainer.new()
 	panel.custom_minimum_size = Vector2(300, 0)
 	panel.add_theme_constant_override("separation", 6)
-	margin.add_child(panel)
+	scroll.add_child(panel)
 	var title := Label.new()
 	title.text = "Map editor"
 	title.add_theme_font_size_override("font_size", 28)
@@ -68,6 +74,8 @@ func _ready() -> void:
 	panel.add_child(tools)
 	for t: String in TOOLS:
 		_tool(tools, t)
+	if TOOLS.size() % 2 == 1:
+		tools.add_child(Control.new())   # Undo and Redo start a row of their own
 	_undo_button = _button(tools, "Undo", undo)   # in the tools' grid, so the sizes match
 	_undo_button.name = "Undo"
 	_undo_button.custom_minimum_size = Vector2(143, 42)
@@ -98,7 +106,7 @@ func _ready() -> void:
 	_canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_child(_canvas)
 	select_tool("Rock")
-	_status.text = "Place two or four starts, then rocks, supply sites and buildings. Right-click (or the Erase tool) removes."
+	_status.text = "Place two or four starts, then rocks, supply sites and buildings; hills, water and bridges shape the ground. Right-click (or the Erase tool) removes."
 
 
 func select_tool(t: String) -> void:
@@ -115,6 +123,12 @@ func apply_tool(at: Vector2i, to: Vector2i = Vector2i(-1, -1)) -> void:
 	match tool:
 		"Rock":
 			doc.add_obstacle(at, to if to.x >= 0 else at + Vector2i(6, 6))
+		"Hill":
+			doc.add_hill(at)
+		"Water":
+			doc.add_water(at, to if to.x >= 0 else at + Vector2i(12, 12))
+		"Bridge":
+			doc.add_bridge(at, to if to.x >= 0 else at + Vector2i(16, 8))
 		"Start":
 			if not doc.add_start(at):
 				_status.text = "A map has at most 4 starts. Erase one first."
@@ -189,7 +203,7 @@ func check() -> bool:
 	if problems.is_empty():
 		_status.text = Loc.t("Ready to play: %d players.") % doc.starts.size()
 		return true
-	_status.text = "\n".join(Array(problems).map(func(p: String) -> String: return Loc.t(p)))
+	_status.text = "\n".join(problems)   # already in the player's language
 	return false
 
 
@@ -290,6 +304,12 @@ func _tool_label(t: String) -> String:
 			return Loc.t("Supply")
 		"House":
 			return Loc.t("House")
+		"Hill":
+			return Loc.t("Hill")
+		"Water":
+			return Loc.t("Water")
+		"Bridge":
+			return Loc.t("Bridge")
 		"Erase":
 			return Loc.t("Erase")
 	return t
