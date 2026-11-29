@@ -64,7 +64,9 @@ static func _attack(world: SimWorld, e: SimEntity) -> void:
 		return
 	if e.mover == null:
 		return
-	if in_range:
+	if JetPasses.is_jet(e) and (in_range or JetPasses.on_pass(e)):
+		JetPasses.strafe(world, e, t)   # jets make passes instead of hovering (P3-04b)
+	elif in_range:
 		if e.mover.has_target:
 			e.mover.stop()
 	elif not e.mover.has_target or world.tick - e.order_repath_tick >= REPATH_TICKS:
@@ -80,6 +82,8 @@ static func _attack_move(world: SimWorld, e: SimEntity) -> void:
 			engaging = true
 	if e.mover == null:
 		return
+	if _jet_strafes(world, e):
+		return
 	e.mover.paused = engaging
 	if not engaging and not e.mover.has_target and not e.mover.needs_path:
 		e.order = SimEntity.Order.IDLE
@@ -88,6 +92,8 @@ static func _attack_move(world: SimWorld, e: SimEntity) -> void:
 static func _patrol(world: SimWorld, e: SimEntity) -> void:
 	if e.mover == null:
 		e.order = SimEntity.Order.IDLE
+		return
+	if _jet_strafes(world, e):
 		return
 	var engaging: bool = false
 	for w: SimWeapon in e.weapons:
@@ -124,13 +130,17 @@ static func _guard(world: SimWorld, e: SimEntity) -> void:
 				w.target_id = threat.id
 				if CombatSystem.in_range(e, w, threat):
 					in_range = true
-		if in_range:
+		if JetPasses.is_jet(e) and (in_range or JetPasses.on_pass(e)):
+			JetPasses.strafe(world, e, threat)
+		elif in_range:
 			if e.mover.has_target:
 				e.mover.stop()
 		elif not e.mover.has_target or repath:
 			e.mover.order_move(threat.x, threat.y)
 			e.order_repath_tick = world.tick
 		return
+	if JetPasses.resume(e):
+		e.mover.stop()
 	var reach: int = GUARD_FOLLOW + e.radius + ward.radius
 	var dx: int = ward.x - e.x
 	var dy: int = ward.y - e.y
@@ -161,3 +171,22 @@ static func _threat_near(world: SimWorld, e: SimEntity, ward: SimEntity) -> SimE
 			best = t
 			best_d = d
 	return best
+
+
+## Attack-move and patrol for jets (P3-04b): strafing passes through whatever
+## is in range instead of pausing over it, then on to order_x/order_y. True
+## while the jet is busy with that; false to carry on with the order as usual.
+static func _jet_strafes(world: SimWorld, e: SimEntity) -> bool:
+	if not JetPasses.is_jet(e):
+		return false
+	for w: SimWeapon in e.weapons:
+		var t: SimEntity = world.get_entity(w.target_id)
+		if t != null and not t.dead and CombatSystem.in_range(e, w, t):
+			JetPasses.strafe(world, e, t)
+			return true
+	if JetPasses.on_pass(e):
+		return true   # finish the pass even if its target is gone
+	if JetPasses.resume(e):
+		e.mover.order_move(e.order_x, e.order_y)
+		return true
+	return false

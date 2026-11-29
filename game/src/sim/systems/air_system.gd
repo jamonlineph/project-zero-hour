@@ -13,7 +13,8 @@ extends RefCounted
 ## - Jets (P3-04b) can't loiter: when a jet's order is done (idle in the air)
 ##   and none of its weapons has a target left, it flies back to its airbase,
 ##   even with ammo left. A new order can send it out again on the way.
-##   Parked jets hold their fire (CombatSystem).
+##   Parked jets hold their fire (CombatSystem). Jets don't hover over a
+##   target either: they make strafing passes (JetPasses).
 
 const DOCK_RANGE: int = 8 * Fx.ONE
 const REPAIR_PERCENT_PER_S: int = 2
@@ -36,10 +37,16 @@ static func step(world: SimWorld) -> void:
 		if a.docked:
 			_rearm(world, e)
 			continue
+		if home != null and not a.returning and out_of_ammo(e):
+			a.returning = true
+		# An idle jet that found a target itself makes passes over it (JetPasses).
+		if a.jet and not a.returning and e.order == SimEntity.Order.IDLE and e.mover != null:
+			var t: SimEntity = _target_in_range(world, e)
+			if t != null:
+				JetPasses.strafe(world, e, t)
+				continue
 		if home == null:
 			continue
-		if not a.returning and out_of_ammo(e):
-			a.returning = true
 		if a.returning or (a.jet and e.order == SimEntity.Order.IDLE and not moving and not _engaged(e)):
 			_head_home(world, e, home)
 
@@ -78,6 +85,7 @@ static func _rearm(world: SimWorld, e: SimEntity) -> void:
 
 
 static func _head_home(world: SimWorld, e: SimEntity, home: SimEntity) -> void:
+	JetPasses.resume(e)
 	var p: Vector2i = world.approach_point(home, e.x, e.y)
 	if e.order != SimEntity.Order.MOVE or not e.mover.has_target \
 			or e.mover.target_x != p.x or e.mover.target_y != p.y:
@@ -86,6 +94,15 @@ static func _head_home(world: SimWorld, e: SimEntity, home: SimEntity) -> void:
 		for w: SimWeapon in e.weapons:
 			w.target_id = 0
 		e.mover.order_move(p.x, p.y)
+
+
+## The target of e's first weapon that has one in range, or null.
+static func _target_in_range(world: SimWorld, e: SimEntity) -> SimEntity:
+	for w: SimWeapon in e.weapons:
+		var t: SimEntity = world.get_entity(w.target_id) if w.target_id != 0 else null
+		if t != null and not t.dead and not w.empty() and CombatSystem.in_range(e, w, t):
+			return t
+	return null
 
 
 ## True while any weapon still has a target.

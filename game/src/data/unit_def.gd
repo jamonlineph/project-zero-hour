@@ -29,6 +29,7 @@ var detection: int = 0          ## fixed-point meters: sees stealthy units this 
 var transport_capacity: int = 0 ## infantry squads it carries (P3-06); 0 = not a transport
 var rearm_ticks: int = 0        ## aircraft (P3-04a, AirSystem): empty to full ammo at the airbase; 0 = not an aircraft
 var jet: bool = false           ## a jet (P3-04b): never loiters, holds fire while parked
+var pass_distance: int = 0      ## jets: how far past the target a strafing pass flies (fixed-point m)
 ## Swarm launchers (P3-02c, LaunchSystem; data: "launcher": {unit, count,
 ## range_cm, cooldown_s}). Empty unit = not a launcher.
 var launch_unit: String = ""

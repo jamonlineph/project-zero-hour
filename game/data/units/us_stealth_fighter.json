@@ -8,6 +8,7 @@
   "_doc": "Multirole jet: air-to-air and anti-armor missiles. Flies home to rearm when its order is done.",
   "max_hp": 700,
   "cost": 2200,
+  "turn_rate_deg_per_s": 120,
   "speed_cm_per_s": 3800,
   "radius_cm": 320,
   "vision_cm": 7000,
@@ -19,6 +20,7 @@
   ],
   "flying": true,
   "jet": true,
+  "pass_cm": 3000,
   "rearm_s": 14,
   "visual": {
     "model": "res://assets/models/units/us_stealth_fighter.glb",

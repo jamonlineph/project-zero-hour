@@ -8,6 +8,7 @@
   "_doc": "An old ground-attack jet: cheap and fragile, with a pod of unguided rockets.",
   "max_hp": 450,
   "cost": 1100,
+  "turn_rate_deg_per_s": 100,
   "speed_cm_per_s": 3200,
   "radius_cm": 320,
   "vision_cm": 7000,
@@ -19,6 +20,7 @@
   ],
   "flying": true,
   "jet": true,
+  "pass_cm": 3000,
   "rearm_s": 12,
   "visual": {
     "model": "res://assets/models/units/kp_strike_jet.glb",

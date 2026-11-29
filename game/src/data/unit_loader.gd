@@ -98,8 +98,9 @@ static func load_unit(db: ContentDb, path: String) -> void:
 	if src.has("rearm_s"):
 		u.rearm_ticks = ContentDb.ms_to_ticks(int(src["rearm_s"]) * 1000)
 	u.jet = bool(src.get("jet", false))
-	if u.jet and (u.rearm_ticks == 0 or not u.flying):
-		db.errors.append("%s: a jet must fly and have rearm_s" % path)
+	u.pass_distance = Fx.from_ratio(int(src.get("pass_cm", 0)), 100)
+	if u.jet and (u.rearm_ticks == 0 or not u.flying or u.pass_distance <= 0):
+		db.errors.append("%s: a jet must fly and have rearm_s and pass_cm" % path)
 	if src.has("heal_aura"):
 		var ha: Variant = src["heal_aura"]
 		if not ha is Dictionary:

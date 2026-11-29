@@ -135,6 +135,106 @@ func test_fighters_shoot_down_helicopters() -> void:
 	assert_true(heli.dead or heli.hp < heli.max_hp, "the fighter didn't hit the helicopter")
 
 
+## A tough target that can't shoot back.
+func _dummy(w: SimWorld, unit: String, player: int, x: int, y: int) -> SimEntity:
+	var t: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit(unit), player, Fx.from_int(x), Fx.from_int(y)))
+	t.weapons.clear()
+	t.max_hp = 1000000
+	t.hp = t.max_hp
+	return t
+
+
+func test_jets_strafe_instead_of_hovering() -> void:
+	var w := _world()
+	var jet: SimEntity = _jet(w, 2)[0]
+	var tank: SimEntity = _dummy(w, "us_mbt", 1, jet.x / Fx.ONE + 30, jet.y / Fx.ONE + 40)
+	_run(w, 2)
+	_cmd(w, SimCommand.make_attack([jet.id] as Array[int], tank.id), 2)
+	var passes: int = 0
+	var was_close: bool = false
+	var still: int = 0
+	var longest_still: int = 0
+	var far: int = 0
+	for i: int in 40 * SimWorld.TICK_RATE:
+		w.step()
+		var d: int = Fx.length(jet.x - tank.x, jet.y - tank.y)
+		if passes > 0:
+			far = maxi(far, d)
+		if d < Fx.from_int(8) and not was_close:
+			was_close = true
+			passes += 1
+		elif d > Fx.from_int(20):
+			was_close = false
+		still = still + 1 if jet.x == jet.prev_x and jet.y == jet.prev_y else 0
+		longest_still = maxi(longest_still, still)
+		if AirSystem.out_of_ammo(jet):
+			break
+	assert_true(tank.hp < tank.max_hp, "the jet never hit the tank")
+	assert_true(passes >= 2, "the jet flew %d passes over the tank, expected at least 2" % passes)
+	assert_true(far >= Fx.from_int(25), "the jet didn't fly on past the tank")
+	assert_true(longest_still < SimWorld.TICK_RATE, "the jet hovered for %d ticks" % longest_still)
+
+
+func test_a_helicopter_still_hovers_to_fire() -> void:
+	var w := _world()
+	w.spawn_building(_content().get_building("us_microreactor"), 1, 6, 4, true)
+	var base: SimEntity = w.get_entity(w.spawn_building(_content().get_building("us_airbase"), 1, 6, 20, true))
+	var heli: SimEntity = w.get_entity(ProductionSystem.spawn_from(w, base, _content().get_unit("us_attack_heli")))
+	var ifv: SimEntity = _dummy(w, "kp_ifv", 2, 60, 60)
+	_run(w, 2)
+	_cmd(w, SimCommand.make_attack([heli.id] as Array[int], ifv.id))
+	_run(w, 15 * SimWorld.TICK_RATE)
+	assert_true(ifv.hp < ifv.max_hp, "the helicopter never hit")
+	assert_eq(heli.x, heli.prev_x, "a helicopter strafed")
+	assert_false(heli.aircraft.strafing)
+
+
+func test_a_strafing_jet_flies_on_with_its_attack_move() -> void:
+	var w := _world()
+	var jet: SimEntity = _jet(w, 2)[0]
+	# On the jet's way, but out of its sight at the start.
+	var ifv: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("us_ifv"), 1, jet.x + Fx.from_int(20), jet.y + Fx.from_int(80)))
+	ifv.weapons.clear()
+	_run(w, 2)
+	var to_x: int = jet.x + Fx.from_int(40)
+	var to_y: int = jet.y + Fx.from_int(160)
+	_cmd(w, SimCommand.make_attack_move([jet.id] as Array[int], to_x, to_y), 2)
+	var strafed: bool = false
+	var arrived: bool = false
+	for i: int in 60 * SimWorld.TICK_RATE:
+		w.step()
+		strafed = strafed or jet.aircraft.strafing
+		if Fx.length(jet.x - to_x, jet.y - to_y) < Fx.from_int(6):
+			arrived = true
+			break
+	assert_true(strafed, "the jet never strafed the IFV on its way")
+	assert_true(ifv.dead, "the IFV survived the strafing")
+	assert_true(arrived, "the jet didn't fly on to its attack-move destination")
+	assert_false(jet.aircraft.strafing, "still strafing after the run")
+
+
+func test_an_idle_jet_strafes_what_it_finds() -> void:
+	var w := _world()
+	var pair: Array[SimEntity] = _jet(w, 1)
+	var jet: SimEntity = pair[0]
+	_cmd(w, SimCommand.make_move([jet.id] as Array[int], Fx.from_int(120), Fx.from_int(120)))
+	_run(w, 2)
+	var heli: SimEntity = _dummy(w, "us_attack_heli", 2, 140, 140)
+	var strafed: bool = false
+	for i: int in 25 * SimWorld.TICK_RATE:
+		w.step()
+		strafed = strafed or jet.aircraft.strafing
+	assert_true(heli.hp < heli.max_hp, "the idle jet didn't shoot")
+	assert_true(strafed, "the idle jet hovered to shoot")
+
+
+func test_jets_need_a_pass_distance() -> void:
+	for id: String in ["us_stealth_fighter", "ae_fighter", "eu_fighter", "kp_strike_jet"]:
+		var u: UnitDef = _content().get_unit(id)
+		assert_true(u.pass_distance > Fx.from_int(10), "%s passes too close" % id)
+		assert_true(u.turn_rate < Fx.ANGLE_FULL, "%s turns on the spot" % id)
+
+
 func _jet_hash() -> int:
 	var w := _world()
 	var jet: SimEntity = _jet(w, 2)[0]
