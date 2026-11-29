@@ -6,15 +6,23 @@ An open-source, modern-warfare **real-time strategy** game for **Android phones 
 
 It uses the classic 2000s base-building formula (builders, supply trucks, power, tech trees, veterancy, commander powers, superweapons) with original content built around what defines warfare in 2026: drones, electronic warfare and sensor networks.
 
-**Factions:** America, the United Arab Emirates, North Korea and the European Union. The first playable matchup is America vs North Korea.
+**Factions:** America, the United Arab Emirates, North Korea and the European Union, all four playable.
 
-> **Status: Phase 1 (core game) done in code; waiting on device checks.** You can play a skirmish against the computer with placeholder art on desktop or Android. See [tasks/PROGRESS.md](tasks/PROGRESS.md) for the latest state and [docs/screenshots/](docs/screenshots/) for how it looks.
+> **Status: the game is playable end to end with placeholder art (Phases 1–3 done in code, Phase 4 polish under way); waiting on device checks, the final art and the owner's launch items.** See [tasks/PROGRESS.md](tasks/PROGRESS.md) for the latest state and [docs/screenshots/](docs/screenshots/) for how it looks.
+
+**In the game today:**
+
+- Skirmish against the computer on 12 maps (9 for 1v1, 3 for 2v2), three difficulties and five commander styles; or watch two computer players.
+- Operations (a short story campaign per faction) and the Gauntlet (seven computer commanders in a row).
+- LAN games for up to four players, and online games through a small relay server; computer players fill empty seats, and a player whose connection drops can rejoin.
+- A map editor with hills, rivers and bridges, and mods made of plain data files.
+- Touch and mouse/keyboard controls, colorblind-safe team colors, English and Spanish.
 
 ## Quick start
 
 1. Install **Godot 4.7.x** (the standard build, not .NET) from <https://godotengine.org/download> and **Blender 5.x** from <https://www.blender.org/download/> (tested with 5.3).
 2. Clone this repository.
-3. Open `game/project.godot` in Godot and press **F5**. The menu lets you play a skirmish against the computer, watch two computer players, or open the developer sandbox.
+3. Open `game/project.godot` in Godot and press **F5**. The main menu has skirmish, Operations, the Gauntlet, LAN and online games, the map editor and the developer sandbox.
 4. Run the tests: `tools/run_tests.sh` (Windows: `tools\run_tests.ps1`). If Godot isn't on your PATH, set `GODOT` to its full path first.
 5. Rebuild the placeholder art: `tools/build_assets.sh` (Windows: `tools\build_assets.ps1`). Set `BLENDER` to Blender's full path if needed.
 
