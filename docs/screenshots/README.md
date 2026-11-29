@@ -87,6 +87,10 @@ All placeholder art: Blender grey-box models from `blender/build_assets.py`.
 | `features/tank_obstacles.png` | Concrete tank obstacles: infantry walk through, tanks drive round (P3-10b; a staged scene) |
 | `features/map_editor.png` | The map editor with a sample map (P3-16) |
 | `features/online_game.png` | The Online game screen (P3-15) |
+| `features/online_rejoin.png` | The Online screen offering to rejoin the last match after a dropped connection (P3-15) |
+| `features/jet_strafing.png` | North Korean strike jets on strafing passes over US vehicles: one fires as it passes, one turns back (P3-04b; a staged scene) |
+| `features/map_editor_terrain.png` | The map editor with a river, two bridges and mirrored hills (P3-16) |
+| `features/editor_river_match.png` | A match on that editor-made map: the river and a bridge deck in the game (P3-16; a staged scene) |
 | `maps/old_frontier.png` | Old Frontier: the barrier line and customs village (P3-23c) |
 | `maps/salt_flats_2v2.png` | Salt Flats (2v2): the data center on the white salt |
 | `maps/airfield.png` | Airfield: hangars along the runway |
