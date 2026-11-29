@@ -68,12 +68,10 @@ func _ready() -> void:
 	panel.add_child(tools)
 	for t: String in TOOLS:
 		_tool(tools, t)
-	var steps := HBoxContainer.new()
-	panel.add_child(steps)
-	_undo_button = _button(steps, "Undo", undo)
+	_undo_button = _button(tools, "Undo", undo)   # in the tools' grid, so the sizes match
 	_undo_button.name = "Undo"
 	_undo_button.custom_minimum_size = Vector2(143, 42)
-	_redo_button = _button(steps, "Redo", redo)
+	_redo_button = _button(tools, "Redo", redo)
 	_redo_button.name = "Redo"
 	_redo_button.custom_minimum_size = Vector2(143, 42)
 	_mirror_button = _button(panel, "", func() -> void:
