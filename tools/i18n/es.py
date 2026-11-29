@@ -221,4 +221,7 @@ T = {
  'Size: %d m': 'Tamaño: %d m',
  'Start': 'Inicio',
  'Supply': 'Suministro',
+ 'Airfield': 'Aeródromo',
+ 'Canyon Maze': 'Laberinto de Cañones',
+ 'Frozen Bay (2v2)': 'Bahía Helada (2c2)',
 }

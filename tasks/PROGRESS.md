@@ -4,6 +4,19 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-23c three more maps: 12 skirmish maps (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Airfield** (1v1, temperate): an abandoned airbase. A long open runway between the bases is lined with eight garrisonable hangars; the control tower is a data center; a fence rings the airfield with gates.
+  - **Canyon Maze** (1v1, desert): three canyons through a sandstone massif, linked by a narrow cleft in the middle; rocks narrow the middle canyon.
+  - **Frozen Bay (2v2)** (winter, 384 m): a bay of deep water in the middle; fights happen on the north and south shores, each with a harbor village.
+  - Names in Spanish. `test_maps.gd` lists them (mirror and reachability checks cover them like every skirmish map); the 2v2 start test covers Frozen Bay.
+- AI games (America west vs North Korea east, normal): Airfield 0-3, Canyon Maze 0-3 (6–9 min), Frozen Bay 1-1 with one 30-minute draw. All finished.
+  - The east side won every 1v1 here; see the side-bias note in P3-23e (being checked).
+- Tests: `tools/run_tests.sh` -> 444 tests, 0 failed, smoke main/menu/lan ok.
+- Not verified: with human players.
+- Next: the America vs North Korea side check; P4-01 balance from the round-robin.
+- For the owner: none.
+
 ## 2026-11-29: P3-16 map editor v1 (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - "Map editor" in the main menu (`game/src/editor/`): `MapDoc` is the model, `MapEditor` the top-down screen.

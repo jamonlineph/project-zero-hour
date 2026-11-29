@@ -200,6 +200,10 @@ msgstr ""
 msgid "Airbase"
 msgstr ""
 
+#: game/data/maps/airfield/map.json
+msgid "Airfield"
+msgstr ""
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "All seven commanders beaten. Well done, commander."
 msgstr ""
@@ -314,6 +318,10 @@ msgstr ""
 
 #: game/src/ui/hud.gd
 msgid "Cancel"
+msgstr ""
+
+#: game/data/maps/canyon_maze/map.json
+msgid "Canyon Maze"
 msgstr ""
 
 #: game/data/buildings/cell_tower.json
@@ -750,6 +758,10 @@ msgstr ""
 
 #: game/data/maps/frostwood/map.json
 msgid "Frostwood"
+msgstr ""
+
+#: game/data/maps/frozen_bay/map.json
+msgid "Frozen Bay (2v2)"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd

@@ -109,6 +109,10 @@ msgstr "2c2 con aliado"
 msgid "A map has at most 4 starts. Erase one first."
 msgstr "Un mapa tiene como mucho 4 inicios. Borra uno primero."
 
+#: game/data/maps/airfield/map.json
+msgid "Airfield"
+msgstr "Aeródromo"
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "All seven commanders beaten. Well done, commander."
 msgstr "Los siete comandantes, derrotados. Bien hecho, comandante."
@@ -156,6 +160,10 @@ msgstr "Temblor de cámara"
 #: game/src/ui/hud.gd
 msgid "Cancel"
 msgstr "Cancelar"
+
+#: game/data/maps/canyon_maze/map.json
+msgid "Canyon Maze"
+msgstr "Laberinto de Cañones"
 
 #: game/src/editor/map_editor.gd
 msgid "Check"
@@ -324,6 +332,10 @@ msgstr "Límite de fotogramas"
 #: game/data/maps/frostwood/map.json
 msgid "Frostwood"
 msgstr "Bosque Helado"
+
+#: game/data/maps/frozen_bay/map.json
+msgid "Frozen Bay (2v2)"
+msgstr "Bahía Helada (2c2)"
 
 #: game/src/ui/settings_menu.gd
 msgid "Full"

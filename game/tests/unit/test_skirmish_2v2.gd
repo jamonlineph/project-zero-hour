@@ -29,7 +29,7 @@ func test_the_config_has_two_teams_of_two() -> void:
 
 
 func test_every_player_starts_at_its_own_start() -> void:
-	for map_id: String in ["pine_ridge", "salt_flats"]:   # every 2v2 map (P3-23b/c)
+	for map_id: String in ["pine_ridge", "salt_flats", "frozen_bay"]:   # every 2v2 map (P3-23b/c)
 		_check_starts(map_id)
 
 

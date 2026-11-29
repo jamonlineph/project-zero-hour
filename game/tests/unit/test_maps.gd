@@ -45,6 +45,8 @@ func test_riverside_and_twin_ridge_are_skirmish_maps() -> void:
 	assert_true(ids.has("pine_ridge"))
 	assert_true(ids.has("old_frontier"))
 	assert_true(ids.has("salt_flats"))
+	for id: String in ["airfield", "canyon_maze", "frozen_bay"]:
+		assert_true(ids.has(id), "%s is not offered for skirmish" % id)
 	assert_false(ids.has("sandbox"), "the sandbox is not mirror-fair")
 
 

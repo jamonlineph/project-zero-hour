@@ -185,8 +185,11 @@
     "res://data/maps/three_bridges/map.json",
     "res://data/maps/old_town/map.json",
     "res://data/maps/old_frontier/map.json",
+    "res://data/maps/airfield/map.json",
+    "res://data/maps/canyon_maze/map.json",
     "res://data/maps/pine_ridge/map.json",
-    "res://data/maps/salt_flats/map.json"
+    "res://data/maps/salt_flats/map.json",
+    "res://data/maps/frozen_bay/map.json"
   ],
   "scenarios": [
     "res://data/scenarios/sandbox.json",
