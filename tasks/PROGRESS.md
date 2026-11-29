@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-23b "Ally: attack here" (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - In a 2v2 with a computer teammate, the power bar has "Ally: attack here". It arms the next tap or click, which sends a new command, `ALLY_CALL`, with the point. The command records the point on the calling player (`SimPlayer.ally_call_*`, hashed only once used).
+  - The computer ally answers each call once, defending its own base first: it attacks the enemy nearest the point (`AiArmy.answer_call`). The caller sees "Your ally is on the way."
+  - The AI's target picking moved from `AiPlayer` to `AiArmy.pick_target` with exactly the same random draws: the determinism-check hash and the golden replays are unchanged. Spanish texts added.
+- Tests: new `test_ally_call.gd` (3 tests): in a 2v2, a call at an enemy HQ makes the ally target an enemy within 30 m of it and send its army there, while an enemy computer ignores the call; a call is answered once; a game with a call is deterministic. A screenshot of a 2v2 match shows the button. `tools/run_tests.sh` -> 476 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: by a person in a real match. In LAN 2v2 the call goes through lockstep like any command, so every machine's computer ally answers it alike, but this was not run over a network.
+- Next: a fourth 2v2 map (the last P3-23b item).
+- For the owner: none.
+
 ## 2026-11-29: P3-23b pick the ally's and second enemy's factions in 2v2 (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - In 2v2 mode the main menu shows "Ally" and "Enemy 2" buttons, which cycle the computer ally's and the second enemy's factions. Each plays its own faction's computer preset. Left alone, they follow yours and the first enemy's, as before (`MatchConfig.skirmish_2v2` takes `ally` and `enemy2`).

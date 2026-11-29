@@ -3,6 +3,8 @@ extends HBoxContainer
 ## Commander power bar (P2-09b): a "Commander" button that opens the power
 ## tree, then one button per chosen power with its cooldown. Targeted powers
 ## arm the next click or tap on the map (SelectionController.power_armed).
+## With a computer on our team (2v2), "Ally: attack here" arms a call it
+## answers by attacking the enemy nearest the point (P3-23b, AiArmy).
 
 const BUTTON_SIZE := Vector2(118, 48)
 
@@ -24,7 +26,25 @@ func setup(sim_runner: SimRunner, selection_controller: SelectionController, loc
 	commander_button = _button("Commander")
 	commander_button.name = "Commander"
 	commander_button.pressed.connect(open_commander)
+	if has_computer_ally():
+		var ally := _button("Ally: attack here")
+		ally.name = "AllyCall"
+		ally.pressed.connect(call_ally)
 	refresh()
+
+
+## True if a computer plays a seat on our team.
+func has_computer_ally() -> bool:
+	for pid: int in runner.ai_players:
+		if pid != player_id and runner.world.team_of(pid) == runner.world.team_of(player_id):
+			return true
+	return false
+
+
+## Arms the next click or tap: the computer ally attacks there.
+func call_ally() -> void:
+	selection.disarm()
+	selection.power_armed = ArmedClicks.ALLY_CALL
 
 
 func _process(_delta: float) -> void:

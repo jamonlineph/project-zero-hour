@@ -259,4 +259,6 @@ T = {
  'Bridge': 'Puente',
  'Ally: %s': 'Aliado: %s',
  'Enemy 2: %s': 'Enemigo 2: %s',
+ 'Ally: attack here': 'Aliado: ataca aquí',
+ 'Your ally is on the way.': 'Tu aliado va en camino.',
 }

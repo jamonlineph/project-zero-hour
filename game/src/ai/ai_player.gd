@@ -51,6 +51,7 @@ const STALL_TICKS: int = 90 * SimWorld.TICK_RATE
 var _army_size: int = 0
 var _grew_at: int = 0
 var _target_id: int = 0
+var call_tick: int = 0   ## the newest ally call answered (AiArmy.answer_call)
 var _rally_set: Dictionary[int, bool] = {}
 
 
@@ -333,6 +334,12 @@ func _military(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> void:
 	if threat != null and not _attacking:
 		cmds.append(SimCommand.make_attack_move(army_ids, threat.x, threat.y))
 		return
+	var called: SimEntity = AiArmy.answer_call(world, player_id, self)   # "Ally: attack here" (P3-23b)
+	if called != null:
+		_attacking = true
+		_target_id = called.id
+		cmds.append(SimCommand.make_attack_move(army_ids, called.x, called.y))
+		return
 	if army_ids.size() > _army_size:
 		_grew_at = world.tick
 	_army_size = army_ids.size()
@@ -348,7 +355,7 @@ func _military(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> void:
 	var target: SimEntity = world.get_entity(_target_id)
 	var retarget: bool = target == null or target.dead
 	if retarget:
-		target = _pick_target(world, mine.hq)
+		target = AiArmy.pick_target(world, player_id, mine.hq.x, mine.hq.y, _rng)
 		_target_id = target.id if target != null else 0
 		if target == null:
 			return
@@ -370,27 +377,3 @@ func _set_rally_points(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) ->
 		if b.building.built and not b.building.produces.is_empty() and not _rally_set.has(b.id):
 			_rally_set[b.id] = true
 			cmds.append(SimCommand.make_rally(b.id, rally.x, rally.y))
-
-
-## Nearest enemy building to our HQ, then nearest enemy builder (so the
-## "buildings" victory rule can finish).
-func _pick_target(world: SimWorld, hq: SimEntity) -> SimEntity:
-	var best: SimEntity = null
-	var best_d: int = 0
-	for pass_buildings: bool in [true, false]:
-		for id: int in world.entity_ids:
-			var e: SimEntity = world.entities[id]
-			if e.dead or not world.are_enemies(player_id, e.player_id):
-				continue
-			if pass_buildings and e.building == null:
-				continue
-			if not pass_buildings and e.builder == null:
-				continue
-			# Up to 20 m of noise, so waves don't always take the same route.
-			var d: int = Fx.length(e.x - hq.x, e.y - hq.y) + _rng.range_int(20) * Fx.ONE
-			if best == null or d < best_d:
-				best = e
-				best_d = d
-		if best != null:
-			return best
-	return null

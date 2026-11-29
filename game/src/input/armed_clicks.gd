@@ -4,6 +4,9 @@ extends RefCounted
 ## SelectionController in P3-25): attack-move, patrol, commander power, unit
 ## or building ability (P3-02f, P3-03), spoof and guard. UI only: every
 ## result is a SimCommand sent through the runner.
+## Also the call to a computer ally (P3-23b): armed in power_armed as ALLY_CALL.
+
+const ALLY_CALL: String = "@ally"
 
 
 ## Runs the pending order at `screen_pos`. Returns true if one was pending.
@@ -26,7 +29,9 @@ static func handle(sel: SelectionController, screen_pos: Vector2) -> bool:
 		sel.power_armed = ""
 		var at: Variant = sel.rts_camera.screen_to_ground(screen_pos)
 		if at != null:
-			sel.runner.submit(SimCommand.make_use_power(power, Fx.from_float((at as Vector3).x), Fx.from_float((at as Vector3).z)))
+			var x: int = Fx.from_float((at as Vector3).x)
+			var y: int = Fx.from_float((at as Vector3).z)
+			sel.runner.submit(SimCommand.make_ally_call(x, y) if power == ALLY_CALL else SimCommand.make_use_power(power, x, y))
 		return true
 	if sel.ability_armed != "":
 		_ability(sel, screen_pos)

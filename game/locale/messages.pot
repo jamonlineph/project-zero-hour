@@ -2044,6 +2044,10 @@ msgstr ""
 msgid "You: %s"
 msgstr ""
 
+#: game/src/main/main.gd
+msgid "Your ally is on the way."
+msgstr ""
+
 #: game/data/powers/eu_field_repair.json
 msgid "Your vehicles in an area get 40% of their health back."
 msgstr ""

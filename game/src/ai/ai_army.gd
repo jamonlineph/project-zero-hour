@@ -142,6 +142,56 @@ static func repair_bridge(world: SimWorld, builder: SimEntity, hq: SimEntity, cm
 	return true
 
 
+## The enemy to attack from (x, y): the nearest building, else the nearest
+## builder (so the "buildings" victory rule can finish); null if none. With
+## `rng`, up to 20 m of noise per candidate, so waves vary their route.
+static func pick_target(world: SimWorld, player_id: int, x: int, y: int, rng: SimRng = null) -> SimEntity:
+	var best: SimEntity = null
+	var best_d: int = 0
+	for pass_buildings: bool in [true, false]:
+		for id: int in world.entity_ids:
+			var e: SimEntity = world.entities[id]
+			if e.dead or not world.are_enemies(player_id, e.player_id):
+				continue
+			if pass_buildings and e.building == null:
+				continue
+			if not pass_buildings and e.builder == null:
+				continue
+			var d: int = Fx.length(e.x - x, e.y - y) + (rng.range_int(20) * Fx.ONE if rng != null else 0)
+			if best == null or d < best_d:
+				best = e
+				best_d = d
+		if best != null:
+			return best
+	return null
+
+
+## "Ally: attack here" (P3-23b): the newest call from a teammate that `ai`
+## hasn't answered yet, as the enemy nearest the point (units too); null if
+## none. Marks the call answered.
+static func answer_call(world: SimWorld, player_id: int, ai: AiPlayer) -> SimEntity:
+	var newest: SimPlayer = null
+	for pid: int in world.player_team:
+		var p: SimPlayer = world.get_player(pid)
+		if pid != player_id and world.team_of(pid) == world.team_of(player_id) and p.ally_call_tick > ai.call_tick \
+				and (newest == null or p.ally_call_tick > newest.ally_call_tick):
+			newest = p
+	if newest == null:
+		return null
+	ai.call_tick = newest.ally_call_tick
+	var best: SimEntity = null
+	var best_d: int = 0
+	for id: int in world.entity_ids:
+		var e: SimEntity = world.entities[id]
+		if e.dead or e.sensor or not world.are_enemies(player_id, e.player_id):
+			continue
+		var d: int = Fx.length_sq(e.x - newest.ally_call_x, e.y - newest.ally_call_y)
+		if best == null or d < best_d:
+			best = e
+			best_d = d
+	return best
+
+
 ## Where the AI's factories send new units: 22 m from the HQ toward the
 ## middle of the map.
 static func rally_point(world: SimWorld, hq: SimEntity) -> Vector2i:

@@ -21,6 +21,11 @@ var shield_x: int = 0           ## laser shield (P3-02f, LaserShield): its area 
 var shield_y: int = 0
 var shield_radius: int = 0
 var shield_until: int = 0
+## "Ally: attack here" (P3-23b): where this player last asked the computers on
+## their team to attack, and when (the tick after; 0 = never asked).
+var ally_call_x: int = 0
+var ally_call_y: int = 0
+var ally_call_tick: int = 0
 
 
 func low_power() -> bool:
@@ -55,6 +60,10 @@ func write_hash(h: SimHash) -> void:
 		h.add_int(shield_y)
 		h.add_int(shield_radius)
 		h.add_int(shield_until)
+	if ally_call_tick != 0:   # only after a call (P3-23b)
+		h.add_int(ally_call_x)
+		h.add_int(ally_call_y)
+		h.add_int(ally_call_tick)
 	if not upgrades.is_empty():   # only then, so older replays hash as before
 		for u: String in upgrades:
 			h.add_string(u)

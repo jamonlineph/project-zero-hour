@@ -43,6 +43,12 @@ static func apply_all(world: SimWorld, cmds: Array) -> void:
 				AbilitySystem.apply_command(world, c)
 			SimCommand.Type.CAPTURE:
 				CaptureSystem.apply_command(world, c)
+			SimCommand.Type.ALLY_CALL:   # the computers on our team read it (AiArmy.ally_call)
+				var p: SimPlayer = world.get_player(c.player_id)
+				p.ally_call_x = clampi(c.target_x, 0, world.map_width)
+				p.ally_call_y = clampi(c.target_y, 0, world.map_height)
+				p.ally_call_tick = world.tick + 1
+				world.events.append({"type": "ally_call", "player": c.player_id, "x": p.ally_call_x, "y": p.ally_call_y})
 			_:
 				push_error("SimWorld: unknown command type %d" % c.type)
 

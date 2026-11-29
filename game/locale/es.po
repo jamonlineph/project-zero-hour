@@ -953,6 +953,10 @@ msgstr "Ganada"
 msgid "You: %s"
 msgstr "Tú: %s"
 
+#: game/src/main/main.gd
+msgid "Your ally is on the way."
+msgstr "Tu aliado va en camino."
+
 #: game/src/ui/credits_menu.gd
 msgid "[b]%s[/b]\nMade by %s.\n%s\n\n"
 msgstr "[b]%s[/b]\nHecho por %s.\n%s\n\n"

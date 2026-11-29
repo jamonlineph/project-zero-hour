@@ -8,6 +8,7 @@ enum Type {
 	BUILD = 6, PRODUCE = 7, CANCEL = 8, RALLY = 9, GATHER = 10, SELL = 11, REPAIR = 12,
 	GUARD = 13, PATROL = 14, SPOOF = 15, RESEARCH = 16, UPGRADE_UNIT = 17,
 	CHOOSE_POWER = 18, USE_POWER = 19, GARRISON = 20, UNLOAD = 21, USE_ABILITY = 22, CAPTURE = 23,
+	ALLY_CALL = 24,
 }
 
 var tick: int = 0               ## tick on which the command is applied
@@ -146,6 +147,15 @@ static func make_use_power(power_id: String, tx: int, ty: int) -> SimCommand:
 	var c := SimCommand.new()
 	c.type = Type.USE_POWER
 	c.def_id = power_id
+	c.target_x = tx
+	c.target_y = ty
+	return c
+
+
+## Asks the computer players on our team to attack near (tx, ty) (P3-23b).
+static func make_ally_call(tx: int, ty: int) -> SimCommand:
+	var c := SimCommand.new()
+	c.type = Type.ALLY_CALL
 	c.target_x = tx
 	c.target_y = ty
 	return c

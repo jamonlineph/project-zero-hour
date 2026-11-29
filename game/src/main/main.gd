@@ -220,6 +220,9 @@ func _process(_delta: float) -> void:
 			mission_ui.finished(won)   # the next mission of the operation unlocks (P4-04b)
 	game_view.play_events(runner.pending_events)
 	_shake_for(runner.pending_events)
+	for ev: Dictionary in runner.pending_events:   # "Ally: attack here" was sent (P3-23b)
+		if ev["type"] == "ally_call" and int(ev["player"]) == local_player:
+			hud.show_notice(Loc.t("Your ally is on the way."), 4.0)
 	if director != null:
 		director.observe(runner.pending_events)
 	if mission_ui != null:
