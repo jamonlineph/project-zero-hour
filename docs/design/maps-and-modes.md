@@ -34,6 +34,23 @@
   - **sandbox**: developer test map, not mirrored, not offered for skirmish.
 - Every skirmish map is checked by `test_maps.gd` to be an exact mirror (heights, passability, starts, obstacles, houses and supply sites) and to have every base, supply site and house reachable from both starts.
 
+## Map editor (P3-16)
+
+Main menu, "Map editor" (desktop first; taps work too). A top-down view of the map with these tools:
+
+- **Rock:** drag a rectangle of impassable rock or forest.
+- **Start:** a start position, numbered; players 1 and 3 are one team.
+- **Supply:** a supply site of 20,000 credits.
+- **Building:** a neutral building; tap the button again to change the kind (oil field, solar farm, field hospital, data center, cell tower, rail depot, concrete barrier).
+- **House:** a garrisonable town house.
+- **Erase:** removes what you tap; a right-click also erases.
+
+While **Mirror** is on, everything is copied across the middle line, so the map is fair for 1v1 and 2v2. **Size** (128 to 384 m) and **Look** (temperate, desert, winter) cycle through their choices.
+
+**Check** lists what would spoil a match: not 2 or 4 starts, a start, supply site, building or house that can't be reached, or no room for a base at a start. **Save** writes the map as a mod in `user://mods/map_<id>/` (docs/modding.md), so it appears in the skirmish map list at once and on every later start; copy that folder to share the map. **Play** checks, saves and starts a skirmish on it, or a 2v2 with four starts. **Open a saved map** cycles through the maps saved so far.
+
+Edited maps are flat (no hills or water) for now. The model is `MapDoc` (`game/src/editor/map_doc.gd`), tested by `test_map_editor.gd`.
+
 ## Map design rules
 
 - Each base starts with 1 safe supply site and a natural expansion.

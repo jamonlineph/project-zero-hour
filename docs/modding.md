@@ -43,6 +43,10 @@ The kinds are the same as in `game/data/index.json`: `weapons`, `units`, `buildi
 - **Adding** something: give it a new `id`, with a file name that matches it. Remember to make it buildable, for example by replacing a factory's file with your unit added to its `produces` list.
 - Every rule the game checks applies to mods too (known weapons, matching file names...). A mistake shows as an error at startup.
 
+## Maps from the map editor
+
+The map editor (main menu, "Map editor") saves each map as a mod of its own, `mods/map_<id>/`, with a `mod.json`, an `index.json` and `maps/<id>/map.json`. Copy that folder to another device's `mods/` to share the map; for a LAN game, every player needs it.
+
 ## Models and icons
 
 Point `visual.model` and `visual.icon` at files in your mod with full paths, for example `"model": "user://mods/heavier_tanks/models/scout_team.glb"`. The game loads `.glb` models and `.png` icons from there at run time. Name the team-colored material `team_color` (see `docs/04-art-pipeline.md`). Without a model, the game draws a placeholder.

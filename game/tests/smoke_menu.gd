@@ -62,6 +62,20 @@ func _run() -> void:
 			failures.append("the Operations screen has no playable first mission")
 		ops.queue_free()
 		await process_frame
+		# Map editor (P3-16): it opens, places a mirrored pair of starts and a
+		# supply site with its tools, and the check passes. Nothing is saved.
+		var editor: MapEditor = menu.call("open_map_editor")
+		await process_frame
+		(editor.find_child("ToolStart", true, false) as Button).pressed.emit()
+		editor.apply_tool(Vector2i(40, 128))
+		(editor.find_child("ToolSupply", true, false) as Button).pressed.emit()
+		editor.apply_tool(Vector2i(64, 110))
+		if editor.doc.starts.size() != 2 or editor.doc.supply.size() != 2:
+			failures.append("the map editor didn't place and mirror (%d starts, %d supply sites)" % [editor.doc.starts.size(), editor.doc.supply.size()])
+		if not editor.check():
+			failures.append("the map editor's check failed a simple map: %s" % (editor.find_child("Status", true, false) as Label).text)
+		(editor.find_child("Back", true, false) as Button).pressed.emit()
+		await process_frame
 		# Gauntlet (P4-03): the screen lists seven commanders; the next one can be fought.
 		var gauntlet: Control = menu.call("open_gauntlet")
 		await process_frame

@@ -152,6 +152,10 @@ msgstr ""
 msgid "A drone flies across the map through the chosen point, revealing the ground below."
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "A map has at most 4 starts. Erase one first."
+msgstr ""
+
 #: game/data/scenarios/op_homecoming_1.json
 msgid "A renegade border command has turned its guns on the canal towns it was meant to protect. Loyal forces are ordered to bring it home, or bring it down.\n\nCross the canal to the east village, then silence the renegade artillery dug in to the north-east. No base: what you have is what you bring back."
 msgstr ""
@@ -236,7 +240,7 @@ msgstr ""
 msgid "Attacks early and often with infantry and light vehicles; skips research and superweapons."
 msgstr ""
 
-#: game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
 msgid "Back"
 msgstr ""
 
@@ -288,6 +292,10 @@ msgstr ""
 msgid "Bridgehead"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "Building: %s"
+msgstr ""
+
 #: game/data/buildings/eu_bunker.json
 msgid "Bunker"
 msgstr ""
@@ -310,6 +318,10 @@ msgstr ""
 
 #: game/data/buildings/cell_tower.json
 msgid "Cell Tower"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Check"
 msgstr ""
 
 #: game/src/ui/commander_panel.gd
@@ -454,6 +466,10 @@ msgstr ""
 
 #: game/src/ui/pause_menu.gd
 msgid "Could not save (%s)"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Couldn't save the map."
 msgstr ""
 
 #: game/src/ui/credits_menu.gd game/src/ui/main_menu.gd
@@ -644,6 +660,10 @@ msgstr ""
 msgid "Engineering Vehicle"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "Erase"
+msgstr ""
+
 #: game/src/ui/lan_menu.gd
 msgid "Every device must be on the same network."
 msgstr ""
@@ -832,7 +852,7 @@ msgstr ""
 msgid "Hosting. Other players join with: %s"
 msgstr ""
 
-#: game/data/buildings/civilian_house.json
+#: game/data/buildings/civilian_house.json game/src/editor/map_editor.gd
 msgid "House"
 msgstr ""
 
@@ -956,12 +976,24 @@ msgstr ""
 msgid "Long-Range Air-Defense Vehicle"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "Look: %s"
+msgstr ""
+
 #: game/data/units/eu_recon_drone.json
 msgid "MALE Recon Drone"
 msgstr ""
 
 #: game/data/units/ae_mbt.json game/data/units/eu_mbt.json game/data/units/kp_mbt.json game/data/units/us_mbt.json
 msgid "Main Battle Tank"
+msgstr ""
+
+#: game/src/editor/map_editor.gd game/src/ui/main_menu.gd
+msgid "Map editor"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Map name"
 msgstr ""
 
 #: game/src/ui/main_menu.gd
@@ -978,6 +1010,10 @@ msgstr ""
 
 #: game/data/buildings/kp_minefield.json
 msgid "Minefield"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Mirror: %s"
 msgstr ""
 
 #: game/data/units/ae_at_team.json game/data/units/eu_at_team.json
@@ -1008,6 +1044,10 @@ msgstr ""
 msgid "No saved games yet. Save from the pause menu during a match."
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "No saved maps yet."
+msgstr ""
+
 #: game/src/ui/main_menu.gd
 msgid "Normal"
 msgstr ""
@@ -1028,7 +1068,7 @@ msgstr ""
 msgid "Objectives"
 msgstr ""
 
-#: game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd
 msgid "Off"
 msgstr ""
 
@@ -1056,12 +1096,20 @@ msgstr ""
 msgid "Old concrete tank obstacles. Vehicles can't cross them; infantry walk between them. An attack order can blow them open."
 msgstr ""
 
-#: game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd
 msgid "On"
 msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json
 msgid "One last push. Hold on."
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Open a saved map"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Opened %s."
 msgstr ""
 
 #: game/data/operations.json
@@ -1120,7 +1168,11 @@ msgstr ""
 msgid "Place"
 msgstr ""
 
-#: game/src/ui/operations_menu.gd
+#: game/src/editor/map_editor.gd
+msgid "Place two or four starts, then rocks, supply sites and buildings. Right-click (or the Erase tool) removes."
+msgstr ""
+
+#: game/src/editor/map_editor.gd game/src/ui/operations_menu.gd
 msgid "Play"
 msgstr ""
 
@@ -1184,6 +1236,10 @@ msgstr ""
 msgid "Reactive Armor"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "Ready to play: %d players."
+msgstr ""
+
 #: game/data/units/ae_recon_drone.json game/data/units/kp_recon_drone.json game/data/units/us_recon_drone.json
 msgid "Recon Drone"
 msgstr ""
@@ -1244,6 +1300,10 @@ msgstr ""
 msgid "Riverside"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "Rock"
+msgstr ""
+
 #: game/data/powers/kp_rocket_barrage.json
 msgid "Rocket Barrage"
 msgstr ""
@@ -1280,12 +1340,20 @@ msgstr ""
 msgid "Satellite Recon Pass"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "Save"
+msgstr ""
+
 #: game/src/ui/pause_menu.gd
 msgid "Save game"
 msgstr ""
 
 #: game/src/ui/pause_menu.gd
 msgid "Save replay"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Saved as %s. It's in the skirmish map list."
 msgstr ""
 
 #: game/data/scenarios/op_sandglass_1.json
@@ -1326,6 +1394,10 @@ msgstr ""
 
 #: game/data/scenarios/op_homecoming_1.json
 msgid "Silence the renegade artillery"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Size: %d m"
 msgstr ""
 
 #: game/data/units/us_sniper_team.json
@@ -1376,6 +1448,10 @@ msgstr ""
 msgid "Stand-off Missile Strike"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "Start"
+msgstr ""
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "Start over"
 msgstr ""
@@ -1410,6 +1486,10 @@ msgstr ""
 
 #: game/src/ui/main_menu.gd
 msgid "Style: %s"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Supply"
 msgstr ""
 
 #: game/src/ui/selection_text.gd

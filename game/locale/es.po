@@ -105,6 +105,10 @@ msgstr ". Requiere rango de comandante %d."
 msgid "2v2 with ally"
 msgstr "2c2 con aliado"
 
+#: game/src/editor/map_editor.gd
+msgid "A map has at most 4 starts. Erase one first."
+msgstr "Un mapa tiene como mucho 4 inicios. Borra uno primero."
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "All seven commanders beaten. Well done, commander."
 msgstr "Los siete comandantes, derrotados. Bien hecho, comandante."
@@ -117,7 +121,7 @@ msgstr "Estados Unidos"
 msgid "Attack-move"
 msgstr "Avanzar atacando"
 
-#: game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
 msgid "Back"
 msgstr "Volver"
 
@@ -137,6 +141,10 @@ msgstr "Derrotado"
 msgid "Begin"
 msgstr "Empezar"
 
+#: game/src/editor/map_editor.gd
+msgid "Building: %s"
+msgstr "Edificio: %s"
+
 #: game/src/ui/upgrade_menu.gd
 msgid "Buy %s for %d selected unit(s)"
 msgstr "Comprar %s para %d unidad(es) seleccionada(s)"
@@ -148,6 +156,10 @@ msgstr "Temblor de cámara"
 #: game/src/ui/hud.gd
 msgid "Cancel"
 msgstr "Cancelar"
+
+#: game/src/editor/map_editor.gd
+msgid "Check"
+msgstr "Comprobar"
 
 #: game/src/ui/commander_panel.gd
 msgid "Choose"
@@ -213,6 +225,10 @@ msgstr "No se pudo guardar"
 msgid "Could not save (%s)"
 msgstr "No se pudo guardar (%s)"
 
+#: game/src/editor/map_editor.gd
+msgid "Couldn't save the map."
+msgstr "No se pudo guardar el mapa."
+
 #: game/src/ui/credits_menu.gd game/src/ui/main_menu.gd
 msgid "Credits"
 msgstr "Créditos"
@@ -272,6 +288,10 @@ msgstr "Enemigo: %s"
 #: game/src/ui/credits_menu.gd
 msgid "Engine licenses"
 msgstr "Licencias del motor"
+
+#: game/src/editor/map_editor.gd
+msgid "Erase"
+msgstr "Borrar"
 
 #: game/src/ui/lan_menu.gd
 msgid "Every device must be on the same network."
@@ -345,6 +365,10 @@ msgstr "Dirección del anfitrión, p. ej. 192.168.1.20"
 msgid "Hosting. Other players join with: %s"
 msgstr "Partida creada. Los demás jugadores se unen con: %s"
 
+#: game/data/buildings/civilian_house.json game/src/editor/map_editor.gd
+msgid "House"
+msgstr "Casa"
+
 #: game/src/ui/settings_menu.gd
 msgid "Interface size"
 msgstr "Tamaño de la interfaz"
@@ -385,6 +409,18 @@ msgstr "Cargando partida guardada… %d%%"
 msgid "Locked"
 msgstr "Bloqueado"
 
+#: game/src/editor/map_editor.gd
+msgid "Look: %s"
+msgstr "Aspecto: %s"
+
+#: game/src/editor/map_editor.gd game/src/ui/main_menu.gd
+msgid "Map editor"
+msgstr "Editor de mapas"
+
+#: game/src/editor/map_editor.gd
+msgid "Map name"
+msgstr "Nombre del mapa"
+
 #: game/src/ui/main_menu.gd
 msgid "Map: %s   (tap to change)"
 msgstr "Mapa: %s   (toca para cambiar)"
@@ -392,6 +428,10 @@ msgstr "Mapa: %s   (toca para cambiar)"
 #: game/src/ui/hud.gd
 msgid "Menu"
 msgstr "Menú"
+
+#: game/src/editor/map_editor.gd
+msgid "Mirror: %s"
+msgstr "Espejo: %s"
 
 #: game/src/ui/main_menu.gd
 msgid "Mode: %s"
@@ -404,6 +444,10 @@ msgstr "Nuevo objetivo: %s"
 #: game/src/ui/load_menu.gd
 msgid "No saved games yet. Save from the pause menu during a match."
 msgstr "Aún no hay partidas guardadas. Guarda desde el menú de pausa durante una partida."
+
+#: game/src/editor/map_editor.gd
+msgid "No saved maps yet."
+msgstr "Aún no hay mapas guardados."
 
 #: game/src/ui/main_menu.gd
 msgid "Normal"
@@ -425,7 +469,7 @@ msgstr "Objetivo fallido: %s"
 msgid "Objectives"
 msgstr "Objetivos"
 
-#: game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd
 msgid "Off"
 msgstr "No"
 
@@ -437,9 +481,17 @@ msgstr "Vieja Frontera"
 msgid "Old Town"
 msgstr "Casco Antiguo"
 
-#: game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd
 msgid "On"
 msgstr "Sí"
+
+#: game/src/editor/map_editor.gd
+msgid "Open a saved map"
+msgstr "Abrir un mapa guardado"
+
+#: game/src/editor/map_editor.gd
+msgid "Opened %s."
+msgstr "Abierto: %s."
 
 #: game/data/operations.json
 msgid "Operation Clear Sky"
@@ -493,7 +545,11 @@ msgstr "Cresta de Pinos (2c2)"
 msgid "Place"
 msgstr "Colocar"
 
-#: game/src/ui/operations_menu.gd
+#: game/src/editor/map_editor.gd
+msgid "Place two or four starts, then rocks, supply sites and buildings. Right-click (or the Erase tool) removes."
+msgstr "Coloca dos o cuatro inicios, luego rocas, suministros y edificios. El clic derecho (o la herramienta Borrar) quita."
+
+#: game/src/editor/map_editor.gd game/src/ui/operations_menu.gd
 msgid "Play"
 msgstr "Jugar"
 
@@ -529,6 +585,10 @@ msgstr "Aleatorio"
 msgid "Rank %d"
 msgstr "Rango %d"
 
+#: game/src/editor/map_editor.gd
+msgid "Ready to play: %d players."
+msgstr "Listo para jugar: %d jugadores."
+
 #: game/src/ui/settings_menu.gd
 msgid "Reduced"
 msgstr "Reducido"
@@ -561,6 +621,10 @@ msgstr "Continuar"
 msgid "Riverside"
 msgstr "Ribera"
 
+#: game/src/editor/map_editor.gd
+msgid "Rock"
+msgstr "Roca"
+
 #: game/src/ui/commander_panel.gd
 msgid "Ruled out"
 msgstr "Descartado"
@@ -581,6 +645,10 @@ msgstr "Salinas (2c2)"
 msgid "Sandbox"
 msgstr "Zona de pruebas"
 
+#: game/src/editor/map_editor.gd
+msgid "Save"
+msgstr "Guardar"
+
 #: game/src/ui/pause_menu.gd
 msgid "Save game"
 msgstr "Guardar partida"
@@ -588,6 +656,10 @@ msgstr "Guardar partida"
 #: game/src/ui/pause_menu.gd
 msgid "Save replay"
 msgstr "Guardar repetición"
+
+#: game/src/editor/map_editor.gd
+msgid "Saved as %s. It's in the skirmish map list."
+msgstr "Guardado como %s. Ya está en la lista de mapas de escaramuza."
 
 #: game/src/ui/command_menus.gd
 msgid "Sell for %d credits (half the price, less if damaged)"
@@ -609,6 +681,10 @@ msgstr "Ajustes"
 msgid "Shadows"
 msgstr "Sombras"
 
+#: game/src/editor/map_editor.gd
+msgid "Size: %d m"
+msgstr "Tamaño: %d m"
+
 #: game/src/ui/settings_menu.gd
 msgid "Sound"
 msgstr "Sonido"
@@ -616,6 +692,10 @@ msgstr "Sonido"
 #: game/src/ui/command_menus.gd
 msgid "Spoof"
 msgstr "Engañar"
+
+#: game/src/editor/map_editor.gd
+msgid "Start"
+msgstr "Inicio"
 
 #: game/src/ui/gauntlet_menu.gd
 msgid "Start over"
@@ -636,6 +716,10 @@ msgstr "Detener"
 #: game/src/ui/main_menu.gd
 msgid "Style: %s"
 msgstr "Estilo: %s"
+
+#: game/src/editor/map_editor.gd
+msgid "Supply"
+msgstr "Suministro"
 
 #: game/src/ui/selection_text.gd
 msgid "Supply site   %d credits left"

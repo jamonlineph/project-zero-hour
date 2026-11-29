@@ -114,8 +114,9 @@ func _ready() -> void:
 	box.add_child(extra)
 	_button(extra, "Load game", open_load).name = "LoadGame"
 	_button(extra, "Sandbox", start_sandbox).name = "Sandbox"
+	_button(extra, "Map editor", open_map_editor).name = "MapEditor"   # P3-16
 	for b: Node in extra.get_children():
-		(b as Button).custom_minimum_size = Vector2(206, 46)
+		(b as Button).custom_minimum_size = Vector2(134, 46)
 		(b as Button).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Settings and credits share a row (P4-06).
 	var more := HBoxContainer.new()
@@ -147,6 +148,8 @@ func _ready() -> void:
 			open_gauntlet.call_deferred()
 		elif arg == "--open=operations":
 			open_operations.call_deferred()
+		elif arg == "--open=editor":
+			open_map_editor.call_deferred()
 		# `-- --watch=<map> [--side=<faction>]` starts computer vs computer on
 		# that map; --side picks player 1's faction (the HUD's point of view).
 		elif arg.begins_with("--watch="):
@@ -220,6 +223,28 @@ func open_gauntlet() -> GauntletMenu:
 	g.menu = self
 	add_child(g)
 	return g
+
+
+func open_map_editor() -> MapEditor:
+	var editor := MapEditor.new()
+	editor.name = "MapEditor"
+	editor.menu = self
+	add_child(editor)
+	return editor
+
+
+## Loads the game's data and mods again (the map editor saved a map, P3-16)
+## and keeps the current choices where they still exist.
+func reload_content() -> void:
+	var fresh := ContentDb.new()
+	if not fresh.load_all(ContentDb.INDEX_PATH, ModLoader.mod_dirs()):
+		for e: String in fresh.errors:
+			push_error(e)
+		return
+	content = fresh
+	if not content.maps.has(map_id):
+		map_id = DEFAULT_MAP
+	_refresh_labels()
 
 
 func open_credits() -> CreditsMenu:

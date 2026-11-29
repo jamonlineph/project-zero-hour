@@ -4,6 +4,23 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-16 map editor v1 (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - "Map editor" in the main menu (`game/src/editor/`): `MapDoc` is the model, `MapEditor` the top-down screen.
+    - Tools: rock (drag a rectangle), start, supply site, neutral building (tap again for the next kind, concrete barriers included), house, erase (also right-click).
+    - While "Mirror" is on, everything is copied across the middle line.
+    - Size (128–384 m) and look (temperate, desert, winter).
+    - "Check" lists problems: not 2 or 4 starts, something unreachable, no room for a base at a start (a skirmish is set up to find out).
+    - "Save" writes the map as a mod (`user://mods/map_<id>`, docs/modding.md), and the menu reloads its content so the map is in the skirmish list at once.
+    - "Play" saves and starts a skirmish (2v2 with four starts). "Open a saved map" cycles through saved ones.
+  - `tools/extract_strings.py` also reads `game/src/editor`; the editor's texts are in Spanish (the check's problem texts are English only for now).
+- Tests: `tools/run_tests.sh` -> 444 tests, 0 failed, smoke main/menu/lan ok.
+  - `test_map_editor.gd` (5): mirroring, erasing, the checks, and a saved map that loads as a mod and hosts a skirmish.
+  - smoke_menu opens the editor, places a mirrored pair of starts and supply sites, passes the check and closes, saving nothing.
+- Not verified: with touch on a phone; editing a big map by hand.
+- Next: the editor's later items (hills and water, undo); more maps; P4-01 balance (round-robin running).
+- For the owner: none.
+
 ## 2026-11-29: P3-14b a computer takes over a player who leaves; P3-23e side-bias checks (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - When a client leaves a LAN match, a computer takes over its seat and the match goes on.
