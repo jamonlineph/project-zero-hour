@@ -52,6 +52,7 @@ var _next_id: int = 1
 var _next_projectile_id: int = 1
 var _spatial := SpatialIndex.new()   ## rebuilt each tick after movement
 var _pending: Dictionary[int, Array] = {}   ## tick -> Array of SimCommand
+var _presence: int = -1   ## WorldPresence bits this tick (P4-02); new entities add theirs
 
 
 func _init(seed_value: int = 1, width_m: int = 256, height_m: int = 256) -> void:
@@ -146,6 +147,7 @@ func claim_entity_id() -> int:
 func add_entity(e: SimEntity) -> void:
 	entities[e.id] = e
 	entity_ids.append(e.id)
+	_presence |= WorldPresence.bits(e)   # spawned mid-tick: its systems run this tick too
 
 
 func get_entity(id: int) -> SimEntity:
@@ -256,23 +258,28 @@ func queue_command(cmd: SimCommand) -> void:
 ## Advances the world by exactly one tick.
 func step() -> void:
 	events.clear()
-	for id: int in entity_ids:
-		var e: SimEntity = entities[id]
-		e.prev_x = e.x
-		e.prev_y = e.y
-		e.prev_facing = e.facing
+	_presence = WorldPresence.scan(self)   # also stores previous positions
+	if _pending.has(tick):
+		_presence = -1   # commands can start anything: run every system this tick
 	_apply_commands()
 	# System order is part of the rules. Add new systems here, in order, and
-	# document the order in docs/02-architecture.md.
+	# document the order in docs/02-architecture.md. A system is skipped when
+	# the kind of entity it works on isn't there (WorldPresence, P4-02).
 	OrderSystem.step(self)
-	GarrisonSystem.step(self)
-	CaptureSystem.step(self)
-	DroneSystem.step(self)
-	AirSystem.step(self)
+	if _presence & WorldPresence.GARRISON:
+		GarrisonSystem.step(self)
+	if _presence & WorldPresence.CAPTURE:
+		CaptureSystem.step(self)
+	if _presence & WorldPresence.DRONE:
+		DroneSystem.step(self)
+	if _presence & WorldPresence.AIRCRAFT:
+		AirSystem.step(self)
 	JammingSystem.step(self)
 	KillChainSystem.step(self)
-	StrikeSystem.step(self)
-	DecoySystem.step(self)
+	if _presence & WorldPresence.STRIKE:
+		StrikeSystem.step(self)
+	if _presence & WorldPresence.DECOY:
+		DecoySystem.step(self)
 	CommanderPowers.expire(self)
 	PowerSystem.step(self)
 	FundSystem.step(self)
@@ -288,14 +295,18 @@ func step() -> void:
 	if tick % SimVision.UPDATE_INTERVAL == 0:
 		vision.update(self)
 	_spatial.rebuild(self)
-	StealthSystem.step(self)
-	MineSystem.step(self)
-	LaunchSystem.step(self)
+	if _presence & WorldPresence.STEALTH:
+		StealthSystem.step(self)
+	if _presence & WorldPresence.MINE:
+		MineSystem.step(self)
+	if _presence & WorldPresence.LAUNCHER:
+		LaunchSystem.step(self)
 	CrushSystem.step(self)
 	InteropSystem.step(self)
 	LaserShield.step(self)
 	CombatSystem.step(self)
-	ProtectionSystem.step(self)
+	if _presence & WorldPresence.APS:
+		ProtectionSystem.step(self)
 	VeterancySystem.step(self)
 	VictorySystem.step(self)
 	_remove_dead()

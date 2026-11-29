@@ -629,7 +629,7 @@ Split big tasks into `P1-04a`, `P1-04b`, … before starting.
 | ID | Epic |
 |---|---|
 | P4-01 | Balance passes using AI-vs-AI statistics and beta replays |
-| P4-02 | Low-end performance pass |
+| P4-02 | Low-end performance pass — 🔄 started 2026-11-29 (Claude Code): systems are skipped when the kind of entity they work on isn't there (`WorldPresence`, about 3% in a tank battle); the profiler lists every system. **The sim is over budget:** on the development machine a 300-unit battle takes 12.5 ms a tick (9.0 ms at the P1-33 baseline, which had fewer systems and units that died sooner) against the 8 ms phone budget (`docs/05-platforms.md`). The perf baseline was re-recorded at this state so CI catches new regressions; the gap to the budget remains. Biggest costs: separation 2.5 ms, combat 1.5, movement 1.3, vision 0.9, order 0.6 (`run_perf.gd --profile`). Next: cut per-entity dictionary lookups in the hot systems, separation only for units that moved, cheaper vision updates; then measure on a real mid-range phone |
 | P4-03 | Gauntlet mode (7 AI commanders with personalities) — ✅ v1 2026-11-28 (Claude Code): seven commanders in `game/data/gauntlet.json` (faction, personality, difficulty, map, intro), the Gauntlet screen from the main menu, wins recorded at the end of a match (`Gauntlet`, `GauntletMenu`, `test_gauntlet.gd`). Later: faction-flavored personalities of their own, a reward screen |
 | P4-04 | Operations campaign (original story) |
 | P4-05 | Store listing assets: screenshots, trailer captured in-game |

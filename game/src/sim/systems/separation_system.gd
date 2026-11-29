@@ -23,27 +23,29 @@ const IDLE_SHARE: int = 3
 static func step(world: SimWorld) -> void:
 	var cols: int = maxi(1, (world.map_width + BUCKET - 1) / BUCKET)
 	var rows: int = maxi(1, (world.map_height + BUCKET - 1) / BUCKET)
-	var buckets: Array[Array] = []
-	buckets.resize(cols * rows)
-	for i: int in buckets.size():
-		buckets[i] = []
+	# Only occupied buckets exist (P4-02): a full grid of empty arrays every
+	# tick cost more than the pushes. Same buckets, same pair order.
+	var buckets: Dictionary[int, Array] = {}
 	var movers: Array[SimEntity] = []
 	for id: int in world.entity_ids:
 		var e: SimEntity = world.entities[id]
 		if e.mover == null or e.mover.flying or e.inside_id != 0:
 			continue   # flyers and garrisoned units don't push or get pushed
 		movers.append(e)
-		buckets[_bucket_of(e, cols, rows)].append(e)
+		var k: int = _bucket_of(e, cols, rows)
+		if buckets.has(k):
+			buckets[k].append(e)
+		else:
+			buckets[k] = [e]
 	for a: SimEntity in movers:
 		var bx: int = clampi(a.x / BUCKET, 0, cols - 1)
 		var by: int = clampi(a.y / BUCKET, 0, rows - 1)
-		for ny: int in range(by - 1, by + 2):
-			if ny < 0 or ny >= rows:
-				continue
-			for nx: int in range(bx - 1, bx + 2):
-				if nx < 0 or nx >= cols:
+		for ny: int in range(maxi(by - 1, 0), mini(by + 2, rows)):
+			for nx: int in range(maxi(bx - 1, 0), mini(bx + 2, cols)):
+				var cell: Variant = buckets.get(ny * cols + nx)
+				if cell == null:
 					continue
-				for b: SimEntity in buckets[ny * cols + nx]:
+				for b: SimEntity in cell:
 					# Cheap box test inline; _separate repeats it exactly.
 					if b.id > a.id:
 						var reach: int = a.radius + b.radius

@@ -268,12 +268,26 @@ func _write_json(path: String, data: Dictionary) -> void:
 ## diagnosis only; keep it in the same order when step() changes.
 func _profile(name: String, world: SimWorld, ticks: int) -> void:
 	var parts: Dictionary[String, int] = {}
+	# The same order as SimWorld.step (keep them in step).
 	var steps: Array = [
 		["commands", func() -> void: world._apply_commands()],
 		["order", func() -> void: OrderSystem.step(world)],
+		["garrison", func() -> void: GarrisonSystem.step(world)],
+		["capture", func() -> void: CaptureSystem.step(world)],
+		["drone", func() -> void: DroneSystem.step(world)],
+		["air", func() -> void: AirSystem.step(world)],
+		["jamming", func() -> void: JammingSystem.step(world)],
+		["kill_chain", func() -> void: KillChainSystem.step(world)],
+		["strike", func() -> void: StrikeSystem.step(world)],
+		["decoy", func() -> void: DecoySystem.step(world)],
+		["powers", func() -> void: CommanderPowers.expire(world)],
 		["power", func() -> void: PowerSystem.step(world)],
+		["fund", func() -> void: FundSystem.step(world)],
+		["income", func() -> void: IncomeSystem.step(world)],
 		["construction", func() -> void: ConstructionSystem.step(world)],
 		["production", func() -> void: ProductionSystem.step(world)],
+		["upgrades", func() -> void: Upgrades.step(world)],
+		["heal", func() -> void: HealSystem.step(world)],
 		["gather", func() -> void: GatherSystem.step(world)],
 		["pathing", func() -> void: PathingSystem.step(world)],
 		["movement", func() -> void: MovementSystem.step(world)],
@@ -282,7 +296,14 @@ func _profile(name: String, world: SimWorld, ticks: int) -> void:
 			if world.tick % SimVision.UPDATE_INTERVAL == 0:
 				world.vision.update(world)],
 		["index", func() -> void: world.rebuild_index()],
+		["stealth", func() -> void: StealthSystem.step(world)],
+		["mines", func() -> void: MineSystem.step(world)],
+		["launch", func() -> void: LaunchSystem.step(world)],
+		["crush", func() -> void: CrushSystem.step(world)],
+		["interop", func() -> void: InteropSystem.step(world)],
+		["laser", func() -> void: LaserShield.step(world)],
 		["combat", func() -> void: CombatSystem.step(world)],
+		["protection", func() -> void: ProtectionSystem.step(world)],
 		["veterancy", func() -> void: VeterancySystem.step(world)],
 		["victory", func() -> void: VictorySystem.step(world)],
 		["remove_dead", func() -> void: world._remove_dead()],
