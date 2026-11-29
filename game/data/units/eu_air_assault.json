@@ -17,6 +17,7 @@
     "eu_at_missile"
   ],
   "requires_unlock": "eu_doctrine_air_mobile",
+  "arrives_by": "eu_assault_helicopter",
   "visual": {
     "model": "res://assets/models/units/eu_air_assault.glb",
     "icon": "res://assets/icons/units/eu_air_assault.png"

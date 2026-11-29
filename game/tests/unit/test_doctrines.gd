@@ -149,3 +149,36 @@ func _doctrine_hash() -> int:
 
 func test_doctrines_are_deterministic() -> void:
 	assert_eq(_doctrine_hash(), _doctrine_hash())
+
+
+## P3-12b: the air-assault squad doesn't walk out of the barracks; a
+## helicopter flies it in from the EU's map edge and drops it at the rally
+## point. Shot down on the way, the squad is lost.
+func test_air_assault_squads_arrive_by_helicopter() -> void:
+	var w := _world()
+	_choose(w, "eu_doctrine_air_mobile")
+	var barracks_def: BuildingDef = _content().get_building("eu_barracks")
+	var o: Vector2i = w.footprint_origin(barracks_def, Fx.from_int(60), Fx.from_int(120))
+	var barracks: SimEntity = w.get_entity(w.spawn_building(barracks_def, 1, o.x, o.y, true))
+	var hq: BuildingDef = _content().get_building("eu_command_hq")
+	var ho: Vector2i = w.footprint_origin(hq, Fx.from_int(30), Fx.from_int(120))
+	w.spawn_building(hq, 1, ho.x, ho.y, true)   # its side of the map: the west edge
+	_cmd(w, SimCommand.make_rally(barracks.id, Fx.from_int(140), Fx.from_int(120)))
+	_cmd(w, SimCommand.make_produce(barracks.id, "eu_air_assault"))
+	var flight: SimEntity = null
+	var squad: SimEntity = null
+	for i: int in 60 * SimWorld.TICK_RATE:
+		w.step()
+		for id: int in w.entity_ids:
+			var e: SimEntity = w.entities[id]
+			if e.strike != null and e.strike.cargo == "eu_air_assault":
+				flight = e
+			if e.def_id == "eu_air_assault" and e.player_id == 1:
+				squad = e
+		if squad != null:
+			break
+	assert_true(flight != null, "no helicopter brought the squad")
+	assert_true(squad != null, "the squad never arrived")
+	if squad != null:
+		assert_true(Fx.length(squad.x - Fx.from_int(140), squad.y - Fx.from_int(120)) < Fx.from_int(6),
+			"the squad was dropped %d m from the rally point" % (Fx.length(squad.x - Fx.from_int(140), squad.y - Fx.from_int(120)) / Fx.ONE))

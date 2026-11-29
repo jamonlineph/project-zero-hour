@@ -268,7 +268,8 @@
     "res://data/strikes/hypersonic_missile.json",
     "res://data/strikes/strike_package_jet.json",
     "res://data/strikes/heavy_ballistic_missile.json",
-    "res://data/strikes/ae_cargo_flight.json"
+    "res://data/strikes/ae_cargo_flight.json",
+    "res://data/strikes/eu_assault_helicopter.json"
   ],
   "powers": [
     "res://data/powers/us_satellite_pass.json",

@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-12b air-assault squads arrive by helicopter (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - A finished EU air-assault squad doesn't walk out of the barracks. A helicopter (strike `eu_assault_helicopter`) flies it from the EU's map edge to the barracks' rally point, or the barracks without one, and drops it there.
+  - Shot down on the way, the squad is lost.
+  - Unit data can name such a delivery (`arrives_by`); it reuses the procurement cargo flight (`ProductionSystem._fly_in`, `StrikeSystem._drop_cargo`).
+- Tests: `test_doctrines::test_air_assault_squads_arrive_by_helicopter` (a helicopter brings it, and it lands within 6 m of the rally point); `tools/run_tests.sh` -> 448 tests, 0 failed, smoke main/menu/lan ok.
+- Not verified: how the AI handles squads still in the air (it doesn't count them yet).
+- Next: P4 polish.
+- For the owner: none.
+
 ## 2026-11-29: AI builds the tech buildings; store listing draft (P4-05) (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Each faction's AI builds its new tech or radar building last in its build order and researches the matching range upgrade (Networked Fires, Massed Fires, Joint Fires).

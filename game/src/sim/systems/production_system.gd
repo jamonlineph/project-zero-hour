@@ -45,6 +45,8 @@ static func step(world: SimWorld) -> void:
 		b.queue_progress = 0
 		if bdef != null and bdef.procurement_percent > 0:
 			_order_delivery(world, e, bdef, def)
+		elif def.arrives_by != "":
+			_fly_in(world, e, def)
 		else:
 			spawn_from(world, e, def)
 
@@ -56,6 +58,19 @@ static func price(world: SimWorld, building_def_id: String, def: UnitDef) -> int
 	if bdef == null or bdef.procurement_percent <= 0:
 		return def.cost
 	return (def.cost * (100 + bdef.procurement_percent)) / 100
+
+
+## A unit that arrives by air (P3-12b, the EU's air-assault squad): a
+## helicopter brings it from the player's map edge to the rally point (or the
+## building), where it is dropped. Shot down on the way, the squad is lost.
+static func _fly_in(world: SimWorld, building: SimEntity, def: UnitDef) -> void:
+	var b: SimBuilding = building.building
+	var x: int = b.rally_x if b.has_rally else building.x
+	var y: int = b.rally_y if b.has_rally else building.y
+	var id: int = StrikeSystem.launch(world, world.content.get_strike(def.arrives_by), building.player_id, x, y)
+	if id != 0:
+		world.get_entity(id).strike.cargo = def.id
+		world.get_entity(id).strike.cargo_home = 0   # dropped where it flew to
 
 
 ## Launches the cargo flight that brings an off-map order to its office.

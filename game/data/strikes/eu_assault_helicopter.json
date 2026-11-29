@@ -1,0 +1,15 @@
+{
+  "id": "eu_assault_helicopter",
+  "name": "Assault Helicopter",
+  "kind": "aircraft",
+  "_doc": "P3-12b: brings an air-assault squad from the EU's map edge to its barracks' rally point and flies home. Shot down on the way, the squad is lost.",
+  "max_hp": 800,
+  "speed_cm_per_s": 3000,
+  "radius_cm": 450,
+  "vision_cm": 3000,
+  "payload": {
+    "damage": 0,
+    "damage_type": "high_explosive",
+    "count": 1
+  }
+}

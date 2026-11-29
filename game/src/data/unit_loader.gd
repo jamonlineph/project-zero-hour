@@ -125,6 +125,7 @@ static func load_unit(db: ContentDb, path: String) -> void:
 	u.cage_hits = int(src.get("cage_hits", 0))
 	u.decoy_of = str(src.get("decoy_of", ""))
 	u.requires_unlock = str(src.get("requires_unlock", ""))
+	u.arrives_by = str(src.get("arrives_by", ""))
 	var jam: Variant = src.get("jammer", null)
 	if jam is Dictionary:
 		u.jam_radius = Fx.from_ratio(db.req_int(jam, "radius_cm", path, 1), 100)
