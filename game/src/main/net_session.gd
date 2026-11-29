@@ -20,7 +20,8 @@ extends Node
 ##   announces takeovers as the LAN host does. Clients and relay share this
 ##   script: Godot checks that both ends of a remote call have the same calls.
 ## - The host or relay measures round trips (the `ping` child, NetPing), and
-##   each player's input delay follows them (DelayTuner).
+##   each player's input delay follows them (DelayTuner). Online, a player
+##   whose connection dropped can get their seat back (`rejoin`, MatchRejoin).
 ## - The session has its own MultiplayerAPI rooted at itself, so two sessions
 ##   can live in one process (the loopback test) and it survives scene changes
 ##   when kept under the tree root.
@@ -57,6 +58,7 @@ var _rooms: RelayRooms = null
 var replay_dir: String = "user://replays"
 var last_desync_replay: String = ""   ## where the replay of the first desync went, or ""
 var ping: NetPing   ## round trips and this player's adaptive input delay (P3-14/15)
+var rejoin: NetRejoin   ## getting a seat back in a running online match (P3-15)
 
 
 
@@ -65,11 +67,16 @@ func _enter_tree() -> void:
 	get_tree().set_multiplayer(_api, get_path())
 	_api.peer_connected.connect(_on_peer_connected)
 	_api.peer_disconnected.connect(_on_peer_disconnected)
-	if ping == null:
-		ping = NetPing.new()
-		ping.name = "Ping"   # the same path on every machine, for its remote calls
-		ping.session = self
-		add_child(ping)
+	if ping == null:   # helpers with the same path on every machine, for their remote calls
+		ping = _helper(NetPing.new(), "Ping")
+		rejoin = _helper(NetRejoin.new(), "Rejoin")
+
+
+func _helper(n: Node, helper_name: String) -> Node:
+	n.name = helper_name
+	n.set("session", self)
+	add_child(n)
+	return n
 
 
 func _process(_delta: float) -> void:
@@ -137,8 +144,7 @@ func connected() -> bool:
 	return _api != null and _api.multiplayer_peer != null and not _api.get_peers().is_empty()
 
 
-## The players with a person at the controls: the host's view of who has
-## joined (player 1 and every client's seat), in order.
+## The players with a person at the controls (the host's or room's view), in order.
 func human_players() -> Array[int]:
 	if via_relay:
 		return _room_players.duplicate()
@@ -198,13 +204,16 @@ func close() -> void:
 		_api.multiplayer_peer = null
 
 
-## Host (or, online, player 1): sends the match to the others; the sender
-## starts it too.
+## Host (or, online, player 1): sends the match to the others, who start it too.
 func start_match(config: Dictionary) -> void:
 	if is_host:
 		_recv_match.rpc(config)
 	elif via_relay and local_player_id == 1:
 		_relay_start.rpc_id(1, config)
+
+
+func relay_rooms() -> RelayRooms:
+	return _rooms
 
 
 ## Who NetPing measures: each relay room, or the LAN game (this host is peer 1, player 1).
@@ -216,8 +225,7 @@ func _ping_groups() -> Array[Dictionary]:
 	return [group]
 
 
-## Hooks a runner up: its sealed batches and hashes go out; the other
-## player's batches come in.
+## Hooks a runner up: its sealed batches and hashes go out; the others' come in.
 func attach(r: SimRunner) -> void:
 	runner = r
 	runner.input_delay = INPUT_DELAY
@@ -230,7 +238,7 @@ func attach(r: SimRunner) -> void:
 
 
 func _on_batch_sealed(player_id: int, tick: int, cmds: Array[SimCommand]) -> void:
-	if player_id != local_player_id:
+	if player_id != local_player_id or runner.ai_holds(player_id, tick):
 		return
 	var dicts: Array = []
 	for c: SimCommand in cmds:
@@ -264,7 +272,7 @@ func _recv_batch(player_id: int, tick: int, dicts: Array) -> void:
 	if runner == null:
 		_early.append([player_id, tick, cmds])   # the match is still being built here
 		return
-	if runner.ai_from.has(player_id) and tick >= runner.ai_from[player_id] - (runner.input_delay + 1):
+	if runner.ai_holds(player_id, tick):
 		return   # from the takeover tick on, a computer has this seat (take_over)
 	runner.receive_batch(player_id, tick, cmds)
 
@@ -277,8 +285,7 @@ func _recv_hash(player_id: int, tick: int, hash_value: int) -> void:
 	_check_hash(tick)
 
 
-## Compares this machine's hash for `tick` with every other player's that
-## has arrived, each once.
+## Compares this machine's hash for `tick` with every other player's that has arrived.
 func _check_hash(tick: int) -> void:
 	if runner == null or not runner.hash_log.has(tick) or not _their_hashes.has(tick):
 		return
@@ -286,9 +293,8 @@ func _check_hash(tick: int) -> void:
 	var theirs_by_player: Dictionary = _their_hashes[tick]
 	_their_hashes.erase(tick)
 	for pid: int in theirs_by_player:
-		var theirs: int = theirs_by_player[pid]
-		if mine != theirs:
-			_report_desync(tick, mine, theirs)
+		if mine != int(theirs_by_player[pid]):
+			_report_desync(tick, mine, int(theirs_by_player[pid]))
 			return
 
 
@@ -358,8 +364,7 @@ func _relay_hash(player_id: int, tick: int, hash_value: int) -> void:
 		_recv_hash.rpc_id(p, player_id, tick, hash_value)
 
 
-## Someone left: before the match, the room's list changes; during it, a
-## computer takes the seat from the tick after their last batch.
+## Someone left: the room's list changes; mid-match a computer takes the seat (from the tick after their last batch).
 func _relay_left(peer: int) -> void:
 	var left: Array = _rooms.leave(peer)
 	if left.is_empty():

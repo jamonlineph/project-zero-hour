@@ -6,13 +6,14 @@ extends RefCounted
 ##
 ## The first player in a room is player 1 and starts the match; others get
 ## the lowest free seat up to MAX_SEATS. A room closes when its last player
-## leaves.
+## leaves. A seat left during a match stays free for its player to come back
+## to (rejoin, P3-15) while anyone is still in the room.
 
 const MAX_SEATS: int = 4
 const CODE_LETTERS: String = "ABCDEFGHJKLMNPQRSTUVWXYZ"   ## no I or O (they look like 1 and 0)
 const CODE_LENGTH: int = 4
 
-var _rooms: Dictionary[String, Dictionary] = {}   ## code -> {"seats": {peer: player}, "last": {player: tick}, "started": bool}
+var _rooms: Dictionary[String, Dictionary] = {}   ## code -> {"seats": {peer: player}, "last": {player: tick}, "started": bool, "gone": {player: true}}
 var _room_of: Dictionary[int, String] = {}        ## peer -> code
 var _next: int = 0
 
@@ -21,7 +22,7 @@ var _next: int = 0
 func create(peer: int) -> String:
 	leave(peer)
 	var code: String = _new_code()
-	_rooms[code] = {"seats": {peer: 1}, "last": {}, "started": false}
+	_rooms[code] = {"seats": {peer: 1}, "last": {}, "started": false, "gone": {}}
 	_room_of[peer] = code
 	return code
 
@@ -57,9 +58,54 @@ func leave(peer: int) -> Array:
 	var pid: int = room["seats"][peer]
 	room["seats"].erase(peer)
 	var from_tick: int = int(room["last"].get(pid, -1)) + 1 if room["started"] else -1
+	if room["started"]:
+		room["gone"][pid] = true
 	if (room["seats"] as Dictionary).is_empty():
 		_rooms.erase(code)
 	return [code, pid, from_tick]
+
+
+## Seats `peer` again as `player`, who left this room's match. False if the
+## room is gone, isn't playing, or that seat isn't free.
+func rejoin(code: String, player: int, peer: int) -> bool:
+	code = code.strip_edges().to_upper()
+	if not _rooms.has(code) or not _rooms[code]["started"] or not _rooms[code]["gone"].has(player):
+		return false
+	leave(peer)
+	_rooms[code]["gone"].erase(player)
+	_rooms[code]["seats"][peer] = player
+	_room_of[peer] = code
+	return true
+
+
+## Who in the room sends a returning player the match so far: the lowest
+## player number other than `except_peer`. 0 if nobody.
+func keeper(code: String, except_peer: int) -> int:
+	var best: int = 0
+	var best_player: int = MAX_SEATS + 1
+	for p: int in peers(code):
+		var pid: int = int(_rooms[code]["seats"][p])
+		if p != except_peer and pid < best_player:
+			best = p
+			best_player = pid
+	return best
+
+
+## The peer seated as `player` in the room, or 0.
+func peer_of(code: String, player: int) -> int:
+	for p: int in peers(code):
+		if int(_rooms[code]["seats"][p]) == player:
+			return p
+	return 0
+
+
+## The latest tick anyone in the room has sent a batch for.
+func latest_tick(code: String) -> int:
+	var latest: int = 0
+	if _rooms.has(code):
+		for t: Variant in _rooms[code]["last"].values():
+			latest = maxi(latest, int(t))
+	return latest
 
 
 func mark_started(code: String) -> void:

@@ -240,4 +240,9 @@ T = {
  'Redo': 'Rehacer',
  'Nothing to undo.': 'No hay nada que deshacer.',
  'Nothing to redo.': 'No hay nada que rehacer.',
+ 'Getting the match so far...': 'Recibiendo la partida hasta ahora...',
+ 'Player %d is back.': 'El jugador %d ha vuelto.',
+ 'Rejoin my last match (room %s, player %d)': 'Volver a mi última partida (sala %s, jugador %d)',
+ 'Rejoining the match… %d%%': 'Volviendo a la partida… %d%%',
+ 'That match is over, or someone has the seat.': 'Esa partida ha terminado o alguien ocupa el puesto.',
 }

@@ -40,6 +40,8 @@ The relay must run the same game version as the players: the remote-call checks 
 
 Everyone needs the same game version and mods; the match refuses to start otherwise.
 
+**Dropped out?** A computer plays your seat while you're gone. Open "Online game" again and press **Rejoin my last match** (the room and seat are remembered). Your device gets the match so far from another player, catches up (a progress label shows it), and a few seconds later the computer hands your seat back. This works while anyone is still in the room.
+
 ## What the relay does
 
 - Seats players in rooms by code (`RelayRooms`): the creator is player 1, then the lowest free seat.
@@ -47,6 +49,7 @@ Everyone needs the same game version and mods; the match refuses to start otherw
 - Forwards the match from player 1 when they start it, and closes the room to new players.
 - If a player leaves mid-match, tells everyone in the room that a computer takes over their seat from the tick after their last batch, so every machine switches at the same tick.
 
+- Lets a player who dropped out take their seat back (`NetRejoin`): it asks another player in the room for a snapshot of the match, passes it on, and once the returning player has caught up, picks the tick the seat comes back (the latest batch anyone sent, plus the longest input delay and 3 seconds) and tells everyone.
 - Pings everyone in a room once a second and sends the room the round trips, so each player's input delay can follow their connection (docs/02-architecture.md section 4).
 
-Not yet: rejoining a running match, a public relay run by the project, and encryption (ENet traffic is not encrypted; commands carry no personal data).
+Not yet: rejoining a LAN game, a public relay run by the project, and encryption (ENet traffic is not encrypted; commands carry no personal data).

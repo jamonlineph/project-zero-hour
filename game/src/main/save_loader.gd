@@ -50,6 +50,16 @@ func progress() -> float:
 	return 1.0 if target_tick <= 0 else clampf(float(runner.world.tick) / float(target_tick), 0.0, 1.0)
 
 
+## The loading screen's text.
+func label_text() -> String:
+	return Loc.t("Loading saved game… %d%%") % int(progress() * 100.0)
+
+
+## Called once the match has caught up, before it goes on (MatchRejoin).
+func finish() -> void:
+	pass
+
+
 ## True if the rebuilt match matches the save exactly (same state hash).
 func matches() -> bool:
 	return done() and runner.world.state_hash() == expected_hash

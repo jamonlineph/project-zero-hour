@@ -361,6 +361,10 @@ msgstr "Desafío"
 msgid "Gauntlet: seven commanders"
 msgstr "Desafío: siete comandantes"
 
+#: game/src/ui/online_menu.gd
+msgid "Getting the match so far..."
+msgstr "Recibiendo la partida hasta ahora..."
+
 #: game/src/ui/command_menus.gd
 msgid "Guard"
 msgstr "Escoltar"
@@ -421,7 +425,7 @@ msgstr "Licencia: %s\n"
 msgid "Load game"
 msgstr "Cargar partida"
 
-#: game/src/main/main.gd
+#: game/src/main/save_loader.gd
 msgid "Loading saved game… %d%%"
 msgstr "Cargando partida guardada… %d%%"
 
@@ -602,6 +606,10 @@ msgid "Player %d"
 msgstr "Jugador %d"
 
 #: game/src/main/main.gd
+msgid "Player %d is back."
+msgstr "El jugador %d ha vuelto."
+
+#: game/src/main/main.gd
 msgid "Player %d left the game. A computer took over."
 msgstr "El jugador %d ha abandonado la partida. La computadora ocupa su puesto."
 
@@ -640,6 +648,14 @@ msgstr "Rehacer"
 #: game/src/ui/settings_menu.gd
 msgid "Reduced"
 msgstr "Reducido"
+
+#: game/src/ui/online_menu.gd
+msgid "Rejoin my last match (room %s, player %d)"
+msgstr "Volver a mi última partida (sala %s, jugador %d)"
+
+#: game/src/main/match_rejoin.gd
+msgid "Rejoining the match… %d%%"
+msgstr "Volviendo a la partida… %d%%"
 
 #: game/src/ui/online_menu.gd
 msgid "Relay server address"
@@ -792,6 +808,10 @@ msgstr "Toca: seleccionar el grupo %d. Mantén: guardar la selección como grupo
 #: game/data/ai/personalities.json
 msgid "Tech"
 msgstr "Tecnológico"
+
+#: game/src/ui/online_menu.gd
+msgid "That match is over, or someone has the seat."
+msgstr "Esa partida ha terminado o alguien ocupa el puesto."
 
 #: game/src/ui/lan_menu.gd
 msgid "The host has different game data or mods. Use the same version and mods on both devices."

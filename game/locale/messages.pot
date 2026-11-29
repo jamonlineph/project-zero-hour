@@ -836,6 +836,10 @@ msgstr ""
 msgid "Get across the canal to the east village"
 msgstr ""
 
+#: game/src/ui/online_menu.gd
+msgid "Getting the match so far..."
+msgstr ""
+
 #: game/data/gauntlet.json
 msgid "Glacier fights by the book in the pine forests. No tricks, no mistakes."
 msgstr ""
@@ -1052,7 +1056,7 @@ msgstr ""
 msgid "Load game"
 msgstr ""
 
-#: game/src/main/main.gd
+#: game/src/main/save_loader.gd
 msgid "Loading saved game… %d%%"
 msgstr ""
 
@@ -1321,6 +1325,10 @@ msgid "Player %d"
 msgstr ""
 
 #: game/src/main/main.gd
+msgid "Player %d is back."
+msgstr ""
+
+#: game/src/main/main.gd
 msgid "Player %d left the game. A computer took over."
 msgstr ""
 
@@ -1398,6 +1406,14 @@ msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "Reduced"
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "Rejoin my last match (room %s, player %d)"
+msgstr ""
+
+#: game/src/main/match_rejoin.gd
+msgid "Rejoining the match… %d%%"
 msgstr ""
 
 #: game/src/ui/online_menu.gd
@@ -1706,6 +1722,10 @@ msgstr ""
 
 #: game/data/ai/personalities.json
 msgid "Tech"
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "That match is over, or someone has the seat."
 msgstr ""
 
 #: game/data/scenarios/op_homecoming_2.json

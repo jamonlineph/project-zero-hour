@@ -4,6 +4,21 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-15 rejoining a running online match (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - A player whose connection dropped can get their seat back. The Online screen remembers the last match's room and seat and shows "Rejoin my last match (room X, player N)".
+  - The relay seats them again and asks the lowest-numbered other player for a snapshot. It holds the scenario, the seed, every command run so far, the batches still waiting, and each takeover and handback with its tick (`MatchRejoin.snapshot_of`, `SimRunner.seat_events`).
+  - The returning machine rebuilds the match and fast-forwards it behind a "Rejoining the match… N%" label, like loading a save (`MatchRejoin` extends `SaveLoader`). People's commands are replayed at their ticks; the computers, including the one in its own seat, think again from the same ticks; takeovers and handbacks are replayed just before their ticks.
+  - Caught up, it tells the relay. The relay picks a handback tick past anything any machine has sealed (latest batch + 12 + 3 + 45 ticks) and tells everyone (`NetRejoin`). The computer seals the seat up to that tick only (`SimRunner.hand_back`), and from it on the player seals their own seat and the others wait for them. Batches for a seat a computer holds are neither sent nor accepted (`ai_holds`).
+  - Sealing in `SimRunner` is split into small functions for own seats, computer seats and taken-over seats. `RelayRooms` keeps the seats left during a match. Others see "Player N is back."; Spanish texts added.
+- Tests:
+  - New `test_rejoin.gd` (2 tests): a dropped player comes back on a fresh machine, catches up from the snapshot while the other plays on, gets the seat back, and both machines have equal states and hash logs; the seat comes back exactly at the agreed tick.
+  - `smoke_lan` does the same through a real relay. It now fails if that phase stops early: a script error first made it pass silently, which this guards. I broke the replayed takeover once (wrong computer in the seat), and the smoke test reported the mismatch and desyncs.
+  - `tools/run_tests.sh` -> 462 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: a real dropped phone connection; the main.gd "Rejoining" label path ran only as code (the smoke test drives `MatchRejoin` directly). LAN games can't be rejoined yet (the host would play the relay's part).
+- Next: rejoining a LAN game, or the remaining P3-13c AI items (transport helicopters, bridges).
+- For the owner: none.
+
 ## 2026-11-29: P3-14/15 adaptive input delay (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - LAN and online games no longer use a fixed 200 ms input delay. The LAN host or the relay pings every player once a second (`NetPing`, a child node of the session) and sends each game the round trips.

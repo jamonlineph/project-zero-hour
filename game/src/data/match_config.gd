@@ -11,6 +11,8 @@ static var load_save: Dictionary = {}
 ## The LAN session for the next match and its seed (P3-14a), or null.
 static var net: NetSession = null
 static var net_seed: int = 0
+## A snapshot of a running online match to rejoin (P3-15, MatchRejoin); {} = none.
+static var rejoin: Dictionary = {}
 ## Faction ids that are playable in skirmish, with display names
 ## (docs/design/factions.md).
 const FACTIONS: Dictionary = {"us": "America", "ae": "UAE", "kp": "North Korea", "eu": "EU"}

@@ -50,6 +50,8 @@ func _ready() -> void:
 	MatchConfig.pending = {}
 	var save_data: Dictionary = MatchConfig.load_save
 	MatchConfig.load_save = {}
+	var rejoin_data: Dictionary = MatchConfig.rejoin   # rejoining an online match (P3-15)
+	MatchConfig.rejoin = {}
 	if not save_data.is_empty():
 		scenario = save_data.get("scenario_data", {})
 	scenario_id = str(scenario.get("id", scenario_id))
@@ -92,6 +94,9 @@ func _ready() -> void:
 				% [t, ProjectSettings.globalize_path(net.last_desync_replay)], 15.0))
 		net.player_replaced.connect(func(pid: int) -> void:
 			hud.show_notice(Loc.t("Player %d left the game. A computer took over.") % pid, 12.0))
+		net.rejoin.player_returned.connect(func(pid: int) -> void:
+			if pid != local_player:
+				hud.show_notice(Loc.t("Player %d is back.") % pid, 8.0))
 		net.peer_left.connect(func() -> void:
 			if not net.is_host and not net.connected():
 				hud.show_notice(Loc.t("Lost the connection to the relay. The match can't go on.") if net.via_relay \
@@ -102,6 +107,12 @@ func _ready() -> void:
 	if not save_data.is_empty():
 		loader = SaveLoader.new()
 		loader.begin(runner, save_data)
+		runner.paused = true
+	elif not rejoin_data.is_empty() and net != null:
+		var rejoining := MatchRejoin.new()
+		rejoining.session = net
+		rejoining.begin(runner, rejoin_data)
+		loader = rejoining
 		runner.paused = true
 	game_view = GameView.new()
 	game_view.name = "GameView"
@@ -260,9 +271,10 @@ func _continue_loading() -> void:
 		_loading_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 		hud.add_child(_loading_label)
 	if not loader.advance(450):
-		_loading_label.text = Loc.t("Loading saved game… %d%%") % int(loader.progress() * 100.0)
+		_loading_label.text = loader.label_text()
 		return
 	var ok: bool = loader.matches()
+	loader.finish()
 	loader = null
 	_loading_label.queue_free()
 	runner.pending_events.clear()   # don't replay the whole match's sounds
