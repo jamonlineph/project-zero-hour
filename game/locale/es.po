@@ -477,6 +477,10 @@ msgstr "Mapa: %s   (toca para cambiar)"
 msgid "Menu"
 msgstr "Menú"
 
+#: game/data/maps/mill_river/map.json
+msgid "Mill River (2v2)"
+msgstr "Río del Molino (2c2)"
+
 #: game/src/editor/map_editor.gd
 msgid "Mirror: %s"
 msgstr "Espejo: %s"

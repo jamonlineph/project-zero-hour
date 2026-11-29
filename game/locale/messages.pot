@@ -1144,6 +1144,10 @@ msgstr ""
 msgid "Microreactor"
 msgstr ""
 
+#: game/data/maps/mill_river/map.json
+msgid "Mill River (2v2)"
+msgstr ""
+
 #: game/data/buildings/kp_minefield.json
 msgid "Minefield"
 msgstr ""

@@ -261,4 +261,5 @@ T = {
  'Enemy 2: %s': 'Enemigo 2: %s',
  'Ally: attack here': 'Aliado: ataca aquí',
  'Your ally is on the way.': 'Tu aliado va en camino.',
+ 'Mill River (2v2)': 'Río del Molino (2c2)',
 }

@@ -96,5 +96,6 @@ All placeholder art: Blender grey-box models from `blender/build_assets.py`.
 | `maps/airfield.png` | Airfield: hangars along the runway |
 | `maps/canyon_maze.png` | Canyon Maze: the cleft between the canyons |
 | `maps/frozen_bay_2v2.png` | Frozen Bay (2v2): the ice of the bay between the shores |
+| `maps/mill_river_2v2.png` | Mill River (2v2): the center bridge with a mill village on each bank (P3-23b) |
 | `factions/roster_units_p3_01.png`, `factions/roster_buildings_p3_01.png` | The units and buildings that completed America's and North Korea's rosters (P3-01) |
 

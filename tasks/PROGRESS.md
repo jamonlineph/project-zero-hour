@@ -4,6 +4,17 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-23b Mill River, a fourth 2v2 map (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Mill River (2v2), `mill_river`: temperate, 384 m, mirrored across x = 192. Two allied bases a side with a pine forest between each pair.
+  - A river runs down the middle line, crossed only by three bridges (north, center and south), each blowable and repairable. A mill village of garrisonable houses and a cell tower stand at each end of the center bridge.
+  - The river is four channels with gaps under the bridges, as on Riverside. Heights come from `tools/make_heightmap.py` (0.3 to 3.1 m; the steepest step is exactly the 1 m limit).
+  - There are now 13 skirmish maps (9 1v1, 4 2v2). The README, store listing and F-Droid text say so, and the map name has a Spanish translation.
+- Tests: `test_maps` now checks Mill River is offered and, like Riverside, can be crossed only on its bridges, each at least 10 m of open deck. The existing mirror and reachability tests cover it, and `test_skirmish_2v2` checks every start gets its base. Two computer 2v2 games (America's team against North Korea's) ended in 15 and 10 minutes, so the AI crosses the bridges. `tools/run_tests.sh` -> 476 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: played by a person.
+- Next: more 2v2 maps if wanted; otherwise the owner's items (Q-2, Q-4, Q-5, Q-7, Q-8, the name check, art, device checks).
+- For the owner: none.
+
 ## 2026-11-29: P3-23b "Ally: attack here" (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - In a 2v2 with a computer teammate, the power bar has "Ally: attack here". It arms the next tap or click, which sends a new command, `ALLY_CALL`, with the point. The command records the point on the calling player (`SimPlayer.ally_call_*`, hashed only once used).

@@ -214,7 +214,8 @@
     "res://data/maps/canyon_maze/map.json",
     "res://data/maps/pine_ridge/map.json",
     "res://data/maps/salt_flats/map.json",
-    "res://data/maps/frozen_bay/map.json"
+    "res://data/maps/frozen_bay/map.json",
+    "res://data/maps/mill_river/map.json"
   ],
   "scenarios": [
     "res://data/scenarios/sandbox.json",

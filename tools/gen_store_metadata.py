@@ -27,7 +27,7 @@ OUT = os.path.join(REPO, "fastlane", "metadata", "android", "en-US")
 LISTING = os.path.join(REPO, "docs", "store", "listing.md")
 PRESETS = os.path.join(REPO, "game", "export_presets.cfg")
 
-CHANGELOG = ("Open beta: skirmish against the computer on 12 maps, four Operations, the Gauntlet, "
+CHANGELOG = ("Open beta: skirmish against the computer on 13 maps, four Operations, the Gauntlet, "
              "LAN and online games (with rejoining after a dropped connection), and a map editor. "
              "The art is still placeholder art.")
 

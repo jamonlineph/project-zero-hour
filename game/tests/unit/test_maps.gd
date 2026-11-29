@@ -45,7 +45,7 @@ func test_riverside_and_twin_ridge_are_skirmish_maps() -> void:
 	assert_true(ids.has("pine_ridge"))
 	assert_true(ids.has("old_frontier"))
 	assert_true(ids.has("salt_flats"))
-	for id: String in ["airfield", "canyon_maze", "frozen_bay"]:
+	for id: String in ["airfield", "canyon_maze", "frozen_bay", "mill_river"]:
 		assert_true(ids.has(id), "%s is not offered for skirmish" % id)
 	assert_false(ids.has("sandbox"), "the sandbox is not mirror-fair")
 
@@ -93,13 +93,16 @@ func test_skirmish_maps_are_exact_mirrors() -> void:
 
 func test_riverside_river_blocks_except_at_the_bridges() -> void:
 	for id: String in ["riverside", "three_bridges"]:
-		_river_crossings_are_bridges(_db().get_map(id))
+		_river_crossings_are_bridges(_db().get_map(id), 256)
+	var mill: MapDef = _db().get_map("mill_river")   # 2v2 (P3-23b): three bridges
+	_river_crossings_are_bridges(mill, 384)
+	assert_eq(mill.bridges_m.size(), 3)
 
 
 ## A map whose river runs down the middle can only be crossed on its bridge
-## decks, each at least 10 m wide (P2-12; three_bridges, P3-23c).
-func _river_crossings_are_bridges(m: MapDef) -> void:
-	assert_eq(m.width_m, 256)
+## decks, each at least 10 m wide (P2-12; three_bridges, P3-23c; mill_river).
+func _river_crossings_are_bridges(m: MapDef, width_m: int) -> void:
+	assert_eq(m.width_m, width_m)
 	assert_true(m.has_water())
 	var map: SimMap = m.make_sim_map()
 	var mid: int = map.width_cells / 2
