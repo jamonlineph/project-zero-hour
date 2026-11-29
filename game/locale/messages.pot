@@ -1184,6 +1184,14 @@ msgstr ""
 msgid "North Korea"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "Nothing to redo."
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Nothing to undo."
+msgstr ""
+
 #: game/src/ui/mission_ui.gd
 msgid "Objective complete: %s"
 msgstr ""
@@ -1382,6 +1390,10 @@ msgstr ""
 
 #: game/data/powers/kp_drone_sweep.json
 msgid "Recon Drone Sweep"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Redo"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -1850,6 +1862,10 @@ msgstr ""
 
 #: game/src/data/match_config.gd
 msgid "UAE"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Undo"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd

@@ -5,18 +5,20 @@ extends Control
 ## and houses, and to erase (or right-click). Everything placed is mirrored
 ## across the middle while "Mirror" is on, so the map is fair for 1v1 and
 ## 2v2. "Check" lists problems, "Save" writes the map as a mod
-## (user://mods/map_<id>), "Play" saves and starts a skirmish on it. Works
-## with a mouse and with touch.
+## (user://mods/map_<id>), "Play" saves and starts a skirmish on it. Undo and
+## Redo (also Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z) step through the edits
+## (MapHistory). Works with a mouse and with touch.
 
 ## The tools, by the name on their buttons (translated in _refresh).
 const TOOLS: Array[String] = ["Rock", "Start", "Supply", "Building", "House", "Erase"]
 
 var menu: Control   ## the main menu (content, and starting a skirmish)
 var doc := MapDoc.new()
+var history := MapHistory.new()
 var tool: String = "Rock"
 var neutral_index: int = 0
 var saved: bool = false
-var _canvas: _Canvas
+var _canvas: MapCanvas
 var _status: Label
 var _name: LineEdit
 var _tool_buttons: Dictionary[String, Button] = {}
@@ -24,6 +26,8 @@ var _mirror_button: Button
 var _size_button: Button
 var _biome_button: Button
 var _open_index: int = -1
+var _undo_button: Button
+var _redo_button: Button
 
 
 func _ready() -> void:
@@ -64,6 +68,14 @@ func _ready() -> void:
 	panel.add_child(tools)
 	for t: String in TOOLS:
 		_tool(tools, t)
+	var steps := HBoxContainer.new()
+	panel.add_child(steps)
+	_undo_button = _button(steps, "Undo", undo)
+	_undo_button.name = "Undo"
+	_undo_button.custom_minimum_size = Vector2(143, 42)
+	_redo_button = _button(steps, "Redo", redo)
+	_redo_button.name = "Redo"
+	_redo_button.custom_minimum_size = Vector2(143, 42)
 	_mirror_button = _button(panel, "", func() -> void:
 		doc.mirror = not doc.mirror
 		_refresh())
@@ -82,7 +94,7 @@ func _ready() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.custom_minimum_size = Vector2(290, 80)
 	panel.add_child(_status)
-	_canvas = _Canvas.new()
+	_canvas = MapCanvas.new()
 	_canvas.editor = self
 	_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -101,6 +113,7 @@ func select_tool(t: String) -> void:
 ## Applies the current tool at a map point (meters). A rock needs a second
 ## corner: `to` (the end of the drag).
 func apply_tool(at: Vector2i, to: Vector2i = Vector2i(-1, -1)) -> void:
+	var before: String = MapHistory.snapshot(doc)
 	match tool:
 		"Rock":
 			doc.add_obstacle(at, to if to.x >= 0 else at + Vector2i(6, 6))
@@ -115,8 +128,60 @@ func apply_tool(at: Vector2i, to: Vector2i = Vector2i(-1, -1)) -> void:
 			doc.add_house(at)
 		"Erase":
 			doc.erase_at(at)
+	_edited(before)
+
+
+## Erases what is at a map point, whatever the tool (right-click).
+func erase(at: Vector2i) -> void:
+	var before: String = MapHistory.snapshot(doc)
+	doc.erase_at(at)
+	_edited(before)
+
+
+## Takes back the last edit. Returns false if there was none.
+func undo() -> bool:
+	var back: MapDoc = history.undo(doc)
+	if back == null:
+		_status.text = "Nothing to undo."
+		return false
+	_replace(back)
+	return true
+
+
+## Puts back the last edit undone. Returns false if there was none.
+func redo() -> bool:
+	var again: MapDoc = history.redo(doc)
+	if again == null:
+		_status.text = "Nothing to redo."
+		return false
+	_replace(again)
+	return true
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed or not key.is_command_or_control_pressed():
+		return
+	if key.keycode == KEY_Z and not key.shift_pressed:
+		undo()
+		accept_event()
+	elif key.keycode == KEY_Y or (key.keycode == KEY_Z and key.shift_pressed):
+		redo()
+		accept_event()
+
+
+## After an edit: remember the map as it was, for undo.
+func _edited(before: String) -> void:
+	history.record(before, doc)
 	saved = false
-	_canvas.queue_redraw()
+	_refresh()
+
+
+func _replace(new_doc: MapDoc) -> void:
+	doc = new_doc
+	_name.text = doc.name
+	saved = false
+	_refresh()
 
 
 ## Lists what would spoil a match on this map, or says it's ready.
@@ -169,6 +234,7 @@ func open_next() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(dirs[_open_index].path_join(str(maps[0]))))
 	if parsed is Dictionary:
 		doc = MapDoc.from_json(parsed)
+		history.clear()
 		_name.text = doc.name
 		saved = true
 		_status.text = Loc.t("Opened %s.") % doc.name
@@ -180,15 +246,17 @@ func close() -> void:
 
 
 func _cycle_size() -> void:
+	var before: String = MapHistory.snapshot(doc)
 	var i: int = MapDoc.SIZES.find(doc.size_m)
 	doc.resize(MapDoc.SIZES[(i + 1) % MapDoc.SIZES.size()])
-	_refresh()
+	_edited(before)
 
 
 func _cycle_biome() -> void:
+	var before: String = MapHistory.snapshot(doc)
 	var i: int = MapDef.BIOMES.find(doc.biome)
 	doc.biome = MapDef.BIOMES[(i + 1) % MapDef.BIOMES.size()]
-	_refresh()
+	_edited(before)
 
 
 func _refresh() -> void:
@@ -200,6 +268,8 @@ func _refresh() -> void:
 	_mirror_button.text = Loc.t("Mirror: %s") % (Loc.t("On") if doc.mirror else Loc.t("Off"))
 	_size_button.text = Loc.t("Size: %d m") % doc.size_m
 	_biome_button.text = Loc.t("Look: %s") % Loc.t(doc.biome.capitalize())
+	_undo_button.disabled = not history.can_undo()
+	_redo_button.disabled = not history.can_redo()
 	if _canvas != null:
 		_canvas.queue_redraw()
 
@@ -244,94 +314,3 @@ func _button(parent: Control, text: String, action: Callable) -> Button:
 	b.pressed.connect(action)
 	parent.add_child(b)
 	return b
-
-
-## The top-down map: draws the MapDoc and turns clicks and touches into tool
-## uses (a press and release for rocks, a press for everything else).
-class _Canvas extends Control:
-	var editor: MapEditor
-	var _drag_from: Vector2i = Vector2i(-1, -1)
-	var _drag_to: Vector2i = Vector2i(-1, -1)
-
-	func _ready() -> void:
-		mouse_filter = Control.MOUSE_FILTER_STOP
-		resized.connect(queue_redraw)
-
-	func _scale() -> float:
-		return minf(size.x, size.y) / float(editor.doc.size_m)
-
-	func _origin() -> Vector2:
-		var side: float = editor.doc.size_m * _scale()
-		return (size - Vector2(side, side)) * 0.5
-
-	func to_map(p: Vector2) -> Vector2i:
-		var m: Vector2 = (p - _origin()) / _scale()
-		return Vector2i(clampi(roundi(m.x), 0, editor.doc.size_m), clampi(roundi(m.y), 0, editor.doc.size_m))
-
-	func _gui_input(event: InputEvent) -> void:
-		var pos: Vector2
-		var pressed: bool
-		var right: bool = false
-		if event is InputEventMouseButton:
-			var mb := event as InputEventMouseButton
-			if mb.button_index != MOUSE_BUTTON_LEFT and mb.button_index != MOUSE_BUTTON_RIGHT:
-				return
-			pos = mb.position
-			pressed = mb.pressed
-			right = mb.button_index == MOUSE_BUTTON_RIGHT
-		elif event is InputEventScreenTouch:
-			pos = (event as InputEventScreenTouch).position
-			pressed = (event as InputEventScreenTouch).pressed
-		elif (event is InputEventMouseMotion or event is InputEventScreenDrag) and _drag_from.x >= 0:
-			_drag_to = to_map(event.position)
-			queue_redraw()
-			return
-		else:
-			return
-		accept_event()
-		if right:
-			if pressed:
-				editor.doc.erase_at(to_map(pos))
-				queue_redraw()
-			return
-		if editor.tool == "Rock":
-			if pressed:
-				_drag_from = to_map(pos)
-				_drag_to = _drag_from
-			elif _drag_from.x >= 0:
-				editor.apply_tool(_drag_from, to_map(pos))
-				_drag_from = Vector2i(-1, -1)
-		elif pressed:
-			editor.apply_tool(to_map(pos))
-
-	func _draw() -> void:
-		var doc: MapDoc = editor.doc
-		var s: float = _scale()
-		var o: Vector2 = _origin()
-		var pal: Dictionary = Biomes.palette(doc.biome)
-		draw_rect(Rect2(o, Vector2(doc.size_m, doc.size_m) * s), pal["grass"])
-		for g: int in range(32, doc.size_m, 32):
-			draw_line(o + Vector2(g, 0) * s, o + Vector2(g, doc.size_m) * s, Color(0, 0, 0, 0.12))
-			draw_line(o + Vector2(0, g) * s, o + Vector2(doc.size_m, g) * s, Color(0, 0, 0, 0.12))
-		if doc.mirror:
-			draw_dashed_line(o + Vector2(doc.size_m / 2.0, 0) * s, o + Vector2(doc.size_m / 2.0, doc.size_m) * s,
-				Color(1, 1, 1, 0.35), 2.0, 8.0)
-		for r: Rect2i in doc.obstacles:
-			draw_rect(Rect2(o + Vector2(r.position) * s, Vector2(r.size) * s), pal["rock"])
-		for r: Rect2i in doc.houses:
-			draw_rect(Rect2(o + Vector2(r.position) * s, Vector2(r.size) * s), Color(0.62, 0.32, 0.24))
-		for sp: Vector3i in doc.supply:
-			draw_rect(Rect2(o + (Vector2(sp.x, sp.y) - Vector2(2, 2)) * s, Vector2(4, 4) * s), Color(0.95, 0.8, 0.25))
-		var font: Font = get_theme_default_font()
-		for n: Dictionary in doc.neutrals:
-			var c: Vector2 = o + Vector2(n["x"], n["y"]) * s
-			draw_circle(c, maxf(4.0 * s, 5.0), Color(0.4, 0.8, 0.9))
-			draw_string(font, c + Vector2(-4, 5), str(n["def"]).substr(0, 1).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.BLACK)
-		for i: int in doc.starts.size():
-			var c: Vector2 = o + Vector2(doc.starts[i]) * s
-			draw_circle(c, maxf(8.0 * s, 9.0), TeamColors.for_player(i + 1))
-			draw_string(font, c + Vector2(-5, 6), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
-		if _drag_from.x >= 0:
-			var r := Rect2(Vector2(mini(_drag_from.x, _drag_to.x), mini(_drag_from.y, _drag_to.y)),
-				(Vector2(_drag_to - _drag_from)).abs())
-			draw_rect(Rect2(o + r.position * s, r.size * s), Color(1, 1, 1, 0.4), false, 2.0)

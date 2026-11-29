@@ -489,6 +489,14 @@ msgstr "Normal"
 msgid "North Korea"
 msgstr "Corea del Norte"
 
+#: game/src/editor/map_editor.gd
+msgid "Nothing to redo."
+msgstr "No hay nada que rehacer."
+
+#: game/src/editor/map_editor.gd
+msgid "Nothing to undo."
+msgstr "No hay nada que deshacer."
+
 #: game/src/ui/mission_ui.gd
 msgid "Objective complete: %s"
 msgstr "Objetivo cumplido: %s"
@@ -624,6 +632,10 @@ msgstr "Rango %d"
 #: game/src/editor/map_editor.gd
 msgid "Ready to play: %d players."
 msgstr "Listo para jugar: %d jugadores."
+
+#: game/src/editor/map_editor.gd
+msgid "Redo"
+msgstr "Rehacer"
 
 #: game/src/ui/settings_menu.gd
 msgid "Reduced"
@@ -832,6 +844,10 @@ msgstr "Escribe primero el código de la sala."
 #: game/src/data/match_config.gd
 msgid "UAE"
 msgstr "EAU"
+
+#: game/src/editor/map_editor.gd
+msgid "Undo"
+msgstr "Deshacer"
 
 #: game/src/ui/settings_menu.gd
 msgid "Unlimited"

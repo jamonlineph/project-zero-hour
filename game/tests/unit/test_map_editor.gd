@@ -1,7 +1,7 @@
 extends TestCase
 # The map editor's model (P3-16, MapDoc): mirrored placement, erasing,
-# playability checks, and a saved map that loads as a mod and hosts a
-# skirmish.
+# playability checks, a saved map that loads as a mod and hosts a skirmish,
+# and undo and redo (MapHistory).
 
 const ROOT: String = "user://test_map_editor"
 
@@ -104,3 +104,55 @@ func _remove_tree(path: String) -> void:
 	for d: String in DirAccess.get_directories_at(path):
 		_remove_tree(path.path_join(d))
 	DirAccess.remove_absolute(path)
+
+
+func test_undo_and_redo_step_through_edits() -> void:
+	var doc := _doc()
+	var history := MapHistory.new()
+	assert_false(history.can_undo())
+	assert_true(history.undo(doc) == null, "undo with no edits")
+	var before: String = MapHistory.snapshot(doc)
+	doc.add_supply(Vector2i(100, 40))
+	history.record(before, doc)
+	before = MapHistory.snapshot(doc)
+	doc.resize(192)
+	history.record(before, doc)
+	assert_eq(doc.supply.size(), 3, "the resize drops the site beyond 192 m")
+	doc = history.undo(doc)
+	assert_eq(doc.size_m, 256, "undo didn't bring the size back")
+	assert_eq(doc.supply.size(), 4, "undo didn't bring back the dropped sites")
+	doc = history.undo(doc)
+	assert_eq(doc.supply.size(), 2, "the second undo didn't take the new pair away")
+	assert_false(history.can_undo())
+	doc = history.redo(doc)
+	assert_eq(doc.supply.size(), 4)
+	assert_true(doc.mirror, "undo and redo keep the editor's mirror setting")
+	# A new edit clears what could be redone.
+	before = MapHistory.snapshot(doc)
+	doc.add_house(Vector2i(30, 30))
+	history.record(before, doc)
+	assert_false(history.can_redo(), "a new edit kept the redo steps")
+
+
+func test_edits_that_change_nothing_are_not_undo_steps() -> void:
+	var doc := _doc()
+	var history := MapHistory.new()
+	var before: String = MapHistory.snapshot(doc)
+	doc.erase_at(Vector2i(250, 10))   # empty ground
+	history.record(before, doc)
+	assert_false(history.can_undo(), "erasing nothing became an undo step")
+
+
+func test_history_keeps_the_last_steps_only() -> void:
+	var doc := _doc()
+	var history := MapHistory.new()
+	for i: int in MapHistory.MAX_STEPS + 5:
+		var before: String = MapHistory.snapshot(doc)
+		doc.add_supply(Vector2i(10 + i, 10))
+		history.record(before, doc)
+	var undone: int = 0
+	while history.can_undo():
+		doc = history.undo(doc)
+		undone += 1
+	assert_eq(undone, MapHistory.MAX_STEPS)
+	assert_eq(doc.supply.size(), 2 + 2 * 5, "the oldest steps should be gone, not the newest")

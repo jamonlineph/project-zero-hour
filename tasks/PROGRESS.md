@@ -4,6 +4,17 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-16 map editor undo and redo (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - The map editor has Undo and Redo buttons, and Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z. They step through the last 50 edits: placing, erasing (right-click too), size and look.
+  - An edit that changes nothing (a fifth start, erasing empty ground) isn't a step. A new edit clears the redo steps, and opening a saved map starts a fresh history.
+  - How it works: `MapHistory` keeps JSON snapshots of the map. The editor's drawing moved from an inner class to `MapCanvas` (`map_canvas.gd`), keeping `map_editor.gd` under 400 lines.
+  - Spanish texts were added for the new buttons and messages.
+- Tests: `test_map_editor` adds 3 tests (undo/redo through a placement and a resize, no-op edits, the 50-step limit); `smoke_menu` presses Undo and Redo on the real screen. `tools/run_tests.sh` -> 456 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: the keyboard shortcuts were not pressed in a test, only the buttons.
+- Next: adaptive input delay for LAN and online games (P3-14/15).
+- For the owner: none.
+
 ## 2026-11-29: P3-04b jet strafing passes; P4-08 launch checklist (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Jets no longer hover over a target. Once it is in range they fly through and on past it (`pass_cm` in the unit data, 30 m for all four jets), turn, and come back for another pass, firing as they go (`JetPasses`).

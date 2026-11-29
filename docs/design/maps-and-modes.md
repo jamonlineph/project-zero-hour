@@ -50,9 +50,11 @@ Main menu, "Map editor" (desktop first; taps work too). A top-down view of the m
 
 While **Mirror** is on, everything is copied across the middle line, so the map is fair for 1v1 and 2v2. **Size** (128 to 384 m) and **Look** (temperate, desert, winter) cycle through their choices.
 
+**Undo** and **Redo** (also Ctrl+Z, and Ctrl+Y or Ctrl+Shift+Z) step back and forward through the last 50 edits: placing, erasing, size and look. Opening a saved map starts a fresh history.
+
 **Check** lists what would spoil a match: not 2 or 4 starts, a start, supply site, building or house that can't be reached, or no room for a base at a start. **Save** writes the map as a mod in `user://mods/map_<id>/` (docs/modding.md), so it appears in the skirmish map list at once and on every later start; copy that folder to share the map. **Play** checks, saves and starts a skirmish on it, or a 2v2 with four starts. **Open a saved map** cycles through the maps saved so far.
 
-Edited maps are flat (no hills or water) for now. The model is `MapDoc` (`game/src/editor/map_doc.gd`), tested by `test_map_editor.gd`.
+Edited maps are flat (no hills or water) for now. The model is `MapDoc` (`game/src/editor/map_doc.gd`), the undo history `MapHistory` (snapshots of the map's JSON), the screen `MapEditor` and its drawing `MapCanvas`; tested by `test_map_editor.gd` and `smoke_menu.gd`.
 
 ## Map design rules
 

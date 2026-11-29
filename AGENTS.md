@@ -105,7 +105,7 @@ game/                the Godot project (open game/project.godot)
   src/input/         mouse/touch/keyboard -> selection and SimCommands
   src/ui/            HUD and menus
   src/main/          scene wiring and the fixed-tick runner
-  src/editor/        the map editor (MapDoc model, MapEditor screen)
+  src/editor/        the map editor (MapDoc model, MapHistory undo, MapEditor screen, MapCanvas)
   data/              JSON content (units, later weapons, buildings, maps)
   assets/            models (.glb), icons and sprites (.png)
   tests/             headless test runner, unit tests, smoke test

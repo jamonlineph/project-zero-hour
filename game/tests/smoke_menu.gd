@@ -71,7 +71,8 @@ func _run() -> void:
 		(online.find_child("Back", true, false) as Button).pressed.emit()
 		await process_frame
 		# Map editor (P3-16): it opens, places a mirrored pair of starts and a
-		# supply site with its tools, and the check passes. Nothing is saved.
+		# supply site with its tools, the check passes, and undo and redo work.
+		# Nothing is saved.
 		var editor: MapEditor = menu.call("open_map_editor")
 		await process_frame
 		(editor.find_child("ToolStart", true, false) as Button).pressed.emit()
@@ -82,6 +83,13 @@ func _run() -> void:
 			failures.append("the map editor didn't place and mirror (%d starts, %d supply sites)" % [editor.doc.starts.size(), editor.doc.supply.size()])
 		if not editor.check():
 			failures.append("the map editor's check failed a simple map: %s" % (editor.find_child("Status", true, false) as Label).text)
+		# Undo takes the supply sites back; redo puts them back.
+		(editor.find_child("Undo", true, false) as Button).pressed.emit()
+		if editor.doc.supply.size() != 0 or editor.doc.starts.size() != 2:
+			failures.append("the map editor's Undo didn't take back the last placement")
+		(editor.find_child("Redo", true, false) as Button).pressed.emit()
+		if editor.doc.supply.size() != 2:
+			failures.append("the map editor's Redo didn't put it back")
 		(editor.find_child("Back", true, false) as Button).pressed.emit()
 		await process_frame
 		# Gauntlet (P4-03): the screen lists seven commanders; the next one can be fought.

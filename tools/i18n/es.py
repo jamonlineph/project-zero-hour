@@ -236,4 +236,8 @@ T = {
  'Room code, e.g. KQXB': 'Código de sala, p. ej. KQXB',
  "Type the relay server's address first.": 'Escribe primero la dirección del servidor.',
  'Type the room code first.': 'Escribe primero el código de la sala.',
+ 'Undo': 'Deshacer',
+ 'Redo': 'Rehacer',
+ 'Nothing to undo.': 'No hay nada que deshacer.',
+ 'Nothing to redo.': 'No hay nada que rehacer.',
 }
