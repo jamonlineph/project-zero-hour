@@ -4,6 +4,30 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P4-04a–c Operations campaign: mission system, UI and Operation Clear Sky (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **P4-04a mission system (sim):**
+    - A scenario's `mission` block becomes a `SimMission`, built by `MissionLoader`, which documents the format.
+    - Objectives: destroy, protect, survive, reach, capture and eliminate, matched by tag or building type. Each can start after another.
+    - Triggers fire at a time or after an objective: a message, credits, or tagged spawns with an optional attack-move.
+    - Victory rule `mission` hands the end of the match to `MissionSystem`. Spawns can carry tags.
+    - `SimWorld.state_hash` moved into `WorldHash` to keep `sim_world.gd` under 400 lines.
+  - **P4-04b UI:**
+    - A briefing that holds the match until "Begin", an objectives panel, and notices for messages and objectives (`MissionUi`).
+    - An Operations menu with progress (`Operations`, `OperationsMenu`, `user://operations.json`).
+    - HUD notices now wrap.
+  - **P4-04c Operation Clear Sky** (America; a fictional 2026 canal crisis, no real people):
+    - First Light: a small force, destroy an air-defense site, then hold the bridge.
+    - Bridgehead: build a base and destroy an airstrip against an easy computer.
+    - Clear Sky: take the data center, then destroy a turtling computer's base.
+    - Mission texts are in the translation template.
+- Tests: `tools/run_tests.sh` -> 418 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified:
+  - The missions' difficulty with a human player. Only automated checks so far: all spawns placed, objectives point at real things, and First Light can be won.
+  - Bridgehead and Clear Sky have not been played to the end.
+- Next: P4-04d operations for the UAE, North Korea and the EU (a story for each that fits the fictional crisis); play-test the three missions.
+- For the owner: the campaign's story direction. The first operation frames the enemy as a rogue border command in a fictional crisis; say if you want a different tone.
+
 ## 2026-11-29: localization, accessibility, desync replays, scenery, performance (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **P3-18 localization:** gettext with the English text as the id, `Loc.t()` for text built in code and for data names, `tools/extract_strings.py` producing `game/locale/messages.pot`, language tables in `tools/i18n/<code>.py` built into `.po` files, and a Language choice in Settings. A first Spanish translation covers the menus, settings and HUD (machine-assisted). `check_repo` keeps the template and translations current. See `docs/localization.md`.
