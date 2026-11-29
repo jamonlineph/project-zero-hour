@@ -98,7 +98,15 @@ func _ready() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_button(box, "Start skirmish vs computer", start_skirmish).name = "StartSkirmish"
 	_button(box, "Watch computer vs computer", start_watch).name = "Watch"
-	_button(box, "LAN game (2-4 devices)", open_lan).name = "Lan"
+	# LAN (P3-14) and online through a relay (P3-15) share a row.
+	var net := HBoxContainer.new()
+	net.add_theme_constant_override("separation", 8)
+	box.add_child(net)
+	_button(net, "LAN game", open_lan).name = "Lan"
+	_button(net, "Online game", open_online).name = "Online"
+	for b: Node in net.get_children():
+		(b as Button).custom_minimum_size = Vector2(206, 46)
+		(b as Button).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Operations (P4-04b) and the Gauntlet (P4-03) share a row.
 	var modes := HBoxContainer.new()
 	modes.add_theme_constant_override("separation", 8)
@@ -142,6 +150,8 @@ func _ready() -> void:
 			open_load.call_deferred()
 		elif arg == "--open=lan":
 			open_lan.call_deferred()
+		elif arg == "--open=online":
+			open_online.call_deferred()
 		elif arg == "--open=credits":
 			open_credits.call_deferred()
 		elif arg == "--open=gauntlet":
@@ -193,6 +203,14 @@ func open_lan() -> LanMenu:
 	lan.menu = self
 	add_child(lan)
 	return lan
+
+
+func open_online() -> OnlineMenu:
+	var m := OnlineMenu.new()
+	m.name = "OnlineMenu"
+	m.menu = self
+	add_child(m)
+	return m
 
 
 func open_load() -> LoadMenu:

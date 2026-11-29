@@ -1,7 +1,7 @@
 class_name NetSession
 extends Node
-## LAN multiplayer over ENet (P3-14a). Lockstep: nothing but commands crosses
-## the network. Each machine runs the same deterministic sim; every tick
+## LAN and online multiplayer over ENet (P3-14, P3-15). Lockstep: nothing but
+## commands crosses the network. Each machine runs the same deterministic sim; every tick
 ## needs every player's command batch (SimRunner), so each side sends the
 ## batches it seals and feeds the other side's into its runner.
 ##
@@ -23,6 +23,14 @@ extends Node
 ##   mismatch with any other player is a desync (`desynced`), which means a
 ##   determinism bug. The first one saves this machine's replay (P3-14b) to
 ##   `replay_dir`, so it can be compared with the other machine's.
+## - Online (P3-15), everyone connects to a relay server instead (a session
+##   in relay mode, `serve_relay`, run by src/main/relay_main.gd). A player
+##   creates a room and gets a short code; friends join with it. The relay
+##   seats them (the creator is player 1 and starts the match), forwards
+##   batches, hashes and the match within the room only, and announces the
+##   computer takeover when someone leaves mid-match, as the LAN host does.
+##   Clients and relay share this script: Godot checks that both ends of a
+##   remote call have the same calls.
 ## - The session gets its own MultiplayerAPI rooted at itself, so two
 ##   sessions can live in one process (the loopback test) and it survives
 ##   scene changes when kept under the tree root.
@@ -33,8 +41,13 @@ signal desynced(tick: int, mine: int, theirs: int)
 signal peer_left()
 signal seat_assigned(player_id: int)   ## a client learned its player number
 signal player_replaced(player_id: int)  ## a computer took over a player who left (P3-14b)
+signal room_created(code: String)        ## online: this client is in a room (P3-15)
+signal room_players(players: Array)      ## online: the players in this client's room changed
+signal room_refused()                    ## online: no such room, it's full, or it's playing
 
 const PORT: int = 7340
+const RELAY_PORT: int = 7341
+const RELAY_MAX_PEERS: int = 64
 const INPUT_DELAY: int = 3   ## ticks (200 ms): room for the batch to cross a LAN
 const MAX_CLIENTS: int = 3   ## a 2v2 (P3-14b)
 
@@ -46,6 +59,11 @@ var _their_hashes: Dictionary[int, Dictionary] = {}   ## tick -> {player: hash}
 var _seats: Dictionary[int, int] = {}   ## host: peer id -> player number
 var _last_batch: Dictionary[int, int] = {}   ## host: player -> latest tick it sent a batch for
 var _early: Array[Array] = []   ## batches that arrived before attach(): [player, tick, cmds]
+var relay_server: bool = false   ## this session is a relay server (P3-15)
+var via_relay: bool = false      ## this client plays through a relay
+var room_code: String = ""
+var _room_players: Array[int] = []
+var _rooms: RelayRooms = null
 var replay_dir: String = "user://replays"
 var last_desync_replay: String = ""   ## where the replay of the first desync went, or ""
 
@@ -88,6 +106,35 @@ func join(address: String, port: int = PORT) -> Error:
 	return err
 
 
+## Runs a relay server: rooms of up to 4 players, nobody playing here.
+func serve_relay(port: int = RELAY_PORT) -> Error:
+	var peer := ENetMultiplayerPeer.new()
+	var err: Error = peer.create_server(port, RELAY_MAX_PEERS)
+	if err == OK:
+		_api.multiplayer_peer = peer
+		_api.server_relay = false   # rooms are kept apart; the relay forwards itself
+		relay_server = true
+		local_player_id = 0
+		_rooms = RelayRooms.new()
+	return err
+
+
+## Connects to a relay server; then create_room() or join_room(code).
+func join_relay(address: String, port: int = RELAY_PORT) -> Error:
+	var err: Error = join(address, port)
+	if err == OK:
+		via_relay = true
+	return err
+
+
+func create_room() -> void:
+	_relay_create.rpc_id(1)
+
+
+func join_room(code: String) -> void:
+	_relay_join.rpc_id(1, code)
+
+
 func connected() -> bool:
 	return _api != null and _api.multiplayer_peer != null and not _api.get_peers().is_empty()
 
@@ -95,6 +142,8 @@ func connected() -> bool:
 ## The players with a person at the controls: the host's view of who has
 ## joined (player 1 and every client's seat), in order.
 func human_players() -> Array[int]:
+	if via_relay:
+		return _room_players.duplicate()
 	var out: Array[int] = [1]
 	for pid: int in _seats.values():
 		out.append(pid)
@@ -104,6 +153,9 @@ func human_players() -> Array[int]:
 
 ## A peer left. Host, mid-match: a computer takes over its seat everywhere.
 func _on_peer_disconnected(peer_id: int) -> void:
+	if relay_server:
+		_relay_left(peer_id)
+		return
 	var pid: int = _seats.get(peer_id, 0)
 	_seats.erase(peer_id)
 	if is_host and runner != null and pid != 0:
@@ -148,10 +200,13 @@ func close() -> void:
 		_api.multiplayer_peer = null
 
 
-## Host only: sends the match to the client. The host starts it too.
+## Host (or, online, player 1): sends the match to the others; the sender
+## starts it too.
 func start_match(config: Dictionary) -> void:
 	if is_host:
 		_recv_match.rpc(config)
+	elif via_relay and local_player_id == 1:
+		_relay_start.rpc_id(1, config)
 
 
 ## Hooks a runner up: its sealed batches and hashes go out; the other
@@ -172,11 +227,17 @@ func _on_batch_sealed(player_id: int, tick: int, cmds: Array[SimCommand]) -> voi
 	var dicts: Array = []
 	for c: SimCommand in cmds:
 		dicts.append(c.to_dict())
-	_recv_batch.rpc(player_id, tick, dicts)
+	if via_relay:
+		_relay_batch.rpc_id(1, player_id, tick, dicts)
+	else:
+		_recv_batch.rpc(player_id, tick, dicts)
 
 
 func _on_hash_logged(tick: int, hash_value: int) -> void:
-	_recv_hash.rpc(local_player_id, tick, hash_value)
+	if via_relay:
+		_relay_hash.rpc_id(1, local_player_id, tick, hash_value)
+	else:
+		_recv_hash.rpc(local_player_id, tick, hash_value)
 	_check_hash(tick)
 
 
@@ -229,3 +290,99 @@ func _report_desync(tick: int, mine: int, theirs: int) -> void:
 		var path: String = replay_dir.path_join("desync_tick%d_p%d.json" % [tick, local_player_id])
 		last_desync_replay = path if runner.make_replay().save(path) == OK else ""
 	desynced.emit(tick, mine, theirs)
+
+
+# --- Relay server (P3-15): runs only where serve_relay() was called. ---------
+
+@rpc("any_peer", "call_remote", "reliable")
+func _relay_create() -> void:
+	if not relay_server:
+		return
+	var peer: int = _api.get_remote_sender_id()
+	var code: String = _rooms.create(peer)
+	_room_made.rpc_id(peer, code)
+	_assign_seat.rpc_id(peer, 1)
+	_send_players(code)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _relay_join(code: String) -> void:
+	if not relay_server:
+		return
+	var peer: int = _api.get_remote_sender_id()
+	var pid: int = _rooms.join(code, peer)
+	if pid == 0:
+		_room_no.rpc_id(peer)
+		return
+	_room_made.rpc_id(peer, _rooms.room_of(peer))
+	_assign_seat.rpc_id(peer, pid)
+	_send_players(_rooms.room_of(peer))
+
+
+## Player 1 starts the match: it goes to everyone else in the room.
+@rpc("any_peer", "call_remote", "reliable")
+func _relay_start(config: Dictionary) -> void:
+	var peer: int = _api.get_remote_sender_id()
+	if not relay_server or _rooms.player_of(peer) != 1:
+		return
+	_rooms.mark_started(_rooms.room_of(peer))
+	for p: int in _rooms.others(peer):
+		_recv_match.rpc_id(p, config)
+
+
+## A batch for the room; only for the sender's own seat.
+@rpc("any_peer", "call_remote", "reliable")
+func _relay_batch(player_id: int, tick: int, dicts: Array) -> void:
+	var peer: int = _api.get_remote_sender_id()
+	if not relay_server or _rooms.player_of(peer) != player_id:
+		return
+	_rooms.note_batch(peer, player_id, tick)
+	for p: int in _rooms.others(peer):
+		_recv_batch.rpc_id(p, player_id, tick, dicts)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _relay_hash(player_id: int, tick: int, hash_value: int) -> void:
+	var peer: int = _api.get_remote_sender_id()
+	if not relay_server or _rooms.player_of(peer) != player_id:
+		return
+	for p: int in _rooms.others(peer):
+		_recv_hash.rpc_id(p, player_id, tick, hash_value)
+
+
+## Someone left: before the match, the room's list changes; during it, a
+## computer takes the seat from the tick after their last batch.
+func _relay_left(peer: int) -> void:
+	var left: Array = _rooms.leave(peer)
+	if left.is_empty():
+		return
+	var code: String = left[0]
+	if int(left[2]) >= 0:
+		for p: int in _rooms.peers(code):
+			_take_over.rpc_id(p, int(left[1]), int(left[2]))
+	_send_players(code)
+
+
+func _send_players(code: String) -> void:
+	var players: Array[int] = _rooms.players(code)
+	for p: int in _rooms.peers(code):
+		_players_in_room.rpc_id(p, players)
+
+
+# --- Online client side (P3-15). ------------------------------------------------
+
+@rpc("authority", "call_remote", "reliable")
+func _room_made(code: String) -> void:
+	room_code = code
+	room_created.emit(code)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _room_no() -> void:
+	room_refused.emit()
+
+
+@rpc("authority", "call_remote", "reliable")
+func _players_in_room(players: Array) -> void:
+	_room_players.assign(players)
+	room_players.emit(players)

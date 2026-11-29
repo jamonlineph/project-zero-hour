@@ -4,6 +4,21 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-15 online play through a relay server (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - The relay is the game run headless: `godot --headless --path game --script res://src/main/relay_main.gd -- --port=7341` (`docs/relay-server.md`, with a systemd example).
+    - It's `NetSession` in relay mode (`serve_relay`) with `RelayRooms`: rooms by 4-letter code (no I or O), the creator is player 1, then the lowest free seat up to 4.
+    - Within a room only (SceneMultiplayer's own relay off), it forwards batches and hashes, each only for its sender's seat, and the match from player 1.
+    - It announces a computer takeover when someone leaves mid-match.
+  - Clients `join_relay`, then `create_room()` or `join_room(code)`; `human_players()` online is the room's list. Clients and relay share `NetSession`, because Godot checks both ends of a remote call have the same calls.
+  - "Online game" screen (`OnlineMenu`, a `LanMenu` subclass): relay address (remembered in `user://online.cfg`), "Create a room" (shows the code), code + "Join", player 1 starts.
+    - `LanMenu`'s "who starts" check became `_leads()` so both screens share the match setup.
+  - The main menu has "LAN game" and "Online game" on one row. Texts in Spanish; the in-game notice says when the relay connection is lost.
+- Tests: `tools/run_tests.sh` -> 444 tests, 0 failed, smoke main/menu/lan ok. `smoke_lan` now also runs a relay and two clients: a wrong code is refused, a lower-case code works, 20 s of a 1v1 in step, a computer takes over when one leaves. `smoke_menu` checks the Online screen's controls.
+- Not verified: over the internet or a mobile network (only localhost); a relay running for long.
+- Next: rejoining a running match and adaptive input delay.
+- For the owner: online play needs a relay someone runs. The project could host a public one (a small VPS is enough), or players run their own; see docs/relay-server.md.
+
 ## 2026-11-29: P3-23e separation no longer depends on pair order (side fairness) (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - `SeparationSystem` works out every push from where the units stood at the start of the step, adds them up per unit (`SimEntity.sep_dx/sep_dy`, scratch, 0 between steps) and applies them together.

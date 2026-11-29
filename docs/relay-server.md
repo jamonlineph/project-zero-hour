@@ -1,0 +1,50 @@
+# Relay server (online play)
+
+Online games (P3-15) go through a small **relay server**: phones are almost always behind NAT, so players can't reach each other directly. Everyone connects to the relay, which only forwards each player's commands to the others in the same room. The game itself runs on every player's device (deterministic lockstep, `docs/02-architecture.md` section 4). The relay never runs a match, needs no game data and uses very little CPU.
+
+## Running it
+
+It is the game itself, run headless with a different script:
+
+```bash
+godot --headless --path game --script res://src/main/relay_main.gd -- --port=7341
+```
+
+- The default port is **7341, UDP** (ENet). Open it in the firewall, and forward it on the router if the relay runs at home.
+- It prints `relay: listening on UDP port 7341`, then a line a minute with the number of open rooms.
+- One relay holds up to 64 connected players, in rooms of up to 4.
+- To keep it running on a Linux server, use a systemd service (adjust the paths):
+
+```ini
+[Unit]
+Description=Project Zero Hour relay
+After=network.target
+
+[Service]
+ExecStart=/opt/godot/godot --headless --path /opt/project-zero-hour/game --script res://src/main/relay_main.gd -- --port=7341
+Restart=always
+User=pzh
+
+[Install]
+WantedBy=multi-user.target
+```
+
+The relay must run the same game version as the players: the remote-call checks of Godot's multiplayer need the same `NetSession` script on both ends.
+
+## Playing online
+
+1. Main menu, "Online game". Type the relay's address (it's remembered).
+2. One player presses **Create a room** and reads out the 4-letter code.
+3. The others type the code and press **Join**. Each sees their player number and team (players 1 and 3 are a team).
+4. Player 1 picks the map, credits and sides in the main menu beforehand and presses **Start the match**. A 1v1 map takes 2 players; a 2v2 map takes up to 4, and computer players fill empty seats.
+
+Everyone needs the same game version and mods; the match refuses to start otherwise.
+
+## What the relay does
+
+- Seats players in rooms by code (`RelayRooms`): the creator is player 1, then the lowest free seat.
+- Forwards each player's command batches and state hashes to the others in the room, only for that player's own seat.
+- Forwards the match from player 1 when they start it, and closes the room to new players.
+- If a player leaves mid-match, tells everyone in the room that a computer takes over their seat from the tick after their last batch, so every machine switches at the same tick.
+
+Not yet: rejoining a running match, adaptive input delay, a public relay run by the project, and encryption (ENet traffic is not encrypted; commands carry no personal data).

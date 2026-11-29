@@ -58,8 +58,14 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if session != null and session.is_host:
-		_start.disabled = not session.connected()
+	if session != null and _leads():
+		_start.disabled = not session.connected() or session.human_players().size() < 2
+
+
+## True on the device that picks the match and starts it: the LAN host
+## (OnlineMenu: the room's player 1).
+func _leads() -> bool:
+	return session != null and session.is_host
 
 
 func _session() -> NetSession:
@@ -100,7 +106,7 @@ func join(address: String) -> void:
 
 ## Host: who has joined so far.
 func _show_players() -> void:
-	if session == null or not session.is_host:
+	if session == null or not _leads():
 		return
 	var humans: Array[int] = session.human_players()
 	if humans.size() < 2:
@@ -126,7 +132,7 @@ func _seats() -> int:
 
 ## Host: sends the match to the other players and starts it here too.
 func start_match() -> void:
-	if session == null or not session.is_host or not session.connected():
+	if session == null or not _leads() or not session.connected():
 		return
 	var humans: Array[int] = session.human_players()
 	if humans.size() > _seats():

@@ -94,7 +94,8 @@ func _ready() -> void:
 			hud.show_notice(Loc.t("Player %d left the game. A computer took over.") % pid, 12.0))
 		net.peer_left.connect(func() -> void:
 			if not net.is_host and not net.connected():
-				hud.show_notice(Loc.t("The host left the game. The match can't go on."), 15.0))
+				hud.show_notice(Loc.t("Lost the connection to the relay. The match can't go on.") if net.via_relay \
+					else Loc.t("The host left the game. The match can't go on."), 15.0))
 	runner.add_ai_from_scenario(content, scenario)
 	runner.scenario_data = scenario
 	runner.start()

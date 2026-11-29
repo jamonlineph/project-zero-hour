@@ -1,0 +1,138 @@
+class_name OnlineMenu
+extends LanMenu
+## Online game setup (P3-15): play over the internet through a relay server
+## (docs/relay-server.md). Type the relay's address (remembered), then
+## "Create a room" to get a code for your friends, or type a friend's code
+## and "Join". The room's creator is player 1: their main menu choices (map,
+## credits, sides) set the match, and they press Start. On a 2v2 map up to
+## four join, and computer players take any empty seats.
+
+const SAVE_PATH: String = "user://online.cfg"
+
+var _relay: LineEdit
+var _code: LineEdit
+var _pending: String = ""   ## "create" or "join": what to do once the relay answers
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var shade := ColorRect.new()
+	shade.color = Color(0.06, 0.08, 0.07, 1.0)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(shade)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(center)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	center.add_child(box)
+	var title := Label.new()
+	title.text = "Online game"
+	title.add_theme_font_size_override("font_size", 36)
+	title.add_theme_color_override("font_color", UiTheme.ACCENT)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(title)
+	_relay = LineEdit.new()
+	_relay.name = "Relay"
+	_relay.placeholder_text = "Relay server address"
+	_relay.custom_minimum_size = Vector2(560, 50)
+	_relay.text = _saved_relay()
+	box.add_child(_relay)
+	_button(box, "Create a room", create_room).name = "Create"
+	var join_row := HBoxContainer.new()
+	box.add_child(join_row)
+	_code = LineEdit.new()
+	_code.name = "Code"
+	_code.placeholder_text = "Room code, e.g. KQXB"
+	_code.custom_minimum_size = Vector2(380, 50)
+	join_row.add_child(_code)
+	var join_button := _button(join_row, "Join", func() -> void: join_room(_code.text))
+	join_button.name = "Join"
+	join_button.custom_minimum_size = Vector2(170, 50)
+	_status = Label.new()
+	_status.name = "Status"
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.custom_minimum_size = Vector2(560, 60)
+	_status.text = "Everyone connects to the same relay server; ask whoever runs it for its address."
+	box.add_child(_status)
+	_start = _button(box, "Start the match", start_match)
+	_start.name = "Start"
+	_start.disabled = true
+	_button(box, "Back", close).name = "Back"
+
+
+func create_room() -> void:
+	_connect_then("create")
+
+
+func join_room(code: String) -> void:
+	if code.strip_edges() == "":
+		_status.text = "Type the room code first."
+		return
+	_connect_then("join")
+
+
+func _leads() -> bool:
+	return session != null and session.via_relay and session.local_player_id == 1
+
+
+func _session() -> NetSession:
+	if session == null:
+		session = NetSession.new()
+		session.name = "NetSession"
+		get_tree().root.add_child(session)   # survives the change to the match scene
+		session.peer_joined.connect(_on_relay_connected)
+		session.room_created.connect(func(code: String) -> void:
+			_code.text = code
+			_status.text = Loc.t("Room %s. Your friends join with this code.") % code)
+		session.room_players.connect(func(_players: Array) -> void:
+			if _leads():
+				_show_players()
+			else:
+				_status.text = Loc.t("Joined room %s as player %d (team %d). Waiting for player 1 to start.") \
+					% [session.room_code, session.local_player_id, 2 - session.local_player_id % 2])
+		session.room_refused.connect(func() -> void:
+			_status.text = "No room with that code, or it's full or already playing.")
+		session.peer_left.connect(func() -> void:
+			if not session.connected():
+				_status.text = "Lost the connection to the relay.")
+		session.match_received.connect(_begin)
+	return session
+
+
+## Connects to the relay (if not yet) and then creates or joins a room.
+func _connect_then(action: String) -> void:
+	var address: String = _relay.text.strip_edges()
+	if address == "":
+		_status.text = "Type the relay server's address first."
+		return
+	_save_relay(address)
+	_pending = action
+	if session != null and session.connected():
+		_on_relay_connected()
+		return
+	if _session().join_relay(address) != OK:
+		_status.text = Loc.t("Could not connect to %s.") % address
+		return
+	_status.text = Loc.t("Connecting to %s...") % address
+
+
+func _on_relay_connected() -> void:
+	match _pending:
+		"create":
+			session.create_room()
+		"join":
+			session.join_room(_code.text.strip_edges())
+	_pending = ""
+
+
+func _saved_relay() -> String:
+	var cfg := ConfigFile.new()
+	return str(cfg.get_value("online", "relay", "")) if cfg.load(SAVE_PATH) == OK else ""
+
+
+func _save_relay(address: String) -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("online", "relay", address)
+	cfg.save(SAVE_PATH)

@@ -62,6 +62,14 @@ func _run() -> void:
 			failures.append("the Operations screen has no playable first mission")
 		ops.queue_free()
 		await process_frame
+		# Online (P3-15): the screen opens with its relay, create and join controls.
+		var online: Control = menu.call("open_online")
+		await process_frame
+		for n: String in ["Relay", "Create", "Code", "Join", "Start"]:
+			if online.find_child(n, true, false) == null:
+				failures.append("the Online screen has no %s control" % n)
+		(online.find_child("Back", true, false) as Button).pressed.emit()
+		await process_frame
 		# Map editor (P3-16): it opens, places a mirrored pair of starts and a
 		# supply site with its tools, and the check passes. Nothing is saved.
 		var editor: MapEditor = menu.call("open_map_editor")

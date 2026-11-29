@@ -5,11 +5,13 @@ extends SceneTree
 ## tick, with no desync reported. Then (P3-14b) a 2v2 over three machines:
 ## the host and two clients, the fourth seat a computer player every machine
 ## runs; all three must agree. Then one client drops out and a computer
-## takes its seat on the other two, which must stay in step. Run by
-## tools/run_tests.sh.
+## takes its seat on the other two, which must stay in step. Last (P3-15),
+## two clients meet through a relay server by room code, play in step, and
+## a computer takes over when one leaves. Run by tools/run_tests.sh.
 
 const TEST_PORT: int = 7351
 const TEST_PORT_2V2: int = 7352
+const TEST_PORT_RELAY: int = 7353
 
 var _db := ContentDb.new()
 var _failures: PackedStringArray = []
@@ -104,7 +106,68 @@ func _run() -> void:
 	ra.free()
 	rb.free()
 	await _run_2v2()
+	await _run_relay()
 	_finish()
+
+
+## P3-15: a relay and two clients; one creates a room, the other joins by
+## its code; they play 20 s of a 1v1, then the joiner leaves.
+func _run_relay() -> void:
+	var relay := NetSession.new()
+	relay.name = "Relay"
+	var a := NetSession.new()
+	a.name = "OnlineA"
+	var b := NetSession.new()
+	b.name = "OnlineB"
+	for s: NetSession in [relay, a, b]:
+		root.add_child(s)
+	await process_frame
+	var all: Array[NetSession] = [relay, a, b]
+	_check(relay.serve_relay(TEST_PORT_RELAY) == OK, "relay: could not listen")
+	_check(a.join_relay("127.0.0.1", TEST_PORT_RELAY) == OK and b.join_relay("127.0.0.1", TEST_PORT_RELAY) == OK, "relay: could not connect")
+	_check(await _pump_all(all, func() -> bool: return a.connected() and b.connected(), 5000), "relay: no connection")
+	a.create_room()
+	_check(await _pump_all(all, func() -> bool: return a.room_code != "" and a.local_player_id == 1, 5000), "relay: no room was made")
+	var refused: Array[bool] = []
+	b.room_refused.connect(func() -> void: refused.append(true))
+	b.join_room("ZZZZ" if a.room_code != "ZZZZ" else "YYYY")
+	_check(await _pump_all(all, func() -> bool: return not refused.is_empty(), 5000), "relay: a wrong code wasn't refused")
+	b.join_room(a.room_code.to_lower())
+	_check(await _pump_all(all, func() -> bool: return b.local_player_id == 2 and a.human_players() == [1, 2], 5000),
+		"relay: the joiner got seat %d; the room has %s" % [b.local_player_id, str(a.human_players())])
+	var sc: Dictionary = MatchConfig.lan(_db, "twin_ridge", "us", "kp", 10000)
+	var received: Array[Dictionary] = []
+	b.match_received.connect(func(cfg: Dictionary) -> void: received.append(cfg))
+	a.start_match({"scenario": sc, "seed": 99})
+	_check(await _pump_all(all, func() -> bool: return not received.is_empty(), 5000), "relay: the match never arrived")
+	if not _failures.is_empty():
+		return
+	var desyncs: Array[int] = []
+	var replaced: Array[int] = []
+	a.desynced.connect(func(t: int, _m: int, _o: int) -> void: desyncs.append(t))
+	b.desynced.connect(func(t: int, _m: int, _o: int) -> void: desyncs.append(t))
+	a.player_replaced.connect(func(pid: int) -> void: replaced.append(pid))
+	var ra: SimRunner = _side_2v2(a, sc, 1)
+	var rb: SimRunner = _side_2v2(b, received[0]["scenario"], 2)
+	var target: int = 20 * SimWorld.TICK_RATE
+	var both: bool = await _pump_all(all, func() -> bool:
+		for r: SimRunner in [ra, rb]:
+			while r.world.tick < target and r.try_step():
+				pass
+		return ra.world.tick >= target and rb.world.tick >= target, 120000)
+	_check(both, "relay: stuck at ticks %d and %d" % [ra.world.tick, rb.world.tick])
+	_check(ra.world.state_hash() == rb.world.state_hash(), "relay: the two players disagree")
+	_check(desyncs.is_empty(), "relay: desync at %s" % str(desyncs))
+	b.close()
+	var on: bool = await _pump_all([relay, a] as Array[NetSession], func() -> bool:
+		while ra.world.tick < target * 2 and ra.try_step():
+			pass
+		return ra.world.tick >= target * 2, 120000)
+	_check(on and replaced == [2], "relay: no computer took over the player who left (tick %d, %s)" % [ra.world.tick, str(replaced)])
+	for s: NetSession in all:
+		s.close()
+	ra.free()
+	rb.free()
 
 
 ## P3-14b: host + two clients on a four-start map, the last seat AI-filled.

@@ -244,7 +244,7 @@ msgstr ""
 msgid "Attacks early and often with infantry and light vehicles; skips research and superweapons."
 msgstr ""
 
-#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
 msgid "Back"
 msgstr ""
 
@@ -444,7 +444,7 @@ msgstr ""
 msgid "Confirm before selling a building"
 msgstr ""
 
-#: game/src/ui/lan_menu.gd
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Connecting to %s..."
 msgstr ""
 
@@ -460,7 +460,7 @@ msgstr ""
 msgid "Controls"
 msgstr ""
 
-#: game/src/ui/lan_menu.gd
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Could not connect to %s."
 msgstr ""
 
@@ -478,6 +478,10 @@ msgstr ""
 
 #: game/src/editor/map_editor.gd
 msgid "Couldn't save the map."
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "Create a room"
 msgstr ""
 
 #: game/src/ui/credits_menu.gd game/src/ui/main_menu.gd
@@ -678,6 +682,10 @@ msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json
 msgid "Every shell and every litre of fuel for the coalition comes through the depot at the frozen harbor. The rogue command knows it, and its columns are already moving through the forest.\n\nHold the depot until the convoy season ends: eight minutes. Build defenses, keep your armor close, and don't let them reach the depot."
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "Everyone connects to the same relay server; ask whoever runs it for its address."
 msgstr ""
 
 #: game/src/ui/lan_menu.gd
@@ -896,12 +904,16 @@ msgstr ""
 msgid "Interface size"
 msgstr ""
 
-#: game/src/ui/lan_menu.gd
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Join"
 msgstr ""
 
 #: game/src/ui/lan_menu.gd
 msgid "Joined as player %d (team %d). Waiting for the host to start."
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "Joined room %s as player %d (team %d). Waiting for player 1 to start."
 msgstr ""
 
 #: game/data/scenarios/op_sandglass_2.json
@@ -920,12 +932,8 @@ msgstr ""
 msgid "Keep your task force in the fight"
 msgstr ""
 
-#: game/src/ui/lan_menu.gd
+#: game/src/ui/lan_menu.gd game/src/ui/main_menu.gd
 msgid "LAN game"
-msgstr ""
-
-#: game/src/ui/main_menu.gd
-msgid "LAN game (2-4 devices)"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -992,6 +1000,14 @@ msgstr ""
 msgid "Look: %s"
 msgstr ""
 
+#: game/src/ui/online_menu.gd
+msgid "Lost the connection to the relay."
+msgstr ""
+
+#: game/src/main/main.gd
+msgid "Lost the connection to the relay. The match can't go on."
+msgstr ""
+
 #: game/data/units/eu_recon_drone.json
 msgid "MALE Recon Drone"
 msgstr ""
@@ -1050,6 +1066,10 @@ msgstr ""
 
 #: game/src/ui/mission_ui.gd
 msgid "New objective: %s"
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "No room with that code, or it's full or already playing."
 msgstr ""
 
 #: game/src/ui/load_menu.gd
@@ -1114,6 +1134,10 @@ msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json
 msgid "One last push. Hold on."
+msgstr ""
+
+#: game/src/ui/main_menu.gd game/src/ui/online_menu.gd
+msgid "Online game"
 msgstr ""
 
 #: game/src/editor/map_editor.gd
@@ -1264,6 +1288,10 @@ msgstr ""
 msgid "Reduced"
 msgstr ""
 
+#: game/src/ui/online_menu.gd
+msgid "Relay server address"
+msgstr ""
+
 #: game/src/ui/settings_menu.gd
 msgid "Render scale"
 msgstr ""
@@ -1322,6 +1350,14 @@ msgstr ""
 
 #: game/data/units/ae_rocket_artillery.json
 msgid "Rocket Launcher"
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "Room %s. Your friends join with this code."
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "Room code, e.g. KQXB"
 msgstr ""
 
 #: game/data/buildings/kp_tank_obstacles.json
@@ -1472,7 +1508,7 @@ msgstr ""
 msgid "Start skirmish vs computer"
 msgstr ""
 
-#: game/src/ui/lan_menu.gd
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Start the match"
 msgstr ""
 
@@ -1678,6 +1714,14 @@ msgstr ""
 
 #: game/src/ui/lan_menu.gd
 msgid "Type the host's address first."
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "Type the relay server's address first."
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "Type the room code first."
 msgstr ""
 
 #: game/src/data/match_config.gd
