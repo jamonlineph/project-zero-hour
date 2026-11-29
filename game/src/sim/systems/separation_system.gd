@@ -2,12 +2,14 @@ class_name SeparationSystem
 extends RefCounted
 ## Pushes overlapping units apart, once per tick, after movement (P1-06).
 ##
-## - Pairs are found with a bucket grid and handled in a fixed order (lower id
-##   first, neighbor buckets in a fixed order), so every machine agrees.
+## - Pairs are found with a bucket grid, each pair once (the lower id first).
 ## - A moving unit pushing an idle unit moves the idle one most of the way
 ##   ("excuse me"); two moving or two idle units share the push equally.
-## - A push that would put a unit on a blocked cell (rock, building; for
-##   vehicles also tank obstacles) is skipped for that unit, so buildings and
+## - Every push is worked out from where the units stood at the start of the
+##   step, added up per unit and applied at the end (P3-23e), so the result
+##   doesn't depend on the order pairs come up in.
+## - A unit whose total push would put it on a blocked cell (rock, building;
+##   for vehicles also tank obstacles) stays put this tick, so buildings and
 ##   rocks block movement.
 ## - Exactly stacked units are split in a direction derived from their ids.
 
@@ -36,6 +38,10 @@ static func step(world: SimWorld) -> void:
 			buckets[k].append(e)
 		else:
 			buckets[k] = [e]
+	# Pushes are added up from where everyone stood at the start of the step
+	# and applied together at the end (P3-23e): the order pairs come up in
+	# no longer changes anything, so mirrored situations split as mirrors.
+	var moved: Dictionary[int, SimEntity] = {}
 	# Every pair once (P4-02): each bucket, in the order it was first filled,
 	# with its own later members and with its 4 forward neighbors (east, then
 	# the row below: south-west, south, south-east). Before, every unit
@@ -53,7 +59,7 @@ static func step(world: SimWorld) -> void:
 				var b: SimEntity = cell[j]
 				var reach: int = a.radius + b.radius
 				if absi(b.x - a.x) < reach and absi(b.y - a.y) < reach:
-					_pair(world, a, b)
+					_pair(a, b, moved)
 			for d: int in 4:
 				var nx: int = bx + FORWARD_X[d]
 				var ny: int = by + FORWARD_Y[d]
@@ -65,7 +71,11 @@ static func step(world: SimWorld) -> void:
 				for b: SimEntity in other:
 					var reach: int = a.radius + b.radius
 					if absi(b.x - a.x) < reach and absi(b.y - a.y) < reach:
-						_pair(world, a, b)
+						_pair(a, b, moved)
+	for e: SimEntity in moved.values():
+		_try_move(world, e, e.x + e.sep_dx, e.y + e.sep_dy)
+		e.sep_dx = 0
+		e.sep_dy = 0
 
 
 ## The forward half of the 8 neighbor buckets: east, south-west, south,
@@ -76,11 +86,11 @@ const FORWARD_Y: Array[int] = [0, 1, 1, 1]
 
 ## The push for a pair whose boxes overlap; the lower id always comes first,
 ## so a pair splits the same way whichever bucket it came up in.
-static func _pair(world: SimWorld, a: SimEntity, b: SimEntity) -> void:
+static func _pair(a: SimEntity, b: SimEntity, moved: Dictionary[int, SimEntity]) -> void:
 	if a.id < b.id:
-		_separate(world, a, b)
+		_separate(a, b, moved)
 	else:
-		_separate(world, b, a)
+		_separate(b, a, moved)
 
 
 static func _bucket_of(e: SimEntity, cols: int, rows: int) -> int:
@@ -89,7 +99,8 @@ static func _bucket_of(e: SimEntity, cols: int, rows: int) -> int:
 	return by * cols + bx
 
 
-static func _separate(world: SimWorld, a: SimEntity, b: SimEntity) -> void:
+## Adds a's and b's shares of the push apart to their pending moves.
+static func _separate(a: SimEntity, b: SimEntity, moved: Dictionary[int, SimEntity]) -> void:
 	var min_dist: int = a.radius + b.radius
 	var dx: int = b.x - a.x
 	var dy: int = b.y - a.y
@@ -119,9 +130,15 @@ static func _separate(world: SimWorld, a: SimEntity, b: SimEntity) -> void:
 	elif b_moving and not a_moving:
 		a_part = IDLE_SHARE
 	var a_push: int = (push * a_part) / 4
-	var b_push: int = push - a_push
-	_try_move(world, a, a.x - ((ux * a_push) >> Fx.SHIFT), a.y - ((uy * a_push) >> Fx.SHIFT))
-	_try_move(world, b, b.x + ((ux * b_push) >> Fx.SHIFT), b.y + ((uy * b_push) >> Fx.SHIFT))
+	var b_push: int = (push * (4 - a_part)) / 4
+	# Division truncates toward zero, so a push to the left and its mirror to
+	# the right come out the same size (a shift would round them apart).
+	a.sep_dx -= (ux * a_push) / Fx.ONE
+	a.sep_dy -= (uy * a_push) / Fx.ONE
+	b.sep_dx += (ux * b_push) / Fx.ONE
+	b.sep_dy += (uy * b_push) / Fx.ONE
+	moved[a.id] = a
+	moved[b.id] = b
 
 
 ## Fx.length(dx, dy), exactly: Newton's method for the integer square root

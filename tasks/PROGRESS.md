@@ -4,6 +4,23 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-23e separation no longer depends on pair order (side fairness) (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - `SeparationSystem` works out every push from where the units stood at the start of the step, adds them up per unit (`SimEntity.sep_dx/sep_dy`, scratch, 0 between steps) and applies them together.
+    - Before, pairs were pushed one at a time, so their order (ids, bucket direction) decided where units ended up, and mirrored fights didn't split as mirrors.
+    - Push shares now round toward zero (division instead of a shift), so a push left and its mirror right are the same size.
+    - A unit whose total push lands on a blocked cell stays put this tick.
+  - Golden replays and the determinism hash regenerated (intended change).
+- Measured, America vs North Korea (normal):
+  - Riverside, same seeds: the east side won 14 of 16 before, 8 of 20 after.
+  - Airfield west 7 of 12, Canyon Maze west 6 of 12.
+  - North Korea still won 9 of 12 on Airfield and 12 of 12 on Canyon Maze from either side, also with its minefields off. America's AI builds about 40 rifle squads to 10 tanks there, and North Korea's tanks crush them (P4-01).
+- Riverside round-robin (8 games per ordered pair, before this change): UAE 65%, EU 50%, North Korea 44%, America 40%; the east side won 58 of 95.
+- Perf: separation 1.6 → 1.7 ms (battle) for the deferred apply; the harness passes (baseline not re-recorded on a noisy run).
+- Tests: `tools/run_tests.sh` -> 444 tests, 0 failed, smoke main/menu/lan ok.
+- Next: P4-01: America's AI mix on narrow maps, and the UAE's strength.
+- For the owner: none.
+
 ## 2026-11-29: P3-23c three more maps: 12 skirmish maps (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Airfield** (1v1, temperate): an abandoned airbase. A long open runway between the bases is lined with eight garrisonable hangars; the control tower is a data center; a fence rings the airfield with gates.

@@ -57,6 +57,9 @@ var aps_reload: int = 0         ## ticks toward the next charge
 var cage_hits: int = 0          ## cage armor: drone hits it still softens (P2-06)
 var garrison: SimGarrison = null   ## structures infantry can enter (P3-05)
 var inside_id: int = 0          ## the structure this unit is garrisoned in (P3-05); 0 = outside
+## SeparationSystem's pending push (P3-23e): always 0 between steps, so not hashed.
+var sep_dx: int = 0
+var sep_dy: int = 0
 
 var order: Order = Order.IDLE
 var order_target_id: int = 0    ## ATTACK: the entity to destroy; GUARD: the entity to protect
