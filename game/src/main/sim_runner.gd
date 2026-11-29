@@ -31,6 +31,10 @@ var ai_players: Dictionary[int, AiPlayer] = {}
 ## seals. Earlier ticks come from the player who left (or are empty).
 var ai_from: Dictionary[int, int] = {}
 var input_delay: int = 1
+## The local player's own delay (P3-14/15, DelayTuner): it may change during
+## a network match; -1 uses input_delay. Computer seats, which every machine
+## runs for itself, always use input_delay so all machines seal them alike.
+var local_delay: int = -1
 var paused: bool = false
 ## For saving a replay: what this match was built from.
 var scenario_id: String = ""
@@ -183,11 +187,19 @@ func _process(delta: float) -> void:
 
 
 ## Local players' batch for (current tick + delay) closes now: the outbox goes
-## in it (for the human player), empty for others.
+## in it (for the human player), empty for others. The local player's own
+## delay can change (local_delay): when it grows, the ticks it skips get empty
+## batches; when it shrinks, the ticks are already sealed and commands wait
+## until sealing catches up. Either way every tick gets exactly one batch.
 func _seal_local_batches() -> void:
-	var t: int = world.tick + input_delay
 	for p: int in local_players:
-		if _batches.has(t) and (_batches[t] as Dictionary).has(p):
+		var t: int = world.tick + (local_delay if p == local_player_id and local_delay > 0 else input_delay)
+		if p == local_player_id:
+			for gap: int in range(world.tick + 1, t):
+				if not _has_batch(p, gap):
+					_store(p, gap, [] as Array[SimCommand])
+					batch_sealed.emit(p, gap, [] as Array[SimCommand])
+		if _has_batch(p, t):
 			continue
 		if ai_from.has(p) and t < ai_from[p]:
 			continue   # still the departed player's ticks (take_over)
@@ -205,6 +217,10 @@ func _seal_local_batches() -> void:
 			_outbox.clear()
 		_store(p, t, cmds)
 		batch_sealed.emit(p, t, cmds)
+
+
+func _has_batch(player_id: int, tick: int) -> bool:
+	return _batches.has(tick) and (_batches[tick] as Dictionary).has(player_id)
 
 
 ## A computer takes over a player who left a LAN game (P3-14b). The player's

@@ -4,6 +4,17 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P3-14/15 adaptive input delay (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - LAN and online games no longer use a fixed 200 ms input delay. The LAN host or the relay pings every player once a second (`NetPing`, a child node of the session) and sends each game the round trips.
+  - Each machine sets its own player's delay from them (`DelayTuner`): half its round trip plus half the slowest other player's, plus 30 ms, in ticks, plus one. It is at least 2 ticks (133 ms) on a LAN and at most 12. It goes up at once and down one tick after 5 calm seconds.
+  - No agreement between machines is needed. When a player's delay grows, the runner seals the skipped ticks as empty batches; when it shrinks, commands wait until sealing catches up (`SimRunner.local_delay`). Computer seats, which every machine runs itself, keep the fixed delay.
+  - `RelayRooms.seat_maps()` tells the relay whom to ping. The `NetSession` header comment is shorter, which keeps the file under 400 lines.
+- Tests: new `test_input_delay.gd` (4 tests): the delay for LAN and slow round trips, up at once and down slowly, two runners staying in step while one changes its delay up and down mid-match (no stall, no lost or doubled command, same hash), and computer seats keeping the shared delay. I disabled the gap filling once to check that the mid-match test catches it: the runners stalled at tick 23. `smoke_lan` now checks that the round-trip tables reach the players over LAN and through the relay. `tools/run_tests.sh` -> 460 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: real networks. On localhost round trips are under 1 ms, so the delay only goes down to 2; the slow-link behaviour is covered by the unit tests only.
+- Next: rejoining a running match after a dropped connection (P3-14/15).
+- For the owner: none.
+
 ## 2026-11-29: P3-16 map editor undo and redo (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - The map editor has Undo and Redo buttons, and Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z. They step through the last 50 edits: placing, erasing (right-click too), size and look.

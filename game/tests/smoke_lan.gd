@@ -88,6 +88,14 @@ func _run() -> void:
 	_check(ra.world.state_hash() == rb.world.state_hash(), "the two machines disagree")
 	_check(desyncs.is_empty(), "desync reported at %s" % str(desyncs))
 	_check(ra.command_log.size() > 5, "the AIs gave almost no orders")
+	# P3-14/15: the host measures round trips (once a second) and both sides
+	# tune their delay.
+	var tables: bool = await _pump(host, client, func() -> bool:
+		return host.ping.table.has(2) and client.ping.table.has(1) and client.ping.table.has(2), 3000)
+	_check(tables, "no round-trip table reached the players (%s, %s)" % [str(host.ping.table), str(client.ping.table)])
+	for r: SimRunner in [ra, rb]:
+		_check(r.local_delay >= DelayTuner.MIN_DELAY and r.local_delay <= DelayTuner.MAX_DELAY,
+			"input delay %d is out of range" % r.local_delay)
 	# P3-14b: a desync (forced here) is reported and saves a replay.
 	host.replay_dir = "user://test_desync_replays"
 	ra.world.get_player(1).credits += 1
@@ -158,6 +166,9 @@ func _run_relay() -> void:
 	_check(both, "relay: stuck at ticks %d and %d" % [ra.world.tick, rb.world.tick])
 	_check(ra.world.state_hash() == rb.world.state_hash(), "relay: the two players disagree")
 	_check(desyncs.is_empty(), "relay: desync at %s" % str(desyncs))
+	var tables: bool = await _pump_all(all, func() -> bool:
+		return a.ping.table.has(1) and a.ping.table.has(2) and b.ping.table.has(1), 3000)
+	_check(tables, "relay: no round-trip table reached the room (%s, %s)" % [str(a.ping.table), str(b.ping.table)])
 	b.close()
 	var on: bool = await _pump_all([relay, a] as Array[NetSession], func() -> bool:
 		while ra.world.tick < target * 2 and ra.try_step():

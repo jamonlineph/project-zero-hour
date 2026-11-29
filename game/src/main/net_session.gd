@@ -1,39 +1,29 @@
 class_name NetSession
 extends Node
-## LAN and online multiplayer over ENet (P3-14, P3-15). Lockstep: nothing but
-## commands crosses the network. Each machine runs the same deterministic sim; every tick
-## needs every player's command batch (SimRunner), so each side sends the
-## batches it seals and feeds the other side's into its runner.
+## LAN and online multiplayer over ENet (P3-14, P3-15). Lockstep: only
+## commands cross the network. Every machine runs the same deterministic sim;
+## each tick needs every player's command batch (SimRunner), so each side
+## sends the batches it seals and feeds the others' into its runner.
 ##
-## - The host listens; up to MAX_CLIENTS clients join by address (P3-14b).
-##   The host is player 1 and gives each client its player number as it
-##   joins: 2, then 3, then 4 (in a 2v2, players 1 and 3 are a team). The
-##   host sends the match (scenario and seed) with start_match(); everyone
-##   then builds the same world. Seats nobody took are played by computer
-##   players, which every machine runs for itself (they are deterministic).
-## - Clients' messages to each other go through the host (SceneMultiplayer's
-##   server relay).
-## - When a client leaves during a match, a computer takes over its seat
-##   (P3-14b): the host picks the tick right after the last batch it got
-##   from that player (everything clients get from each other comes through
-##   the host, so nobody has more) and tells everyone; each machine's runner
-##   switches the seat to its AI at that tick. If the host leaves, the
-##   clients can't go on.
-## - Everyone sends their state hash every second (SimRunner.hash_logged); a
-##   mismatch with any other player is a desync (`desynced`), which means a
-##   determinism bug. The first one saves this machine's replay (P3-14b) to
-##   `replay_dir`, so it can be compared with the other machine's.
-## - Online (P3-15), everyone connects to a relay server instead (a session
-##   in relay mode, `serve_relay`, run by src/main/relay_main.gd). A player
-##   creates a room and gets a short code; friends join with it. The relay
-##   seats them (the creator is player 1 and starts the match), forwards
-##   batches, hashes and the match within the room only, and announces the
-##   computer takeover when someone leaves mid-match, as the LAN host does.
-##   Clients and relay share this script: Godot checks that both ends of a
-##   remote call have the same calls.
-## - The session gets its own MultiplayerAPI rooted at itself, so two
-##   sessions can live in one process (the loopback test) and it survives
-##   scene changes when kept under the tree root.
+## - LAN: the host (player 1) listens; up to MAX_CLIENTS clients join and get
+##   players 2, 3, 4 (players 1 and 3 are a team). The host sends the match
+##   (scenario and seed) with start_match(). Empty seats are computer players
+##   that every machine runs for itself. Clients' messages go through the host.
+## - A client leaving mid-match (P3-14b): the host picks the tick after the
+##   last batch it got from them and tells everyone; each runner hands the
+##   seat to its AI at that tick. If the host leaves, the clients can't go on.
+## - Hashes cross every second; a mismatch is a desync (`desynced`), and the
+##   first one saves this machine's replay to `replay_dir` (P3-14b).
+## - Online (P3-15), everyone connects to a relay (a session in relay mode,
+##   `serve_relay`, run by src/main/relay_main.gd; docs/relay-server.md). It
+##   seats players in rooms by code, forwards within a room only, and
+##   announces takeovers as the LAN host does. Clients and relay share this
+##   script: Godot checks that both ends of a remote call have the same calls.
+## - The host or relay measures round trips (the `ping` child, NetPing), and
+##   each player's input delay follows them (DelayTuner).
+## - The session has its own MultiplayerAPI rooted at itself, so two sessions
+##   can live in one process (the loopback test) and it survives scene changes
+##   when kept under the tree root.
 
 signal peer_joined()
 signal match_received(config: Dictionary)
@@ -66,6 +56,7 @@ var _room_players: Array[int] = []
 var _rooms: RelayRooms = null
 var replay_dir: String = "user://replays"
 var last_desync_replay: String = ""   ## where the replay of the first desync went, or ""
+var ping: NetPing   ## round trips and this player's adaptive input delay (P3-14/15)
 
 
 
@@ -74,6 +65,11 @@ func _enter_tree() -> void:
 	get_tree().set_multiplayer(_api, get_path())
 	_api.peer_connected.connect(_on_peer_connected)
 	_api.peer_disconnected.connect(_on_peer_disconnected)
+	if ping == null:
+		ping = NetPing.new()
+		ping.name = "Ping"   # the same path on every machine, for its remote calls
+		ping.session = self
+		add_child(ping)
 
 
 func _process(_delta: float) -> void:
@@ -92,6 +88,7 @@ func host(port: int = PORT) -> Error:
 	if err == OK:
 		_api.multiplayer_peer = peer
 		is_host = true
+		ping.groups = _ping_groups
 		local_player_id = 1
 	return err
 
@@ -116,6 +113,7 @@ func serve_relay(port: int = RELAY_PORT) -> Error:
 		relay_server = true
 		local_player_id = 0
 		_rooms = RelayRooms.new()
+		ping.groups = _ping_groups
 	return err
 
 
@@ -209,11 +207,21 @@ func start_match(config: Dictionary) -> void:
 		_relay_start.rpc_id(1, config)
 
 
+## Who NetPing measures: each relay room, or the LAN game (this host is peer 1, player 1).
+func _ping_groups() -> Array[Dictionary]:
+	if relay_server:
+		return _rooms.seat_maps()
+	var group: Dictionary = {1: 1}
+	group.merge(_seats)
+	return [group]
+
+
 ## Hooks a runner up: its sealed batches and hashes go out; the other
 ## player's batches come in.
 func attach(r: SimRunner) -> void:
 	runner = r
 	runner.input_delay = INPUT_DELAY
+	runner.local_delay = ping.tuner.delay
 	runner.batch_sealed.connect(_on_batch_sealed)
 	runner.hash_logged.connect(_on_hash_logged)
 	for b: Array in _early:

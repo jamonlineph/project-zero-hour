@@ -113,6 +113,14 @@ func players(code: String) -> Array[int]:
 	return out
 
 
+## Every room's seats: peer id -> player number (NetPing measures each room).
+func seat_maps() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for code: String in _rooms:
+		out.append(_rooms[code]["seats"])
+	return out
+
+
 func room_count() -> int:
 	return _rooms.size()
 

@@ -47,4 +47,6 @@ Everyone needs the same game version and mods; the match refuses to start otherw
 - Forwards the match from player 1 when they start it, and closes the room to new players.
 - If a player leaves mid-match, tells everyone in the room that a computer takes over their seat from the tick after their last batch, so every machine switches at the same tick.
 
-Not yet: rejoining a running match, adaptive input delay, a public relay run by the project, and encryption (ENet traffic is not encrypted; commands carry no personal data).
+- Pings everyone in a room once a second and sends the room the round trips, so each player's input delay can follow their connection (docs/02-architecture.md section 4).
+
+Not yet: rejoining a running match, a public relay run by the project, and encryption (ENet traffic is not encrypted; commands carry no personal data).
