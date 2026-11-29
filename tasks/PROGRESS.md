@@ -4,6 +4,21 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: AI builds the tech buildings; store listing draft (P4-05) (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Each faction's AI builds its new tech or radar building last in its build order and researches the matching range upgrade (Networked Fires, Massed Fires, Joint Fires).
+    - Research stops at the first upgrade it can't start, so a new test checks that every upgrade a preset or the Tech personality wants is researched at a building its build order or start kit provides.
+    - The turtle test now checks the defense filter with and without the artillery post.
+  - P4-05:
+    - `docs/store/listing.md`: title, short and full description, screenshot order, content-rating notes, and what's left for the owner.
+    - Eight store screenshots and this session's feature, map and Operations screenshots are in `docs/screenshots/` (README updated).
+    - `--hide-help` hides the HUD's help text for clean captures.
+  - AI games (Riverside, 4 games each way): the UAE beat the EU 7-1; America and North Korea 4-4 (P4-01).
+- Tests: `tools/run_tests.sh` -> 447 tests, 0 failed, smoke main/menu/lan ok.
+- Not verified: the store text with the owner; captures from a phone.
+- Next: P4-08 launch checklist review; P4-01 balance with more games.
+- For the owner: the store text is a draft for you to review, and the name check (P0-10, P4-07) comes before any listing.
+
 ## 2026-11-29: UAE and EU roster completion (P3-02, P3-12) (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - UAE: wheeled howitzer `ae_howitzer` (G6-class role, fast; vehicle depot; in the AI's mix; weapon `ae_howitzer_155`), intelligence center (sees 120 m), laser turret (`pd_laser`, drones and aircraft).

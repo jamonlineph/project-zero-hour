@@ -70,3 +70,27 @@ One computer-vs-computer match on Riverside, seen from North Korea's side (`--wa
 | `08_victory.png` | 7:23, victory screen |
 
 All placeholder art: Blender grey-box models from `blender/build_assets.py`.
+
+## Operations (`operations/`, P4-04)
+
+| File | What |
+|---|---|
+| `operations_menu.png` | The Operations screen with all four factions' operations (`--open=operations`) |
+| `briefing_oil_and_water.png` | The briefing of the UAE mission Oil and Water (`--scenario=op_sandglass_1`) |
+| `ferry_crossing.png` | North Korea's Ferry Crossing under way, objectives on the left |
+
+## More features and maps (2026-11-29)
+
+| File | What |
+|---|---|
+| `features/salt_flats_battle.png` | A tank battle on the salt flat (a staged scene, `--hide-help`) |
+| `features/tank_obstacles.png` | Concrete tank obstacles: infantry walk through, tanks drive round (P3-10b; a staged scene) |
+| `features/map_editor.png` | The map editor with a sample map (P3-16) |
+| `features/online_game.png` | The Online game screen (P3-15) |
+| `maps/old_frontier.png` | Old Frontier: the barrier line and customs village (P3-23c) |
+| `maps/salt_flats_2v2.png` | Salt Flats (2v2): the data center on the white salt |
+| `maps/airfield.png` | Airfield: hangars along the runway |
+| `maps/canyon_maze.png` | Canyon Maze: the cleft between the canyons |
+| `maps/frozen_bay_2v2.png` | Frozen Bay (2v2): the ice of the bay between the shores |
+| `factions/roster_units_p3_01.png`, `factions/roster_buildings_p3_01.png` | The units and buildings that completed America's and North Korea's rosters (P3-01) |
+

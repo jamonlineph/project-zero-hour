@@ -48,10 +48,15 @@ func test_a_turtle_builds_extra_defenses_and_attacks_late() -> void:
 	assert_true(turtle.attack_wave_size > plain.attack_wave_size)
 	assert_eq(AiPersonality.defensive_buildings(_content(), "kp"),
 		["kp_aa_guns", "kp_gun_position", "kp_sam_site", "kp_trench_line"] as Array[String])
-	# Only defenses the order can reach: the gun position needs an artillery
-	# post the preset never builds, so a turtle adding it would stall (P3-01).
+	# Only defenses the order can reach: without an artillery post in the
+	# order, the gun position (which needs one) would stall it (P3-01).
+	var no_post: PackedStringArray = plain.build_order.duplicate()
+	while no_post.has("kp_artillery_post"):
+		no_post.remove_at(no_post.find("kp_artillery_post"))
+	assert_eq(AiPersonality.buildable_defenses(_content(), "kp", no_post),
+		["kp_aa_guns", "kp_sam_site", "kp_trench_line"] as Array[String])
 	var extra: Array[String] = AiPersonality.buildable_defenses(_content(), "kp", plain.build_order)
-	assert_eq(extra, ["kp_aa_guns", "kp_sam_site", "kp_trench_line"] as Array[String])
+	assert_true(plain.build_order.has("kp_artillery_post") == extra.has("kp_gun_position"))
 	assert_eq(turtle.build_order.size(), plain.build_order.size() + 2 * extra.size())
 	var starting: PackedStringArray = AiPersonality.start_buildings(_content(), "kp")
 	assert_true(starting.has("kp_command_hq"))
@@ -91,3 +96,21 @@ func _resolved(seed_value: int) -> String:
 	var style: String = ai.personality
 	runner.free()
 	return style
+
+
+## Research stops at the first upgrade it can't start (AiStrategy.research),
+## so every upgrade a preset or the Tech personality wants must be researched
+## at a building its build order (or the start kit) provides, or everything
+## after it would never come (P3-01: the tech buildings joined the orders).
+func test_every_upgrade_the_ai_wants_can_be_researched() -> void:
+	for faction: String in ["us", "ae", "kp", "eu"]:
+		for style: String in ["balanced", "tech"]:
+			var ai: AiPlayer = _ai(style, faction)
+			var have: PackedStringArray = ai.build_order.duplicate()
+			have.append_array(AiPersonality.start_buildings(_content(), faction))
+			for up_id: String in ai.research:
+				var up: UpgradeDef = _content().get_upgrade(up_id)
+				assert_true(up != null, "%s/%s: unknown upgrade %s" % [faction, style, up_id])
+				if up != null:
+					assert_true(have.has(up.researched_at), "%s/%s: %s is researched at %s, which the AI never builds" \
+						% [faction, style, up_id, up.researched_at])

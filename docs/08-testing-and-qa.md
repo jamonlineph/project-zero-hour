@@ -87,3 +87,5 @@ Replay or screenshot: <attach if possible>
 - [ ] Target API level and 16 KB page-size checks pass on Play.
 - [ ] F-Droid metadata merged; GitHub release with APK and desktop builds.
 - [ ] Crash-free rate in open beta ≥ 99%.
+
+For store screenshots, `-- --hide-help` hides the HUD's keyboard and touch help text (P4-05).

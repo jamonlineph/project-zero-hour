@@ -75,6 +75,7 @@ func _ready() -> void:
 	_help.position = Vector2(12, 40)
 	_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_help.custom_minimum_size.x = 560.0
+	_help.visible = not OS.get_cmdline_user_args().has("--hide-help")   # clean screenshots (P4-05)
 	add_child(_help)
 
 	_minimap_frame = Panel.new()

@@ -12,7 +12,8 @@
     "us_drone_center",
     "us_microreactor",
     "us_airbase",
-    "us_sam_site"
+    "us_sam_site",
+    "us_network_center"
   ],
   "unit_mix": {
     "us_mbt": 3,
@@ -59,7 +60,8 @@
     "us_unlock_recon_team"
   ],
   "research": [
-    "us_composite_armor"
+    "us_composite_armor",
+    "us_networked_fires"
   ],
   "_doc_v1": "v1 (P2-11): counters add weight to listed units per 3 visible enemies of an armor class; power_priority is the order points are spent; research is the order upgrades are bought.",
   "superweapon": "us_hypersonic_battery"

@@ -12,7 +12,8 @@
     "eu_drone_center",
     "eu_power_station",
     "eu_airbase",
-    "eu_sam_site"
+    "eu_sam_site",
+    "eu_joint_command"
   ],
   "unit_mix": {
     "eu_mbt": 3,
@@ -65,7 +66,8 @@
     "eu_unlock_interop"
   ],
   "research": [
-    "eu_modular_armor"
+    "eu_modular_armor",
+    "eu_joint_fires"
   ],
   "superweapon": "eu_cruise_battery"
 }

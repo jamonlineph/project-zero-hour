@@ -13,7 +13,8 @@
     "ae_power_plant",
     "ae_airbase",
     "ae_sam_site",
-    "ae_procurement_office"
+    "ae_procurement_office",
+    "ae_intel_center"
   ],
   "unit_mix": {
     "ae_mbt": 3,
