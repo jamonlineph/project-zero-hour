@@ -4,6 +4,18 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-29: P4-02 incremental vision (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - `SimVision.update` keeps, for each team, how many sight circles cover each cell. A cell is visible while its count is above zero, and explored once it has been.
+  - Only units that changed cell, team or sight since the last update (or appeared, died or lost their sight) move their circle, so standing and slow units cost nothing. Circles are stamped as row spans clipped to the map.
+  - The layers come out exactly as if every circle were stamped afresh: golden replays and the determinism hash, which include the vision layers, are unchanged.
+- Measured (`run_perf.gd --profile`): vision 0.83 → 0.29 ms in battle_300 and 0.59 → 0.39 ms in march_300.
+  - Whole tick: battle_300 median 6.2 ms (normalized 0.70, −13% against the last baseline); about 30% faster than at the start of today's P4-02 work. Baseline re-recorded.
+- Tests: `tools/run_tests.sh` -> 439 tests, 0 failed, smoke main/menu/lan ok. New: `test_incremental_vision_matches_a_fresh_stamp` compares the layer with a fresh stamp every 4 s through a 60 s battle.
+- Not verified: on a phone.
+- Next: combat's target search, the order system; then a phone measurement (Q-7).
+- For the owner: none.
+
 ## 2026-11-29: P4-02 faster square roots and angles (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - `Fx.length` starts Newton's method at |dx| + |dy|, never more than 1.42 times too big, instead of going through `isqrt`'s power-of-two start.
