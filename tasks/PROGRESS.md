@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-09 map preview in the skirmish menu (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - The skirmish menu shows **a preview of the chosen map** beside its buttons. It draws ground shaded by height in the biome's colors, water, obstacles, bridges, houses, supply sites (gold), capturable buildings (white), and the numbered start positions in their players' colors.
+  - `MapPreview` draws from the map data alone (no match is built) and caches the ground picture per map.
+  - The side buttons' helpers moved to `MenuSides`, keeping `main_menu.gd` under 400 lines.
+- Tests: new `test_map_preview.gd` (2 tests): Riverside's river shows as water; every skirmish map gets a preview. `smoke_menu` checks the preview shows the chosen map after the map button changes it. `tools/run_tests.sh` -> 516 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: the menu with the preview at phone sizes (the menu scrolls if it doesn't fit).
+- Next: Command balance (below).
+- For the owner: none.
+
 ## 2026-11-30: P4-09 strong/weak hints in build tooltips (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - A unit's build tooltip now ends with **"Strong against: …. Weak to: …."**, as the genre's build menus do.

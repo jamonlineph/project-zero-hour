@@ -19,6 +19,7 @@ var team_mode: bool = false   ## 2v2 with a computer ally (P3-23b)
 var ally: String = ""     ## 2v2: the computer ally's faction; "" = the same as yours
 var enemy2: String = ""   ## 2v2: the second enemy's faction; "" = the same as the first
 var map_id: String = DEFAULT_MAP
+var preview := MapPreview.new()   ## the chosen map from above (P4-09)
 var _map_button: Button
 var _difficulty_button: Button
 var _style_button: Button
@@ -58,9 +59,14 @@ func _ready() -> void:
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
+	var row := HBoxContainer.new()   # the menu, and the chosen map's preview beside it (P4-09)
+	row.add_theme_constant_override("separation", 16)
+	center.add_child(row)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)   # fits 720p with the map and LAN rows
-	center.add_child(box)
+	row.add_child(box)
+	preview.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(preview)
 
 	var title := Label.new()
 	title.text = "PROJECT ZERO HOUR"
@@ -265,35 +271,17 @@ func _start(scenario: Dictionary) -> void:
 
 ## Each faction, then each of its Commands (P5-02), then the next faction.
 func _cycle_faction() -> void:
-	var next: Array = _next_side(faction, command)
+	var next: Array = MenuSides.next(content, faction, command)
 	faction = next[0]
 	command = next[1]
 	_refresh_labels()
 
 
 func _cycle_enemy() -> void:
-	var next: Array = _next_side(enemy, enemy_command)
+	var next: Array = MenuSides.next(content, enemy, enemy_command)
 	enemy = next[0]
 	enemy_command = next[1]
 	_refresh_labels()
-
-
-## [faction, command] after the given one: the faction's Commands in turn,
-## then the next faction with its standard Command.
-func _next_side(f: String, c: String) -> Array:
-	var commands: Array[String] = content.commands_of(f)
-	var i: int = commands.find(c)   # -1 for the standard Command
-	if i + 1 < commands.size():
-		return [f, commands[i + 1]]
-	var ids: Array = MatchConfig.FACTIONS.keys()
-	return [ids[(ids.find(f) + 1) % ids.size()], ""]
-
-
-## "America" or "America · Air Cavalry Command".
-func _side_name(f: String, c: String) -> String:
-	var name: String = Loc.t(MatchConfig.FACTIONS[f])
-	var def: CommandDef = content.get_command(c)
-	return name if def == null else "%s · %s" % [name, Loc.t(def.name)]
 
 
 func _cycle_ally() -> void:
@@ -358,8 +346,9 @@ func _cycle_credits() -> void:
 func _refresh_labels() -> void:
 	var map: MapDef = content.get_map(map_id)
 	_map_button.text = Loc.t("Map: %s   (tap to change)") % (Loc.t(map.name) if map != null else map_id)
-	_faction_button.text = Loc.t("You: %s") % _side_name(faction, command)
-	_enemy_button.text = Loc.t("Enemy: %s") % _side_name(enemy, enemy_command)
+	preview.show_map(map)
+	_faction_button.text = Loc.t("You: %s") % MenuSides.label(content, faction, command)
+	_enemy_button.text = Loc.t("Enemy: %s") % MenuSides.label(content, enemy, enemy_command)
 	var mine: CommandDef = content.get_command(command)
 	_faction_button.tooltip_text = Loc.t(mine.description) if mine != null else ""
 	var theirs: CommandDef = content.get_command(enemy_command)

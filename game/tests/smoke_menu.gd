@@ -42,6 +42,9 @@ func _run() -> void:
 		map_button.pressed.emit()
 		if menu.get("map_id") == "riverside":
 			failures.append("the map button did not change the map")
+		var preview: MapPreview = menu.get("preview")
+		if preview == null or preview.map == null or preview.map.id != str(menu.get("map_id")) or not preview.is_visible_in_tree():
+			failures.append("the map preview doesn't show the chosen map")   # P4-09
 		# Credits (P4-06): the screen opens, lists the assets and shows the
 		# engine's licenses.
 		var credits: Control = menu.call("open_credits")
