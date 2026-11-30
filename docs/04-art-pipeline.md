@@ -105,3 +105,16 @@ Every model needs at least one `team_color` surface; the smoke test checks this.
 - AI-generated assets only under the rules in [06-legal-and-licensing.md](06-legal-and-licensing.md): disclose the tool, check its terms allow this license, never prompt with "in the style of" an existing game or artist, and have a human review the result.
 
 **Never use:** files from game installs or mods, ripped models, Mixamo or other assets whose terms forbid redistribution in an open repository, or real company logos.
+
+## Art pass on the generated models (2026-11-30)
+
+The owner asked for art that looks like the classic games. Their art can't be copied (golden rule 1), so the procedural generators were reworked toward the same *kind* of look, from generic real-world vehicle and building anatomy:
+
+- **Tracked vehicles** (`blender/sf_vehicles.py`, 15 models): a hull with a sloped glacis and rear deck, fenders over the tracks, road wheels with a drive sprocket and an idler, skirt plates, engine grille, exhausts, fender stowage, headlights and tow hooks. Turrets have a sloped front, gun mantlet, commander's cupola and hatches, smoke dischargers, a rear stowage basket and an antenna. Barrels have a fume extractor and a muzzle ring. Team color goes on the turret sides and a roof panel.
+- **Wheeled vehicles** (`wheeled` in `sf_generators.py`): a chamfered body, a sloped cab with a windshield, grille, headlights and mirrors, tires with hubs, and fenders over every axle.
+- **Block buildings** (`_block_details`): a chamfered apron and walls, corner pillars, window strips, an awning over the door, a parapet roof with AC units and a hatch, and a large team-colored roof panel, since the RTS camera mostly sees roofs.
+- New shape helpers in `sf_common.py`: `prism_x` (a side profile extruded across the width, for sloped hulls, cabs and turret fronts) and `chamfer_box` (a box with cut edges that catch the light).
+- Part names, pivots and options are unchanged (`turret`, `barrel`, `muzzle_0`, `upg_*`), so the game needs no changes. Everything stays well inside the mobile budgets: 800–1,500 triangles per tracked vehicle, 500–750 per truck or building.
+- Rebuild with `tools/build_assets.sh` (all assets) or `--only <ids>`.
+
+Still to do: infantry, aircraft and drones, the special building styles (bunker, trench, SAM, obstacles), textures (camouflage, panel lines, baked ambient occlusion) and unit portraits.

@@ -71,6 +71,36 @@ def box(name, size, location, material, parent=None):
     return _object_from_bmesh(name, bm, material, parent)
 
 
+def prism_x(name, profile, width, material, x=0.0, parent=None):
+    """A solid made by extruding a side profile across the width: `profile`
+    is a list of (y, z) points (any winding, convex or not), the solid spans
+    x - width/2 .. x + width/2. Sloped hulls and turret fronts (art pass)."""
+    bm = bmesh.new()
+    left = [bm.verts.new((x - width / 2, y, z)) for y, z in profile]
+    right = [bm.verts.new((x + width / 2, y, z)) for y, z in profile]
+    bm.faces.new(left)
+    bm.faces.new(list(reversed(right)))
+    n = len(profile)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((left[i], left[j], right[j], right[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    return _object_from_bmesh(name, bm, material, parent)
+
+
+def chamfer_box(name, size, location, material, chamfer=0.08, parent=None):
+    """A box with its edges cut at 45 degrees (`chamfer` meters), which
+    catches light on every edge and reads as armor plate from above."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
+    c = min(chamfer, min(size) * 0.45)
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=c, segments=1, affect="EDGES", profile=0.5)
+    bmesh.ops.translate(bm, vec=Vector(location), verts=bm.verts)
+    return _object_from_bmesh(name, bm, material, parent)
+
+
 def cylinder(name, radius, depth, location, material, axis="Z", segments=12, parent=None):
     """Cylinder centered on `location`, running along `axis` (X, Y or Z)."""
     bm = bmesh.new()

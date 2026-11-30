@@ -11,7 +11,8 @@ negative X rotation raises the front (-Y) of a part.
 """
 
 import sf_rig  # noqa: E402
-from sf_common import TEAM_MATERIAL, box, cylinder, empty, get_material, set_origin, sphere
+import sf_vehicles  # noqa: E402  (tracked vehicles, art pass 2026-11-30)
+from sf_common import TEAM_MATERIAL, box, chamfer_box, cylinder, empty, get_material, prism_x, set_origin, sphere
 
 
 def _materials(spec, palette):
@@ -24,53 +25,6 @@ def _materials(spec, palette):
         "team": get_material(TEAM_MATERIAL, palette["team_color_preview"], roughness=0.6),
         "glass": get_material("glass", (0.12, 0.18, 0.22), roughness=0.2),
     }
-
-
-def tracked(spec, palette):
-    """Tracked vehicle: tank, howitzer or tracked troop carrier."""
-    m = _materials(spec, palette)
-    length, width, height = spec["length"], spec["width"], spec["height"]
-    track_w = width * 0.22
-    track_h = height * 0.45
-    hull_h = height * 0.45
-    hull = box("hull", (width * 0.78, length * 0.94, hull_h), (0, 0, track_h * 0.8 + hull_h / 2), m["body"])
-    for side, sx in (("l", -1), ("r", 1)):
-        box(f"track_{side}", (track_w, length, track_h), (sx * (width - track_w) / 2, 0, track_h / 2), m["dark"], hull)
-    hull_top = track_h * 0.8 + hull_h
-    _extras(spec, m, hull, width, length, hull_top)
-    if not spec.get("turret", True):
-        # No turret to carry the team color: put panels on the hull sides.
-        for side, sx in (("l", -1), ("r", 1)):
-            box(f"team_panel_{side}", (0.05, length * 0.5, hull_h * 0.5), (sx * (width * 0.39 + 0.03), 0, track_h * 0.8 + hull_h / 2), m["team"], hull)
-        return
-    ts = spec.get("turret_scale", 1.0)
-    t_w, t_l, t_h = width * 0.6 * ts, length * 0.4 * ts, height * 0.32 * ts
-    t_y = length * spec.get("turret_offset", 0.06)
-    turret = box("turret", (t_w, t_l, t_h), (0, t_y, hull_top + t_h / 2), m["accent"], hull)
-    for side, sx in (("l", -1), ("r", 1)):
-        box(f"team_panel_{side}", (0.05, t_l * 0.6, t_h * 0.55), (sx * (t_w / 2 + 0.03), t_y, hull_top + t_h / 2), m["team"], turret)
-    barrel_len = spec.get("barrel_length", length * 0.55)
-    barrel_r = spec.get("barrel_radius", 0.09)
-    barrel_y = t_y - t_l / 2 - barrel_len / 2
-    if barrel_len > 0:
-        barrel = cylinder("barrel", barrel_r, barrel_len, (0, barrel_y, hull_top + t_h * 0.55), m["metal"], axis="Y", parent=turret)
-        empty("muzzle_0", (0, barrel_y - barrel_len / 2, hull_top + t_h * 0.55), parent=barrel)
-    _turret_extras(spec, m, turret, t_w, t_l, t_h, t_y, hull_top)
-    if spec.get("aps"):
-        _aps_parts(m, turret, "", t_w, t_l, t_h, t_y, hull_top)
-    if spec.get("cage"):
-        _cage_parts(m, turret, "", t_w, t_l, t_h, t_y, hull_top)
-    # Upgrade attachments (P2-05): hidden in the game until the upgrade is owned.
-    for part in spec.get("upgrade_parts", []):
-        holder = empty("upg_" + part, (0, t_y, hull_top + t_h), parent=turret)
-        if part == "aps":
-            _aps_parts(m, holder, "upg_", t_w, t_l, t_h, t_y, hull_top)
-        elif part == "cage":
-            _cage_parts(m, holder, "upg_", t_w, t_l, t_h, t_y, hull_top)
-    # Pivots last, once every part hangs off the turret and barrel.
-    set_origin(turret, (0, t_y, hull_top))
-    if barrel_len > 0:
-        set_origin(barrel, (0, barrel_y + barrel_len / 2, hull_top + t_h * 0.55))
 
 
 def _aps_parts(m, parent, prefix, t_w, t_l, t_h, t_y, hull_top):
@@ -97,16 +51,29 @@ def wheeled(spec, palette):
     axles = spec.get("axles", 2)
     wheel_r = height * 0.22
     body_z = wheel_r * 1.2
-    body = box("body", (width * 0.92, length * 0.68, height * 0.45), (0, length * 0.14, body_z + height * 0.22), m["body"])
+    body = chamfer_box("body", (width * 0.92, length * 0.68, height * 0.45), (0, length * 0.14, body_z + height * 0.22), m["body"], 0.08)
+    # Cab (art pass): a sloped windshield over a short hood, at the front (-Y).
     cab_l = length * 0.28
-    cab = box("cab", (width * 0.92, cab_l, height * 0.62), (0, -length / 2 + cab_l / 2, body_z + height * 0.31), m["body"], body)
-    box("windshield", (width * 0.8, 0.05, height * 0.22), (0, -length / 2 - 0.02, body_z + height * 0.45), m["glass"], cab)
+    y0, z0 = -length / 2, body_z - height * 0.02
+    shield_lo = (y0 + cab_l * 0.22, body_z + height * 0.34)
+    shield_hi = (y0 + cab_l * 0.5, body_z + height * 0.62)
+    cab = prism_x("cab", [(y0, z0), (y0, body_z + height * 0.3), shield_lo, shield_hi,
+                          (y0 + cab_l, body_z + height * 0.62), (y0 + cab_l, z0)], width * 0.92, m["body"], parent=body)
+    dy, dz = shield_hi[0] - shield_lo[0], shield_hi[1] - shield_lo[1]
+    k = 0.05 / (dy * dy + dz * dz) ** 0.5   # 5 cm out from the sloped face
+    prism_x("windshield", [shield_lo, shield_hi, (shield_hi[0] - dz * k, shield_hi[1] + dy * k),
+                           (shield_lo[0] - dz * k, shield_lo[1] + dy * k)], width * 0.8, m["glass"], parent=cab)
+    box("grille", (width * 0.5, 0.05, height * 0.14), (0, y0 - 0.02, body_z + height * 0.14), m["dark"], cab)
     for side, sx in (("l", -1), ("r", 1)):
-        box(f"team_door_{side}", (0.04, cab_l * 0.6, height * 0.25), (sx * (width * 0.46 + 0.02), -length / 2 + cab_l / 2, body_z + height * 0.25), m["team"], cab)
+        box(f"team_door_{side}", (0.04, cab_l * 0.45, height * 0.25), (sx * (width * 0.46 + 0.02), y0 + cab_l * 0.68, body_z + height * 0.3), m["team"], cab)
+        box(f"headlight_{side}", (width * 0.14, 0.05, height * 0.07), (sx * width * 0.34, y0 - 0.02, body_z + height * 0.2), m["glass"], cab)
+        box(f"mirror_{side}", (0.1, 0.05, 0.22), (sx * (width * 0.5 + 0.08), y0 + cab_l * 0.4, body_z + height * 0.5), m["dark"], cab)
     for a in range(axles):
         y = -length * 0.32 + a * (length * 0.68 / max(axles - 1, 1))
         for side, sx in (("l", -1), ("r", 1)):
-            cylinder(f"wheel_{side}{a}", wheel_r, width * 0.16, (sx * width * 0.42, y, wheel_r), m["dark"], axis="X", parent=body)
+            tire = cylinder(f"wheel_{side}{a}", wheel_r, width * 0.16, (sx * width * 0.42, y, wheel_r), m["dark"], axis="X", parent=body)
+            cylinder(f"hub_{side}{a}", wheel_r * 0.5, width * 0.17, (sx * width * 0.42, y, wheel_r), m["metal"], axis="X", segments=8, parent=tire)
+            box(f"fender_{side}{a}", (width * 0.2, wheel_r * 2.3, 0.07), (sx * width * 0.42, y, wheel_r * 2.08), m["accent"], body)
     _extras(spec, m, body, width, length, body_z + height * 0.45)
     cargo = spec.get("cargo")
     if cargo == "armored":
@@ -232,10 +199,9 @@ def building(spec, palette):
     if style != "block":
         STYLES[style](spec, m, w, d, h)
         return
-    base = box("base", (w, d, 0.3), (0, 0, 0.15), m["metal"])
-    main = box("main", (w * 0.8, d * 0.7, h), (0, d * 0.05, 0.3 + h / 2), m["body"], base)
-    box("team_band", (w * 0.82, d * 0.72, h * 0.12), (0, d * 0.05, 0.3 + h * 0.7), m["team"], main)
-    box("door", (w * 0.25, 0.1, h * 0.45), (0, -d * 0.3 - 0.05, 0.3 + h * 0.225), m["dark"], main)
+    base = chamfer_box("base", (w, d, 0.3), (0, 0, 0.15), m["metal"], 0.12)
+    main = chamfer_box("main", (w * 0.8, d * 0.7, h), (0, d * 0.05, 0.3 + h / 2), m["body"], 0.15, base)
+    _block_details(m, main, w, d, h)
     details = spec.get("details", [])
     if "mast" in details:
         cylinder("mast", 0.12, h * 0.9, (w * 0.25, d * 0.2, 0.3 + h + h * 0.45), m["metal"], parent=main)
@@ -264,6 +230,30 @@ def building(spec, palette):
     if "flag" in details:
         cylinder("flagpole", 0.06, h * 1.4, (-w * 0.42, -d * 0.42, 0.3 + h * 0.7), m["metal"], parent=base)
         box("flag", (0.03, 1.2, 0.7), (-w * 0.42, -d * 0.42 + 0.6, 0.3 + h * 1.25), m["team"], base)
+
+
+def _block_details(m, main, w, d, h):
+    """Art pass (2026-11-30): what reads from the RTS camera on a block
+    building: corner pillars, window strips, an awning over the door, a
+    parapet roof with clutter, and a big team-colored roof panel."""
+    front, top = -d * 0.3, 0.3 + h
+    box("team_band", (w * 0.82, d * 0.72, h * 0.1), (0, d * 0.05, 0.3 + h * 0.72), m["team"], main)
+    box("door", (w * 0.25, 0.1, h * 0.45), (0, front - 0.05, 0.3 + h * 0.225), m["dark"], main)
+    box("awning", (w * 0.32, 0.9, 0.08), (0, front - 0.45, 0.3 + h * 0.5), m["accent"], main)
+    for i, sx in enumerate((-1, 1)):
+        box(f"windows_front_{i}", (w * 0.22, 0.06, h * 0.12), (sx * w * 0.26, front - 0.03, 0.3 + h * 0.5), m["glass"], main)
+        box(f"windows_side_{i}", (0.06, d * 0.45, h * 0.12), (sx * (w * 0.4 + 0.03), d * 0.05, 0.3 + h * 0.5), m["glass"], main)
+        for j, sy in enumerate((-1, 1)):
+            box(f"pillar_{i}{j}", (0.45, 0.45, h * 1.02), (sx * w * 0.4, d * 0.05 + sy * d * 0.35, 0.3 + h * 0.51), m["accent"], main)
+    # Parapet around the roof, and the roof itself in the team color.
+    for i, sy in enumerate((-1, 1)):
+        box(f"parapet_y{i}", (w * 0.8, 0.25, 0.35), (0, d * 0.05 + sy * d * 0.34, top + 0.17), m["accent"], main)
+    for i, sx in enumerate((-1, 1)):
+        box(f"parapet_x{i}", (0.25, d * 0.7, 0.35), (sx * w * 0.39, d * 0.05, top + 0.17), m["accent"], main)
+    box("team_roof", (w * 0.36, d * 0.3, 0.04), (-w * 0.14, d * 0.12, top + 0.02), m["team"], main)
+    for i in range(2):
+        box(f"ac_unit_{i}", (w * 0.08, d * 0.08, 0.35), (w * 0.2 + i * w * 0.1, -d * 0.12, top + 0.17), m["metal"], main)
+    box("roof_hatch", (0.8, 0.8, 0.12), (w * 0.22, d * 0.24, top + 0.06), m["dark"], main)
 
 
 def _bunker(spec, m, w, d, h):
@@ -350,7 +340,7 @@ def _turret_extras(spec, m, turret, t_w, t_l, t_h, t_y, hull_top):
 
 
 ARCHETYPES = {
-    "tracked": tracked,
+    "tracked": sf_vehicles.tracked,
     "wheeled": wheeled,
     "infantry": infantry,
     "drone": drone,

@@ -4,6 +4,20 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: art pass on the generated models (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - The owner asked for sprites and graphics the same as the classic game. Copying its art isn't allowed (golden rule 1), so the Blender generators were reworked toward the same kind of look, from generic real-world vehicle and building anatomy (details in the art pass section of `docs/04-art-pipeline.md`):
+    - All 15 **tracked vehicles** (new `blender/sf_vehicles.py`): sloped hulls, road wheels, skirts, mantlets, cupolas, smoke dischargers, stowage, barrels with fume extractors; team color on turret sides and roofs.
+    - All **wheeled vehicles**: sloped cabs with windshields, grilles, lights, mirrors, hubs and fenders.
+    - All 43 **block buildings**: chamfered walls, pillars, windows, awnings, parapet roofs with clutter, team-colored roof panels.
+  - In all, 106 models and their build icons were rebuilt with `tools/build_assets.sh`, and the manifest rows were refreshed. Every model stays well within the mobile triangle budgets.
+  - Part names and pivots are unchanged, so no game code changed.
+  - Before/after sheets and an in-game base screenshot are in `docs/screenshots/art/`.
+- Tests: `tools/run_tests.sh` -> 526 tests, 0 failed, smoke main/menu/lan ok; golden replays and determinism hash unchanged; `check_repo` ok.
+- Not verified: how the models look on a phone screen.
+- Next: infantry, aircraft and drones, the special building styles, then textures (camouflage, panel lines, baked ambient occlusion).
+- For the owner: this is still procedural placeholder art, only richer; hand-made final art (P2-13, P2-14) remains open.
+
 ## 2026-11-30: P4-09 training mission; reach areas on the map (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Training**, the first entry in Operations: one mission, First Command (America, on the sandbox map). It walks a new player through:

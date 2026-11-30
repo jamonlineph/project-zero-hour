@@ -108,3 +108,11 @@ All placeholder art: Blender grey-box models from `blender/build_assets.py`.
 | `features/queued_waypoints.png` | Queued waypoints: three tanks with a move (green), a queued move and a queued attack-move (red) (P4-09; a staged scene) |
 | `features/command_units.png` | The eight Command-only units, placeholder art. Back: Heavy Gunship, Precision Missile Launcher, Swarm Hunter Team, Dune Hunter. Front: Long-Range Gun, Assault Tank, Wheeled Gun Carrier, Mortar Carrier (P5-02b) |
 | `operations/training_first_command.png` | The training mission's first step: the message, the objectives and the gold area to reach, on the ground and the minimap (P4-09; shot from a copy without the briefing) |
+
+## Art pass (`art/`, 2026-11-30)
+
+| File | What |
+|---|---|
+| `art/tanks_before_after.png` | Build icons before (top) and after (bottom) the tracked-vehicle redesign: America's, North Korea's, the EU's and the UAE's tanks and America's IFV |
+| `art/trucks_buildings_before_after.png` | Before and after: a truck, a raider, rocket artillery, a command HQ, barracks, power plant and vehicle depot |
+| `art/base_after_art_pass.png` | An American base on Riverside at 2:00 with the new models, computer vs computer (`--watch=riverside --camera=50,128,70`) |

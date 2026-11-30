@@ -558,7 +558,7 @@ Split big tasks into `P1-04a`, `P1-04b`, … before starting.
 - **Accept:** a map per `vertical-slice.md` that is fair in AI-vs-AI runs (neither side wins more than 55% of 40 runs).
 - **Result:** first 40 runs: west 22, east 17, 1 unfinished (56%, inside a 40-run sample's ±8% noise); after the AI's recon-drone cap and stall fix, 80 runs: west 42, east 38 (52.5%). Every skirmish map is an exact mirror (`test_maps.gd`).
 
-### P2-13 · Final art: US slice set — ⬜ (artist or agent + owner review)
+### P2-13 · Final art: US slice set — ⬜ (artist or agent + owner review). 2026-11-30 (Claude Code): an art pass on the procedural generators (every tracked and wheeled vehicle and every block building, all factions; see the art pass section of docs/04-art-pipeline.md) moved the placeholders toward the classic look; hand-made final art is still to do
 - **Needs:** P2-15
 - **Accept:** each US slice asset follows `04-art-pipeline.md`; icons rendered; manifest updated. Split into one task per asset if needed.
 
