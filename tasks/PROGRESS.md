@@ -15,8 +15,8 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
   - New `ai_mix` in Command files: weight changes to a computer player's unit mix, so it leans to its Command's strengths. `CommandRules.ai_mix` merges it with the Command's own units; AiProduction applies it (never below 0).
     - Artillery Corps: +1 howitzer, +1 rocket artillery, −1 tank, Long-Range Gun weight 2. Its AI had never built that gun: expensive, low-weight units stay at the back of the AI's buying order.
     - Rapid Reaction: +2 attack helicopters, +1 transport helicopter, −1 tank.
-  - Artillery Corps' tank surcharge eased from +20% to +10% (description, Spanish and the factions table updated).
-  - After the change: Rapid Reaction 3–1, Artillery Corps 1–3 (tuned further below).
+  - Artillery Corps' tank surcharge eased from +20% to +10%, then removed (description, Spanish and the factions table updated).
+  - After the change: Rapid Reaction 3–1, Artillery Corps 1–3. Artillery Corps' tank surcharge was then removed altogether (its trade-off is now only "no strike jets"): 2–2 (1–1 from each side), building 3–4 Long-Range Guns over 2 matches.
 - Tests: `test_commands.gd` checks Artillery Corps' AI leans to guns and away from tanks. `tools/run_tests.sh` -> 516 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
 - Not verified: other maps, more seeds, human play.
 - Next: more seeds and maps for the Commands (P5-02c stays open).

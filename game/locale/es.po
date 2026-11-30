@@ -566,8 +566,8 @@ msgid "Map: %s   (tap to change)"
 msgstr "Mapa: %s   (toca para cambiar)"
 
 #: game/data/commands/kp_artillery_corps.json
-msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. Main battle tanks cost 10% more, and there are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter."
-msgstr "Cañones en masa: los obuses y la artillería de cohetes llegan un 15% más lejos y cuestan un 15% menos, y el puesto de artillería cuesta un 25% menos. Los carros de combate cuestan un 10% más y no hay aviones de ataque. Su unidad propia: el Cañón de Largo Alcance, un enorme cañón autopropulsado que bombardea blancos desde muy atrás del frente sin necesidad de observador."
+msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. There are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter."
+msgstr "Cañones en masa: los obuses y la artillería de cohetes llegan un 15% más lejos y cuestan un 15% menos, y el puesto de artillería cuesta un 25% menos. No hay aviones de ataque. Su unidad propia: el Cañón de Largo Alcance, un enorme cañón autopropulsado que bombardea blancos desde muy atrás del frente sin necesidad de observador."
 
 #: game/src/ui/hud.gd
 msgid "Menu"

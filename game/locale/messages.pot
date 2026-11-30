@@ -1245,7 +1245,7 @@ msgid "Massed Fires"
 msgstr ""
 
 #: game/data/commands/kp_artillery_corps.json
-msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. Main battle tanks cost 10% more, and there are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter."
+msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. There are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter."
 msgstr ""
 
 #: game/src/ui/hud.gd
