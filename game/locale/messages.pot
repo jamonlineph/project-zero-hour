@@ -56,12 +56,20 @@ msgstr ""
 msgid "%d. %s: %s, %s, %s, on %s\n%s"
 msgstr ""
 
+#: game/src/ui/replay_bar.gd
+msgid "%dx"
+msgstr ""
+
 #: game/src/ui/selection_text.gd
 msgid "%s   %d / %d hp"
 msgstr ""
 
 #: game/src/ui/load_menu.gd
 msgid "%s   ·   %s   ·   %d:%02d into the match"
+msgstr ""
+
+#: game/src/ui/replay_menu.gd
+msgid "%s   ·   %s   ·   %d:%02d long"
 msgstr ""
 
 #: game/src/ui/command_grid.gd
@@ -94,6 +102,14 @@ msgstr ""
 
 #: game/src/ui/upgrade_menu.gd
 msgid "%s\nDone"
+msgstr ""
+
+#: game/src/ui/replay_bar.gd
+msgid "(no longer matches: recorded with another version)"
+msgstr ""
+
+#: game/src/ui/replay_bar.gd
+msgid "(recorded with other game data)"
 msgstr ""
 
 #: game/src/ui/upgrade_menu.gd
@@ -308,7 +324,7 @@ msgstr ""
 msgid "Attacks early and often with infantry and light vehicles; skips research and superweapons."
 msgstr ""
 
-#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/replay_menu.gd game/src/ui/settings_menu.gd
 msgid "Back"
 msgstr ""
 
@@ -374,6 +390,10 @@ msgstr ""
 
 #: game/data/scenarios/op_clear_sky_2.json
 msgid "Bridgehead"
+msgstr ""
+
+#: game/src/ui/main_menu.gd
+msgid "Brutal (cheats: +20% income)"
 msgstr ""
 
 #: game/data/scenarios/op_training_1.json
@@ -796,8 +816,16 @@ msgstr ""
 msgid "Emergency Procurement"
 msgstr ""
 
+#: game/src/ui/replay_bar.gd
+msgid "End of replay (%s)"
+msgstr ""
+
 #: game/src/ui/main_menu.gd
 msgid "Enemy 2: %s"
+msgstr ""
+
+#: game/src/ui/main_menu.gd
+msgid "Enemy 3: %s"
 msgstr ""
 
 #: game/data/powers/kp_gps_jamming.json
@@ -930,6 +958,10 @@ msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "Frame rate limit"
+msgstr ""
+
+#: game/src/ui/main_menu.gd
+msgid "Free-for-all"
 msgstr ""
 
 #: game/data/maps/frostwood/map.json
@@ -1364,6 +1396,10 @@ msgstr ""
 msgid "New objective: %s"
 msgstr ""
 
+#: game/src/ui/replay_menu.gd
+msgid "No replays yet. Save one from the pause menu (or F9) during a match."
+msgstr ""
+
 #: game/src/ui/online_menu.gd
 msgid "No room with that code, or it's full or already playing."
 msgstr ""
@@ -1502,6 +1538,10 @@ msgstr ""
 
 #: game/src/ui/radial_menu.gd
 msgid "Patrol here"
+msgstr ""
+
+#: game/src/ui/replay_bar.gd
+msgid "Pause"
 msgstr ""
 
 #: game/src/ui/pause_menu.gd
@@ -1672,8 +1712,16 @@ msgstr ""
 msgid "Render scale"
 msgstr ""
 
+#: game/src/ui/replay_bar.gd
+msgid "Replay %s"
+msgstr ""
+
 #: game/src/ui/pause_menu.gd
 msgid "Replay saved"
+msgstr ""
+
+#: game/src/ui/main_menu.gd game/src/ui/replay_menu.gd
+msgid "Replays"
 msgstr ""
 
 #: game/src/ui/upgrade_menu.gd
@@ -1696,7 +1744,7 @@ msgstr ""
 msgid "Reset all keys"
 msgstr ""
 
-#: game/src/ui/pause_menu.gd
+#: game/src/ui/pause_menu.gd game/src/ui/replay_bar.gd
 msgid "Resume"
 msgstr ""
 
@@ -2226,6 +2274,10 @@ msgstr ""
 
 #: game/src/ui/match_stats.gd
 msgid "Units lost"
+msgstr ""
+
+#: game/src/ui/replay_menu.gd
+msgid "Unknown map"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd

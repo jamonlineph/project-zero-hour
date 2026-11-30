@@ -65,6 +65,10 @@ msgstr "%s   %d / %d PV"
 msgid "%s   ·   %s   ·   %d:%02d into the match"
 msgstr "%s   ·   %s   ·   %d:%02d de partida"
 
+#: game/src/ui/replay_menu.gd
+msgid "%s   ·   %s   ·   %d:%02d long"
+msgstr "%s   ·   %s   ·   dura %d:%02d"
+
 #: game/src/ui/command_grid.gd
 msgid "%s  (hotkey %s)"
 msgstr "%s  (atajo %s)"
@@ -96,6 +100,14 @@ msgstr "%s\n%d cada uno"
 #: game/src/ui/upgrade_menu.gd
 msgid "%s\nDone"
 msgstr "%s\nHecho"
+
+#: game/src/ui/replay_bar.gd
+msgid "(no longer matches: recorded with another version)"
+msgstr "(ya no coincide: grabada con otra versión)"
+
+#: game/src/ui/replay_bar.gd
+msgid "(recorded with other game data)"
+msgstr "(grabada con otros datos del juego)"
 
 #: game/src/ui/upgrade_menu.gd
 msgid ". Needs commander rank %d."
@@ -161,7 +173,7 @@ msgstr "Avanzar atacando"
 msgid "Attack-move here"
 msgstr "Avanzar atacando aquí"
 
-#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/replay_menu.gd game/src/ui/settings_menu.gd
 msgid "Back"
 msgstr "Volver"
 
@@ -196,6 +208,10 @@ msgstr "Recuadro"
 #: game/data/buildings/bridge.json game/src/editor/map_editor.gd
 msgid "Bridge"
 msgstr "Puente"
+
+#: game/src/ui/main_menu.gd
+msgid "Brutal (cheats: +20% income)"
+msgstr "Brutal (hace trampa: +20 % de ingresos)"
 
 #: game/src/editor/map_editor.gd
 msgid "Building: %s"
@@ -381,9 +397,17 @@ msgstr "UE"
 msgid "Easy"
 msgstr "Fácil"
 
+#: game/src/ui/replay_bar.gd
+msgid "End of replay (%s)"
+msgstr "Fin de la repetición (%s)"
+
 #: game/src/ui/main_menu.gd
 msgid "Enemy 2: %s"
 msgstr "Enemigo 2: %s"
+
+#: game/src/ui/main_menu.gd
+msgid "Enemy 3: %s"
+msgstr "Enemigo 3: %s"
 
 #: game/src/ui/main_menu.gd
 msgid "Enemy: %s"
@@ -440,6 +464,10 @@ msgstr "Disparar aquí"
 #: game/src/ui/settings_menu.gd
 msgid "Frame rate limit"
 msgstr "Límite de fotogramas"
+
+#: game/src/ui/main_menu.gd
+msgid "Free-for-all"
+msgstr "Todos contra todos"
 
 #: game/data/maps/frostwood/map.json
 msgid "Frostwood"
@@ -621,6 +649,10 @@ msgstr "Los movimientos y ataques se suman al final de la ruta de cada unidad en
 msgid "New objective: %s"
 msgstr "Nuevo objetivo: %s"
 
+#: game/src/ui/replay_menu.gd
+msgid "No replays yet. Save one from the pause menu (or F9) during a match."
+msgstr "Aún no hay repeticiones. Guarda una desde el menú de pausa (o F9) durante una partida."
+
 #: game/src/ui/online_menu.gd
 msgid "No room with that code, or it's full or already playing."
 msgstr "No hay ninguna sala con ese código, o está llena o ya está jugando."
@@ -736,6 +768,10 @@ msgstr "Patrullar"
 #: game/src/ui/radial_menu.gd
 msgid "Patrol here"
 msgstr "Patrullar hasta aquí"
+
+#: game/src/ui/replay_bar.gd
+msgid "Pause"
+msgstr "Pausa"
 
 #: game/src/ui/pause_menu.gd
 msgid "Paused"
@@ -857,9 +893,17 @@ msgstr "Dirección del servidor"
 msgid "Render scale"
 msgstr "Escala de renderizado"
 
+#: game/src/ui/replay_bar.gd
+msgid "Replay %s"
+msgstr "Repetición %s"
+
 #: game/src/ui/pause_menu.gd
 msgid "Replay saved"
 msgstr "Repetición guardada"
+
+#: game/src/ui/main_menu.gd game/src/ui/replay_menu.gd
+msgid "Replays"
+msgstr "Repeticiones"
 
 #: game/src/ui/upgrade_menu.gd
 msgid "Research %s (%d credits)%s"
@@ -873,7 +917,7 @@ msgstr "Restablecer"
 msgid "Reset all keys"
 msgstr "Restablecer todas las teclas"
 
-#: game/src/ui/pause_menu.gd
+#: game/src/ui/pause_menu.gd game/src/ui/replay_bar.gd
 msgid "Resume"
 msgstr "Continuar"
 
@@ -1132,6 +1176,10 @@ msgstr "Unidades fabricadas"
 #: game/src/ui/match_stats.gd
 msgid "Units lost"
 msgstr "Unidades perdidas"
+
+#: game/src/ui/replay_menu.gd
+msgid "Unknown map"
+msgstr "Mapa desconocido"
 
 #: game/src/ui/settings_menu.gd
 msgid "Unlimited"

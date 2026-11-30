@@ -460,6 +460,14 @@ func _check_touch_controls(main: Node, world: SimWorld, selection: SelectionCont
 	if selection.selected != army:
 		problems.append("the Army button selected %s, not the combat units %s" % [selection.selected, army])
 
+	# Minimap right-click (P4-09): the selection gets a move order there.
+	selection.select_ids(army)
+	var before: int = selection.runner._outbox.size()
+	hud.minimap.order_requested.emit(Vector3(60, 0, 60))
+	var sent: Array = selection.runner._outbox
+	if sent.size() != before + 1 or (sent[-1] as SimCommand).type != SimCommand.Type.MOVE:
+		problems.append("a right-click on the minimap sent no move order")
+
 	# Box mode: a one-finger drag selects instead of panning.
 	selection.select_ids([])
 	var box: Button = bar.find_child("BoxToggle", true, false)

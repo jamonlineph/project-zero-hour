@@ -16,6 +16,7 @@ var credits_index: int = 1
 var difficulty: String = "normal"   ## the computer opponent (P2-11)
 var personality: String = "random"   ## its style (P3-13b, AiPersonality)
 var team_mode: bool = false   ## 2v2 with a computer ally (P3-23b)
+var ffa_mode: bool = false    ## free-for-all on a four-start map (P4-09)
 var ally: String = ""     ## 2v2: the computer ally's faction; "" = the same as yours
 var enemy2: String = ""   ## 2v2: the second enemy's faction; "" = the same as the first
 var map_id: String = DEFAULT_MAP
@@ -147,8 +148,9 @@ func _ready() -> void:
 	more.add_theme_constant_override("separation", 8)
 	box.add_child(more)
 	_button(more, "Settings", open_settings).name = "Settings"
+	_button(more, "Replays", open_replays).name = "Replays"   # P4-09
 	_button(more, "Credits", open_credits).name = "Credits"
-	_share_row(more.get_children(), 206)
+	_share_row(more.get_children(), 134)
 	_button(box, "Quit", func() -> void: get_tree().quit())
 	_refresh_labels()
 	DevCapture.attach_if_requested(self)
@@ -167,6 +169,10 @@ func start_watch() -> void:
 ## The 1v1 or 2v2 skirmish the menu describes (watching: computer vs computer).
 func _scenario(watch: bool) -> Dictionary:
 	var credits: int = content.skirmish_credits[credits_index]
+	if ffa_mode:   # the two extra opponents use the 2v2 row's buttons (P4-09)
+		return MatchConfig.skirmish_ffa(content, map_id, faction, credits, watch,
+			"normal" if watch else difficulty, enemy, "balanced" if watch else personality, ally, enemy2,
+			command, enemy_command)
 	if team_mode:
 		return MatchConfig.skirmish_2v2(content, map_id, faction, credits, watch,
 			"normal" if watch else difficulty, enemy, "balanced" if watch else personality, ally, enemy2,
@@ -210,6 +216,16 @@ func open_load() -> LoadMenu:
 func load_game(data: Dictionary) -> void:
 	MatchConfig.load_save = data
 	_start(data.get("scenario_data", {}))
+
+
+func open_replays() -> ReplayMenu:
+	var menu := ReplayMenu.new()
+	menu.name = "ReplayMenu"
+	menu.chosen.connect(func(data: Dictionary) -> void:
+		MatchConfig.watch_replay = data
+		_start(ReplayViewer.scenario_of(content, data)))
+	add_child(menu)
+	return menu
 
 
 func open_operations() -> OperationsMenu:
@@ -302,19 +318,23 @@ func skirmish_maps() -> Array[String]:
 	var ids: Array[String] = []
 	for id: String in content.maps:
 		var m: MapDef = content.maps[id]
-		if m.skirmish and m.start_positions.size() == (4 if team_mode else 2):
+		if m.skirmish and m.start_positions.size() == (4 if team_mode or ffa_mode else 2):
 			ids.append(id)
 	ids.sort()
 	return ids
 
 
+## 1v1, then 2v2 with an ally, then free-for-all (P4-09), then 1v1 again.
 func _cycle_mode() -> void:
-	team_mode = not team_mode
+	var was: Array[bool] = [team_mode, ffa_mode]
+	ffa_mode = team_mode
+	team_mode = not was[0] and not was[1]
 	var ids: Array[String] = skirmish_maps()
 	if ids.is_empty():
-		team_mode = not team_mode
+		team_mode = was[0]
+		ffa_mode = was[1]
 		return
-	map_id = DEFAULT_MAP if not team_mode and ids.has(DEFAULT_MAP) else ids[0]
+	map_id = DEFAULT_MAP if not team_mode and not ffa_mode and ids.has(DEFAULT_MAP) else ids[0]
 	_refresh_labels()
 
 
@@ -326,7 +346,7 @@ func _cycle_map() -> void:
 
 
 func _cycle_difficulty() -> void:
-	var levels: Array[String] = ["easy", "normal", "hard"]
+	var levels: Array[String] = ["easy", "normal", "hard", "brutal"]
 	difficulty = levels[(levels.find(difficulty) + 1) % levels.size()]
 	_refresh_labels()
 
@@ -354,11 +374,16 @@ func _refresh_labels() -> void:
 	var theirs: CommandDef = content.get_command(enemy_command)
 	_enemy_button.tooltip_text = Loc.t(theirs.description) if theirs != null else ""
 	_credits_button.text = Loc.t("Credits: %d") % content.skirmish_credits[credits_index]
-	_mode_button.text = Loc.t("Mode: %s") % (Loc.t("2v2 with ally") if team_mode else "1v1")
-	_team_row.visible = team_mode
-	_ally_button.text = Loc.t("Ally: %s") % Loc.t(MatchConfig.FACTIONS[ally if ally != "" else faction])
-	_enemy2_button.text = Loc.t("Enemy 2: %s") % Loc.t(MatchConfig.FACTIONS[enemy2 if enemy2 != "" else enemy])
-	_difficulty_button.text = Loc.t("Computer: %s") % Loc.t(difficulty.capitalize())
+	_mode_button.text = Loc.t("Mode: %s") % (Loc.t("Free-for-all") if ffa_mode else Loc.t("2v2 with ally") if team_mode else "1v1")
+	_team_row.visible = team_mode or ffa_mode
+	if ffa_mode:
+		_ally_button.text = Loc.t("Enemy 2: %s") % Loc.t(MatchConfig.FACTIONS[ally if ally != "" else enemy])
+		_enemy2_button.text = Loc.t("Enemy 3: %s") % Loc.t(MatchConfig.FACTIONS[enemy2 if enemy2 != "" else enemy])
+	else:
+		_ally_button.text = Loc.t("Ally: %s") % Loc.t(MatchConfig.FACTIONS[ally if ally != "" else faction])
+		_enemy2_button.text = Loc.t("Enemy 2: %s") % Loc.t(MatchConfig.FACTIONS[enemy2 if enemy2 != "" else enemy])
+	_difficulty_button.text = Loc.t("Computer: %s") % (Loc.t("Brutal (cheats: +20% income)") if difficulty == "brutal" \
+		else Loc.t(difficulty.capitalize()))
 	_style_button.text = Loc.t("Style: %s") % Loc.t(personality.capitalize())
 
 

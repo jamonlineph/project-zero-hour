@@ -13,6 +13,9 @@ extends RefCounted
 ##                "built": true}]
 
 
+## What a Brutal computer player earns, in percent (P4-09).
+const BRUTAL_INCOME_PERCENT: int = 120
+
 static func build(content: ContentDb, scenario_id: String, seed_value: int) -> SimWorld:
 	var sc: Dictionary = content.scenarios.get(scenario_id, {})
 	if sc.is_empty():
@@ -42,6 +45,10 @@ static func build_from(content: ContentDb, sc: Dictionary, seed_value: int) -> S
 		var command: CommandDef = content.get_command(str(pd.get("command", "")))
 		if command != null and command.faction == player.faction:   # P5-02
 			player.command = command.id
+		# Brutal computer players earn a quarter more (P4-09), unless the
+		# scenario says otherwise.
+		var bonus: int = BRUTAL_INCOME_PERCENT if pd.has("ai") and str(pd.get("difficulty", "")) == "brutal" else 100
+		player.income_percent = clampi(int(pd.get("income_percent", bonus)), 50, 300)
 	for site: PackedInt32Array in map_def.supply_sites:
 		world.spawn_supply_site(Fx.from_int(site[0]), Fx.from_int(site[1]), site[2])
 	# Town houses are neutral buildings infantry can garrison (P3-05).

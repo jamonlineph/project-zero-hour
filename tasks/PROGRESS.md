@@ -4,6 +4,19 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-09 skirmish gaps: minimap orders, Brutal, free-for-all, replay viewer (Claude Code, branch claude/phase-0-wrapup)
+- Done (the owner asked what is still missing and to start on it; skirmish is the focus):
+  - **Minimap orders:** right-click the minimap with units selected to move them there (attack-move when armed, Shift queues); with only buildings selected it sets their rally point (`Minimap.order_requested`, `SmartOrder.at_point`).
+  - **Brutal difficulty:** Hard, thinking twice as often, 3 more trucks, attacks 45 s sooner in smaller waves, and +20% income from every source (new `SimPlayer.income_percent`, computer players only; hashed only when not 100, so golden replays are unchanged). The menu says "Brutal (cheats: +20% income)", as `ai-opponent.md` planned.
+  - **Free-for-all:** the Mode button's third choice on the four-start maps: you against three computers, each its own team; the last one with buildings wins (`MatchConfig.skirmish_ffa`). The 2v2 row's buttons pick enemies 2 and 3. `--mode=ffa` for screenshots and watching.
+  - **Replay viewer:** main menu → Replays lists `user://replays/` newest first (pause menu "Save replay" or F9 make them). Picking one rebuilds the match and feeds every recorded command, the computers' too, as a spectator (`SimRunner.spectator`: no batches, no orders, stops at the last tick). No fog on the view or the minimap; a bar shows the time, Pause/Resume and 1x/2x/4x/8x (`SimRunner.speed`). Recorded state hashes are checked on the way, so a replay from another version says when it stops matching. A replay never unlocks Gauntlet or Operations progress. `--replay=<file>` and `--open=replays` for screenshots.
+  - Spanish for every new text; docs: controls-and-ui, maps-and-modes, ai-opponent, mechanics, 08-testing-and-qa; screenshots in `docs/screenshots/features/` (menu_free_for_all, replays_list, replay_watching).
+  - New backlog row **P4-10** with the staples still missing (stances, salvage crates, hero units, skirmish options, replay seeking, FFA fairness, spoken acknowledgements).
+- Tests: new `test_brutal.gd` (4), `test_skirmish_ffa.gd` (3: four teams all enemies; last one standing wins; four computers all build), `test_replay_viewer.gd` (5: plays back to the same state hash and stops at the end without the computers thinking again; a spectator's orders are dropped; a changed checkpoint and content are reported; speed and clock; listing newest first, skipping non-replays). smoke_main: a minimap right-click sends a move. smoke_menu: the mode button goes 1v1 → 2v2 → free-for-all → 1v1; a replay saved from the pause menu is listed under Replays and plays as a spectator with no fog. `tools/run_tests.sh` -> 545 tests, 0 failed, smoke main/menu/lan ok; golden replays and determinism hash unchanged; `check_repo` ok.
+- Not verified: on a phone (the replay bar's buttons are touch-sized, 88×44); a long replay (an hour) loads its whole command list at once, fine for the sizes seen so far.
+- Next: P4-10 (unit stances first: the most-used of the missing controls), then the KP–EU balance (P4-01).
+- For the owner: Brutal is +20% income as the design doc planned; say if you want it fairer (no bonus) or harder. A hero unit per faction needs your design call.
+
 ## 2026-11-30: art pass 2: textures, baked shading, better shapes (Claude Code, branch claude/phase-0-wrapup)
 - Done (the owner called the art terrible and asked for much better 3D art, from Blender where possible; still original, see Q-9 and golden rule 1):
   - **Textures** (new `tools/gen_textures.py`):

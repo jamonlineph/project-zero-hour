@@ -139,7 +139,15 @@ func _run() -> void:
 			ally_button.pressed.emit()
 			if ally_button.text == before or str(menu.get("ally")) == "":
 				failures.append("the Ally button didn't change the ally's faction")
+		# Then free-for-all (P4-09): the same row names the other two enemies.
 		mode_button.pressed.emit()
+		if not menu.get("ffa_mode") or menu.get("team_mode") or not mode_button.text.contains("Free-for-all"):
+			failures.append("the mode button didn't go on to free-for-all")
+		elif ally_button == null or not ally_button.text.begins_with("Enemy 2"):
+			failures.append("free-for-all doesn't let you pick the second enemy")
+		mode_button.pressed.emit()
+		if menu.get("ffa_mode") or menu.get("team_mode"):
+			failures.append("the mode button didn't come back to 1v1")
 		if ally_button != null and ally_button.is_visible_in_tree():
 			failures.append("1v1 still shows the Ally button")
 		# Cycle on round to Riverside, however many maps there are.
@@ -189,6 +197,7 @@ func _run() -> void:
 			if runner.world.tick == tick:
 				failures.append("the game did not resume")
 			failures.append_array(await _check_save_and_load(game))
+			failures.append_array(await _check_replay_viewer())
 	if _errors.count > 0:
 		failures.append("%d error(s) were logged" % _errors.count)
 	OS.remove_logger(_errors)
@@ -234,6 +243,53 @@ func _check_save_and_load(game: Node) -> PackedStringArray:
 		problems.append("the loaded game differs from the saved one")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	SaveGame.dir = "user://saves/"
+	return problems
+
+
+## P4-09: save a replay from the pause menu, find it under Replays in the
+## main menu, and watch it: a spectator with the replay bar, the match
+## playing, no fog.
+func _check_replay_viewer() -> PackedStringArray:
+	var problems: PackedStringArray = []
+	ReplayViewer.dir = "user://test_replays_smoke/"
+	var pause: PauseMenu = current_scene.get("pause_menu")
+	pause.save_replay()
+	var saved: Array[Dictionary] = ReplayViewer.list()
+	if saved.size() != 1:
+		problems.append("the pause menu's replay wasn't saved (%d listed)" % saved.size())
+		return problems
+	change_scene_to_file("res://scenes/menu.tscn")
+	for i: int in 5:
+		await process_frame
+	var screen: ReplayMenu = current_scene.call("open_replays")
+	await process_frame
+	var pick: Button = null
+	for b: Node in screen.find_children("*", "Button", true, false):
+		if (b as Button).text.contains("long"):
+			pick = b
+	if pick == null:
+		problems.append("the Replays screen doesn't list the saved replay")
+		return problems
+	pick.pressed.emit()
+	for i: int in 20:
+		await process_frame
+	var runner: SimRunner = current_scene.get("runner")
+	var viewer: ReplayViewer = current_scene.get("viewer")
+	if runner == null or viewer == null or not runner.spectator:
+		problems.append("picking a replay didn't start watching it")
+	else:
+		var tick: int = runner.world.tick
+		for i: int in 30:
+			await process_frame
+		if runner.world.tick == tick:
+			problems.append("the replay doesn't play")
+		if current_scene.find_child("ReplayBar", true, false) == null:
+			problems.append("no replay bar while watching")
+		var hud: Hud = current_scene.get("hud")
+		if not (current_scene.get("fog") as FogOfWar).reveal_all or not hud.minimap.reveal_all:
+			problems.append("a replay is watched under fog of war")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(str(saved[0]["path"])))
+	ReplayViewer.dir = "user://replays/"
 	return problems
 
 

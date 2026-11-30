@@ -6,6 +6,7 @@ var id: int = 0
 var team: int = 0
 var faction: String = ""
 var command: String = ""         ## the faction's Command (P5-02, CommandRules); "" = standard
+var income_percent: int = 100   ## Brutal computer players earn more (P4-09): trucks and income buildings
 var credits: int = 0
 var power_produced: int = 0     ## recomputed every tick from built buildings
 var power_used: int = 0
@@ -63,6 +64,8 @@ func write_hash(h: SimHash) -> void:
 		h.add_int(shield_until)
 	if command != "":   # only with a Command (P5-02), so older replays hash as before
 		h.add_string(command)
+	if income_percent != 100:   # only Brutal computer players (P4-09)
+		h.add_int(income_percent)
 	if ally_call_tick != 0:   # only after a call (P3-23b)
 		h.add_int(ally_call_x)
 		h.add_int(ally_call_y)

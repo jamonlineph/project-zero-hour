@@ -8,6 +8,8 @@ extends RefCounted
 static var pending: Dictionary = {}
 ## A save (SaveGame.read) to load instead of a new match (P3-22), or empty.
 static var load_save: Dictionary = {}
+## A replay (ReplayViewer.read) to watch instead of a new match (P4-09), or empty.
+static var watch_replay: Dictionary = {}
 ## The LAN session for the next match and its seed (P3-14a), or null.
 static var net: NetSession = null
 static var net_seed: int = 0
@@ -122,6 +124,35 @@ static func skirmish_2v2(content: ContentDb, map_id: String, faction: String, cr
 	_set_command(players[1], enemy_command)
 	return {
 		"id": "skirmish", "name": "Skirmish 2v2", "map": map_id, "victory": "buildings",
+		"players": players, "spawns": _start_kits(content, map, players),
+	}
+
+
+## A free-for-all skirmish (P4-09) on a map with four start positions:
+## every player is their own team. You are player 1 (a computer when
+## watching); players 2–4 are computers of `enemy`, `rival3` and `rival4`
+## (empty: the same as `enemy`). The last one with buildings wins.
+static func skirmish_ffa(content: ContentDb, map_id: String, faction: String, credits: int, watch_only: bool = false,
+		difficulty: String = "normal", enemy: String = "", personality: String = "balanced",
+		rival3: String = "", rival4: String = "", command: String = "", enemy_command: String = "") -> Dictionary:
+	var map: MapDef = content.get_map(map_id)
+	if enemy == "":
+		enemy = default_enemy(faction)
+	var factions: Array[String] = [faction, enemy, rival3 if rival3 != "" else enemy, rival4 if rival4 != "" else enemy]
+	var players: Array = []
+	for pid: int in range(1, mini(4, map.start_positions.size()) + 1):
+		var f: String = factions[pid - 1]
+		var p: Dictionary = {"id": pid, "team": pid, "faction": f, "credits": credits}
+		if pid > 1 or watch_only:
+			p["ai"] = f + "_default"
+			p["difficulty"] = "normal" if pid == 1 else difficulty
+			if pid > 1:
+				p["personality"] = personality
+		players.append(p)
+	_set_command(players[0], command)
+	_set_command(players[1], enemy_command)
+	return {
+		"id": "skirmish", "name": "Skirmish free-for-all", "map": map_id, "victory": "buildings",
 		"players": players, "spawns": _start_kits(content, map, players),
 	}
 

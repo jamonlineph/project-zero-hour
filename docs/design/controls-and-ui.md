@@ -50,9 +50,11 @@ The keys for camera movement and unit orders can be rebound in Settings (control
 | Queue toggle (P4-09) | The touch bar's "Queue" button: while on, taps that move or attack join each unit's route, as Shift does with a mouse | ✅ |
 | Call the computer ally (P3-23b) | In a 2v2 with a computer teammate: "Ally: attack here" next to the Commander button, then tap or click the map; the ally attacks the enemy nearest that point ("Your ally is on the way.") | ✅ |
 | Map editor undo (P3-16) | "Undo" and "Redo" in the editor's tool grid, or Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z (not while typing the map's name, where they edit the text) | ✅ |
-| Computer difficulty | Easy, Normal, Hard (P3-13a: Hard thinks faster, runs more trucks and attacks sooner; no cheating) | ✅ |
+| Computer difficulty | Easy, Normal, Hard (P3-13a: Hard thinks faster, runs more trucks and attacks sooner; no cheating), Brutal (P4-09: Hard pushed further, plus +20% income, labeled as cheating) | ✅ |
 | Computer style | Random, Balanced, Rusher, Turtle, Tech (P3-13b, next to the difficulty in the skirmish menu; see `ai-opponent.md`) | ✅ |
-| Skirmish mode | 1v1, or 2v2 with a computer ally (P3-23b, next to the starting credits; the map list follows the mode) | ✅ |
+| Skirmish mode | 1v1, 2v2 with a computer ally (P3-23b), or free-for-all against three computers (P4-09); next to the starting credits, and the map list follows the mode | ✅ |
+| Minimap orders (P4-09) | Right-click the minimap with units selected to move them there (attack-move if attack-move is armed; Shift queues it); with only buildings selected, it sets their rally point (`SmartOrder.at_point`) | ✅ |
+| Replays (P4-09) | "Save replay" in the pause menu, or F9, keeps the match in `user://replays/`. Main menu → Replays lists them, newest first; picking one plays it back as a spectator with no fog: a bar at the top shows the time, Pause/Resume and the speed (1x, 2x, 4x, 8x). A replay made with another version says when it stops matching (`ReplayViewer`, `ReplayBar`) | ✅ |
 | Transports (P3-06) | Right-click or tap your IFV with infantry selected to board; select the IFV and press "Unload" (same grid slot as Spoof) to let them out | ✅ |
 | Capture (P3-08a) | Right-click or tap a neutral or enemy capturable building (oil field, solar farm, field hospital, data center) with infantry selected; the selection panel shows "capturing n%" | ✅ |
 | Superweapons (P3-03) | Select your superweapon building: its button shows the charge time left, then "Launch" (tap or click the target anywhere on the map). Every player sees every superweapon's countdown under the top bar, on the right | ✅ |

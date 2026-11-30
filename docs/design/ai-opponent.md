@@ -27,7 +27,7 @@ The AI is an ordinary player. It sees the world through the same fog-of-war rule
 | Easy | Slow decisions (every 3 s), small army, no harassment, ignores counters |
 | Normal | Decisions every 1 s, counter-builds, one harassment group |
 | Hard | Decisions every 0.5 s, full build orders, multi-prong attacks, uses all powers |
-| Brutal (later) | Hard + 20% income bonus (labeled as cheating in the UI) |
+| Brutal (P4-09) | Hard, thinking twice as often, with 3 more trucks, attacks 45 s sooner in smaller waves, and +20% income from every source (`SimPlayer.income_percent`, set by `MatchSetup` for computer players only). The menu labels it "Brutal (cheats: +20% income)" |
 
 ## Personalities (for Gauntlet and variety)
 

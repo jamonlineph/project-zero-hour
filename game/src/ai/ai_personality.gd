@@ -43,7 +43,9 @@ static func apply(ai: AiPlayer, content: ContentDb, faction: String, personality
 
 ## Difficulty (P3-13a): easy thinks half as often, attacks later and bigger
 ## and skips counters and research; hard doesn't cheat on sight or income: it
-## reacts faster, runs a bigger economy and attacks sooner.
+## reacts faster, runs a bigger economy and attacks sooner. Brutal (P4-09)
+## is hard turned further, and its player earns a quarter more
+## (MatchSetup.BRUTAL_INCOME_PERCENT): the genre's traditional top level.
 static func apply_difficulty(ai: AiPlayer, level: String) -> void:
 	ai.difficulty = level
 	if level == "easy":
@@ -53,11 +55,12 @@ static func apply_difficulty(ai: AiPlayer, level: String) -> void:
 		ai.max_gatherers = maxi(2, ai.max_gatherers - 1)
 		ai.counters.clear()
 		ai.research.clear()
-	elif level == "hard":
-		ai.think_interval = maxi(1, (ai.think_interval * 2) / 3)
-		ai.max_gatherers += 2
-		ai.first_attack_tick = maxi(60 * SimWorld.TICK_RATE, ai.first_attack_tick - 30 * SimWorld.TICK_RATE)
-		ai.attack_wave_size = maxi(3, ai.attack_wave_size - 1)
+	elif level == "hard" or level == "brutal":
+		var brutal: bool = level == "brutal"
+		ai.think_interval = maxi(1, (ai.think_interval * (1 if brutal else 2)) / (2 if brutal else 3))
+		ai.max_gatherers += 3 if brutal else 2
+		ai.first_attack_tick = maxi(60 * SimWorld.TICK_RATE, ai.first_attack_tick - (45 if brutal else 30) * SimWorld.TICK_RATE)
+		ai.attack_wave_size = maxi(3, ai.attack_wave_size - (2 if brutal else 1))
 
 
 ## The faction's buildings that only fight (bunkers, trenches, air-defense

@@ -3,9 +3,10 @@ extends RefCounted
 ## The main menu's developer options (screenshots, test games), after `--`
 ## on the command line (docs/08-testing-and-qa.md):
 ##   --scenario=<id>   start that scenario
-##   --open=load|lan|online|credits|gauntlet|operations|editor|editor-saved
-##   --mode=2v2        the menu in 2v2 mode
+##   --open=load|lan|online|credits|gauntlet|operations|replays|editor|editor-saved
+##   --mode=2v2        the menu in 2v2 mode; --mode=ffa in free-for-all (P4-09)
 ##   --command=<id>    your side plays that faction Command (P5-02)
+##   --replay=<file>   watch that replay (P4-09)
 ##   --watch=<map> [--side=<faction>] [--enemy=<faction>]
 ##       [--command=<id>] [--enemy-command=<id>]
 ##                     computer vs computer on that map; --side is player 1
@@ -30,13 +31,18 @@ static func apply(menu: Control) -> void:
 			_open(menu, arg.trim_prefix("--open="))
 		elif arg == "--mode=2v2":
 			menu.call_deferred("_cycle_mode")
+		elif arg == "--mode=ffa":
+			menu.call_deferred("_cycle_mode")
+			menu.call_deferred("_cycle_mode")
+		elif arg.begins_with("--replay="):
+			_replay(menu, content, arg.trim_prefix("--replay="))
 		elif arg.begins_with("--watch="):
 			_watch(menu, content, arg.trim_prefix("--watch="))
 
 
 static func _open(menu: Control, what: String) -> void:
 	match what:
-		"load", "lan", "online", "credits", "gauntlet", "operations":
+		"load", "lan", "online", "credits", "gauntlet", "operations", "replays":
 			menu.call_deferred("open_" + what)
 		"editor":
 			menu.call_deferred("open_map_editor")
@@ -55,5 +61,15 @@ static func _watch(menu: Control, content: ContentDb, map: String) -> void:
 	menu.set("command", DevCapture.arg("command"))
 	menu.set("enemy_command", DevCapture.arg("enemy-command"))
 	menu.set("map_id", map)
-	menu.set("team_mode", content.maps[map].start_positions.size() >= 4)
+	menu.set("team_mode", content.maps[map].start_positions.size() >= 4 and DevCapture.arg("mode") != "ffa")
+	menu.set("ffa_mode", content.maps[map].start_positions.size() >= 4 and DevCapture.arg("mode") == "ffa")
 	menu.call_deferred("start_watch")
+
+
+static func _replay(menu: Control, content: ContentDb, path: String) -> void:
+	var data: Dictionary = ReplayViewer.read(path)
+	if data.is_empty():
+		push_error("Not a replay: '%s'" % path)
+		return
+	MatchConfig.watch_replay = data
+	menu.call_deferred("_start", ReplayViewer.scenario_of(content, data))

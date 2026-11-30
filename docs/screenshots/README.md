@@ -108,6 +108,9 @@ All placeholder art: Blender grey-box models from `blender/build_assets.py`.
 | `features/queued_waypoints.png` | Queued waypoints: three tanks with a move (green), a queued move and a queued attack-move (red) (P4-09; a staged scene) |
 | `features/command_units.png` | The eight Command-only units, placeholder art. Back: Heavy Gunship, Precision Missile Launcher, Swarm Hunter Team, Dune Hunter. Front: Long-Range Gun, Assault Tank, Wheeled Gun Carrier, Mortar Carrier (P5-02b) |
 | `operations/training_first_command.png` | The training mission's first step: the message, the objectives and the gold area to reach, on the ground and the minimap (P4-09; shot from a copy without the briefing) |
+| `features/menu_free_for_all.png` | The skirmish menu in free-for-all: three computer enemies, each faction picked on its own button; the four-start map's preview (P4-09, `--mode=ffa`) |
+| `features/replays_list.png` | Main menu → Replays: saved replays, newest first, with map and length (P4-09, `--open=replays`) |
+| `features/replay_watching.png` | Watching a recorded four-player free-for-all: the replay bar (time, Pause, speed), no fog, all four players on the minimap (P4-09, `--replay=<file>`) |
 
 ## Art pass (`art/`, 2026-11-30)
 

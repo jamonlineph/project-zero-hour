@@ -71,8 +71,9 @@ static func step(world: SimWorld) -> void:
 				g.timer -= 1
 				if g.timer > 0:
 					continue
-				world.get_player(e.player_id).credits += g.carried
-				world.events.append({"type": "income", "player": e.player_id, "amount": g.carried})
+				var paid: int = (g.carried * world.get_player(e.player_id).income_percent) / 100   # Brutal bonus (P4-09)
+				world.get_player(e.player_id).credits += paid
+				world.events.append({"type": "income", "player": e.player_id, "amount": paid})
 				g.carried = 0
 				g.state = SimGatherer.State.TO_SITE if _valid_site(world, g.site_id) != null else SimGatherer.State.IDLE
 

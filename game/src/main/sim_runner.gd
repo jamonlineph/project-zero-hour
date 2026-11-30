@@ -42,6 +42,14 @@ var input_delay: int = 1
 ## runs for itself, always use input_delay so all machines seal them alike.
 var local_delay: int = -1
 var paused: bool = false
+## Game speed, 1 = real time (the replay viewer fast-forwards; at most
+## MAX_STEPS_PER_FRAME ticks a frame either way).
+var speed: float = 1.0
+## Watching a replay (ReplayViewer): the world already holds every recorded
+## command, so nobody seals batches, the runner only steps it up to
+## `stop_tick`, and submit() drops orders.
+var spectator: bool = false
+var stop_tick: int = 0
 ## For saving a replay: what this match was built from.
 var scenario_id: String = ""
 ## The full scenario (menu-made skirmishes aren't files, so replays embed it).
@@ -98,6 +106,8 @@ func add_ai_from_scenario(content: ContentDb, scenario: Dictionary) -> void:
 ## Queues a command from the local player. It joins the next batch, which
 ## runs input_delay ticks from now.
 func submit(cmd: SimCommand) -> void:
+	if spectator:
+		return
 	if not _started:
 		start()
 	_seq += 1
@@ -124,15 +134,19 @@ func can_step() -> bool:
 func try_step() -> bool:
 	if not _started:
 		start()
-	_seal_local_batches()
-	if not can_step():
-		return false
-	var batch: Dictionary = _batches[world.tick]
-	_batches.erase(world.tick)
-	for p: int in players:
-		for c: SimCommand in batch[p]:
-			command_log.append(c.to_dict())
-			world.queue_command(c)
+	if spectator:
+		if world.tick >= stop_tick:
+			return false
+	else:
+		_seal_local_batches()
+		if not can_step():
+			return false
+		var batch: Dictionary = _batches[world.tick]
+		_batches.erase(world.tick)
+		for p: int in players:
+			for c: SimCommand in batch[p]:
+				command_log.append(c.to_dict())
+				world.queue_command(c)
 	world.step()
 	pending_events.append_array(world.events)
 	if world.tick % HASH_INTERVAL == 0:
@@ -178,7 +192,7 @@ func _process(delta: float) -> void:
 	if paused or world == null:
 		return
 	var tick_sec: float = 1.0 / float(SimWorld.TICK_RATE)
-	_accumulator += delta
+	_accumulator += delta * speed
 	var steps: int = 0
 	while _accumulator >= tick_sec and steps < MAX_STEPS_PER_FRAME:
 		if not try_step():

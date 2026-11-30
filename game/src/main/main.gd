@@ -31,6 +31,7 @@ var director: CameraDirector
 var mission_ui: MissionUi   ## briefing and objectives of a scripted mission (P4-04b)
 ## Loading a saved game (P3-22): fast-forwarding until done.
 var loader: SaveLoader
+var viewer: ReplayViewer   ## watching a replay (P4-09), or null
 var stats := MatchStats.new()   ## for the score screen at the end
 var radar := RadarAlerts.new()   ## where we're under attack (P4-09)
 var _loading_label: Label
@@ -54,17 +55,23 @@ func _ready() -> void:
 	MatchConfig.load_save = {}
 	var rejoin_data: Dictionary = MatchConfig.rejoin   # rejoining an online match (P3-15)
 	MatchConfig.rejoin = {}
-	if not save_data.is_empty():
-		scenario = save_data.get("scenario_data", {})
+	var replay_data: Dictionary = MatchConfig.watch_replay
+	MatchConfig.watch_replay = {}
+	if not replay_data.is_empty():
+		viewer = ReplayViewer.new()
+		save_data = {}
+	var from_file: Dictionary = replay_data if viewer != null else save_data
+	if not from_file.is_empty():
+		scenario = ReplayViewer.scenario_of(content, from_file)
 	scenario_id = str(scenario.get("id", scenario_id))
-	_gauntlet_step = int(scenario.get("gauntlet_step", -1))
+	_gauntlet_step = -1 if viewer != null else int(scenario.get("gauntlet_step", -1))
 	var seed_value: int = int(DevCapture.arg("seed", str(SEED)))
 	var net: NetSession = MatchConfig.net
 	if net != null:
 		local_player = net.local_player_id
 		seed_value = MatchConfig.net_seed
-	if not save_data.is_empty():
-		seed_value = int(save_data.get("seed", seed_value))
+	if not from_file.is_empty():
+		seed_value = int(from_file.get("seed", seed_value))
 	world = MatchSetup.build_from(content, scenario, seed_value) if not scenario.is_empty() else null
 	if world == null:
 		push_error("Sandbox: scenario '%s' failed to load; using an empty map" % scenario_id)
@@ -103,7 +110,10 @@ func _ready() -> void:
 			if not net.is_host and not net.connected():
 				hud.show_notice(Loc.t("Lost the connection to the relay. The match can't go on.") if net.via_relay \
 					else Loc.t("The host left the game. The match can't go on."), 15.0))
-	runner.add_ai_from_scenario(content, scenario)
+	if viewer != null:
+		viewer.begin(runner, replay_data, content)   # every recorded order, the computers' too
+	else:
+		runner.add_ai_from_scenario(content, scenario)
 	runner.scenario_data = scenario
 	runner.start()
 	if not save_data.is_empty():
@@ -120,7 +130,7 @@ func _ready() -> void:
 	game_view.name = "GameView"
 	game_view.setup(world, content)
 	game_view.ground_height = terrain.height_at
-	game_view.reveal_all = DevCapture.reveal_requested()
+	game_view.reveal_all = DevCapture.reveal_requested() or viewer != null
 	game_view.local_player_id = local_player
 	add_child(game_view)
 	game_view.sync(0.0)
@@ -173,6 +183,7 @@ func _ready() -> void:
 	selection.hotkey_handler = hud.command_grid.handle_key
 	hud.bind_controls(selection, rts_camera, placement)
 	hud.minimap.radar = radar   # radar alerts (P4-09)
+	hud.minimap.reveal_all = game_view.reveal_all
 	hud.touch_bar.alert_button.pressed.connect(jump_to_alert)
 
 	pointer = PointerFeedback.new()
@@ -188,7 +199,11 @@ func _ready() -> void:
 	pause_menu.setup(runner)
 	hud.add_child(pause_menu)
 	hud.menu_requested.connect(pause_menu.toggle)
-	if world.mission != null:
+	if viewer != null:
+		var bar := ReplayBar.new()
+		bar.setup(viewer)
+		hud.add_child(bar)
+	elif world.mission != null:   # not when watching: a replay mustn't unlock the next mission
 		mission_ui = MissionUi.new()   # briefing and objectives (P4-04b)
 		hud.add_child(mission_ui)
 		mission_ui.setup(runner, runner.scenario_data, loader == null)   # no briefing when loading a save
@@ -206,7 +221,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		jump_to_alert()
 		return
 	if event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_F9:
-		var path: String = "user://replays/replay_%d.json" % Time.get_unix_time_from_system()
+		var path: String = ReplayViewer.dir.path_join("replay_%d.json" % Time.get_unix_time_from_system())
 		var err: Error = runner.make_replay().save(path)
 		print("Replay saved to %s (%s)" % [ProjectSettings.globalize_path(path), error_string(err)])
 
@@ -357,7 +372,7 @@ func _build_environment() -> void:
 
 	# Terrain materials darken under the local player's fog of war (P1-27).
 	fog = FogOfWar.new()
-	fog.reveal_all = DevCapture.reveal_requested()
+	fog.reveal_all = DevCapture.reveal_requested() or viewer != null   # replays show everything
 	fog.setup(world, local_player)
 	add_child(fog)
 

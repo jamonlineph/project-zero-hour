@@ -8,7 +8,7 @@ extends CanvasLayer
 ## - Place / Cancel buttons while placing a building (for touch)
 ## Layout uses anchors so it reflows when a Googlebook window is resized.
 
-const HELP_TEXT := "Mouse: click/drag select, right-click move/attack/gather/repair (or set rally with only buildings selected), A+click attack-move, Shift queues waypoints, Ctrl+right-click fire at ground, G+click guard, S stop, H hold, grid keys Q-W-E-R / A-S-D-F / Z-X-C-V, Ctrl+1-9 set group, 1-9 select (twice: jump), Ctrl+A select army, Ctrl+F5-F8 save view, F5-F8 go to view, wheel zoom, middle-drag, Space+drag or arrows pan, , . rotate, Backspace jump to alert, F9 save replay, F1 hide help\nTouch: tap select, tap enemy attack, tap ground move, drag pan, hold then drag box-select, double-tap select type, pinch zoom/rotate, Queue button for waypoints, use the grid buttons"
+const HELP_TEXT := "Mouse: click/drag select, right-click move/attack/gather/repair (or set rally with only buildings selected), A+click attack-move, Shift queues waypoints, Ctrl+right-click fire at ground, G+click guard, S stop, H hold, grid keys Q-W-E-R / A-S-D-F / Z-X-C-V, Ctrl+1-9 set group, 1-9 select (twice: jump), Ctrl+A select army, right-click the minimap to send them there, Ctrl+F5-F8 save view, F5-F8 go to view, wheel zoom, middle-drag, Space+drag or arrows pan, , . rotate, Backspace jump to alert, F9 save replay, F1 hide help\nTouch: tap select, tap enemy attack, tap ground move, drag pan, hold then drag box-select, double-tap select type, pinch zoom/rotate, Queue button for waypoints, use the grid buttons"
 const REFRESH_SEC: float = 0.25
 const FUND_SECONDS: float = 5.0   ## how long "+N fund" stays in the top bar (P3-02b)
 
@@ -178,6 +178,7 @@ func bind_controls(selection: SelectionController, cam: RtsCamera, placement: Pl
 	_menus = CommandMenus.new(_runner, selection, placement)
 	minimap.setup(_runner.world, selection.local_player_id, cam)
 	minimap.jump_requested.connect(func(p: Vector3) -> void: cam.focus_on(p))
+	minimap.order_requested.connect(func(p: Vector3) -> void: SmartOrder.at_point(selection, p))
 	placement.placement_changed.connect(func(active: bool) -> void: _place_buttons.visible = active)
 	touch_bar = TouchBar.new()
 	add_child(touch_bar)

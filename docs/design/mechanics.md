@@ -72,7 +72,7 @@ Status: ✅ built · 🔄 in progress · ⬜ planned
 | Mechanic | Task | Status |
 |---|---|---|
 | Skirmish vs AI (difficulties, personalities) | P1-31, P2-11, P3-13 | ⬜ |
-| Replays | P1-20 | ⬜ |
+| Replays (recorded since P1-20; watched from the main menu since P4-09) | P1-20, P4-09 | ✅ |
 | LAN and online multiplayer (lockstep + relay) | P3-14, P3-15 | ⬜ |
 | Gauntlet mode (ladder of AI commanders) | P4-03 | ⬜ |
 | Operations campaign | P4-04 | ⬜ |

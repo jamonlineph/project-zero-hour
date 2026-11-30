@@ -38,3 +38,25 @@ static func at(sel: SelectionController, screen_pos: Vector2) -> void:
 		sel.order_rally(screen_pos)
 		return
 	sel.order_move(screen_pos)
+
+
+## An order to a ground point given without a screen position (a right-click
+## on the minimap, P4-09): attack-move if A was pressed, else move; Shift
+## queues it like any other move. Buildings alone set their rally point.
+static func at_point(sel: SelectionController, point: Vector3) -> void:
+	if sel.selected.is_empty():
+		return
+	var x: int = Fx.from_float(point.x)
+	var y: int = Fx.from_float(point.z)
+	if not sel.selected_any(func(e: SimEntity) -> bool: return e.mover != null):
+		for id: int in sel.selected:
+			var e: SimEntity = sel.runner.world.get_entity(id)
+			if e != null and e.building != null:
+				sel.runner.submit(SimCommand.make_rally(id, x, y))
+		return
+	if sel.attack_move_armed:
+		sel.attack_move_armed = false
+		sel.submit_order(SimCommand.make_attack_move(sel.selected, x, y))
+	else:
+		sel.submit_order(SimCommand.make_move(sel.selected, x, y))
+	sel.game_view.show_move_marker(point)

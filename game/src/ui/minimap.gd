@@ -4,6 +4,8 @@ extends Control
 ## Click or tap to move the camera there. View-only: reads the sim.
 
 signal jump_requested(ground_point: Vector3)
+## A right-click on the map: send the selection there (P4-09, HUD wiring).
+signal order_requested(ground_point: Vector3)
 
 const BG := Color(0.20, 0.24, 0.17)
 const ROCK := Color(0.42, 0.40, 0.38)
@@ -15,6 +17,8 @@ var world: SimWorld
 var local_player_id: int = 1
 var rts_camera: RtsCamera
 var radar: RadarAlerts   ## pings where we're attacked (P4-09); null = none
+## No fog and every unit shown: watching a replay, or --reveal (P4-09).
+var reveal_all: bool = false
 var _terrain: ImageTexture
 var _fog: ImageTexture
 var _fog_timer: float = 0.0
@@ -40,6 +44,11 @@ func _process(delta: float) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed \
+			and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
+		order_requested.emit(minimap_to_ground((event as InputEventMouseButton).position))
+		accept_event()
+		return
 	var pressed: bool = false
 	var pos := Vector2.ZERO
 	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed \
@@ -92,13 +101,13 @@ func _draw() -> void:
 	for id: int in world.entity_ids:
 		var e: SimEntity = world.entities[id]
 		var mine: bool = not world.are_enemies(local_player_id, e.player_id)
-		if not mine and not world.can_see(local_player_id, e.x, e.y):
+		if not mine and not reveal_all and not world.can_see(local_player_id, e.x, e.y):
 			continue
 		var p: Vector2 = _ground_to_minimap(Fx.to_float(e.x), Fx.to_float(e.y))
 		var color: Color = Color(0.85, 0.7, 0.3) if e.supply != null else TeamColors.for_player(e.player_id)
 		var r: float = 3.0 if e.building != null else 1.6
 		draw_rect(Rect2(p - Vector2(r, r), Vector2(r, r) * 2.0), color)
-	if _fog != null:
+	if _fog != null and not reveal_all:
 		draw_texture_rect(_fog, rect, false)
 	for r: Rect2 in MissionMarkers.open_areas(world):   # where a mission asks you to go (P4-09)
 		var a: Vector2 = _ground_to_minimap(r.position.x, r.position.y)
