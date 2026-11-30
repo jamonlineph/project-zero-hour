@@ -31,6 +31,7 @@ Status: ✅ built · 🔄 in progress · ⬜ planned
 | Weapons | Range, reload, instant / ballistic / guided projectiles, splash (enemies only), min range, target categories | P1-08 | ✅ |
 | Damage types × armor classes | Damage multiplier table (`game/data/damage_matrix.json`, [combat.md](combat.md)) | P1-09 | ✅ |
 | Attack orders | Attack unit, attack-move, stop, hold position (guard later) | P1-10 | ✅ |
+| Stances | Aggressive (default: idle units engage enemies that come near and return to their spot, within a 30 m leash), hold ground, hold fire (`Stances`) | P4-10 | ✅ |
 | Queued orders | A move, attack-move or attack given with Shift waits for the unit's current order to end, then starts; a group keeps its layout from step to step; an attack on a target that died or went out of sight is skipped; any other order drops the queue (`Waypoints`, in the sim and the replay) | P4-09 | ✅ |
 | Fire at the ground | Area weapons (splash, against ground targets; not drone attacks, jets or drones) shell a chosen point until another order, even where nothing is seen; units close in until it is in range and wait if it is too close for every such weapon. Their other weapons keep choosing targets. Splash hurts only enemies (`GroundFire`) | P4-09 | ✅ |
 | Vision and fog of war | Per-team visibility on 8 m cells (updated every 3 ticks), explored memory, shared allied vision; only visible enemies can be targeted or clicked. Fog rendering: P1-27 | P1-11 | ✅ |

@@ -121,6 +121,14 @@ msgstr "2c2 con aliado"
 msgid "A map has at most 4 starts. Erase one first."
 msgstr "Un mapa tiene como mucho 4 inicios. Borra uno primero."
 
+#: game/src/ui/command_menus.gd
+msgid "Aggressive"
+msgstr "Agresiva"
+
+#: game/src/ui/command_menus.gd
+msgid "Aggressive: go after enemies that come near, then come back. Hold ground: never move on their own. Hold fire: shoot only when told to. Press to change"
+msgstr "Agresiva: perseguir a los enemigos que se acercan y volver. Mantener terreno: no moverse por su cuenta. Alto el fuego: disparar solo cuando se ordena. Pulsa para cambiar"
+
 #: game/data/commands/us_air_cavalry.json
 msgid "Air Cavalry Command"
 msgstr "Mando de Caballería Aérea"
@@ -517,9 +525,17 @@ msgstr "Helicópteros y cazas llevan el combate: los helicópteros de ataque, lo
 msgid "Hill"
 msgstr "Colina"
 
-#: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
+#: game/src/ui/radial_menu.gd
 msgid "Hold"
 msgstr "Mantener posición"
+
+#: game/src/ui/command_menus.gd
+msgid "Hold fire"
+msgstr "Alto el fuego"
+
+#: game/src/ui/command_menus.gd
+msgid "Hold ground"
+msgstr "Mantener terreno"
 
 #: game/data/commands/eu_bastion.json
 msgid "Hold the line: bunkers, point defenses and SAM sites cost 25% less, and air-defense vehicles reach 20% farther. No fighters. Its own unit: the Mortar Carrier, a tracked heavy mortar that fires quick shells on attackers in front of the line."
@@ -1020,6 +1036,10 @@ msgstr "La velocidad es blindaje: los vehículos de incursión, los VCI y los eq
 #: game/src/ui/command_menus.gd
 msgid "Spoof"
 msgstr "Engañar"
+
+#: game/src/ui/command_menus.gd
+msgid "Stance:\n%s"
+msgstr "Actitud:\n%s"
 
 #: game/src/editor/map_editor.gd
 msgid "Start"

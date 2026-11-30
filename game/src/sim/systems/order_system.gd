@@ -8,7 +8,9 @@ extends RefCounted
 ##   moves. Ends when the target dies.
 ## - ATTACK_MOVE: drive toward the point, but pause to fight whenever a weapon
 ##   has a target in range. Becomes IDLE on arrival.
-## - HOLD / IDLE: never move on their own; weapons fire at anything in range.
+## - HOLD: never moves on its own; weapons fire at anything in range.
+## - IDLE: the same, except that an aggressive unit goes after enemies that
+##   come near and then returns to its spot (Stances, P4-10).
 ## - GUARD (P1-24b): stay within GUARD_FOLLOW of the ward. The nearest visible
 ##   enemy within GUARD_RADIUS of the ward is attacked (chased only while it
 ##   stays inside that radius). Ends when the ward dies.
@@ -30,6 +32,8 @@ static func step(world: SimWorld) -> void:
 		if e.dead:
 			continue
 		match e.order:
+			SimEntity.Order.IDLE:
+				Stances.step_idle(world, e)
 			SimEntity.Order.MOVE:
 				if e.mover == null or (not e.mover.has_target and not e.mover.needs_path):
 					e.order = SimEntity.Order.IDLE
@@ -55,6 +59,11 @@ static func _attack(world: SimWorld, e: SimEntity) -> void:
 		e.order_target_id = 0
 		if e.mover != null:
 			e.mover.stop()
+		if e.engaged:
+			Stances.go_home(e)   # the chase it started itself is over
+		return
+	if e.engaged and Stances.strayed(e):
+		Stances.go_home(e)
 		return
 	var in_range: bool = false
 	var able: bool = false

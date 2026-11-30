@@ -196,6 +196,14 @@ msgstr ""
 msgid "Active Protection Kit"
 msgstr ""
 
+#: game/src/ui/command_menus.gd
+msgid "Aggressive"
+msgstr ""
+
+#: game/src/ui/command_menus.gd
+msgid "Aggressive: go after enemies that come near, then come back. Hold ground: never move on their own. Hold fire: shoot only when told to. Press to change"
+msgstr ""
+
 #: game/data/commands/us_air_cavalry.json
 msgid "Air Cavalry Command"
 msgstr ""
@@ -1088,8 +1096,16 @@ msgstr ""
 msgid "Hill"
 msgstr ""
 
-#: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
+#: game/src/ui/radial_menu.gd
 msgid "Hold"
+msgstr ""
+
+#: game/src/ui/command_menus.gd
+msgid "Hold fire"
+msgstr ""
+
+#: game/src/ui/command_menus.gd
+msgid "Hold ground"
 msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json
@@ -1958,6 +1974,10 @@ msgstr ""
 
 #: game/data/operations.json
 msgid "Spring 2026: loyal forces are sent to bring a renegade border command home, or bring it down."
+msgstr ""
+
+#: game/src/ui/command_menus.gd
+msgid "Stance:\n%s"
 msgstr ""
 
 #: game/data/powers/ae_standoff_strike.json

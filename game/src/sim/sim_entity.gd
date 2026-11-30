@@ -8,6 +8,10 @@ extends RefCounted
 
 ## What the unit was told to do (P1-10; GUARD and PATROL from P1-24b).
 enum Order { IDLE = 0, MOVE = 1, ATTACK = 2, ATTACK_MOVE = 3, HOLD = 4, GUARD = 5, PATROL = 6, GARRISON = 7, CAPTURE = 8, ATTACK_GROUND = 9 }
+## How a unit acts on its own (P4-10, Stances): AGGRESSIVE goes after enemies
+## that come near and then returns; HOLD_GROUND never moves on its own;
+## HOLD_FIRE doesn't shoot unless told to.
+enum Stance { AGGRESSIVE = 0, HOLD_GROUND = 1, HOLD_FIRE = 2 }
 
 var id: int = 0
 var player_id: int = 0          ## 0 = neutral
@@ -72,6 +76,12 @@ var order_from_y: int = 0
 ## Queued steps after the current order (Waypoints, P4-09): Waypoints.STRIDE
 ## ints each (order, x, y, target entity).
 var waypoints: Array[int] = []
+var stance: int = Stance.AGGRESSIVE
+## Chasing an enemy on its own (an aggressive unit, Stances): it returns to
+## home_x/home_y when the enemy is gone or it strays too far.
+var engaged: bool = false
+var home_x: int = 0
+var home_y: int = 0
 
 
 func is_armed() -> bool:
@@ -101,6 +111,11 @@ func write_hash(h: SimHash) -> void:
 	if order == Order.PATROL:
 		h.add_int(order_from_x)
 		h.add_int(order_from_y)
+	if stance != Stance.AGGRESSIVE:   # stances (P4-10): only when not the default
+		h.add_int(stance)
+	if engaged:
+		h.add_int(home_x)
+		h.add_int(home_y)
 	if not waypoints.is_empty():   # only queued routes (P4-09), so older replays hash as before
 		h.add_int(waypoints.size())
 		for v: int in waypoints:

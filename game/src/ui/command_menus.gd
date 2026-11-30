@@ -67,7 +67,7 @@ func _unit_orders() -> Array[Dictionary]:
 		top[0], top[1], top[2], top[3],
 		{"label": "Attack-move", "tooltip": "Then tap or click the target point", "action": func() -> void: _selection.attack_move_armed = true},
 		{"label": "Stop", "action": _selection.order_stop},
-		{"label": "Hold", "action": _selection.order_hold},
+		_stance_entry(),
 		{"label": "Patrol", "tooltip": "Then tap or click the far end of the route",
 			"action": func() -> void:
 				_selection.disarm()
@@ -80,6 +80,27 @@ func _unit_orders() -> Array[Dictionary]:
 	]
 	out.append_array(_ability_entries(2))
 	return out
+
+
+## The Stance button (P4-10; Hold is the H key): shows the selection's
+## stance, and a press moves every selected unit on to the next one.
+func _stance_entry() -> Dictionary:
+	var names: Array[String] = [Loc.t("Aggressive"), Loc.t("Hold ground"), Loc.t("Hold fire")]
+	var now: int = selection_stance()
+	return {"label": Loc.t("Stance:\n%s") % names[maxi(now, 0)],
+		"tooltip": "Aggressive: go after enemies that come near, then come back. Hold ground: never move on their own. Hold fire: shoot only when told to. Press to change",
+		"action": func() -> void:
+			if not _selection.selected.is_empty():
+				_runner.submit(SimCommand.make_set_stance(_selection.selected, (maxi(now, 0) + 1) % 3))}
+
+
+## The selection's stance: the first selected unit's, or -1 if none.
+func selection_stance() -> int:
+	for id: int in _selection.selected:
+		var e: SimEntity = _runner.world.get_entity(id)
+		if e != null and e.mover != null and e.building == null:
+			return e.stance
+	return -1
 
 
 ## Buttons for the selected units' abilities (P3-02f), at most `slots`, each

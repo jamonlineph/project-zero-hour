@@ -4,6 +4,17 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-10 unit stances (Claude Code, branch claude/phase-0-wrapup)
+- Done (the owner: "finish the missing features ... you decide what's best for the game"):
+  - **Stances** (new `Stances`, `SimEntity.stance`, command `SET_STANCE`): **Aggressive** is the default. An idle ground unit goes after the nearest enemy unit its team can see within its longest range + 10 m, gives up 30 m from where it stood (or when the enemy dies or is lost from sight), then returns to its spot; structures aren't chased. **Hold ground** never moves on its own (every unit's behavior until now). **Hold fire** picks no targets of its own but fights under attack, attack-move, guard, patrol and fire-at orders. Aircraft, drones, workers and garrisoned units never chase. Any player order ends a unit's own chase.
+  - The command grid's Hold slot is now a Stance button that shows the selection's stance and cycles it; Hold stays on H and in the long-press menu.
+  - Golden replays regenerated: idle units now react, so the recorded matches play out differently (intended rule change). The determinism hash was updated with them.
+  - `test_base_economy`'s sandbox test now puts both sandbox armies on hold ground first: they start 68 m apart, and with stances they go after the passing trucks; the test is about income.
+- Tests: new `test_stances.gd` (7: chase and return, hold ground, the leash, hold fire with an attack order, an order ends the chase, default stance hashes as before, buildings take none). Full run: 551 passed, 1 failed (the sandbox economy test, then fixed and passing with `test_stances`); smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: how often the leash pulls units out of position in long human games; tune ALERT_MARGIN/LEASH from play.
+- Next: skirmish options, hero units, salvage crates (P4-10).
+- For the owner: none.
+
 ## 2026-11-30: P4-09 skirmish gaps: minimap orders, Brutal, free-for-all, replay viewer (Claude Code, branch claude/phase-0-wrapup)
 - Done (the owner asked what is still missing and to start on it; skirmish is the focus):
   - **Minimap orders:** right-click the minimap with units selected to move them there (attack-move when armed, Shift queues); with only buildings selected it sets their rally point (`Minimap.order_requested`, `SmartOrder.at_point`).

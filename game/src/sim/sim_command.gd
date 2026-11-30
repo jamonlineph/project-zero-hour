@@ -8,7 +8,7 @@ enum Type {
 	BUILD = 6, PRODUCE = 7, CANCEL = 8, RALLY = 9, GATHER = 10, SELL = 11, REPAIR = 12,
 	GUARD = 13, PATROL = 14, SPOOF = 15, RESEARCH = 16, UPGRADE_UNIT = 17,
 	CHOOSE_POWER = 18, USE_POWER = 19, GARRISON = 20, UNLOAD = 21, USE_ABILITY = 22, CAPTURE = 23,
-	ALLY_CALL = 24, ATTACK_GROUND = 25,
+	ALLY_CALL = 24, ATTACK_GROUND = 25, SET_STANCE = 26,
 }
 
 var tick: int = 0               ## tick on which the command is applied
@@ -225,6 +225,15 @@ static func make_repair(ids: Array[int], building_entity: int) -> SimCommand:
 	c.type = Type.REPAIR
 	c.entity_ids = ids.duplicate()
 	c.target_entity = building_entity
+	return c
+
+
+## Sets the units' stance (SimEntity.Stance, P4-10) in `index`.
+static func make_set_stance(ids: Array[int], stance: int) -> SimCommand:
+	var c := SimCommand.new()
+	c.type = Type.SET_STANCE
+	c.entity_ids = ids.duplicate()
+	c.index = stance
 	return c
 
 

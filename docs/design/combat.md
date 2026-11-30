@@ -71,6 +71,7 @@ Thresholds scale with the unit's cost: 1×, 2× and 4× its cost in XP.
 - **Priority:** units that are attacking us > units > buildings.
 - **Attack-move:** move, and engage anything met on the way.
 - **Hold position:** never move, only fire.
+- **Stances (P4-10, `Stances`):** what an idle unit does on its own. **Aggressive** (default): a ground unit goes after the nearest enemy unit its team can see within its longest range + 10 m (structures aren't chased), gives up 30 m from where it stood or when the enemy dies or is lost from sight, then returns to that spot. Any order ends such a chase. **Hold ground:** never moves on its own (what every unit did before P4-10). **Hold fire:** doesn't pick its own targets; it still fires under an attack, attack-move, guard, patrol or fire-at order. Aircraft, drones, workers and garrisoned units never chase.
 
 ## 2026 systems (Phase 2)
 

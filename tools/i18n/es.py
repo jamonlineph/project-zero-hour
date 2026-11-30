@@ -342,4 +342,9 @@ T = {
  'No replays yet. Save one from the pause menu (or F9) during a match.': 'Aún no hay repeticiones. Guarda una desde el menú de pausa (o F9) durante una partida.',
  'Brutal (cheats: +20% income)': 'Brutal (hace trampa: +20 % de ingresos)',
  'Unknown map': 'Mapa desconocido',
+ 'Stance:\\n%s': 'Actitud:\\n%s',
+ 'Aggressive': 'Agresiva',
+ 'Hold ground': 'Mantener terreno',
+ 'Hold fire': 'Alto el fuego',
+ 'Aggressive: go after enemies that come near, then come back. Hold ground: never move on their own. Hold fire: shoot only when told to. Press to change': 'Agresiva: perseguir a los enemigos que se acercan y volver. Mantener terreno: no moverse por su cuenta. Alto el fuego: disparar solo cuando se ordena. Pulsa para cambiar',
 }

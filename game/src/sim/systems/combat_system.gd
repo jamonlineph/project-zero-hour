@@ -57,6 +57,10 @@ static func step(world: SimWorld) -> void:
 				continue
 			if GroundFire.handle(world, e, w):
 				continue   # shelling a point on the ground instead (P4-09)
+			if not Stances.fires_at_will(e) and not (e.order == SimEntity.Order.ATTACK and w.target_id != 0 \
+					and w.target_id == e.order_target_id):
+				w.target_id = 0   # holding fire (P4-10): only the ordered target
+				continue
 			var t: SimEntity = world.get_entity(w.target_id) if w.target_id != 0 else null
 			var lost: bool = false
 			if t != null and not _valid_target(world, e, w, t):

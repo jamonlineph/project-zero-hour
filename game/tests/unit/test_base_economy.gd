@@ -166,6 +166,14 @@ func test_low_power_halves_production_speed() -> void:
 func test_trucks_gather_supply_into_credits() -> void:
 	var world: SimWorld = MatchSetup.build(_content(), "sandbox", 1)
 	world.get_player(1).credits = 0
+	# The sandbox's two armies stand 68 m apart; with stances (P4-10) they
+	# would go after the trucks passing by. This test is about income only.
+	for pid: int in [1, 2]:
+		var armed: Array[int] = []
+		for id: int in world.entity_ids:
+			if world.entities[id].player_id == pid and world.entities[id].is_armed():
+				armed.append(id)
+		_cmd(world, SimCommand.make_set_stance(armed, SimEntity.Stance.HOLD_GROUND), pid)
 	var eng: SimEntity = _find(world, "us_engineer")
 	_cmd(world, SimCommand.make_build([eng.id], "us_logistics_hub", Fx.from_int(46), Fx.from_int(56)))
 	world.get_player(1).credits = 1500
