@@ -1,0 +1,12 @@
+{
+  "id": "eu_gun_105",
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "damage": 120,
+  "damage_type": "anti_tank",
+  "range_cm": 4500,
+  "reload_ms": 2800,
+  "projectile": "instant",
+  "targets": [
+    "ground"
+  ]
+}

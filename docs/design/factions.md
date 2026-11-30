@@ -87,4 +87,17 @@ Before a match each side picks its faction's standard Command or one of two othe
 | EU | Rapid Reaction Force | air-assault squads, transport and attack helicopters −20%; helicopters +15% speed | no heavy breakthrough tanks |
 | EU | Bastion Command | bunkers, point defenses and SAM sites −25%; air-defense vehicles +20% range | no fighters |
 
+Each Command also has **a unit of its own** (P5-02b) that no other Command, and not the standard one, can build. It is built at the usual factory and hidden there for everyone else; computer players with that Command add it to their unit mix (the weight in the Command's `units`):
+
+| Command | Its own unit | Built at | What it does |
+|---|---|---|---|
+| Air Cavalry Command | Heavy Gunship (`us_heavy_gunship`) | Airbase | armored helicopter, 1400 hp: guided missiles for armor, rocket salvos with splash for infantry; slower than the attack helicopter |
+| Precision Strike Command | Precision Missile Launcher (`us_strike_launcher`) | Vehicle depot | one heavy guided missile (420 damage) at a spotted target from 220 m, every 20 s |
+| Swarm Command | Swarm Hunter Team (`ae_swarm_hunters`) | Barracks | infantry with small loitering munitions: 180 m, every 14 s, lighter hits than other teams |
+| Desert Lightning Command | Dune Hunter (`ae_dune_hunter`) | Vehicle depot | fast wheeled tank hunter with anti-tank missiles |
+| Artillery Corps | Long-Range Gun (`kp_long_range_gun`) | Vehicle plant | huge self-propelled gun, 210 m, no spotter needed; slow and can't hit anything closer than 40 m |
+| Shock Armor Corps | Assault Tank (`kp_assault_tank`) | Vehicle plant | slow, very heavy tank (1750 hp, three cage hits) with a machine gun that also hits drones and aircraft |
+| Rapid Reaction Force | Wheeled Gun Carrier (`eu_wheeled_gun`) | Vehicle works | eight-wheeled tank-gun carrier: almost a tank's punch at raider speed, light armor |
+| Bastion Command | Mortar Carrier (`eu_mortar_carrier`) | Vehicle works | tracked heavy mortar, 90 m, fires every 3.5 s |
+
 The EU's battlegroup doctrines (above) still work on top of its Commands. Numbers are first-pass: tune them with AI matches and playtests (P4-01).

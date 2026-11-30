@@ -2,7 +2,7 @@
   "id": "eu_rapid_reaction",
   "faction": "eu",
   "name": "Rapid Reaction Force",
-  "description": "Air-mobile: air-assault squads and transport and attack helicopters cost 20% less, and the helicopters fly 15% faster. No heavy breakthrough tanks.",
+  "description": "Air-mobile: air-assault squads and transport and attack helicopters cost 20% less, and the helicopters fly 15% faster. No heavy breakthrough tanks. Its own unit: the Wheeled Gun Carrier, an eight-wheeled vehicle with a tank gun: fast, hard-hitting and lightly armored.",
   "upgrades": [
     "eu_rapid_reaction_drills"
   ],
@@ -13,5 +13,8 @@
   },
   "banned": [
     "eu_heavy_mbt"
-  ]
+  ],
+  "units": {
+    "eu_wheeled_gun": 2
+  }
 }

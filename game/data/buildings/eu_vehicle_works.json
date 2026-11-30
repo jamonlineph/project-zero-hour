@@ -25,7 +25,9 @@
     "eu_cuas_truck",
     "eu_shorad",
     "eu_heavy_mbt",
-    "eu_lr_sam"
+    "eu_lr_sam",
+    "eu_wheeled_gun",
+    "eu_mortar_carrier"
   ],
   "visual": {
     "model": "res://assets/models/buildings/eu_vehicle_works.glb",

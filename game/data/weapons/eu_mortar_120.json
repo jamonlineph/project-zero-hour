@@ -1,0 +1,16 @@
+{
+  "id": "eu_mortar_120",
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "damage": 85,
+  "damage_type": "high_explosive",
+  "range_cm": 9000,
+  "reload_ms": 3500,
+  "projectile": "ballistic",
+  "targets": [
+    "ground"
+  ],
+  "min_range_cm": 1500,
+  "projectile_speed_cm_per_s": 5000,
+  "splash_radius_cm": 550,
+  "splash_edge_percent": 40
+}

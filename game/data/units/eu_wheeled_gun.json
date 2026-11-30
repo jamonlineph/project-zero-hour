@@ -1,0 +1,23 @@
+{
+  "id": "eu_wheeled_gun",
+  "faction": "eu",
+  "role": "tank_destroyer",
+  "name": "Wheeled Gun Carrier",
+  "armor_class": "light_vehicle",
+  "max_hp": 720,
+  "cost": 950,
+  "speed_cm_per_s": 1050,
+  "turn_rate_deg_per_s": 110,
+  "radius_cm": 310,
+  "vision_cm": 5200,
+  "build_time_ms": 13000,
+  "requires": [],
+  "weapons": [
+    "eu_gun_105"
+  ],
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "visual": {
+    "model": "res://assets/models/units/eu_wheeled_gun.glb",
+    "icon": "res://assets/icons/units/eu_wheeled_gun.png"
+  }
+}

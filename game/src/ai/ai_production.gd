@@ -19,6 +19,9 @@ static func produce(world: SimWorld, ai: AiPlayer, army: Array[SimEntity], build
 		for queued: String in b.building.queue:
 			counts[queued] = counts.get(queued, 0) + 1
 	var mix: Dictionary[String, int] = ai.unit_mix.duplicate()
+	var own: Dictionary[String, int] = CommandRules.ai_units(world, ai.player_id)   # the Command's own units (P5-02b)
+	for u: String in own:
+		mix[u] = mix.get(u, 0) + own[u]
 	var bonus: Dictionary[String, int] = AiStrategy.counter_bonus(world, ai)
 	for u: String in bonus:
 		mix[u] = mix.get(u, 0) + bonus[u]

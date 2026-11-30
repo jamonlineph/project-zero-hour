@@ -1,0 +1,23 @@
+{
+  "id": "eu_mortar_carrier",
+  "faction": "eu",
+  "role": "artillery",
+  "name": "Mortar Carrier",
+  "armor_class": "light_vehicle",
+  "max_hp": 650,
+  "cost": 800,
+  "speed_cm_per_s": 650,
+  "turn_rate_deg_per_s": 90,
+  "radius_cm": 300,
+  "vision_cm": 4500,
+  "build_time_ms": 12000,
+  "requires": [],
+  "weapons": [
+    "eu_mortar_120"
+  ],
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "visual": {
+    "model": "res://assets/models/units/eu_mortar_carrier.glb",
+    "icon": "res://assets/icons/units/eu_mortar_carrier.png"
+  }
+}

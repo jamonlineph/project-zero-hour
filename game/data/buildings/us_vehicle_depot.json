@@ -23,7 +23,8 @@
     "us_rocket_artillery",
     "us_laser_cuas",
     "us_shorad",
-    "us_light_vehicle"
+    "us_light_vehicle",
+    "us_strike_launcher"
   ],
   "visual": {
     "model": "res://assets/models/buildings/us_vehicle_depot.glb",

@@ -22,10 +22,22 @@ static func cost(world: SimWorld, player_id: int, id: String, base: int) -> int:
 	return (base * (100 + c.cost_percent[id])) / 100
 
 
-## False if the player's Command rules `id` out.
+## False if the player's Command rules `id` out, or if `id` is another
+## Command's own unit (P5-02b).
 static func allowed(world: SimWorld, player_id: int, id: String) -> bool:
 	var c: CommandDef = def_of(world, player_id)
+	if world.content != null and world.content.command_units.has(id):
+		return c != null and c.id == world.content.command_units[id]
 	return c == null or not c.banned.has(id)
+
+
+## The player's Command's own units with their AI mix weights (P5-02b).
+static func ai_units(world: SimWorld, player_id: int) -> Dictionary[String, int]:
+	var c: CommandDef = def_of(world, player_id)
+	if c != null:
+		return c.units
+	var none: Dictionary[String, int] = {}
+	return none
 
 
 ## At the start of a match: the Command's upgrades, for the units already

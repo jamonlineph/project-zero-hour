@@ -1,0 +1,25 @@
+{
+  "id": "us_heavy_gunship",
+  "faction": "us",
+  "role": "attack_heli",
+  "name": "Heavy Gunship",
+  "armor_class": "aircraft",
+  "max_hp": 1400,
+  "cost": 2100,
+  "speed_cm_per_s": 1500,
+  "radius_cm": 380,
+  "vision_cm": 6000,
+  "build_time_ms": 24000,
+  "requires": [],
+  "weapons": [
+    "heli_missiles",
+    "gunship_rockets"
+  ],
+  "flying": true,
+  "rearm_s": 20,
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "visual": {
+    "model": "res://assets/models/units/us_heavy_gunship.glb",
+    "icon": "res://assets/icons/units/us_heavy_gunship.png"
+  }
+}

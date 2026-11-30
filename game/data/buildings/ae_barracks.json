@@ -20,7 +20,8 @@
     "ae_rifle_squad",
     "ae_at_team",
     "ae_sf_team",
-    "ae_guard_unit"
+    "ae_guard_unit",
+    "ae_swarm_hunters"
   ],
   "visual": {
     "model": "res://assets/models/buildings/ae_barracks.glb",

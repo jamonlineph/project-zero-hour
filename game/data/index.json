@@ -55,7 +55,14 @@
     "res://data/weapons/jet_aa_missiles.json",
     "res://data/weapons/jet_strike_missiles.json",
     "res://data/weapons/jet_cannon.json",
-    "res://data/weapons/kp_jet_rockets.json"
+    "res://data/weapons/kp_jet_rockets.json",
+    "res://data/weapons/gunship_rockets.json",
+    "res://data/weapons/us_precision_missile.json",
+    "res://data/weapons/ae_hunter_munition.json",
+    "res://data/weapons/dune_hunter_missile.json",
+    "res://data/weapons/kp_long_gun_shell.json",
+    "res://data/weapons/eu_gun_105.json",
+    "res://data/weapons/eu_mortar_120.json"
   ],
   "units": [
     "res://data/units/us_mbt.json",
@@ -132,7 +139,15 @@
     "res://data/units/us_tiltrotor.json",
     "res://data/units/ae_transport_heli.json",
     "res://data/units/kp_transport_heli.json",
-    "res://data/units/eu_transport_heli.json"
+    "res://data/units/eu_transport_heli.json",
+    "res://data/units/us_heavy_gunship.json",
+    "res://data/units/us_strike_launcher.json",
+    "res://data/units/ae_swarm_hunters.json",
+    "res://data/units/ae_dune_hunter.json",
+    "res://data/units/kp_long_range_gun.json",
+    "res://data/units/kp_assault_tank.json",
+    "res://data/units/eu_wheeled_gun.json",
+    "res://data/units/eu_mortar_carrier.json"
   ],
   "buildings": [
     "res://data/buildings/us_command_hq.json",

@@ -24,7 +24,9 @@
     "kp_ew_vehicle",
     "kp_shorad",
     "kp_light_truck",
-    "kp_rocket_artillery"
+    "kp_rocket_artillery",
+    "kp_long_range_gun",
+    "kp_assault_tank"
   ],
   "visual": {
     "model": "res://assets/models/buildings/kp_vehicle_plant.glb",

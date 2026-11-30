@@ -142,3 +142,43 @@ func test_the_ai_follows_its_command() -> void:
 func test_commands_change_the_state_hash() -> void:
 	assert_true(_world("us_air_cavalry").state_hash() != _world().state_hash())
 	assert_eq(_world("us_precision_strike").state_hash(), _world("us_precision_strike").state_hash())
+
+
+func test_every_command_has_a_unit_of_its_own() -> void:
+	var seen: Dictionary[String, String] = {}
+	for id: String in _content().commands:
+		var c: CommandDef = _content().get_command(id)
+		assert_eq(c.units.size(), 1, "%s should have one unit of its own" % id)
+		for u: String in c.units:
+			var def: UnitDef = _content().get_unit(u)
+			assert_true(def != null and def.faction == c.faction, "%s's unit %s isn't of its faction" % [id, u])
+			assert_false(seen.has(u), "%s is the own unit of two Commands" % u)
+			seen[u] = id
+			assert_true(c.units[u] > 0, "the AI would never build %s" % u)
+			assert_eq(_content().command_units.get(u, ""), id)
+
+
+func test_only_its_command_can_build_its_unit() -> void:
+	var w: SimWorld = _world("us_air_cavalry")
+	assert_true(CommandRules.allowed(w, 1, "us_heavy_gunship"))
+	assert_false(CommandRules.allowed(w, 1, "us_strike_launcher"), "another Command's unit was allowed")
+	var airbase: SimEntity = _factory(w, 1, "us_airbase")
+	w.spawn_building(_content().get_building("us_microreactor"), 1, 4, 4, true)
+	_cmd(w, SimCommand.make_produce(airbase.id, "us_heavy_gunship"))
+	w.step()
+	assert_true(airbase.building.queue.has("us_heavy_gunship"), "Air Cavalry couldn't build its own Heavy Gunship")
+	var standard: SimWorld = _world()
+	assert_false(CommandRules.allowed(standard, 1, "us_heavy_gunship"), "the standard Command could build it")
+	var base: SimEntity = _factory(standard, 1, "us_airbase")
+	standard.spawn_building(_content().get_building("us_microreactor"), 1, 4, 4, true)
+	var before: int = standard.get_player(1).credits
+	_cmd(standard, SimCommand.make_produce(base.id, "us_heavy_gunship"))
+	standard.step()
+	assert_true(base.building.queue.is_empty(), "the standard Command built the Heavy Gunship")
+	assert_eq(standard.get_player(1).credits, before)
+
+
+func test_the_ai_mix_gains_its_commands_unit() -> void:
+	var w: SimWorld = _world("", "kp_shock_armor")
+	assert_eq(CommandRules.ai_units(w, 2).get("kp_assault_tank", 0), 2)
+	assert_true(CommandRules.ai_units(w, 1).is_empty(), "a standard Command has no units of its own")

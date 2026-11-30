@@ -23,6 +23,7 @@ var ai_personalities: Dictionary = {}  ## raw AI personalities, see AiPersonalit
 var determinism_check: Dictionary = {}
 var upgrades: Dictionary[String, UpgradeDef] = {}
 var commands: Dictionary[String, CommandDef] = {}   ## faction Commands (P5-02)
+var command_units: Dictionary[String, String] = {}  ## a Command's own unit -> that Command (P5-02b)
 var strikes: Dictionary[String, StrikeDef] = {}
 var powers: Dictionary[String, PowerDef] = {}
 ## Skirmish setup data from rules.json (see MatchConfig).

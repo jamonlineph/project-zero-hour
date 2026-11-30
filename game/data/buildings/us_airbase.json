@@ -19,7 +19,8 @@
   "produces": [
     "us_attack_heli",
     "us_stealth_fighter",
-    "us_tiltrotor"
+    "us_tiltrotor",
+    "us_heavy_gunship"
   ],
   "_doc": "Aircraft built here come back here to rearm and repair (AirSystem).",
   "visual": {

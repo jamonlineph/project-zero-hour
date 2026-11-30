@@ -4,6 +4,32 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P5-02b a unit of its own for each Command (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Each of the eight faction Commands now has **a unit no one else can build**, the genre's sub-faction signature, with original names and designs:
+    - Air Cavalry: Heavy Gunship.
+    - Precision Strike: Precision Missile Launcher.
+    - Swarm Command: Swarm Hunter Team.
+    - Desert Lightning: Dune Hunter.
+    - Artillery Corps: Long-Range Gun.
+    - Shock Armor: Assault Tank.
+    - Rapid Reaction: Wheeled Gun Carrier.
+    - Bastion: Mortar Carrier.
+  - Table with roles and numbers: `docs/design/factions.md`.
+  - Data: 8 units and 6 new weapons (the Assault Tank and Heavy Gunship reuse existing guns and missiles), each added to its factory's list.
+  - `CommandDef.units` names a Command's units, each with a weight that computer players with that Command add to their unit mix. `CommandRules.allowed` refuses them to every other Command, including the standard one, so the HUD hides them and production refuses them.
+  - The loader checks each such unit belongs to one Command, is of its faction, and is built somewhere.
+  - Each Command's description (and its Spanish translation) now ends with a sentence about its unit.
+  - Placeholder models and icons were built with `tools/build_assets.sh` from new specs in `blender/specs/placeholders.json` (manifest rows added).
+  - `tests/tools/ai_matches.gd` takes `cmd=<c1>,<c2>` to give the two computer players Commands.
+- Tests:
+  - `test_commands.gd` gained 3 tests (11 in all): every Command has exactly one unit of its own, of its faction, belonging to no other Command and with an AI weight; only Air Cavalry can queue the Heavy Gunship (the standard Command is refused and not charged); the AI mix gains the Command's unit.
+  - AI matches on Riverside, 2 each: with `cmd=us_air_cavalry,kp_shock_armor` the AIs built 3 Heavy Gunships and 2 Assault Tanks (America won both). With `cmd=ae_desert_lightning,eu_bastion` they built 4 Dune Hunters and 2 Mortar Carriers; both matches were draws at the 30-minute limit (Bastion digs in).
+  - `tools/run_tests.sh` -> 507 tests, 0 failed, smoke main/menu/lan ok; golden replays and determinism hash unchanged; `check_repo` ok (317 assets). Screenshot of the eight units.
+- Not verified: balance of the eight units (first-pass numbers).
+- Next: Commands in LAN and online games (the lobby has no Command choice yet).
+- For the owner: the eight units' names and roles are in `docs/design/factions.md`; rename or retune freely.
+
 ## 2026-11-30: P4-09 queued waypoint orders (Claude Code, branch claude/phase-0-wrapup)
 - Done (P4-09 is now complete: score screen, radar alerts and waypoints):
   - **Queued orders**: hold Shift with a right-click move or attack, or with an attack-move click, and the order joins the end of each selected unit's route instead of replacing it. On touch, the touch bar's new **Queue** toggle does the same.

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Plays AI-vs-AI skirmishes headless and logs the results (P2-11).
-## Usage: godot --headless --path game --script res://tests/tools/ai_matches.gd -- [runs] [p1_level] [p2_level] [swap] [map=<id>] [seed=<first>] [mirror=<faction>] [vs=<f1>,<f2>] [flip] [stats]
+## Usage: godot --headless --path game --script res://tests/tools/ai_matches.gd -- [runs] [p1_level] [p2_level] [swap] [map=<id>] [seed=<first>] [mirror=<faction>] [vs=<f1>,<f2>] [cmd=<c1>,<c2>] [flip] [stats]
 ## "swap" trades the two factions between the start positions (tells a
 ## faction imbalance apart from a map-side bias). Without map= it plays the
 ## ai_duel scenario (Twin Ridge); with map=<id> a skirmish on that map.
@@ -9,6 +9,7 @@ extends SceneTree
 ## "flip" (with mirror=) puts player 1 in the east, to tell a side
 ## advantage apart from a player-order one.
 ## "vs=ae,kp" (with map=) sets player 1's and player 2's factions.
+## "cmd=us_air_cavalry,kp_shock_armor" (with vs= and map=) gives them those Commands (P5-02b).
 ## Writes build/ai/results.json and prints a summary. Used for balance and
 ## map fairness checks (P2-12 needs neither side above 55% over 40 runs).
 
@@ -21,6 +22,7 @@ func _initialize() -> void:
 	var first_seed: int = 1000
 	var mirror: String = ""
 	var vs: PackedStringArray = []   ## vs=<p1 faction>,<p2 faction> (P3-02a)
+	var cmds: PackedStringArray = ["", ""]   ## cmd=<p1 Command>,<p2 Command> (P5-02b; with vs= and map=)
 	for a: String in args:
 		if a.begins_with("map="):
 			map_id = a.trim_prefix("map=")
@@ -30,6 +32,8 @@ func _initialize() -> void:
 			mirror = a.trim_prefix("mirror=")
 		elif a.begins_with("vs="):
 			vs = a.trim_prefix("vs=").split(",")
+		elif a.begins_with("cmd="):
+			cmds = a.trim_prefix("cmd=").split(",")
 	var db := ContentDb.new()
 	if not db.load_all():
 		printerr("ai_matches: content failed to load")
@@ -48,7 +52,8 @@ func _initialize() -> void:
 				sc = MatchConfig.skirmish_2v2(db, map_id, vs[0] if vs.size() == 2 else "us", 10000, true, "normal",
 					vs[1] if vs.size() == 2 else "kp")
 			elif vs.size() == 2:
-				sc = MatchConfig.skirmish(db, map_id, vs[0], 10000, true, "normal", vs[1])
+				sc = MatchConfig.skirmish(db, map_id, vs[0], 10000, true, "normal", vs[1], "balanced",
+					cmds[0], cmds[1] if cmds.size() > 1 else "")
 			else:
 				sc = MatchConfig.skirmish(db, map_id, "kp" if swap else "us", 10000, true)
 			if mirror != "":

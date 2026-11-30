@@ -1,0 +1,17 @@
+{
+  "id": "us_precision_missile",
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "damage": 420,
+  "damage_type": "anti_tank",
+  "range_cm": 22000,
+  "reload_ms": 20000,
+  "projectile": "guided",
+  "targets": [
+    "ground"
+  ],
+  "min_range_cm": 3000,
+  "projectile_speed_cm_per_s": 9000,
+  "splash_radius_cm": 300,
+  "splash_edge_percent": 50,
+  "needs_spotter": true
+}

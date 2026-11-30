@@ -217,7 +217,7 @@ msgid "Air-Defense Vehicle"
 msgstr ""
 
 #: game/data/commands/eu_rapid_reaction.json
-msgid "Air-mobile: air-assault squads and transport and attack helicopters cost 20% less, and the helicopters fly 15% faster. No heavy breakthrough tanks."
+msgid "Air-mobile: air-assault squads and transport and attack helicopters cost 20% less, and the helicopters fly 15% faster. No heavy breakthrough tanks. Its own unit: the Wheeled Gun Carrier, an eight-wheeled vehicle with a tank gun: fast, hard-hitting and lightly armored."
 msgstr ""
 
 #: game/data/buildings/ae_airbase.json game/data/buildings/eu_airbase.json game/data/buildings/us_airbase.json
@@ -265,7 +265,7 @@ msgid "Armored Engineer Vehicle"
 msgstr ""
 
 #: game/data/commands/kp_shock_armor.json
-msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators."
+msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators. Its own unit: the Assault Tank, a slow, very heavy tank whose machine gun also shoots down drones."
 msgstr ""
 
 #: game/data/buildings/kp_artillery_post.json
@@ -278,6 +278,10 @@ msgstr ""
 
 #: game/data/units/kp_spotter_officer.json
 msgid "Artillery Spotter Officer"
+msgstr ""
+
+#: game/data/units/kp_assault_tank.json
+msgid "Assault Tank"
 msgstr ""
 
 #: game/data/units/ae_attack_heli.json game/data/units/eu_attack_heli.json game/data/units/us_attack_heli.json
@@ -745,7 +749,11 @@ msgid "Drone-Wingman Patrol"
 msgstr ""
 
 #: game/data/commands/ae_swarm_command.json
-msgid "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more."
+msgid "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more. Its own unit: the Swarm Hunter Team, infantry that launch small loitering munitions at vehicles more often than other teams."
+msgstr ""
+
+#: game/data/units/ae_dune_hunter.json
+msgid "Dune Hunter"
 msgstr ""
 
 #: game/src/data/match_config.gd
@@ -857,7 +865,7 @@ msgid "Fight"
 msgstr ""
 
 #: game/data/commands/us_precision_strike.json
-msgid "Find, fix and finish from far away: rocket artillery and loitering-munition teams reach 20% farther and hit 15% harder, and recon drones, recon teams and the network center cost 25% less. No attack helicopters."
+msgid "Find, fix and finish from far away: rocket artillery and loitering-munition teams reach 20% farther and hit 15% harder, and recon drones, recon teams and the network center cost 25% less. No attack helicopters. Its own unit: the Precision Missile Launcher, which fires one heavy guided missile at a spotted target from farther than any other launcher."
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_1.json
@@ -984,6 +992,10 @@ msgstr ""
 msgid "Heavy Armor Doctrine"
 msgstr ""
 
+#: game/data/units/us_heavy_gunship.json
+msgid "Heavy Gunship"
+msgstr ""
+
 #: game/data/buildings/kp_heavy_missile_site.json
 msgid "Heavy Missile Site"
 msgstr ""
@@ -993,7 +1005,7 @@ msgid "Heavy Rocket Launcher"
 msgstr ""
 
 #: game/data/commands/us_air_cavalry.json
-msgid "Helicopters and jets carry the fight: attack helicopters, tiltrotors and stealth fighters cost 20% less and take 20% more damage before they go down, and airbases cost 20% less. The armored brigades are thinner: main battle tanks cost 20% more, and there is no rocket artillery."
+msgid "Helicopters and jets carry the fight: attack helicopters, tiltrotors and stealth fighters cost 20% less and take 20% more damage before they go down, and airbases cost 20% less. The armored brigades are thinner: main battle tanks cost 20% more, and there is no rocket artillery. Its own unit: the Heavy Gunship, a big armored helicopter with guided missiles and rocket salvos."
 msgstr ""
 
 #: game/src/editor/map_editor.gd
@@ -1009,7 +1021,7 @@ msgid "Hold the depot for eight minutes"
 msgstr ""
 
 #: game/data/commands/eu_bastion.json
-msgid "Hold the line: bunkers, point defenses and SAM sites cost 25% less, and air-defense vehicles reach 20% farther. No fighters."
+msgid "Hold the line: bunkers, point defenses and SAM sites cost 25% less, and air-defense vehicles reach 20% farther. No fighters. Its own unit: the Mortar Carrier, a tracked heavy mortar that fires quick shells on attackers in front of the line."
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_1.json
@@ -1192,6 +1204,10 @@ msgstr ""
 msgid "Long-Range Air-Defense Vehicle"
 msgstr ""
 
+#: game/data/units/kp_long_range_gun.json
+msgid "Long-Range Gun"
+msgstr ""
+
 #: game/src/editor/map_editor.gd
 msgid "Look: %s"
 msgstr ""
@@ -1229,7 +1245,7 @@ msgid "Massed Fires"
 msgstr ""
 
 #: game/data/commands/kp_artillery_corps.json
-msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. Main battle tanks cost 20% more, and there are no strike jets."
+msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. Main battle tanks cost 20% more, and there are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter."
 msgstr ""
 
 #: game/src/ui/hud.gd
@@ -1266,6 +1282,10 @@ msgstr ""
 
 #: game/data/upgrades/eu_modular_armor.json
 msgid "Modular Armor"
+msgstr ""
+
+#: game/data/units/eu_mortar_carrier.json
+msgid "Mortar Carrier"
 msgstr ""
 
 #: game/src/ui/touch_bar.gd
@@ -1470,6 +1490,10 @@ msgstr ""
 
 #: game/src/ui/match_stats.gd
 msgid "Powers used"
+msgstr ""
+
+#: game/data/units/us_strike_launcher.json
+msgid "Precision Missile Launcher"
 msgstr ""
 
 #: game/data/powers/us_precision_rockets.json
@@ -1781,7 +1805,7 @@ msgid "Special Recon Team"
 msgstr ""
 
 #: game/data/commands/ae_desert_lightning.json
-msgid "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them."
+msgid "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them. Its own unit: the Dune Hunter, a fast wheeled tank hunter with anti-tank missiles."
 msgstr ""
 
 #: game/src/ui/command_menus.gd
@@ -1870,6 +1894,10 @@ msgstr ""
 
 #: game/data/units/ae_swarm_drone.json
 msgid "Swarm Drone"
+msgstr ""
+
+#: game/data/units/ae_swarm_hunters.json
+msgid "Swarm Hunter Team"
 msgstr ""
 
 #: game/data/upgrades/ae_swarm_tuning.json
@@ -2178,6 +2206,10 @@ msgstr ""
 
 #: game/data/scenarios/op_homecoming_2.json
 msgid "What is left of the renegade command has gathered at the river crossing, with everything it could carry. It will throw it all at you early.\n\nSurvive their first rush, then destroy their base. Both bridges matter: hold one, and you choose where the fight happens."
+msgstr ""
+
+#: game/data/units/eu_wheeled_gun.json
+msgid "Wheeled Gun Carrier"
 msgstr ""
 
 #: game/data/units/ae_howitzer.json

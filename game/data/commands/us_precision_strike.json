@@ -2,7 +2,7 @@
   "id": "us_precision_strike",
   "faction": "us",
   "name": "Precision Strike Command",
-  "description": "Find, fix and finish from far away: rocket artillery and loitering-munition teams reach 20% farther and hit 15% harder, and recon drones, recon teams and the network center cost 25% less. No attack helicopters.",
+  "description": "Find, fix and finish from far away: rocket artillery and loitering-munition teams reach 20% farther and hit 15% harder, and recon drones, recon teams and the network center cost 25% less. No attack helicopters. Its own unit: the Precision Missile Launcher, which fires one heavy guided missile at a spotted target from farther than any other launcher.",
   "upgrades": [
     "us_precision_targeting"
   ],
@@ -13,5 +13,8 @@
   },
   "banned": [
     "us_attack_heli"
-  ]
+  ],
+  "units": {
+    "us_strike_launcher": 1
+  }
 }

@@ -145,6 +145,14 @@
     {"id": "us_tiltrotor", "category": "units", "archetype": "drone", "faction": "us", "size": 7.5, "tri_budget": 1500},
     {"id": "ae_transport_heli", "category": "units", "archetype": "drone", "faction": "ae", "size": 7.5, "tri_budget": 1500},
     {"id": "kp_transport_heli", "category": "units", "archetype": "drone", "faction": "kp", "size": 7.5, "tri_budget": 1500},
-    {"id": "eu_transport_heli", "category": "units", "archetype": "drone", "faction": "eu", "size": 7.5, "tri_budget": 1500}
+    {"id": "eu_transport_heli", "category": "units", "archetype": "drone", "faction": "eu", "size": 7.5, "tri_budget": 1500},
+    {"id": "us_heavy_gunship", "category": "units", "faction": "us", "archetype": "drone", "size": 6.8, "tri_budget": 1800},
+    {"id": "us_strike_launcher", "category": "units", "faction": "us", "archetype": "wheeled", "length": 8.0, "width": 2.6, "height": 3.2, "axles": 4, "cargo": "pods", "tri_budget": 2200},
+    {"id": "ae_swarm_hunters", "category": "units", "faction": "ae", "archetype": "infantry", "figures": 2, "weapon": "drone_case", "tri_budget": 1800},
+    {"id": "ae_dune_hunter", "category": "units", "faction": "ae", "archetype": "wheeled", "length": 5.2, "width": 2.4, "height": 2.2, "axles": 2, "cargo": "pods", "tri_budget": 1600},
+    {"id": "kp_long_range_gun", "category": "units", "faction": "kp", "archetype": "wheeled", "length": 10.0, "width": 3.0, "height": 3.0, "axles": 4, "cargo": "gun", "barrel_length": 8.0, "barrel_radius": 0.14, "tri_budget": 2500},
+    {"id": "kp_assault_tank", "category": "units", "faction": "kp", "archetype": "tracked", "length": 8.8, "width": 4.0, "height": 2.6, "turret_scale": 1.2, "barrel_length": 5.6, "barrel_radius": 0.12, "cage": true, "tri_budget": 3200},
+    {"id": "eu_wheeled_gun", "category": "units", "faction": "eu", "archetype": "wheeled", "length": 8.0, "width": 2.9, "height": 2.6, "axles": 4, "cargo": "gun", "barrel_length": 4.5, "barrel_radius": 0.09, "tri_budget": 2200},
+    {"id": "eu_mortar_carrier", "category": "units", "faction": "eu", "archetype": "tracked", "length": 6.6, "width": 3.2, "height": 2.2, "turret_scale": 0.8, "barrel_length": 2.2, "barrel_radius": 0.12, "tri_budget": 2600}
   ]
 }
