@@ -115,6 +115,8 @@ func _ready() -> void:
 	else:
 		runner.add_ai_from_scenario(content, scenario)
 	runner.scenario_data = scenario
+	if net == null and viewer == null:   # skirmish option (P4-10): single player only
+		runner.speed = clampi(int(scenario.get("game_speed", 100)), 50, 200) / 100.0
 	runner.start()
 	if not save_data.is_empty():
 		loader = SaveLoader.new()

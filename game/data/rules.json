@@ -19,5 +19,12 @@
     ["{f}_engineer", 12, -6],
     ["{f}_logistics_truck", 12, 0]
   ],
+  "_start_army_doc": "Skirmish option 'Starting force: small army' (P4-10): extra units per faction, [unit id, dx_m, dy_m] from the start position like start_kit.",
+  "start_army": {
+    "us": [["us_rifle_squad", 22, -10], ["us_rifle_squad", 22, 10], ["us_at_team", 20, 0], ["us_mbt", 30, -6], ["us_mbt", 30, 6]],
+    "ae": [["ae_rifle_squad", 22, -10], ["ae_rifle_squad", 22, 10], ["ae_at_team", 20, 0], ["ae_mbt", 30, -6], ["ae_mbt", 30, 6]],
+    "kp": [["kp_infantry_squad", 22, -10], ["kp_infantry_squad", 22, 10], ["kp_at_team", 20, 0], ["kp_mbt", 30, -6], ["kp_mbt", 30, 6]],
+    "eu": [["eu_rifle_squad", 22, -10], ["eu_rifle_squad", 22, 10], ["eu_at_team", 20, 0], ["eu_mbt", 30, -6], ["eu_mbt", 30, 6]]
+  },
   "skirmish_credits": [5000, 10000, 20000]
 }

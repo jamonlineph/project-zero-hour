@@ -40,6 +40,10 @@ var players: Dictionary[int, SimPlayer] = {}
 ## default to "none"; MatchSetup defaults scenarios to "buildings".
 var victory_rule: String = "none"
 var mission: SimMission = null   ## a scripted mission (P4-04a), or null
+## Skirmish options (P4-10): superweapons can't be built; salvage crates drop.
+var superweapons_off: bool = false
+var salvage: bool = false
+var crates: Array[int] = []   ## salvage crates, SalvageSystem.STRIDE ints each
 var vision: SimVision
 ## Player -> team. Players not listed are on a team of their own (team = id).
 var player_team: Dictionary[int, int] = {}
@@ -325,6 +329,7 @@ func step() -> void:
 	if _presence & WorldPresence.APS:
 		ProtectionSystem.step(self)
 	VeterancySystem.step(self)
+	SalvageSystem.step(self)
 	VictorySystem.step(self)
 	_remove_dead()
 	tick += 1

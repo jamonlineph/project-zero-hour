@@ -14,6 +14,12 @@ static func compute(w: SimWorld) -> int:
 	h.add_int(w.winner_team)
 	if w.mission != null:
 		w.mission.write_hash(h)
+	if w.superweapons_off or w.salvage:   # skirmish options (P4-10), so older replays hash as before
+		h.add_bool(w.superweapons_off)
+		h.add_bool(w.salvage)
+		h.add_int(w.crates.size())
+		for v: int in w.crates:
+			h.add_int(v)
 	w.map.write_hash(h)
 	w.vision.write_hash(h)
 	var player_ids: Array[int] = []

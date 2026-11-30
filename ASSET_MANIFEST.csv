@@ -94,6 +94,7 @@ game/assets/icons/units/ae_dune_hunter.png,Project Zero Hour contributors,"blend
 game/assets/icons/units/ae_engineer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_engineer)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/ae_fighter.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_fighter)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/ae_guard_unit.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_guard_unit)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_hero.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_hero)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/ae_howitzer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_howitzer)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/ae_ifv.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_ifv)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/ae_laser_cuas.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_laser_cuas)",CC-BY-SA-4.0,script,placeholder
@@ -117,6 +118,7 @@ game/assets/icons/units/eu_cuas_truck.png,Project Zero Hour contributors,"blende
 game/assets/icons/units/eu_engineer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_engineer)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/eu_fighter.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_fighter)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/eu_heavy_mbt.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_heavy_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_hero.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_hero)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/eu_howitzer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_howitzer)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/eu_ifv.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_ifv)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/eu_logistics_truck.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_logistics_truck)",CC-BY-SA-4.0,script,placeholder
@@ -135,6 +137,7 @@ game/assets/icons/units/kp_assault_tank.png,Project Zero Hour contributors,"blen
 game/assets/icons/units/kp_at_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_at_team)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/kp_engineer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_engineer)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/kp_ew_vehicle.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_ew_vehicle)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_hero.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_hero)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/kp_howitzer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_howitzer)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/kp_ifv.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_ifv)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/kp_infantry_squad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_infantry_squad)",CC-BY-SA-4.0,script,placeholder
@@ -154,6 +157,7 @@ game/assets/icons/units/us_at_team.png,Project Zero Hour contributors,"blender/b
 game/assets/icons/units/us_attack_heli.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_attack_heli)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/us_engineer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_engineer)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/us_heavy_gunship.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_heavy_gunship)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_hero.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_hero)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/us_ifv.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_ifv)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/us_laser_cuas.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_laser_cuas)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/us_light_vehicle.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_light_vehicle)",CC-BY-SA-4.0,script,placeholder
@@ -239,6 +243,7 @@ game/assets/models/units/ae_dune_hunter.glb,Project Zero Hour contributors,"blen
 game/assets/models/units/ae_engineer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_engineer)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/ae_fighter.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_fighter)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/ae_guard_unit.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_guard_unit)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_hero.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_hero)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/ae_howitzer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_howitzer)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/ae_ifv.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_ifv)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/ae_laser_cuas.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_laser_cuas)",CC-BY-SA-4.0,script,placeholder
@@ -262,6 +267,7 @@ game/assets/models/units/eu_cuas_truck.glb,Project Zero Hour contributors,"blend
 game/assets/models/units/eu_engineer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_engineer)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/eu_fighter.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_fighter)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/eu_heavy_mbt.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_heavy_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_hero.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_hero)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/eu_howitzer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_howitzer)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/eu_ifv.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_ifv)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/eu_logistics_truck.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_logistics_truck)",CC-BY-SA-4.0,script,placeholder
@@ -280,6 +286,7 @@ game/assets/models/units/kp_assault_tank.glb,Project Zero Hour contributors,"ble
 game/assets/models/units/kp_at_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_at_team)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/kp_engineer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_engineer)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/kp_ew_vehicle.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_ew_vehicle)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_hero.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_hero)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/kp_howitzer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_howitzer)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/kp_ifv.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_ifv)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/kp_infantry_squad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_infantry_squad)",CC-BY-SA-4.0,script,placeholder
@@ -299,6 +306,7 @@ game/assets/models/units/us_at_team.glb,Project Zero Hour contributors,"blender/
 game/assets/models/units/us_attack_heli.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_attack_heli)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/us_engineer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_engineer)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/us_heavy_gunship.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_heavy_gunship)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_hero.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_hero)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/us_ifv.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_ifv)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/us_laser_cuas.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_laser_cuas)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/us_light_vehicle.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_light_vehicle)",CC-BY-SA-4.0,script,placeholder

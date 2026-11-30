@@ -60,3 +60,12 @@ var mine_splash: int = 0       ## fixed-point meters
 var weapons: Array[WeaponDef] = []
 var model_path: String = ""
 var icon_path: String = ""
+
+
+## True if one of its abilities is a superweapon (P3-03); skirmish options can
+## rule these out (P4-10).
+func is_superweapon() -> bool:
+	for a: AbilityDef in abilities:
+		if a.kind == "superweapon":
+			return true
+	return false

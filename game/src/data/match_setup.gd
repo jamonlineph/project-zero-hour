@@ -34,6 +34,8 @@ static func build_from(content: ContentDb, sc: Dictionary, seed_value: int) -> S
 	world.damage_matrix = content.damage_matrix
 	world.rules = content.rules
 	world.victory_rule = str(sc.get("victory", "buildings"))
+	world.superweapons_off = not bool(sc.get("superweapons", true))   # skirmish options (P4-10)
+	world.salvage = bool(sc.get("salvage", false))
 	for p: Variant in sc.get("players", []):
 		var pd: Dictionary = p
 		var pid: int = int(pd.get("id", 0))

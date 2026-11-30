@@ -28,6 +28,7 @@ var strikes: Dictionary[String, StrikeDef] = {}
 var powers: Dictionary[String, PowerDef] = {}
 ## Skirmish setup data from rules.json (see MatchConfig).
 var start_kit: Array = []
+var start_army: Dictionary = {}   ## faction -> [[unit id, dx_m, dy_m]] (skirmish option, P4-10)
 var skirmish_credits: PackedInt32Array = [10000]
 var damage_matrix: DamageMatrix = DamageMatrix.new()
 var rules: SimRules = SimRules.new()

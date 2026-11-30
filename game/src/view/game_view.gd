@@ -20,6 +20,7 @@ var wrecks_made: int = 0
 var routes: WaypointLines
 ## Where open "reach" objectives ask the player to go (P4-09).
 var markers: MissionMarkers
+var crates: CratesView   ## salvage crates (P4-10)
 
 
 func setup(sim_world: SimWorld, content_db: ContentDb) -> void:
@@ -33,12 +34,15 @@ func setup(sim_world: SimWorld, content_db: ContentDb) -> void:
 	add_child(routes)
 	markers = MissionMarkers.new()
 	add_child(markers)
+	crates = CratesView.new()
+	add_child(crates)
 
 
 ## Call once per frame after the sim has stepped. alpha = progress into the tick.
 func sync(alpha: float) -> void:
 	markers.ground_height = ground_height
 	markers.refresh(world)
+	crates.refresh(world, local_player_id, ground_height, reveal_all, get_process_delta_time() if is_inside_tree() else 0.0)
 	for id: int in world.entity_ids:
 		if not _views.has(id):
 			_create_view(world.entities[id])
@@ -128,6 +132,9 @@ func play_events(events: Array[Dictionary]) -> void:
 	for ev: Dictionary in events:
 		sounds.play_alert(ev, world, local_player_id)
 		match ev["type"]:
+			"salvage":   # P4-10
+				if int(ev["player"]) == local_player_id:
+					sounds.play_ui("upgrade_complete")
 			"fired":
 				var shooter: UnitView = _views.get(ev["attacker"], null)
 				if shooter == null or not shooter.visible:

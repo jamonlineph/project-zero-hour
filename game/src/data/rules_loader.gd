@@ -34,6 +34,7 @@ static func load_rules(db: ContentDb, path: String) -> void:
 	db.rules.interop_reload_percent = clampi(int(interop.get("reload_percent", 0)), 0, 50)
 	db.rules.interop_doubler = str(interop.get("doubled_by", ""))
 	db.start_kit = src.get("start_kit", [])
+	db.start_army = src.get("start_army", {})
 	if src.has("skirmish_credits"):
 		db.skirmish_credits = int_list(db, src, "skirmish_credits", path, (src["skirmish_credits"] as Array).size())
 

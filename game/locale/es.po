@@ -153,7 +153,7 @@ msgstr "Alerta"
 msgid "All seven commanders beaten. Well done, commander."
 msgstr "Los siete comandantes, derrotados. Bien hecho, comandante."
 
-#: game/src/ui/main_menu.gd
+#: game/src/ui/menu_sides.gd
 msgid "Ally: %s"
 msgstr "Aliado: %s"
 
@@ -181,13 +181,17 @@ msgstr "Avanzar atacando"
 msgid "Attack-move here"
 msgstr "Avanzar atacando aquí"
 
-#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/replay_menu.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/replay_menu.gd game/src/ui/settings_menu.gd game/src/ui/skirmish_options_menu.gd
 msgid "Back"
 msgstr "Volver"
 
 #: game/data/ai/personalities.json
 msgid "Balanced"
 msgstr "Equilibrado"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Base only"
+msgstr "Solo la base"
 
 #: game/data/commands/eu_bastion.json
 msgid "Bastion Command"
@@ -409,11 +413,11 @@ msgstr "Fácil"
 msgid "End of replay (%s)"
 msgstr "Fin de la repetición (%s)"
 
-#: game/src/ui/main_menu.gd
+#: game/src/ui/menu_sides.gd
 msgid "Enemy 2: %s"
 msgstr "Enemigo 2: %s"
 
-#: game/src/ui/main_menu.gd
+#: game/src/ui/menu_sides.gd
 msgid "Enemy 3: %s"
 msgstr "Enemigo 3: %s"
 
@@ -492,6 +496,14 @@ msgstr "Completo"
 #: game/src/ui/pause_menu.gd
 msgid "Game saved"
 msgstr "Partida guardada"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Game speed applies to games against the computer only."
+msgstr "La velocidad del juego solo se aplica a partidas contra la computadora."
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Game speed: %d%%"
+msgstr "Velocidad del juego: %d%%"
 
 #: game/src/ui/main_menu.gd
 msgid "Gauntlet"
@@ -709,7 +721,7 @@ msgstr "Objetivo fallido: %s"
 msgid "Objectives"
 msgstr "Objetivos"
 
-#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd game/src/ui/skirmish_options_menu.gd
 msgid "Off"
 msgstr "No"
 
@@ -721,7 +733,7 @@ msgstr "Vieja Frontera"
 msgid "Old Town"
 msgstr "Casco Antiguo"
 
-#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd game/src/ui/skirmish_options_menu.gd
 msgid "On"
 msgstr "Sí"
 
@@ -764,6 +776,10 @@ msgstr "Operación completada."
 #: game/src/ui/main_menu.gd game/src/ui/operations_menu.gd
 msgid "Operations"
 msgstr "Operaciones"
+
+#: game/src/ui/main_menu.gd
+msgid "Options"
+msgstr "Opciones"
 
 #: game/src/main/main.gd
 msgid "Out of sync with the other player at tick %d. A replay was saved to %s: please send it with a bug report."
@@ -969,6 +985,10 @@ msgstr "Asaltante"
 msgid "Salt Flats (2v2)"
 msgstr "Salinas (2c2)"
 
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Salvage crates: %s"
+msgstr "Cajas de chatarra: %s"
+
 #: game/src/ui/main_menu.gd
 msgid "Sandbox"
 msgstr "Zona de pruebas"
@@ -1025,6 +1045,14 @@ msgstr "Blindaje de choque"
 msgid "Size: %d m"
 msgstr "Tamaño: %d m"
 
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Skirmish options"
+msgstr "Opciones de escaramuza"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Small army"
+msgstr "Ejército pequeño"
+
 #: game/src/ui/settings_menu.gd
 msgid "Sound"
 msgstr "Sonido"
@@ -1065,6 +1093,10 @@ msgstr "Escaramuza contra el ordenador"
 msgid "Start the match"
 msgstr "Empezar la partida"
 
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Starting force: %s"
+msgstr "Fuerza inicial: %s"
+
 #: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
 msgid "Stop"
 msgstr "Detener"
@@ -1076,6 +1108,10 @@ msgstr "Fuerte contra: %s."
 #: game/src/ui/main_menu.gd
 msgid "Style: %s"
 msgstr "Estilo: %s"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Superweapons: %s"
+msgstr "Superarmas: %s"
 
 #: game/src/editor/map_editor.gd
 msgid "Supply"
@@ -1218,8 +1254,8 @@ msgid "Victory"
 msgstr "Victoria"
 
 #: game/src/ui/main_menu.gd
-msgid "Watch computer vs computer"
-msgstr "Ver ordenador contra ordenador"
+msgid "Watch computers"
+msgstr "Ver a las computadoras"
 
 #: game/src/editor/map_editor.gd
 msgid "Water"

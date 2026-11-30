@@ -57,6 +57,19 @@ func _run() -> void:
 			failures.append("the credits don't show the engine's license")
 		credits.queue_free()
 		await process_frame
+		# Skirmish options (P4-10): the screen opens and a press changes a choice.
+		var options: Control = menu.call("open_skirmish_options")
+		await process_frame
+		var weapons_row: Button = options.find_child("Superweapons", true, false)
+		if weapons_row == null or not weapons_row.text.contains("On"):
+			failures.append("the Options screen has no Superweapons row")
+		else:
+			weapons_row.pressed.emit()
+			if bool(SkirmishOptions.get_value("superweapons")) or not weapons_row.text.contains("Off"):
+				failures.append("the Superweapons option didn't change")
+			weapons_row.pressed.emit()   # back to the default for the rest of the test
+		options.queue_free()
+		await process_frame
 		# Operations (P4-04b): the screen lists the first mission, ready to play.
 		var ops: Control = menu.call("open_operations")
 		await process_frame

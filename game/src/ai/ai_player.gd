@@ -227,7 +227,7 @@ func _build(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> int:
 ## none (P3-03), else "".
 func _superweapon_to_build(world: SimWorld, mine: _Mine) -> String:
 	var def: BuildingDef = world.content.get_building(superweapon) if superweapon != "" else null
-	if def == null or world.get_player(player_id).rank < def.requires_rank:
+	if def == null or world.superweapons_off or world.get_player(player_id).rank < def.requires_rank:
 		return ""
 	for b: SimEntity in mine.buildings:
 		if b.def_id == superweapon:

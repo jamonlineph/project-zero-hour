@@ -4,6 +4,19 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-10 skirmish options and salvage crates (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Options screen** (`SkirmishOptionsMenu`, "Options" beside "Watch computers", which was shortened from "Watch computer vs computer"): Superweapons on/off, Starting force (base only, or a small army of two infantry squads, an anti-tank team and two tanks: rules `start_army`), Salvage crates on/off, Game speed 75–150%. `SkirmishOptions.apply` writes them into the scenario (`superweapons`, `salvage`, extra `spawns`, `game_speed`), so replays and saves carry them; the defaults add nothing, so older scenarios play exactly as before.
+  - **Superweapons off** (`SimWorld.superweapons_off`): `BaseCommands.blocker` refuses buildings with a superweapon ability; the computers don't plan one.
+  - **Salvage crates** (new `SalvageSystem`, after veterancy, before victory): a destroyed vehicle (light or heavy armor) leaves a crate worth 20% of its cost; the first ground unit of any side within 3 m collects it; crates last 90 s. Drawn as small spinning boxes where the team can see them (`CratesView`); a sound when yours picks one up.
+  - **Game speed** is single player only: `SimRunner.speed`, set by main.gd when there is no network session and no replay; the rules don't change.
+  - The main menu's screen openers share one `_open` helper (it was going past 400 lines); the 2v2/FFA row labels moved to `MenuSides.team_row`.
+  - Hero models (art only for the next step): `us_hero`, `kp_hero` (one figure with a beret, shoulder boards and a radio whip) and `ae_hero`, `eu_hero` (command vehicles with an electronics mast and whips), from the Blender generators.
+- Tests: new `test_skirmish_options.gd` (8: defaults change nothing; superweapons off for players and computers; a starting army on each side; game speed; options cycle; salvage dropped, collected and paid; crates expire and need the option; the screen's labels). smoke_menu: the Options screen opens and its Superweapons row toggles. `tools/run_tests.sh` -> 560 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: options in LAN/online games (the LAN menu doesn't apply them yet).
+- Next: hero units (P4-10).
+- For the owner: none.
+
 ## 2026-11-30: P4-10 unit stances (Claude Code, branch claude/phase-0-wrapup)
 - Done (the owner: "finish the missing features ... you decide what's best for the game"):
   - **Stances** (new `Stances`, `SimEntity.stance`, command `SET_STANCE`): **Aggressive** is the default. An idle ground unit goes after the nearest enemy unit its team can see within its longest range + 10 m, gives up 30 m from where it stood (or when the enemy dies or is lost from sight), then returns to its spot; structures aren't chased. **Hold ground** never moves on its own (every unit's behavior until now). **Hold fire** picks no targets of its own but fights under attack, attack-move, guard, patrol and fire-at orders. Aircraft, drones, workers and garrisoned units never chase. Any player order ends a unit's own chase.

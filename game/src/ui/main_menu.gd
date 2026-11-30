@@ -120,7 +120,12 @@ func _ready() -> void:
 	_style_button.name = "Style"
 	_share_row([_difficulty_button, _style_button], 206)
 	_button(box, "Start skirmish vs computer", start_skirmish).name = "StartSkirmish"
-	_button(box, "Watch computer vs computer", start_watch).name = "Watch"
+	var watch_row := HBoxContainer.new()   # watching and the options share a row (P4-10)
+	watch_row.add_theme_constant_override("separation", 8)
+	box.add_child(watch_row)
+	_button(watch_row, "Watch computers", start_watch).name = "Watch"
+	_button(watch_row, "Options", open_skirmish_options).name = "Options"
+	_share_row(watch_row.get_children(), 206)
 	# LAN (P3-14) and online through a relay (P3-15) share a row.
 	var net := HBoxContainer.new()
 	net.add_theme_constant_override("separation", 8)
@@ -166,22 +171,26 @@ func start_watch() -> void:
 	_start(_scenario(true))
 
 
-## The 1v1 or 2v2 skirmish the menu describes (watching: computer vs computer).
+## The skirmish the menu describes (watching: computer vs computer), with
+## the Options screen's choices (P4-10).
 func _scenario(watch: bool) -> Dictionary:
 	var credits: int = content.skirmish_credits[credits_index]
+	var level: String = "normal" if watch else difficulty
+	var style: String = "balanced" if watch else personality
+	var sc: Dictionary
 	if ffa_mode:   # the two extra opponents use the 2v2 row's buttons (P4-09)
-		return MatchConfig.skirmish_ffa(content, map_id, faction, credits, watch,
-			"normal" if watch else difficulty, enemy, "balanced" if watch else personality, ally, enemy2,
+		sc = MatchConfig.skirmish_ffa(content, map_id, faction, credits, watch, level, enemy, style, ally, enemy2,
 			command, enemy_command)
-	if team_mode:
-		return MatchConfig.skirmish_2v2(content, map_id, faction, credits, watch,
-			"normal" if watch else difficulty, enemy, "balanced" if watch else personality, ally, enemy2,
+	elif team_mode:
+		sc = MatchConfig.skirmish_2v2(content, map_id, faction, credits, watch, level, enemy, style, ally, enemy2,
 			command, enemy_command)
-	if watch:
-		return MatchConfig.skirmish(content, map_id, faction, credits, true, "normal", enemy, "balanced",
-			command, enemy_command)
-	return MatchConfig.skirmish(content, map_id, faction, credits, false, difficulty, enemy, personality,
-		command, enemy_command)
+	else:
+		sc = MatchConfig.skirmish(content, map_id, faction, credits, watch, level, enemy, style, command, enemy_command)
+	return SkirmishOptions.apply(content, sc)
+
+
+func open_skirmish_options() -> SkirmishOptionsMenu:
+	return _open(SkirmishOptionsMenu.new(), "SkirmishOptionsMenu") as SkirmishOptionsMenu
 
 
 func start_sandbox() -> void:
@@ -189,19 +198,11 @@ func start_sandbox() -> void:
 
 
 func open_lan() -> LanMenu:
-	var lan := LanMenu.new()
-	lan.name = "LanMenu"
-	lan.menu = self
-	add_child(lan)
-	return lan
+	return _open(LanMenu.new(), "LanMenu", true) as LanMenu
 
 
 func open_online() -> OnlineMenu:
-	var m := OnlineMenu.new()
-	m.name = "OnlineMenu"
-	m.menu = self
-	add_child(m)
-	return m
+	return _open(OnlineMenu.new(), "OnlineMenu", true) as OnlineMenu
 
 
 func open_load() -> LoadMenu:
@@ -229,27 +230,15 @@ func open_replays() -> ReplayMenu:
 
 
 func open_operations() -> OperationsMenu:
-	var o := OperationsMenu.new()
-	o.name = "OperationsMenu"
-	o.menu = self
-	add_child(o)
-	return o
+	return _open(OperationsMenu.new(), "OperationsMenu", true) as OperationsMenu
 
 
 func open_gauntlet() -> GauntletMenu:
-	var g := GauntletMenu.new()
-	g.name = "GauntletMenu"
-	g.menu = self
-	add_child(g)
-	return g
+	return _open(GauntletMenu.new(), "GauntletMenu", true) as GauntletMenu
 
 
 func open_map_editor() -> MapEditor:
-	var editor := MapEditor.new()
-	editor.name = "MapEditor"
-	editor.menu = self
-	add_child(editor)
-	return editor
+	return _open(MapEditor.new(), "MapEditor", true) as MapEditor
 
 
 ## Loads the game's data and mods again (the map editor saved a map, P3-16)
@@ -267,17 +256,20 @@ func reload_content() -> void:
 
 
 func open_credits() -> CreditsMenu:
-	var menu := CreditsMenu.new()
-	menu.name = "CreditsMenu"
-	add_child(menu)
-	return menu
+	return _open(CreditsMenu.new(), "CreditsMenu") as CreditsMenu
 
 
 func open_settings() -> SettingsMenu:
-	var menu := SettingsMenu.new()
-	menu.name = "SettingsMenu"
-	add_child(menu)
-	return menu
+	return _open(SettingsMenu.new(), "SettingsMenu") as SettingsMenu
+
+
+## Opens a screen over the menu; `with_menu` screens get `menu` set to this one.
+func _open(screen: Control, screen_name: String, with_menu: bool = false) -> Control:
+	screen.name = screen_name
+	if with_menu:
+		screen.set("menu", self)
+	add_child(screen)
+	return screen
 
 
 func _start(scenario: Dictionary) -> void:
@@ -376,12 +368,9 @@ func _refresh_labels() -> void:
 	_credits_button.text = Loc.t("Credits: %d") % content.skirmish_credits[credits_index]
 	_mode_button.text = Loc.t("Mode: %s") % (Loc.t("Free-for-all") if ffa_mode else Loc.t("2v2 with ally") if team_mode else "1v1")
 	_team_row.visible = team_mode or ffa_mode
-	if ffa_mode:
-		_ally_button.text = Loc.t("Enemy 2: %s") % Loc.t(MatchConfig.FACTIONS[ally if ally != "" else enemy])
-		_enemy2_button.text = Loc.t("Enemy 3: %s") % Loc.t(MatchConfig.FACTIONS[enemy2 if enemy2 != "" else enemy])
-	else:
-		_ally_button.text = Loc.t("Ally: %s") % Loc.t(MatchConfig.FACTIONS[ally if ally != "" else faction])
-		_enemy2_button.text = Loc.t("Enemy 2: %s") % Loc.t(MatchConfig.FACTIONS[enemy2 if enemy2 != "" else enemy])
+	var team: Array[String] = MenuSides.team_row(ffa_mode, faction, enemy, ally, enemy2)
+	_ally_button.text = team[0]
+	_enemy2_button.text = team[1]
 	_difficulty_button.text = Loc.t("Computer: %s") % (Loc.t("Brutal (cheats: +20% income)") if difficulty == "brutal" \
 		else Loc.t(difficulty.capitalize()))
 	_style_button.text = Loc.t("Style: %s") % Loc.t(personality.capitalize())

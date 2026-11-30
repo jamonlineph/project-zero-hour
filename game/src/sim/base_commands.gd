@@ -63,6 +63,8 @@ static func blocker(world: SimWorld, player_id: int, def: BuildingDef) -> String
 	var player: SimPlayer = world.get_player(player_id)
 	if not CommandRules.allowed(world, player_id, def.id):
 		return "not available to your Command"
+	if world.superweapons_off and def.is_superweapon():
+		return "superweapons are off in this match"
 	if player.credits < CommandRules.cost(world, player_id, def.id, def.cost):
 		return "not enough credits"
 	if not world.has_requirements(player_id, def.requires):

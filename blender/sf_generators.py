@@ -160,7 +160,7 @@ def infantry(spec, palette):
     for i, (ox, oy) in enumerate(origins):
         def part(obj, bone):
             sf_rig.attach(obj, arm, sf_rig.bone_name(i, bone))
-        _soldier(i, ox, oy, s, m, part)
+        _soldier(i, ox, oy, s, m, part, spec.get("hero", False))
         if weapon == "launcher" and i % 2 == 0:
             tube = cylinder(f"launcher_{i}", 0.09 * s, 1.1 * s, (ox + 0.2 * s, oy - 0.1 * s, 1.5 * s), m["accent"], axis="Y", segments=10)
             part(tube, "arm_r")
@@ -172,8 +172,10 @@ def infantry(spec, palette):
     sf_rig.add_animations(arm, figures)
 
 
-def _soldier(i, ox, oy, s, m, part):
-    """One soldier's body parts, each attached to its bone."""
+def _soldier(i, ox, oy, s, m, part, hero=False):
+    """One soldier's body parts, each attached to its bone. A hero (P4-10)
+    wears a team-colored beret instead of a helmet, shoulder boards and a
+    tall radio whip on the pack, so one figure reads apart from a squad."""
     for side, sx in (("l", -1), ("r", 1)):
         x = ox + sx * 0.1 * s
         part(loft(f"leg_{side}_{i}", _rect(x, oy, 0.17 * s, 0.22 * s), 0.12 * s, _rect(x, oy, 0.2 * s, 0.24 * s), 0.88 * s, m["accent"]), "leg_" + side)
@@ -188,6 +190,14 @@ def _soldier(i, ox, oy, s, m, part):
     part(chamfer_box(f"pack_{i}", (0.34 * s, 0.16 * s, 0.4 * s), (ox, oy + 0.22 * s, 1.18 * s), m["accent"], 0.04 * s), "spine")
     part(cylinder(f"neck_{i}", 0.06 * s, 0.1 * s, (ox, oy, 1.47 * s), m["skin"], segments=6), "head")
     part(sphere(f"head_{i}", 0.12 * s, (ox, oy, 1.6 * s), m["skin"]), "head")
+    if hero:
+        part(sphere(f"beret_{i}", 0.15 * s, (ox + 0.03 * s, oy + 0.01 * s, 1.7 * s), m["team"], scale=(1.1, 1.05, 0.45)), "head")
+        part(box(f"badge_{i}", (0.05 * s, 0.02 * s, 0.05 * s), (ox - 0.06 * s, oy - 0.13 * s, 1.72 * s), m["metal"]), "head")
+        for side, sx in (("l", -1), ("r", 1)):
+            part(box(f"board_{side}_{i}", (0.14 * s, 0.12 * s, 0.03 * s), (ox + sx * 0.2 * s, oy, 1.43 * s), m["team"]), "spine")
+        part(cylinder(f"whip_{i}", 0.012 * s, 0.9 * s, (ox + 0.12 * s, oy + 0.26 * s, 1.75 * s), m["metal"], segments=5), "spine")
+        part(box(f"radio_{i}", (0.2 * s, 0.1 * s, 0.22 * s), (ox + 0.08 * s, oy + 0.33 * s, 1.22 * s), m["dark"]), "spine")
+        return
     part(sphere(f"helmet_{i}", 0.155 * s, (ox, oy + 0.01 * s, 1.67 * s), m["body"], scale=(1.0, 1.05, 0.7)), "head")
     part(cylinder(f"brim_{i}", 0.165 * s, 0.03 * s, (ox, oy + 0.01 * s, 1.62 * s), m["accent"], segments=12), "head")
     part(box(f"goggles_{i}", (0.2 * s, 0.05 * s, 0.05 * s), (ox, oy - 0.13 * s, 1.67 * s), m["glass"]), "head")

@@ -260,7 +260,7 @@ msgstr ""
 msgid "All seven commanders beaten. Well done, commander."
 msgstr ""
 
-#: game/src/ui/main_menu.gd
+#: game/src/ui/menu_sides.gd
 msgid "Ally: %s"
 msgstr ""
 
@@ -332,7 +332,7 @@ msgstr ""
 msgid "Attacks early and often with infantry and light vehicles; skips research and superweapons."
 msgstr ""
 
-#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/replay_menu.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/replay_menu.gd game/src/ui/settings_menu.gd game/src/ui/skirmish_options_menu.gd
 msgid "Back"
 msgstr ""
 
@@ -354,6 +354,10 @@ msgstr ""
 
 #: game/data/powers/us_unlock_recon_team.json
 msgid "Barracks can train the special recon team, a long-sighted spotter."
+msgstr ""
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Base only"
 msgstr ""
 
 #: game/data/commands/eu_bastion.json
@@ -828,11 +832,11 @@ msgstr ""
 msgid "End of replay (%s)"
 msgstr ""
 
-#: game/src/ui/main_menu.gd
+#: game/src/ui/menu_sides.gd
 msgid "Enemy 2: %s"
 msgstr ""
 
-#: game/src/ui/main_menu.gd
+#: game/src/ui/menu_sides.gd
 msgid "Enemy 3: %s"
 msgstr ""
 
@@ -990,6 +994,14 @@ msgstr ""
 
 #: game/src/ui/pause_menu.gd
 msgid "Game saved"
+msgstr ""
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Game speed applies to games against the computer only."
+msgstr ""
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Game speed: %d%%"
 msgstr ""
 
 #: game/src/ui/main_menu.gd
@@ -1456,7 +1468,7 @@ msgstr ""
 msgid "Objectives"
 msgstr ""
 
-#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd game/src/ui/skirmish_options_menu.gd
 msgid "Off"
 msgstr ""
 
@@ -1484,7 +1496,7 @@ msgstr ""
 msgid "Old concrete tank obstacles. Vehicles can't cross them; infantry walk between them. An attack order can blow them open."
 msgstr ""
 
-#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd
+#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd game/src/ui/skirmish_options_menu.gd
 msgid "On"
 msgstr ""
 
@@ -1530,6 +1542,10 @@ msgstr ""
 
 #: game/src/ui/main_menu.gd game/src/ui/operations_menu.gd
 msgid "Operations"
+msgstr ""
+
+#: game/src/ui/main_menu.gd
+msgid "Options"
 msgstr ""
 
 #: game/src/main/main.gd
@@ -1820,6 +1836,10 @@ msgstr ""
 msgid "Salt Flats (2v2)"
 msgstr ""
 
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Salvage crates: %s"
+msgstr ""
+
 #: game/src/ui/main_menu.gd
 msgid "Sandbox"
 msgstr ""
@@ -1924,6 +1944,14 @@ msgstr ""
 msgid "Size: %d m"
 msgstr ""
 
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Skirmish options"
+msgstr ""
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Small army"
+msgstr ""
+
 #: game/data/units/us_sniper_team.json
 msgid "Sniper Team"
 msgstr ""
@@ -2008,6 +2036,10 @@ msgstr ""
 msgid "Start the match"
 msgstr ""
 
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Starting force: %s"
+msgstr ""
+
 #: game/data/powers/eu_cruise_strike.json
 msgid "Stealth Cruise Strike"
 msgstr ""
@@ -2034,6 +2066,10 @@ msgstr ""
 
 #: game/src/ui/main_menu.gd
 msgid "Style: %s"
+msgstr ""
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Superweapons: %s"
 msgstr ""
 
 #: game/src/editor/map_editor.gd
@@ -2369,7 +2405,7 @@ msgid "Viper throws everything at you before your factories are warm. Hold the f
 msgstr ""
 
 #: game/src/ui/main_menu.gd
-msgid "Watch computer vs computer"
+msgid "Watch computers"
 msgstr ""
 
 #: game/src/editor/map_editor.gd
