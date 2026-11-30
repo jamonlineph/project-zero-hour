@@ -31,13 +31,18 @@ static func allowed(world: SimWorld, player_id: int, id: String) -> bool:
 	return c == null or not c.banned.has(id)
 
 
-## The player's Command's own units with their AI mix weights (P5-02b).
-static func ai_units(world: SimWorld, player_id: int) -> Dictionary[String, int]:
+## How a computer player's unit mix changes with its Command: its own
+## units' weights (P5-02b) plus its ai_mix changes (P5-02c).
+static func ai_mix(world: SimWorld, player_id: int) -> Dictionary[String, int]:
+	var out: Dictionary[String, int] = {}
 	var c: CommandDef = def_of(world, player_id)
-	if c != null:
-		return c.units
-	var none: Dictionary[String, int] = {}
-	return none
+	if c == null:
+		return out
+	for u: String in c.units:
+		out[u] = c.units[u]
+	for u: String in c.ai_mix:
+		out[u] = out.get(u, 0) + c.ai_mix[u]
+	return out
 
 
 ## At the start of a match: the Command's upgrades, for the units already

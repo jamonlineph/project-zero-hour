@@ -32,6 +32,12 @@ static func load_command(db: ContentDb, path: String) -> void:
 	else:
 		for k: Variant in own:
 			c.units[str(k)] = maxi(0, int(own[k]))
+	var mix: Variant = src.get("ai_mix", {})
+	if not mix is Dictionary:
+		db.errors.append("%s: 'ai_mix' must be an object" % path)
+	else:
+		for k: Variant in mix:
+			c.ai_mix[str(k)] = int(mix[k])
 	if c.id != "":
 		db.commands[c.id] = c
 
@@ -57,7 +63,8 @@ static func validate(db: ContentDb) -> void:
 				db.errors.append("command %s grants unknown upgrade '%s'" % [c.id, u])
 			elif not up.granted:
 				db.errors.append("command %s grants upgrade '%s', which isn't marked granted" % [c.id, u])
-		for id: String in c.banned + PackedStringArray(c.cost_percent.keys()) + PackedStringArray(c.units.keys()):
+		for id: String in c.banned + PackedStringArray(c.cost_percent.keys()) + PackedStringArray(c.units.keys()) \
+				+ PackedStringArray(c.ai_mix.keys()):
 			var def_faction: String = ""
 			if db.units.has(id):
 				def_faction = db.units[id].faction

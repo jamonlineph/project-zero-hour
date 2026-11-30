@@ -180,8 +180,11 @@ func test_only_its_command_can_build_its_unit() -> void:
 
 func test_the_ai_mix_gains_its_commands_unit() -> void:
 	var w: SimWorld = _world("", "kp_shock_armor")
-	assert_eq(CommandRules.ai_units(w, 2).get("kp_assault_tank", 0), 2)
-	assert_true(CommandRules.ai_units(w, 1).is_empty(), "a standard Command has no units of its own")
+	assert_eq(CommandRules.ai_mix(w, 2).get("kp_assault_tank", 0), 2)
+	assert_true(CommandRules.ai_mix(w, 1).is_empty(), "a standard Command changes nothing")
+	var arty: SimWorld = _world("", "kp_artillery_corps")
+	var mix: Dictionary[String, int] = CommandRules.ai_mix(arty, 2)
+	assert_true(mix.get("kp_howitzer", 0) > 0 and mix.get("kp_mbt", 0) < 0, "Artillery Corps should lean to guns: %s" % mix)
 
 
 func test_lan_games_carry_the_hosts_commands() -> void:

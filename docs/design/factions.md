@@ -82,12 +82,12 @@ Before a match each side picks its faction's standard Command or one of two othe
 | America | Precision Strike Command | rocket artillery and loitering teams +20% range, +15% damage; recon drones and teams, network center −25% | no attack helicopters |
 | UAE | Swarm Command | swarm launchers, recon drones and the drone complex −25%; swarm drones +20% damage | main battle tanks +20% |
 | UAE | Desert Lightning Command | raiders, IFVs and special forces +15% speed; raiders −25% | no howitzers or rocket artillery |
-| North Korea | Artillery Corps | howitzers and rocket artillery +15% range and −15% price; artillery post −25% | main battle tanks +20%; no strike jets |
+| North Korea | Artillery Corps | howitzers and rocket artillery +15% range and −15% price; artillery post −25% | main battle tanks +10%; no strike jets |
 | North Korea | Shock Armor Corps | main battle tanks and IFVs +15% health; main battle tanks −10% | infantry squads +25%; no infiltrators |
 | EU | Rapid Reaction Force | air-assault squads, transport and attack helicopters −20%; helicopters +15% speed | no heavy breakthrough tanks |
 | EU | Bastion Command | bunkers, point defenses and SAM sites −25%; air-defense vehicles +20% range | no fighters |
 
-Each Command also has **a unit of its own** (P5-02b) that no other Command, and not the standard one, can build. It is built at the usual factory and hidden there for everyone else; computer players with that Command add it to their unit mix (the weight in the Command's `units`):
+Each Command also has **a unit of its own** (P5-02b) that no other Command, and not the standard one, can build. It is built at the usual factory and hidden there for everyone else; computer players with that Command add it to their unit mix (the weight in the Command's `units`). A Command can also steer its computer players toward its strengths with `ai_mix` (P5-02c: weight changes, such as more guns and fewer tanks for the Artillery Corps):
 
 | Command | Its own unit | Built at | What it does |
 |---|---|---|---|

@@ -16,3 +16,6 @@ var banned: PackedStringArray = []            ## unit and building ids it can't 
 ## Its own units (P5-02b): only players with this Command can build them.
 ## Unit id -> weight added to the AI's unit mix when it plays this Command.
 var units: Dictionary[String, int] = {}
+## How computer players with this Command change their unit mix (P5-02c):
+## unit id -> weight added (negative: fewer). Steers them to its strengths.
+var ai_mix: Dictionary[String, int] = {}

@@ -4,6 +4,24 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P5-02c Command balance with AI matches (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Played each of the eight Commands against its own faction's standard Command on Riverside: 2 matches from the west, 2 from the east, with `tests/tools/ai_matches.gd ... vs=kp,kp cmd=kp_artillery_corps,` (or `cmd=,<id>` for the east).
+  - Results, Command's wins–losses:
+    - Shock Armor 2–2, Bastion 2–2, Precision Strike 1–1, Swarm 1–1 (west only).
+    - Air Cavalry 2–0 and Desert Lightning 1–0 with 1 draw (west only).
+    - Artillery Corps 0–4, Rapid Reaction 0–3 with 1 draw.
+  - In these seeds the east side won most KP and EU mirror matches, so only the two that lost from both sides were changed.
+  - New `ai_mix` in Command files: weight changes to a computer player's unit mix, so it leans to its Command's strengths. `CommandRules.ai_mix` merges it with the Command's own units; AiProduction applies it (never below 0).
+    - Artillery Corps: +1 howitzer, +1 rocket artillery, −1 tank, Long-Range Gun weight 2. Its AI had never built that gun: expensive, low-weight units stay at the back of the AI's buying order.
+    - Rapid Reaction: +2 attack helicopters, +1 transport helicopter, −1 tank.
+  - Artillery Corps' tank surcharge eased from +20% to +10% (description, Spanish and the factions table updated).
+  - After the change: Rapid Reaction 3–1, Artillery Corps 1–3 (tuned further below).
+- Tests: `test_commands.gd` checks Artillery Corps' AI leans to guns and away from tanks. `tools/run_tests.sh` -> 516 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: other maps, more seeds, human play.
+- Next: more seeds and maps for the Commands (P5-02c stays open).
+- For the owner: none.
+
 ## 2026-11-30: P4-09 map preview in the skirmish menu (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - The skirmish menu shows **a preview of the chosen map** beside its buttons. It draws ground shaded by height in the biome's colors, water, obstacles, bridges, houses, supply sites (gold), capturable buildings (white), and the numbered start positions in their players' colors.

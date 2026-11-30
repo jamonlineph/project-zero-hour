@@ -2,7 +2,7 @@
   "id": "kp_artillery_corps",
   "faction": "kp",
   "name": "Artillery Corps",
-  "description": "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. Main battle tanks cost 20% more, and there are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter.",
+  "description": "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. Main battle tanks cost 10% more, and there are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter.",
   "upgrades": [
     "kp_corps_gunnery"
   ],
@@ -10,12 +10,17 @@
     "kp_howitzer": -15,
     "kp_rocket_artillery": -15,
     "kp_artillery_post": -25,
-    "kp_mbt": 20
+    "kp_mbt": 10
   },
   "banned": [
     "kp_strike_jet"
   ],
   "units": {
-    "kp_long_range_gun": 1
+    "kp_long_range_gun": 2
+  },
+  "ai_mix": {
+    "kp_howitzer": 1,
+    "kp_rocket_artillery": 1,
+    "kp_mbt": -1
   }
 }

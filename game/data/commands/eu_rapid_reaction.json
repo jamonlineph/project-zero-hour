@@ -16,5 +16,10 @@
   ],
   "units": {
     "eu_wheeled_gun": 2
+  },
+  "ai_mix": {
+    "eu_attack_heli": 2,
+    "eu_transport_heli": 1,
+    "eu_mbt": -1
   }
 }
