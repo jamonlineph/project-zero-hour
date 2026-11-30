@@ -302,6 +302,9 @@ func _find_parts() -> void:
 		_turret_rest = _turret.rotation.y
 	if _barrel != null:
 		_barrel_rest = _barrel.rotation.x
+	var rotors: Array[Node3D] = RotorSpinner.rotors_in(_model)   # helicopters (art pass)
+	if not rotors.is_empty():
+		_model.add_child(RotorSpinner.new(rotors))
 	_height = _model_height()
 
 

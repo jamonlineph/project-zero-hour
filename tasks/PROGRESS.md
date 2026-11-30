@@ -4,6 +4,18 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: art pass 2: helicopters and jets, spinning rotors (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - All 14 aircraft had used the drone generator, so helicopters looked like quadcopters. New original generators in `blender/sf_aircraft.py`:
+    - `heli`: attack, transport and tiltrotor; fuselage, cockpit glass, tail boom and fin, main and tail rotors, skids; stub wings and pods on attack models.
+    - `jet`: swept wings with team-colored tops, twin fins, intakes, nozzles, canopy; a stealth variant and an unmanned wingman.
+  - The aircraft specs in `blender/specs/placeholders.json` now use these archetypes; the 14 models and icons were rebuilt.
+  - **Rotors spin in the game**: a small `RotorSpinner` node (`game/src/view/rotor_spinner.gd`), attached by `UnitView` when a model has `rotor_*` hubs. The generator puts each hub's pivot at its center.
+- Tests: new `test_rotor_spinner.gd` (3 tests, on the real helicopter model): a main and a tail rotor are found; they turn in place without moving; tanks have none. `tools/run_tests.sh` -> 529 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: on a phone.
+- Next: infantry, drones and the special building styles (bunker, trench, SAM, obstacles); textures.
+- For the owner: none.
+
 ## 2026-11-30: art pass on the generated models (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - The owner asked for sprites and graphics the same as the classic game. Copying its art isn't allowed (golden rule 1), so the Blender generators were reworked toward the same kind of look, from generic real-world vehicle and building anatomy (details in the art pass section of `docs/04-art-pipeline.md`):

@@ -116,3 +116,5 @@ All placeholder art: Blender grey-box models from `blender/build_assets.py`.
 | `art/tanks_before_after.png` | Build icons before (top) and after (bottom) the tracked-vehicle redesign: America's, North Korea's, the EU's and the UAE's tanks and America's IFV |
 | `art/trucks_buildings_before_after.png` | Before and after: a truck, a raider, rocket artillery, a command HQ, barracks, power plant and vehicle depot |
 | `art/base_after_art_pass.png` | An American base on Riverside at 2:00 with the new models, computer vs computer (`--watch=riverside --camera=50,128,70`) |
+| `art/aircraft_before_after.png` | Aircraft before (top, all on the drone generator) and after: attack helicopter, heavy gunship, transport helicopter, tiltrotor, stealth fighter, strike jet and wingman drone |
+| `art/aircraft_in_game.png` | The new helicopters in flight on the sandbox, with spinning rotors (a staged scene, `--reveal`) |

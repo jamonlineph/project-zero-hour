@@ -11,6 +11,7 @@ negative X rotation raises the front (-Y) of a part.
 """
 
 import sf_rig  # noqa: E402
+import sf_aircraft  # noqa: E402  (helicopters and jets, art pass 2026-11-30)
 import sf_vehicles  # noqa: E402  (tracked vehicles, art pass 2026-11-30)
 from sf_common import TEAM_MATERIAL, box, chamfer_box, cylinder, empty, get_material, prism_x, set_origin, sphere
 
@@ -345,4 +346,6 @@ ARCHETYPES = {
     "infantry": infantry,
     "drone": drone,
     "building": building,
+    "heli": sf_aircraft.heli,
+    "jet": sf_aircraft.jet,
 }
