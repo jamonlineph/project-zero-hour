@@ -153,6 +153,10 @@ msgstr "Cuerpo de Artillería"
 msgid "Attack-move"
 msgstr "Avanzar atacando"
 
+#: game/src/ui/radial_menu.gd
+msgid "Attack-move here"
+msgstr "Avanzar atacando aquí"
+
 #: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/settings_menu.gd
 msgid "Back"
 msgstr "Volver"
@@ -425,6 +429,10 @@ msgstr "Localizar, fijar y rematar desde lejos: la artillería de cohetes y los 
 msgid "Fire at"
 msgstr "Disparar a"
 
+#: game/src/ui/radial_menu.gd
+msgid "Fire here"
+msgstr "Disparar aquí"
+
 #: game/src/ui/settings_menu.gd
 msgid "Frame rate limit"
 msgstr "Límite de fotogramas"
@@ -461,6 +469,10 @@ msgstr "Recibiendo la partida hasta ahora..."
 msgid "Guard"
 msgstr "Escoltar"
 
+#: game/src/ui/radial_menu.gd
+msgid "Guard this"
+msgstr "Proteger esto"
+
 #: game/src/ui/main_menu.gd
 msgid "Hard"
 msgstr "Difícil"
@@ -473,7 +485,7 @@ msgstr "Helicópteros y cazas llevan el combate: los helicópteros de ataque, lo
 msgid "Hill"
 msgstr "Colina"
 
-#: game/src/ui/command_menus.gd
+#: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
 msgid "Hold"
 msgstr "Mantener posición"
 
@@ -588,6 +600,10 @@ msgstr "Espejo: %s"
 #: game/src/ui/main_menu.gd
 msgid "Mode: %s"
 msgstr "Modo: %s"
+
+#: game/src/ui/radial_menu.gd
+msgid "Move here"
+msgstr "Mover aquí"
 
 #: game/src/ui/touch_bar.gd
 msgid "Moves and attacks join the end of each unit's route instead of replacing it (Shift)"
@@ -709,6 +725,10 @@ msgstr "Desplazar en el borde de la pantalla (ratón)"
 msgid "Patrol"
 msgstr "Patrullar"
 
+#: game/src/ui/radial_menu.gd
+msgid "Patrol here"
+msgstr "Patrullar hasta aquí"
+
 #: game/src/ui/pause_menu.gd
 msgid "Paused"
 msgstr "En pausa"
@@ -776,6 +796,10 @@ msgstr "Salir"
 #: game/src/ui/pause_menu.gd
 msgid "Quit to menu"
 msgstr "Salir al menú"
+
+#: game/src/ui/radial_menu.gd
+msgid "Rally here"
+msgstr "Punto de reunión aquí"
 
 #: game/src/ui/main_menu.gd
 msgid "Random"
@@ -965,7 +989,7 @@ msgstr "Escaramuza contra el ordenador"
 msgid "Start the match"
 msgstr "Empezar la partida"
 
-#: game/src/ui/command_menus.gd
+#: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
 msgid "Stop"
 msgstr "Detener"
 

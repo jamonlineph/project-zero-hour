@@ -28,7 +28,7 @@ LITERAL = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
 LOC_CALL = re.compile(r'Loc\.t\("((?:[^"\\\n]|\\.)*)"\)')
 # Where shown text starts on a line: after these, up to a ".name =" (node
 # names aren't shown) or the end of the line.
-SHOWN = re.compile(r'\.text = |tooltip_text = |placeholder_text = |_cycle\(|_header\(|_tool\(|_make\(|"label": |"tooltip": |open_game_over\(')
+SHOWN = re.compile(r'\.text = |tooltip_text = |placeholder_text = |_cycle\(|_header\(|_tool\(|_make\(|"label": |"tooltip": |open_game_over\(|out\.append\(\[')
 BUTTON = re.compile(r'_button\([^,()]+,\s*("(?:[^"\\\n]|\\.)*")')   # _button(parent, "Text", action)
 SKIP_LINE = re.compile(r'find_child|get_node|has_node|begins_with|ends_with|DevCapture|push_error|print\(|fps \| state')
 

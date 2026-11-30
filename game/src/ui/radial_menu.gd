@@ -58,6 +58,8 @@ func entries_for(selection: SelectionController) -> Array[Array]:
 		out.append(["Patrol here", func() -> void: selection.order_patrol(p)])
 		out.append(["Stop", selection.order_stop])
 		out.append(["Hold", selection.order_hold])
+	if selection.selected_any(func(e: SimEntity) -> bool: return GroundFire.can_any(e)):
+		out.append(["Fire here", func() -> void: ArmedClicks.ground_fire(selection, p)])   # P4-09
 	var ward: int = selection.pick_own_entity(p) if armed else 0
 	if ward != 0 and not selection.selected.has(ward):
 		out.append(["Guard this", func() -> void: selection.order_guard(ward)])

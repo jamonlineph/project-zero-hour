@@ -292,6 +292,10 @@ msgstr ""
 msgid "Attack-move"
 msgstr ""
 
+#: game/src/ui/radial_menu.gd
+msgid "Attack-move here"
+msgstr ""
+
 #: game/data/ai/personalities.json
 msgid "Attacks early and often with infantry and light vehicles; skips research and superweapons."
 msgstr ""
@@ -872,6 +876,10 @@ msgstr ""
 msgid "Fire at"
 msgstr ""
 
+#: game/src/ui/radial_menu.gd
+msgid "Fire here"
+msgstr ""
+
 #: game/data/scenarios/op_clear_sky_1.json
 msgid "First Light"
 msgstr ""
@@ -948,6 +956,10 @@ msgstr ""
 msgid "Guard"
 msgstr ""
 
+#: game/src/ui/radial_menu.gd
+msgid "Guard this"
+msgstr ""
+
 #: game/data/units/us_rocket_artillery.json
 msgid "Guided Rocket Artillery"
 msgstr ""
@@ -1016,7 +1028,7 @@ msgstr ""
 msgid "Hill"
 msgstr ""
 
-#: game/src/ui/command_menus.gd
+#: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
 msgid "Hold"
 msgstr ""
 
@@ -1292,6 +1304,10 @@ msgstr ""
 msgid "Mortar Carrier"
 msgstr ""
 
+#: game/src/ui/radial_menu.gd
+msgid "Move here"
+msgstr ""
+
 #: game/src/ui/touch_bar.gd
 msgid "Moves and attacks join the end of each unit's route instead of replacing it (Shift)"
 msgstr ""
@@ -1444,6 +1460,10 @@ msgstr ""
 msgid "Patrol Fighter"
 msgstr ""
 
+#: game/src/ui/radial_menu.gd
+msgid "Patrol here"
+msgstr ""
+
 #: game/src/ui/pause_menu.gd
 msgid "Paused"
 msgstr ""
@@ -1542,6 +1562,10 @@ msgstr ""
 
 #: game/data/buildings/rail_depot.json
 msgid "Rail Depot"
+msgstr ""
+
+#: game/src/ui/radial_menu.gd
+msgid "Rally here"
 msgstr ""
 
 #: game/src/ui/main_menu.gd
@@ -1868,7 +1892,7 @@ msgstr ""
 msgid "Stealth Fighter"
 msgstr ""
 
-#: game/src/ui/command_menus.gd
+#: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
 msgid "Stop"
 msgstr ""
 
