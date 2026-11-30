@@ -421,6 +421,10 @@ msgstr "Combatir"
 msgid "Find, fix and finish from far away: rocket artillery and loitering-munition teams reach 20% farther and hit 15% harder, and recon drones, recon teams and the network center cost 25% less. No attack helicopters. Its own unit: the Precision Missile Launcher, which fires one heavy guided missile at a spotted target from farther than any other launcher."
 msgstr "Localizar, fijar y rematar desde lejos: la artillería de cohetes y los equipos de municiones merodeadoras llegan un 20% más lejos y golpean un 15% más fuerte, y los drones de reconocimiento, los equipos de reconocimiento y el centro de red cuestan un 25% menos. Sin helicópteros de ataque. Su unidad propia: el Lanzamisiles de Precisión, que dispara un misil guiado pesado contra un blanco localizado desde más lejos que cualquier otro lanzador."
 
+#: game/src/ui/command_menus.gd
+msgid "Fire at"
+msgstr "Disparar a"
+
 #: game/src/ui/settings_menu.gd
 msgid "Frame rate limit"
 msgstr "Límite de fotogramas"
@@ -1024,6 +1028,10 @@ msgstr "No se puede llegar a la casa en (%d, %d)."
 #: game/src/editor/map_doc.gd
 msgid "The supply site at (%d, %d) can't be reached."
 msgstr "No se puede llegar al punto de suministro en (%d, %d)."
+
+#: game/src/ui/command_menus.gd
+msgid "Then tap or click a point: guns with splash shell it until another order (or Ctrl+right-click)"
+msgstr "Luego toca o haz clic en un punto: las armas de área lo bombardean hasta otra orden (o Ctrl+clic derecho)"
 
 #: game/src/ui/command_menus.gd
 msgid "Then tap or click the far end of the route"

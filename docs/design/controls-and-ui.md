@@ -17,6 +17,7 @@ Touch and mouse are equals: every action must be possible with either. The HUD l
 | Rotate camera | , and . | ✅ |
 | Attack-move / hold / guard / patrol | A / H / G (then click what to guard) / Patrol button (then click the far end); right-click cancels a pending order | ✅ |
 | Queued orders (waypoints, P4-09) | Hold Shift with a right-click move or attack, or with an attack-move click: the order joins the end of each selected unit's route instead of replacing it (up to 16 steps). Units idle when it is given start at once. The selected units' routes show as green (move) and red (attack) lines on the ground. Any order given without Shift drops the route (`Waypoints`, `WaypointLines`) | ✅ |
+| Fire at the ground (P4-09) | Ctrl+right-click a point, or the "Fire at" button (in the jammers' slot of the command grid) and then a tap or click: selected units and defenses with area weapons (splash, against ground targets) shell it until another order, even into the fog, driving closer if it is out of range. Splash still hurts only enemies (`GroundFire`) | ✅ |
 | Control groups | Ctrl+1–9 to set, 1–9 to select, double-tap to jump, Shift+1–9 to add | ✅ |
 | Build menu hotkeys | Grid keys Q W E R / A S D F / Z X C V for the 12 slots of the open menu (Shift+key or right-click cancels one in production) | ✅ |
 | Camera bookmarks | Ctrl+F5–F8 to save the view, F5–F8 to return to it | ✅ |

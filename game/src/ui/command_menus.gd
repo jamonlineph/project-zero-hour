@@ -167,7 +167,7 @@ func _spoof_entry() -> Dictionary:
 			any = true
 			ready = ready or world.tick >= e.jammer.spoof_ready_tick
 	if not any:
-		return {"label": "", "enabled": false}
+		return _ground_fire_entry()
 	return {"label": "Spoof", "enabled": ready,
 		"tooltip": "Then tap or click: enemy drones there fly off course and may attack their own side",
 		"action": func() -> void:
@@ -244,3 +244,17 @@ func _missing(world: SimWorld, requires: PackedStringArray, cost: int) -> String
 
 func _icon(path: String) -> Texture2D:
 	return ModAssets.load_icon(path)   # game icons, or a mod's user:// png (P3-17)
+
+
+## "Fire at" (P4-09): the selection's area weapons shell a point until another
+## order. Shares the jammers' slot; empty when no unit has such a weapon.
+func _ground_fire_entry() -> Dictionary:
+	var world: SimWorld = _runner.world
+	for id: int in _selection.selected:
+		var e: SimEntity = world.get_entity(id)
+		if e != null and e.player_id == _selection.local_player_id and GroundFire.can_any(e):
+			return {"label": "Fire at", "tooltip": "Then tap or click a point: guns with splash shell it until another order (or Ctrl+right-click)",
+				"action": func() -> void:
+					_selection.disarm()
+					_selection.power_armed = ArmedClicks.GROUND_FIRE}
+	return {"label": "", "enabled": false}

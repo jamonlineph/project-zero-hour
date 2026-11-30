@@ -5,6 +5,7 @@ extends Node
 ##
 ## Mouse: left-click select, left-drag box select (Shift adds), right-click
 ## move (or attack, on an enemy), A then left-click attack-move, H hold, S stop.
+## Ctrl+right-click: units with area weapons shell that point (P4-09).
 ## Shift with a move, attack-move or attack queues it after the units' current
 ## orders (waypoints, P4-09); so does the touch bar's Queue toggle.
 ## Keys: Ctrl+1–9 store a control group, 1–9 recall it (twice quickly jumps
@@ -270,6 +271,9 @@ func _on_mouse_button(mb: InputEventMouseButton) -> void:
 	elif mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
 		if attack_move_armed or patrol_armed or guard_armed or spoof_armed or power_armed != "" or ability_armed != "":
 			disarm()   # right-click cancels a pending order
+			return
+		if mb.ctrl_pressed or mb.meta_pressed:
+			ArmedClicks.ground_fire(self, mb.position)   # force-fire on the ground (P4-09)
 			return
 		order_at(mb.position)
 

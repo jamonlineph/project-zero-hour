@@ -7,6 +7,9 @@ extends RefCounted
 ## Also the call to a computer ally (P3-23b): armed in power_armed as ALLY_CALL.
 
 const ALLY_CALL: String = "@ally"
+## Force-fire on the ground (P4-09): armed in power_armed too, by the "Fire
+## at" button; Ctrl+right-click does it at once (ground_fire()).
+const GROUND_FIRE: String = "@ground"
 
 
 ## Runs the pending order at `screen_pos`. Returns true if one was pending.
@@ -31,7 +34,11 @@ static func handle(sel: SelectionController, screen_pos: Vector2) -> bool:
 		if at != null:
 			var x: int = Fx.from_float((at as Vector3).x)
 			var y: int = Fx.from_float((at as Vector3).z)
-			sel.runner.submit(SimCommand.make_ally_call(x, y) if power == ALLY_CALL else SimCommand.make_use_power(power, x, y))
+			if power == GROUND_FIRE:
+				sel.runner.submit(SimCommand.make_attack_ground(sel.selected, x, y))
+				sel.game_view.show_move_marker(at)
+			else:
+				sel.runner.submit(SimCommand.make_ally_call(x, y) if power == ALLY_CALL else SimCommand.make_use_power(power, x, y))
 		return true
 	if sel.ability_armed != "":
 		_ability(sel, screen_pos)
@@ -64,3 +71,14 @@ static func _ability(sel: SelectionController, screen_pos: Vector2) -> void:
 		return e.building != null and e.player_id != sel.local_player_id and e.player_id != 0)
 	var p: Vector3 = ground
 	sel.runner.submit(SimCommand.make_use_ability(sel.selected, ability, Fx.from_float(p.x), Fx.from_float(p.z), target))
+
+
+## The selection's area weapons shell the ground point under the pointer
+## (Ctrl+right-click, P4-09).
+static func ground_fire(sel: SelectionController, screen_pos: Vector2) -> void:
+	var at: Variant = sel.rts_camera.screen_to_ground(screen_pos)
+	if at == null or sel.selected.is_empty():
+		return
+	var p: Vector3 = at
+	sel.runner.submit(SimCommand.make_attack_ground(sel.selected, Fx.from_float(p.x), Fx.from_float(p.z)))
+	sel.game_view.show_move_marker(p)

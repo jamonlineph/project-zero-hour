@@ -47,6 +47,8 @@ static func apply_all(world: SimWorld, cmds: Array) -> void:
 				AbilitySystem.apply_command(world, c)
 			SimCommand.Type.CAPTURE:
 				CaptureSystem.apply_command(world, c)
+			SimCommand.Type.ATTACK_GROUND:   # force-fire on a point (P4-09)
+				GroundFire.apply_command(world, c)
 			SimCommand.Type.ALLY_CALL:   # the computers on our team read it (AiArmy.ally_call)
 				var p: SimPlayer = world.get_player(c.player_id)
 				p.ally_call_x = clampi(c.target_x, 0, world.map_width)

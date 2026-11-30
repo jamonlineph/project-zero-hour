@@ -14,6 +14,8 @@ extends RefCounted
 ##   stays inside that radius). Ends when the ward dies.
 ## - PATROL (P1-24b): attack-move to the far end, then turn around: each unit
 ##   goes back and forth between its own start and the place it reached.
+## - ATTACK_GROUND (P4-09): shell a point with area weapons until another
+##   order, closing in until it is in range (GroundFire).
 ## - Queued steps (P4-09): when a unit's order ends and it has steps queued
 ##   (Shift), the next one starts the same tick (Waypoints).
 
@@ -39,6 +41,8 @@ static func step(world: SimWorld) -> void:
 				_guard(world, e)
 			SimEntity.Order.PATROL:
 				_patrol(world, e)
+			SimEntity.Order.ATTACK_GROUND:
+				GroundFire.step_unit(world, e)
 		if e.order == SimEntity.Order.IDLE and not e.waypoints.is_empty() and e.mover != null:
 			Waypoints.advance(world, e)   # the order ended: on to the next queued step (P4-09)
 

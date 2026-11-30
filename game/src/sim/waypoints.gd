@@ -21,6 +21,7 @@ const CLEARS: Array[int] = [
 	SimCommand.Type.MOVE, SimCommand.Type.STOP, SimCommand.Type.ATTACK, SimCommand.Type.ATTACK_MOVE,
 	SimCommand.Type.HOLD, SimCommand.Type.BUILD, SimCommand.Type.GATHER, SimCommand.Type.REPAIR,
 	SimCommand.Type.GUARD, SimCommand.Type.PATROL, SimCommand.Type.GARRISON, SimCommand.Type.CAPTURE,
+	SimCommand.Type.ATTACK_GROUND,
 ]
 
 

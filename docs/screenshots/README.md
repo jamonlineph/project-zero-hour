@@ -47,7 +47,7 @@ Captured on a machine without a GPU, through a virtual display and software Open
 
 | File | What |
 |---|---|
-| `main_menu.png` | Main menu in the new theme (Inter font, framed buttons, amber title); since P3-02a with "You" and "Enemy" side by side, since P3-14a with "LAN game" |
+| `main_menu.png` | Main menu in the new theme (Inter font, framed buttons, amber title); since P3-02a with "You" and "Enemy" side by side, since P3-14a with "LAN game", since P4-09 with the map preview |
 | `hud_engineer_selected.png` | In-game HUD with an engineer selected: framed top bar, minimap and selection panel, command grid with icons, costs and hotkey tags (`--select=us_engineer`) |
 | `lan_game.png` | The LAN game screen: host, or join by address (P3-14a, `--open=lan`) |
 | `pause_menu.png`, `settings.png`, `commander_panel.png` | Overlays (`--open=pause`, `--open=settings`, `--open=commander`) |
@@ -99,3 +99,11 @@ All placeholder art: Blender grey-box models from `blender/build_assets.py`.
 | `maps/mill_river_2v2.png` | Mill River (2v2): the center bridge with a mill village on each bank (P3-23b) |
 | `factions/roster_units_p3_01.png`, `factions/roster_buildings_p3_01.png` | The units and buildings that completed America's and North Korea's rosters (P3-01) |
 
+## Genre staples and Commands (2026-11-30)
+
+| File | What |
+|---|---|
+| `ui/main_menu.png` | The main menu with the chosen map's preview beside it (P4-09) |
+| `features/radar_alerts.png` | Radar alerts: a red ping on the minimap where the fight is, and the touch bar's Alert button (P4-09; a staged scene) |
+| `features/queued_waypoints.png` | Queued waypoints: three tanks with a move (green), a queued move and a queued attack-move (red) (P4-09; a staged scene) |
+| `features/command_units.png` | The eight Command-only units, placeholder art. Back: Heavy Gunship, Precision Missile Launcher, Swarm Hunter Team, Dune Hunter. Front: Long-Range Gun, Assault Tank, Wheeled Gun Carrier, Mortar Carrier (P5-02b) |

@@ -317,4 +317,6 @@ T = {
  'thermobaric weapons': 'armas termobáricas',
  'Strong against: %s.': 'Fuerte contra: %s.',
  'Weak to: %s.': 'Débil ante: %s.',
+ 'Fire at': 'Disparar a',
+ 'Then tap or click a point: guns with splash shell it until another order (or Ctrl+right-click)': 'Luego toca o haz clic en un punto: las armas de área lo bombardean hasta otra orden (o Ctrl+clic derecho)',
 }

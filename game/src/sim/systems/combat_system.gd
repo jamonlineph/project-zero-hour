@@ -55,6 +55,8 @@ static func step(world: SimWorld) -> void:
 				# close in for the other weapons and an empty jet heads home.
 				w.target_id = 0
 				continue
+			if GroundFire.handle(world, e, w):
+				continue   # shelling a point on the ground instead (P4-09)
 			var t: SimEntity = world.get_entity(w.target_id) if w.target_id != 0 else null
 			var lost: bool = false
 			if t != null and not _valid_target(world, e, w, t):

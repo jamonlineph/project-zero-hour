@@ -4,6 +4,21 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-09 fire at the ground (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Force-fire on the ground**, a genre staple. Ctrl+right-click a point, or press the new "Fire at" button (it shares the jammers' slot in the command grid) and tap or click.
+  - Selected units and defenses with area weapons (splash, against ground targets) then shell that point until another order, even into the fog. Out of range, they drive closer; if the point is too close for every such weapon, they wait. Their other weapons keep picking targets. Splash still hurts only enemies.
+  - In the sim:
+    - A new `ATTACK_GROUND` command and order (`GroundFire`). Shells are unguided and land on the point. Jets, drones and drone attacks are excluded.
+    - `CombatSystem` hands such weapons to `GroundFire.handle`; `OrderSystem` moves the units.
+    - A non-queued attack-ground drops a waypoint route.
+  - Golden replays and the determinism hash are unchanged: nothing in them uses the new command.
+- Tests: new `test_ground_fire.gd` (7 tests): a howitzer shells an empty point until stopped; hidden enemies at the point are hit; out of range it drives closer and fires only in range; units without area weapons ignore it; friendly units at the point are spared; the command round-trips; it is deterministic. `tools/run_tests.sh` -> 523 tests, 0 failed, smoke main/menu/lan ok; golden replays and determinism hash unchanged; `check_repo` ok.
+- Not verified: the "Fire at" flow on a touch device.
+- Next: the computer players don't use ground fire yet (they don't need it: they attack what they see).
+  - Also: this session's screenshots went into `docs/screenshots/` (radar alerts, queued waypoints, the Command units, and the main menu with the map preview), listed in its README.
+- For the owner: none.
+
 ## 2026-11-30: P5-02c Command balance with AI matches (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Played each of the eight Commands against its own faction's standard Command on Riverside: 2 matches from the west, 2 from the east, with `tests/tools/ai_matches.gd ... vs=kp,kp cmd=kp_artillery_corps,` (or `cmd=,<id>` for the east).

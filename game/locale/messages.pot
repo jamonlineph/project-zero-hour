@@ -868,6 +868,10 @@ msgstr ""
 msgid "Find, fix and finish from far away: rocket artillery and loitering-munition teams reach 20% farther and hit 15% harder, and recon drones, recon teams and the network center cost 25% less. No attack helicopters. Its own unit: the Precision Missile Launcher, which fires one heavy guided missile at a spotted target from farther than any other launcher."
 msgstr ""
 
+#: game/src/ui/command_menus.gd
+msgid "Fire at"
+msgstr ""
+
 #: game/data/scenarios/op_clear_sky_1.json
 msgid "First Light"
 msgstr ""
@@ -2042,6 +2046,10 @@ msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json
 msgid "Their main force: armor, infantry and a gun battery."
+msgstr ""
+
+#: game/src/ui/command_menus.gd
+msgid "Then tap or click a point: guns with splash shell it until another order (or Ctrl+right-click)"
 msgstr ""
 
 #: game/src/ui/command_menus.gd
