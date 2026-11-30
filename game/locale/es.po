@@ -585,6 +585,10 @@ msgstr "Espejo: %s"
 msgid "Mode: %s"
 msgstr "Modo: %s"
 
+#: game/src/ui/touch_bar.gd
+msgid "Moves and attacks join the end of each unit's route instead of replacing it (Shift)"
+msgstr "Los movimientos y ataques se suman al final de la ruta de cada unidad en vez de reemplazarla (Mayús)"
+
 #: game/src/ui/mission_ui.gd
 msgid "New objective: %s"
 msgstr "Nuevo objetivo: %s"
@@ -756,6 +760,10 @@ msgstr "Pulsa una tecla..."
 #: game/src/ui/settings_menu.gd
 msgid "Quality preset"
 msgstr "Calidad"
+
+#: game/src/ui/touch_bar.gd
+msgid "Queue"
+msgstr "Cola"
 
 #: game/src/ui/main_menu.gd
 msgid "Quit"

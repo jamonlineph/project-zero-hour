@@ -1268,6 +1268,10 @@ msgstr ""
 msgid "Modular Armor"
 msgstr ""
 
+#: game/src/ui/touch_bar.gd
+msgid "Moves and attacks join the end of each unit's route instead of replacing it (Shift)"
+msgstr ""
+
 #: game/data/units/ae_fighter.json
 msgid "Multirole Fighter"
 msgstr ""
@@ -1494,6 +1498,10 @@ msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "Quality preset"
+msgstr ""
+
+#: game/src/ui/touch_bar.gd
+msgid "Queue"
 msgstr ""
 
 #: game/src/ui/main_menu.gd

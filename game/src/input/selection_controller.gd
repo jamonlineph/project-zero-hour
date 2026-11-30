@@ -5,6 +5,8 @@ extends Node
 ##
 ## Mouse: left-click select, left-drag box select (Shift adds), right-click
 ## move (or attack, on an enemy), A then left-click attack-move, H hold, S stop.
+## Shift with a move, attack-move or attack queues it after the units' current
+## orders (waypoints, P4-09); so does the touch bar's Queue toggle.
 ## Keys: Ctrl+1–9 store a control group, 1–9 recall it (twice quickly jumps
 ## the camera), Shift+1–9 add it. Space + left-drag pans instead of selecting.
 ## Touch: see TouchGestures (touch_gestures.gd). The HUD adds touch buttons
@@ -37,6 +39,8 @@ var spoof_armed: bool = false
 var power_armed: String = ""
 ## A unit ability waiting for its target click (P3-02f, ArmedClicks).
 var ability_armed: String = ""
+## The touch bar's Queue toggle: orders join the end of each unit's route (P4-09).
+var queue_toggle: bool = false
 ## Building placement gets every pointer event first while it is active.
 var placement: PlacementController
 ## Command-grid hotkeys (CommandGrid.handle_key): checked before our own keys.
@@ -63,6 +67,7 @@ func _process(_delta: float) -> void:
 	var held: Variant = touch.poll_long_press(Time.get_ticks_msec())
 	if held != null:
 		long_pressed.emit(held)
+	game_view.show_routes(selected)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -121,8 +126,19 @@ func order_move(screen_pos: Vector2) -> void:
 	if ground == null:
 		return
 	var point: Vector3 = ground
-	runner.submit(SimCommand.make_move(selected, Fx.from_float(point.x), Fx.from_float(point.z)))
+	submit_order(SimCommand.make_move(selected, Fx.from_float(point.x), Fx.from_float(point.z)))
 	game_view.show_move_marker(point)
+
+
+## True while orders should be queued: Shift held or the Queue toggle on.
+func queueing() -> bool:
+	return queue_toggle or Input.is_key_pressed(KEY_SHIFT)
+
+
+## Sends a move, attack-move or attack, queued when queueing() (P4-09).
+func submit_order(c: SimCommand) -> void:
+	c.queued = queueing()
+	runner.submit(c)
 
 
 ## Runs a pending order (attack-move, patrol, power, ability, spoof, guard)
@@ -182,7 +198,7 @@ func order_hold() -> void:
 
 func order_attack(target_id: int) -> void:
 	if not selected.is_empty():
-		runner.submit(SimCommand.make_attack(selected, target_id))
+		submit_order(SimCommand.make_attack(selected, target_id))
 
 
 ## Attack-move: drive to the ground point, fighting anything met on the way.
@@ -194,44 +210,14 @@ func order_attack_move(screen_pos: Vector2) -> void:
 	if ground == null:
 		return
 	var point: Vector3 = ground
-	runner.submit(SimCommand.make_attack_move(selected, Fx.from_float(point.x), Fx.from_float(point.z)))
+	submit_order(SimCommand.make_attack_move(selected, Fx.from_float(point.x), Fx.from_float(point.z)))
 	game_view.show_move_marker(point)
 
 
-## Right-click / tap on a point. In order of preference: attack a visible
-## enemy there; send gatherers to a supply site; send builders to finish or
-## repair one of our buildings; send infantry into a building they can
-## garrison (P3-05); set the rally point when only buildings are selected;
-## otherwise move. Infantry capture a neutral or enemy capturable building
-## instead of attacking it (P3-08a).
+## Right-click / tap on a point: attack, capture, garrison, gather, repair,
+## rally or move, whichever fits what is there (SmartOrder).
 func order_at(screen_pos: Vector2) -> void:
-	var prize: int = _pick(screen_pos, func(e: SimEntity) -> bool:
-		return e.building != null and e.building.capture_ticks > 0 and e.player_id != local_player_id)
-	if prize != 0 and _selected_any(func(e: SimEntity) -> bool: return e.armor_class == "infantry"):
-		runner.submit(SimCommand.make_capture(selected, prize))
-		return
-	var enemy: int = _pick_unit(screen_pos, false)
-	if enemy != 0:
-		order_attack(enemy)
-		return
-	var shelter: int = _pick(screen_pos, func(e: SimEntity) -> bool:
-		return e.garrison != null and e.garrison.has_room() and (e.player_id == 0 or e.player_id == local_player_id))
-	if shelter != 0 and _selected_any(func(e: SimEntity) -> bool: return e.armor_class == "infantry"):
-		runner.submit(SimCommand.make_garrison(selected, shelter))
-		return
-	var site: int = _pick(screen_pos, func(e: SimEntity) -> bool: return e.supply != null)
-	if site != 0 and _selected_any(func(e: SimEntity) -> bool: return e.gatherer != null):
-		runner.submit(SimCommand.make_gather(selected, site))
-		return
-	var own_building: int = _pick(screen_pos, func(e: SimEntity) -> bool:   # or a damaged bridge (P3-11)
-		return e.building != null and (e.player_id == local_player_id or (e.building.bridge and e.hp < e.max_hp)))
-	if own_building != 0 and _selected_any(func(e: SimEntity) -> bool: return e.builder != null):
-		runner.submit(SimCommand.make_repair(selected, own_building))
-		return
-	if not selected.is_empty() and not _selected_any(func(e: SimEntity) -> bool: return e.mover != null):
-		order_rally(screen_pos)
-		return
-	order_move(screen_pos)
+	SmartOrder.at(self, screen_pos)
 
 
 ## Sets the rally point of every selected building to the ground there.

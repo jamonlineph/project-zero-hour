@@ -300,4 +300,6 @@ T = {
  'Box': 'Recuadro',
  'Deselect all': 'Deseleccionar todo',
  'One-finger drag selects instead of panning': 'Arrastrar con un dedo selecciona en vez de desplazar',
+ 'Queue': 'Cola',
+ "Moves and attacks join the end of each unit's route instead of replacing it (Shift)": 'Los movimientos y ataques se suman al final de la ruta de cada unidad en vez de reemplazarla (Mayús)',
 }

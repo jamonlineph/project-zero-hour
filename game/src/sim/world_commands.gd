@@ -13,6 +13,10 @@ const KEEP_LAYOUT_RADIUS: int = 12 * Fx.ONE
 static func apply_all(world: SimWorld, cmds: Array) -> void:
 	cmds.sort_custom(_command_before)
 	for c: SimCommand in cmds:
+		Waypoints.clear_for(world, c)
+		if c.queued and Waypoints.QUEUES.has(int(c.type)):
+			Waypoints.apply(world, c)
+			continue
 		match c.type:
 			SimCommand.Type.MOVE:
 				move(world, c)
@@ -67,38 +71,18 @@ static func move(world: SimWorld, c: SimCommand) -> void:
 	if movers.is_empty():
 		return
 	var n: int = movers.size()
-	var cx: int = 0
-	var cy: int = 0
+	var points: Array[Vector2i] = []
 	for e: SimEntity in movers:
-		cx += e.x
-		cy += e.y
-	cx /= n
-	cy /= n
-	var spread: int = 0
+		points.append(Vector2i(e.x, e.y))
+	var offsets: Array[Vector2i] = slot_offsets(points, c.target_x, c.target_y, movers)
+	var center: Vector2i = _center(points)
 	var leader: SimEntity = movers[0]
 	var leader_dist: int = -1
-	for e: SimEntity in movers:
-		var d: int = Fx.length(e.x - cx, e.y - cy)
-		spread = maxi(spread, d)
+	for i: int in n:
+		var d: int = Fx.length(points[i].x - center.x, points[i].y - center.y)
 		if leader_dist < 0 or d < leader_dist:
-			leader = e
+			leader = movers[i]
 			leader_dist = d
-	var offsets: Array[Vector2i] = []
-	if spread <= KEEP_LAYOUT_RADIUS:
-		for e: SimEntity in movers:
-			offsets.append(Vector2i(e.x - cx, e.y - cy))
-	else:
-		var spacing: int = 0
-		for e: SimEntity in movers:
-			spacing = maxi(spacing, e.radius * 2 + Fx.from_ratio(1, 2))
-		offsets = Formation.grid_offsets(n, spacing)
-		# Fill the grid from the side facing the destination, so two armies
-		# marching at each other form up as mirror images (P2-12b: the grid
-		# always filled west to east, which favored one side of a map).
-		var fx: int = -1 if c.target_x < cx else 1
-		var fy: int = -1 if c.target_y < cy else 1
-		for i: int in n:
-			offsets[i] = Vector2i(offsets[i].x * fx, offsets[i].y * fy)
 	# Ground units in a group keep to the slowest one's pace (P2-11f); flyers
 	# keep their own.
 	var slowest: int = 0
@@ -122,6 +106,43 @@ static func move(world: SimWorld, c: SimCommand) -> void:
 			e.gatherer.state = SimGatherer.State.IDLE
 			e.gatherer.auto = false
 			e.gatherer.site_id = 0
+
+
+## Where each unit ends relative to the destination (tx, ty), for units
+## starting from `points`: a close group keeps its layout, a spread-out one
+## forms a grid (spaced for the largest of `movers`).
+static func slot_offsets(points: Array[Vector2i], tx: int, ty: int, movers: Array[SimEntity]) -> Array[Vector2i]:
+	var n: int = points.size()
+	var center: Vector2i = _center(points)
+	var spread: int = 0
+	for p: Vector2i in points:
+		spread = maxi(spread, Fx.length(p.x - center.x, p.y - center.y))
+	var offsets: Array[Vector2i] = []
+	if spread <= KEEP_LAYOUT_RADIUS:
+		for p: Vector2i in points:
+			offsets.append(Vector2i(p.x - center.x, p.y - center.y))
+		return offsets
+	var spacing: int = 0
+	for e: SimEntity in movers:
+		spacing = maxi(spacing, e.radius * 2 + Fx.from_ratio(1, 2))
+	offsets = Formation.grid_offsets(n, spacing)
+	# Fill the grid from the side facing the destination, so two armies
+	# marching at each other form up as mirror images (P2-12b: the grid
+	# always filled west to east, which favored one side of a map).
+	var fx: int = -1 if tx < center.x else 1
+	var fy: int = -1 if ty < center.y else 1
+	for i: int in n:
+		offsets[i] = Vector2i(offsets[i].x * fx, offsets[i].y * fy)
+	return offsets
+
+
+static func _center(points: Array[Vector2i]) -> Vector2i:
+	var cx: int = 0
+	var cy: int = 0
+	for p: Vector2i in points:
+		cx += p.x
+		cy += p.y
+	return Vector2i(cx / points.size(), cy / points.size())
 
 
 static func _stop(world: SimWorld, c: SimCommand) -> void:

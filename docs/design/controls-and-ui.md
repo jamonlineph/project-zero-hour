@@ -16,6 +16,7 @@ Touch and mouse are equals: every action must be possible with either. The HUD l
 | Zoom | Wheel, pinch on trackpad, = / − | ✅ |
 | Rotate camera | , and . | ✅ |
 | Attack-move / hold / guard / patrol | A / H / G (then click what to guard) / Patrol button (then click the far end); right-click cancels a pending order | ✅ |
+| Queued orders (waypoints, P4-09) | Hold Shift with a right-click move or attack, or with an attack-move click: the order joins the end of each selected unit's route instead of replacing it (up to 16 steps). Units idle when it is given start at once. The selected units' routes show as green (move) and red (attack) lines on the ground. Any order given without Shift drops the route (`Waypoints`, `WaypointLines`) | ✅ |
 | Control groups | Ctrl+1–9 to set, 1–9 to select, double-tap to jump, Shift+1–9 to add | ✅ |
 | Build menu hotkeys | Grid keys Q W E R / A S D F / Z X C V for the 12 slots of the open menu (Shift+key or right-click cancels one in production) | ✅ |
 | Camera bookmarks | Ctrl+F5–F8 to save the view, F5–F8 to return to it | ✅ |
@@ -41,6 +42,7 @@ The keys for camera movement and unit orders can be rebound in Settings (control
 | LAN game (P3-14a/b) | Main menu, "LAN game": one device hosts (it shows its address), the others type that address and join; each joiner sees its player number and team. The host's menu choices (map, credits, "You" for the host's team, "Enemy" for the other team) set the match, and the host presses Start. A 1v1 map takes 2 players; a 2v2 map (four starts) takes up to 4, players 1 and 3 against 2 and 4, and computer players take the seats nobody joined. If a player leaves mid-match, a computer takes over their seat and everyone is told; if the host leaves, the match ends for the others | ✅ |
 | Rejoin after a dropped connection (P3-14, P3-15) | Open "LAN game" or "Online game" again and press "Rejoin my last game" (LAN: the host's address and seat are remembered) or "Rejoin my last match" (online: the room and seat). A "Rejoining the match… N%" label shows the catch-up; a few seconds later the computer that kept the seat hands it back. Others see "Player N is back." | ✅ |
 | Radar alerts (P4-09) | When your units or buildings are hit, the minimap pings the spot with a widening red ring and the "under attack" sound plays (at most every 8 s). Backspace, or the "Alert" button that appears in the touch bar, jumps the camera there; pressing again goes back through older alerts (`RadarAlerts`) | ✅ |
+| Queue toggle (P4-09) | The touch bar's "Queue" button: while on, taps that move or attack join each unit's route, as Shift does with a mouse | ✅ |
 | Call the computer ally (P3-23b) | In a 2v2 with a computer teammate: "Ally: attack here" next to the Commander button, then tap or click the map; the ally attacks the enemy nearest that point ("Your ally is on the way.") | ✅ |
 | Map editor undo (P3-16) | "Undo" and "Redo" in the editor's tool grid, or Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z (not while typing the map's name, where they edit the text) | ✅ |
 | Computer difficulty | Easy, Normal, Hard (P3-13a: Hard thinks faster, runs more trucks and attacks sooner; no cheating) | ✅ |

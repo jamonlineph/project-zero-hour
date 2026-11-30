@@ -3,6 +3,8 @@ extends HBoxContainer
 ## Touch buttons (P1-24) along the bottom edge, next to the minimap:
 ## - Clear: deselect everything.
 ## - Box: while on, a one-finger drag box-selects instead of panning.
+## - Queue: while on, moves and attacks join the end of each unit's route
+##   (waypoints, P4-09), as with Shift on a keyboard.
 ## - 1–5: control groups. Tap selects (tap twice quickly to jump the camera);
 ##   hold for HOLD_SEC to store the current selection in that group.
 ## Shown on every device; mouse users can use them too.
@@ -13,6 +15,7 @@ const BUTTON_SIZE := Vector2(64, 56)
 
 var selection: SelectionController
 var box_toggle: Button
+var queue_toggle: Button
 var alert_button: Button   ## shown while there is a fresh radar alert (P4-09)
 var group_buttons: Array[Button] = []
 var _press_ms: Dictionary[int, int] = {}   ## group -> press time, while held
@@ -29,6 +32,10 @@ func setup(selection_controller: SelectionController) -> void:
 	box_toggle.name = "BoxToggle"
 	box_toggle.toggle_mode = true
 	box_toggle.toggled.connect(func(on: bool) -> void: selection.touch.box_mode = on)
+	queue_toggle = _make("Queue", "Moves and attacks join the end of each unit's route instead of replacing it (Shift)")
+	queue_toggle.name = "QueueToggle"
+	queue_toggle.toggle_mode = true
+	queue_toggle.toggled.connect(func(on: bool) -> void: selection.queue_toggle = on)
 	alert_button = _make("Alert", "Jump to where you're under attack (Backspace)")   # P4-09
 	alert_button.name = "Alert"
 	alert_button.visible = false

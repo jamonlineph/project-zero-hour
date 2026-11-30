@@ -69,6 +69,9 @@ var order_y: int = 0
 var order_repath_tick: int = 0  ## ATTACK / GUARD: when the chase path was last planned
 var order_from_x: int = 0       ## PATROL: the other end of the route
 var order_from_y: int = 0
+## Queued steps after the current order (Waypoints, P4-09): Waypoints.STRIDE
+## ints each (order, x, y, target entity).
+var waypoints: Array[int] = []
 
 
 func is_armed() -> bool:
@@ -98,6 +101,10 @@ func write_hash(h: SimHash) -> void:
 	if order == Order.PATROL:
 		h.add_int(order_from_x)
 		h.add_int(order_from_y)
+	if not waypoints.is_empty():   # only queued routes (P4-09), so older replays hash as before
+		h.add_int(waypoints.size())
+		for v: int in waypoints:
+			h.add_int(v)
 	if drone != null:   # only drones, so older replays hash as before
 		drone.write_hash(h)
 	if jammer != null:

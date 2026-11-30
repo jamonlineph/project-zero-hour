@@ -16,6 +16,8 @@ var ground_height: Callable
 var reveal_all: bool = false
 var sounds: GameSounds
 var wrecks_made: int = 0
+## The selected units' queued routes (P4-09).
+var routes: WaypointLines
 
 
 func setup(sim_world: SimWorld, content_db: ContentDb) -> void:
@@ -25,6 +27,8 @@ func setup(sim_world: SimWorld, content_db: ContentDb) -> void:
 	add_child(effects)
 	sounds = GameSounds.new()
 	add_child(sounds)
+	routes = WaypointLines.new()
+	add_child(routes)
 
 
 ## Call once per frame after the sim has stepped. alpha = progress into the tick.
@@ -181,6 +185,12 @@ func get_view(entity_id: int) -> UnitView:
 
 
 ## Small fading ring where a move order was given.
+## Draws the queued routes of the units in `ids` (the selection), every frame.
+func show_routes(ids: Array[int]) -> void:
+	routes.ground_height = ground_height
+	routes.show_routes(world, ids)
+
+
 func show_move_marker(point: Vector3) -> void:
 	var torus := TorusMesh.new()
 	torus.inner_radius = 0.9

@@ -4,6 +4,22 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-09 queued waypoint orders (Claude Code, branch claude/phase-0-wrapup)
+- Done (P4-09 is now complete: score screen, radar alerts and waypoints):
+  - **Queued orders**: hold Shift with a right-click move or attack, or with an attack-move click, and the order joins the end of each selected unit's route instead of replacing it. On touch, the touch bar's new **Queue** toggle does the same.
+  - In the sim (`Waypoints`, `game/src/sim/waypoints.gd`): each unit keeps up to 16 queued steps (move, attack-move or attack). When its current order ends (it arrives, or its target dies or is lost) the next step starts the same tick. Units that are idle when the order is given start it at once. An attack on a target that died or went out of sight is skipped. Any order given without Shift drops the route.
+  - A group keeps its layout from step to step: each unit's slot is laid out from where its route ends, with the same rules as a normal group move. `WorldCommands.slot_offsets` is that rule, split out of `move()` with identical math (golden replays and the determinism hash are unchanged).
+  - `SimCommand.queued` is written to replays and the network only when set, and a unit's route is hashed only when it has one, so older replays read, replay and hash as before.
+  - **Route lines**: the selected units' routes show on the ground as green (move) and red (attack) ribbons with a diamond at each step (`WaypointLines`, view only).
+  - The right-click order moved from `SelectionController` to `SmartOrder` to keep the controller under 400 lines.
+  - "Queue" and its tooltip are in Spanish.
+- Tests:
+  - New `test_waypoints.gd` (13 tests): a queued move waits, then runs; an idle unit starts at once; stop or a new move drops the route; a queued attack follows the move and destroys its target; an attack on a dead target is skipped; a group keeps its layout; a queued attack-move runs and ends; the 16-step limit; another player can't queue for your units; `queued` round-trips through JSON and is absent when unset; routes are deterministic and change the state hash; the view draws only selected units' routes.
+  - `tools/run_tests.sh` -> 504 tests, 0 failed, smoke main/menu/lan ok; golden replays and determinism hash unchanged; `check_repo` ok. Screenshot: three tanks with a move, a queued move and a queued attack-move.
+- Not verified: the Queue toggle on a touch device. Queued units pop their next step one by one, so a mixed group spreads out after its first leg (no shared pace beyond the first order).
+- Next: unique units per Command (the genre's sub-faction signature), then Commands in LAN and online games.
+- For the owner: none.
+
 ## 2026-11-30: P4-09 radar alerts (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Radar alerts**: when the local player's units or buildings are hit or destroyed, the minimap pings the spot with a widening red ring for 4 s and the "under attack" sound plays.

@@ -14,6 +14,8 @@ extends RefCounted
 ##   stays inside that radius). Ends when the ward dies.
 ## - PATROL (P1-24b): attack-move to the far end, then turn around: each unit
 ##   goes back and forth between its own start and the place it reached.
+## - Queued steps (P4-09): when a unit's order ends and it has steps queued
+##   (Shift), the next one starts the same tick (Waypoints).
 
 const REPATH_TICKS: int = 15
 const GUARD_RADIUS: int = 25 * Fx.ONE
@@ -37,6 +39,8 @@ static func step(world: SimWorld) -> void:
 				_guard(world, e)
 			SimEntity.Order.PATROL:
 				_patrol(world, e)
+		if e.order == SimEntity.Order.IDLE and not e.waypoints.is_empty() and e.mover != null:
+			Waypoints.advance(world, e)   # the order ended: on to the next queued step (P4-09)
 
 
 static func _attack(world: SimWorld, e: SimEntity) -> void:

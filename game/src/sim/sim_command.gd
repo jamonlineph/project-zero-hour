@@ -21,6 +21,9 @@ var target_y: int = 0
 var target_entity: int = 0      ## ATTACK target, PRODUCE/CANCEL/RALLY/SELL/REPAIR building, GATHER site, GUARD ward
 var def_id: String = ""         ## BUILD: building id; PRODUCE: unit id
 var index: int = 0              ## CANCEL: queue slot
+## MOVE / ATTACK_MOVE / ATTACK: add to the end of each unit's route instead
+## of replacing its order (Shift; Waypoints, P4-09).
+var queued: bool = false
 
 
 static func make_move(ids: Array[int], tx: int, ty: int) -> SimCommand:
@@ -225,7 +228,7 @@ static func make_hold(ids: Array[int]) -> SimCommand:
 
 
 func to_dict() -> Dictionary:
-	return {
+	var d: Dictionary = {
 		"tick": tick,
 		"player_id": player_id,
 		"seq": seq,
@@ -237,6 +240,9 @@ func to_dict() -> Dictionary:
 		"def_id": def_id,
 		"index": index,
 	}
+	if queued:   # only queued orders, so older replays read and write as before
+		d["queued"] = true
+	return d
 
 
 ## Rebuilds a command from to_dict() output. JSON turns ints into floats, so
@@ -254,4 +260,5 @@ static func from_dict(d: Dictionary) -> SimCommand:
 	c.target_entity = int(d.get("target_entity", 0))
 	c.def_id = str(d.get("def_id", ""))
 	c.index = int(d.get("index", 0))
+	c.queued = bool(d.get("queued", false))
 	return c
