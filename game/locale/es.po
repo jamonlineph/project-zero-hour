@@ -541,6 +541,10 @@ msgstr "Partida en red local"
 msgid "Language"
 msgstr "Idioma"
 
+#: game/data/operations.json
+msgid "Learn the basics in one short mission: move, build, train troops and attack."
+msgstr "Aprende lo básico en una misión corta: mover, construir, entrenar tropas y atacar."
+
 #: game/src/ui/credits_menu.gd
 msgid "License: %s\n"
 msgstr "Licencia: %s\n"
@@ -1088,6 +1092,10 @@ msgstr "No hay sitio para la base del jugador %d en el inicio %d."
 #: game/data/maps/three_bridges/map.json
 msgid "Three Bridges"
 msgstr "Tres Puentes"
+
+#: game/data/operations.json
+msgid "Training"
+msgstr "Entrenamiento"
 
 #: game/data/ai/personalities.json
 msgid "Turtle"

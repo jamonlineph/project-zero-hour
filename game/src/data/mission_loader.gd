@@ -3,8 +3,8 @@ extends RefCounted
 ## Turns a scenario's "mission" block (P4-04a) into a SimMission, with every
 ## number converted to the sim's integers. Format:
 ##   "mission": {"team": 1, "title": ..., "briefing": ...,
-##     "objectives": [{"id", "text", "kind", "tag", "player", "seconds",
-##                     "rect_m": [x, y, w, h], "after", "optional"}],
+##     "objectives": [{"id", "text", "kind", "tag", "def", "count", "player",
+##                     "seconds", "rect_m": [x, y, w, h], "after", "optional"}],
 ##     "triggers": [{"at_s" | "after", "message", "credits", "player",
 ##                   "spawn": [spawn entries as in the scenario, plus "tag"
 ##                   and "attack_m": [x, y]]}]}
@@ -21,6 +21,7 @@ static func build(src: Dictionary) -> SimMission:
 		o.kind = str(d.get("kind", ""))
 		o.tag = str(d.get("tag", ""))
 		o.def_id = str(d.get("def", ""))
+		o.count = maxi(1, int(d.get("count", 1)))
 		o.player = int(d.get("player", 0))
 		o.ticks = int(d.get("seconds", 0)) * SimWorld.TICK_RATE
 		var r: Array = d.get("rect_m", [0, 0, 0, 0])

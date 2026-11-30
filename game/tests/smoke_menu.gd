@@ -63,6 +63,9 @@ func _run() -> void:
 		var play: Button = ops.find_child("Play_clear_sky_0", true, false)
 		if play == null or play.disabled:
 			failures.append("the Operations screen has no playable first mission")
+		var train: Button = ops.find_child("Play_training_0", true, false)
+		if train == null or train.disabled:
+			failures.append("the Operations screen has no playable Training mission")   # P4-09
 		ops.queue_free()
 		await process_frame
 		# Online (P3-15): the screen opens with its relay, create and join controls.

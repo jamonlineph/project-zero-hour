@@ -93,7 +93,10 @@ func test_progress_moves_one_mission_at_a_time() -> void:
 
 
 func test_first_light_can_be_won() -> void:
-	var op: Dictionary = Operations.all()[0]
+	var op: Dictionary = {}
+	for o: Dictionary in Operations.all():
+		if o["id"] == "clear_sky":   # Training comes first in the list (P4-09)
+			op = o
 	var w: SimWorld = MatchSetup.build_from(_content(), Operations.scenario(_content(), op, 0), 5)
 	var site: SimEntity = MissionSystem._matching(w, w.mission.objective("site"))[0]
 	w.apply_damage(site, 1000000, "anti_tank", 0)

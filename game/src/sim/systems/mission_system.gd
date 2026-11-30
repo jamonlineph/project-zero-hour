@@ -66,6 +66,14 @@ static func _check(world: SimWorld, m: SimMission, o: SimMission.Objective) -> i
 			for e: SimEntity in _matching(world, o):
 				if e.player_id != 0 and world.team_of(e.player_id) == m.team:
 					return SimMission.DONE
+		"build":   # the mission's side has `count` of def_id, buildings finished (P4-09, training)
+			var have: int = 0
+			for id: int in world.entity_ids:
+				var e: SimEntity = world.entities[id]
+				if not e.dead and e.def_id == o.def_id and e.player_id != 0 and world.team_of(e.player_id) == m.team \
+						and (e.building == null or e.building.built):
+					have += 1
+			return SimMission.DONE if have >= o.count else SimMission.PENDING
 		"eliminate":
 			for id: int in world.entity_ids:
 				var e: SimEntity = world.entities[id]

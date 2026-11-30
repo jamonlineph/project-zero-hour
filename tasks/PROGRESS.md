@@ -4,6 +4,26 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-09 training mission; reach areas on the map (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Training**, the first entry in Operations: one mission, First Command (America, on the sandbox map). It walks a new player through:
+    1. Moving the tanks into a marked area.
+    2. Building a microreactor.
+    3. Building a barracks.
+    4. Training three rifle squads.
+    5. Attack-moving the army on an outpost.
+  - Each step's message explains the controls for mouse and touch, and the last one points to waypoints, fire at the ground and the alert key. The enemy has no computer player; the outpost only shoots back. Its name and summary are in Spanish; mission texts stay in English, like the other operations.
+  - New objective kind **build** (`def`, `count`): the mission's side has that many units, or finished buildings, of a type. Unfinished buildings don't count.
+  - **Reach areas are now drawn**: open "reach" objectives show a gold border on the ground (`MissionMarkers`, rebuilt only when the set of open areas changes) and on the minimap. This helps the existing operations' reach objectives too.
+  - `test_operations`' First Light test now looks Clear Sky up by id, as Training comes first.
+- Tests:
+  - `test_missions.gd` gained 2 tests: build objectives count only finished things of our side; the training mission plays through (the area is marked, then unmarked once reached; power, barracks and squads complete their objectives; destroying the outpost wins).
+  - `test_operations` checks the training scenario like every other (spawns fit, objectives point at something). `smoke_menu` checks Training's Play button.
+  - `tools/run_tests.sh` -> 526 tests, 0 failed, smoke main/menu/lan ok; golden replays and determinism hash unchanged; `check_repo` ok.
+- Not verified: a person playing the training from start to end on a phone.
+- Next: a playtest of the training by someone new to the genre.
+- For the owner: the training texts are a first draft; reword them freely (`game/data/scenarios/op_training_1.json`).
+
 ## 2026-11-30: P4-01 round-robin after the UAE pass; EU price trim (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Round-robin after the UAE change (every ordered pair, 2 games each, seed 1200; wins out of 12):

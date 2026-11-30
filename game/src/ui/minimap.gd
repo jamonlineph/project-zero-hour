@@ -100,6 +100,9 @@ func _draw() -> void:
 		draw_rect(Rect2(p - Vector2(r, r), Vector2(r, r) * 2.0), color)
 	if _fog != null:
 		draw_texture_rect(_fog, rect, false)
+	for r: Rect2 in MissionMarkers.open_areas(world):   # where a mission asks you to go (P4-09)
+		var a: Vector2 = _ground_to_minimap(r.position.x, r.position.y)
+		draw_rect(Rect2(a, _ground_to_minimap(r.end.x, r.end.y) - a), MissionMarkers.COLOR, false, 2.0)
 	_draw_camera_view()
 	_draw_pings()
 	draw_rect(rect, Color(1, 1, 1, 0.6), false, 1.0)

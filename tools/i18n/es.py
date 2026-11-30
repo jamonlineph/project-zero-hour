@@ -327,4 +327,6 @@ T = {
  'Guard this': 'Proteger esto',
  'Army': 'Ejército',
  'Select every combat unit (Ctrl+A)': 'Seleccionar todas las unidades de combate (Ctrl+A)',
+ 'Training': 'Entrenamiento',
+ 'Learn the basics in one short mission: move, build, train troops and attack.': 'Aprende lo básico en una misión corta: mover, construir, entrenar tropas y atacar.',
 }

@@ -107,3 +107,4 @@ All placeholder art: Blender grey-box models from `blender/build_assets.py`.
 | `features/radar_alerts.png` | Radar alerts: a red ping on the minimap where the fight is, and the touch bar's Alert button (P4-09; a staged scene) |
 | `features/queued_waypoints.png` | Queued waypoints: three tanks with a move (green), a queued move and a queued attack-move (red) (P4-09; a staged scene) |
 | `features/command_units.png` | The eight Command-only units, placeholder art. Back: Heavy Gunship, Precision Missile Launcher, Swarm Hunter Team, Dune Hunter. Front: Long-Range Gun, Assault Tank, Wheeled Gun Carrier, Mortar Carrier (P5-02b) |
+| `operations/training_first_command.png` | The training mission's first step: the message, the objectives and the gold area to reach, on the ground and the minimap (P4-09; shot from a copy without the briefing) |

@@ -17,9 +17,10 @@ class Objective:
 	extends RefCounted
 	var id: String = ""
 	var text: String = ""
-	var kind: String = ""        ## destroy, protect, survive, reach, capture, eliminate
+	var kind: String = ""        ## destroy, protect, survive, reach, capture, eliminate, build
 	var tag: String = ""         ## destroy, protect, capture: the tagged entities
-	var def_id: String = ""      ## ...or every entity of this type (a map's own buildings)
+	var def_id: String = ""      ## ...or every entity of this type (a map's own buildings); build: what to have
+	var count: int = 1           ## build: how many (finished buildings, or units)
 	var player: int = 0          ## eliminate: whose buildings
 	var ticks: int = 0           ## survive: how long after it starts
 	var rect := PackedInt64Array()   ## reach: x, y, w, h in fixed-point meters

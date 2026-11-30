@@ -2,6 +2,15 @@
   "_doc": "Operations (P4-04): short campaigns of scripted missions, played in order. Each mission is a scenario in game/data/scenarios with a mission block (MissionLoader).",
   "operations": [
     {
+      "id": "training",
+      "name": "Training",
+      "faction": "us",
+      "summary": "Learn the basics in one short mission: move, build, train troops and attack.",
+      "missions": [
+        "op_training_1"
+      ]
+    },
+    {
       "id": "clear_sky",
       "name": "Operation Clear Sky",
       "faction": "us",

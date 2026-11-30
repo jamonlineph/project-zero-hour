@@ -159,3 +159,57 @@ func _mission_hash() -> int:
 
 func test_missions_are_deterministic() -> void:
 	assert_eq(_mission_hash(), _mission_hash())
+
+
+func test_build_objectives_count_finished_things() -> void:
+	var w := _world(_scenario([
+		{"id": "squads", "text": "Have two rifle squads", "kind": "build", "def": "us_rifle_squad", "count": 2},
+		{"id": "rax", "text": "Build a barracks", "kind": "build", "def": "us_barracks"}]))
+	_run(w, 1)
+	assert_eq(w.mission.objective("squads").status, SimMission.PENDING, "one squad counted as two")
+	w.spawn_unit(_content().get_unit("us_rifle_squad"), 1, Fx.from_int(34), Fx.from_int(44))
+	w.spawn_unit(_content().get_unit("kp_infantry_squad"), 2, Fx.from_int(90), Fx.from_int(90))   # not ours
+	_run(w, 1)
+	assert_eq(w.mission.objective("squads").status, SimMission.DONE)
+	var rax: SimEntity = w.get_entity(w.spawn_building(_content().get_building("us_barracks"), 1, 30, 30, false))
+	_run(w, 1)
+	assert_eq(w.mission.objective("rax").status, SimMission.PENDING, "an unfinished barracks counted")
+	rax.building.built = true
+	_run(w, 1)
+	assert_eq(w.mission.objective("rax").status, SimMission.DONE)
+
+
+func test_the_training_mission_plays_through() -> void:
+	var op: Dictionary = {}
+	for o: Dictionary in Operations.all():
+		if o["id"] == "training":
+			op = o
+	assert_false(op.is_empty(), "no training operation")
+	var w: SimWorld = MatchSetup.build_from(_content(), Operations.scenario(_content(), op, 0), 5)
+	_run(w, 1)
+	assert_eq(MissionMarkers.open_areas(w).size(), 1, "the area to reach isn't marked")
+	var tanks: Array[int] = []
+	for id: int in w.entity_ids:
+		if w.entities[id].def_id == "us_mbt":
+			tanks.append(id)
+	var c := SimCommand.make_move(tanks, Fx.from_int(65), Fx.from_int(65))
+	c.player_id = 1
+	c.seq = 1
+	c.tick = w.tick
+	w.queue_command(c)
+	_run(w, 20)
+	assert_eq(w.mission.objective("move").status, SimMission.DONE, "the tanks didn't reach the gap")
+	assert_true(MissionMarkers.open_areas(w).is_empty(), "the reached area is still marked")
+	w.spawn_building(_content().get_building("us_microreactor"), 1, 4, 30, true)
+	_run(w, 1)
+	w.spawn_building(_content().get_building("us_barracks"), 1, 4, 4, true)
+	_run(w, 1)
+	for i: int in 3:
+		w.spawn_unit(_content().get_unit("us_rifle_squad"), 1, Fx.from_int(30 + i * 4), Fx.from_int(30))
+	_run(w, 1)
+	assert_eq(w.mission.objective("squads").status, SimMission.DONE)
+	assert_false(w.game_over, "won before the outpost fell")
+	for e: SimEntity in MissionSystem._matching(w, w.mission.objective("outpost")):
+		w.apply_damage(e, 1000000, "high_explosive", 0)
+	_run(w, 2)
+	assert_true(w.game_over and w.winner_team == 1, "destroying the outpost didn't win the training")

@@ -18,6 +18,8 @@ var sounds: GameSounds
 var wrecks_made: int = 0
 ## The selected units' queued routes (P4-09).
 var routes: WaypointLines
+## Where open "reach" objectives ask the player to go (P4-09).
+var markers: MissionMarkers
 
 
 func setup(sim_world: SimWorld, content_db: ContentDb) -> void:
@@ -29,10 +31,14 @@ func setup(sim_world: SimWorld, content_db: ContentDb) -> void:
 	add_child(sounds)
 	routes = WaypointLines.new()
 	add_child(routes)
+	markers = MissionMarkers.new()
+	add_child(markers)
 
 
 ## Call once per frame after the sim has stepped. alpha = progress into the tick.
 func sync(alpha: float) -> void:
+	markers.ground_height = ground_height
+	markers.refresh(world)
 	for id: int in world.entity_ids:
 		if not _views.has(id):
 			_create_view(world.entities[id])

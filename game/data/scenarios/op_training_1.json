@@ -1,0 +1,39 @@
+{
+  "id": "op_training_1",
+  "name": "Training: First Command",
+  "_doc": "The training mission (P4-09): move, build power and a barracks, train infantry, then attack-move on an outpost. Each step's message explains the controls, mouse and touch. The enemy has no computer player: the outpost only shoots back.",
+  "map": "sandbox",
+  "victory": "mission",
+  "players": [
+    {"id": 1, "team": 1, "faction": "us", "credits": 3000},
+    {"id": 2, "team": 2, "faction": "kp", "credits": 0}
+  ],
+  "spawns": [
+    {"def": "us_command_hq", "player": 1, "x_m": 20, "y_m": 46, "tag": "hq"},
+    {"def": "us_engineer", "player": 1, "x_m": 32, "y_m": 40},
+    {"def": "us_logistics_truck", "player": 1, "x_m": 32, "y_m": 48},
+    {"def": "us_mbt", "player": 1, "x_m": 30, "y_m": 58, "count": 2, "step_y_m": 8, "facing_deg": 0},
+    {"def": "kp_power_plant", "player": 2, "x_m": 106, "y_m": 100, "tag": "outpost"},
+    {"def": "kp_infantry_squad", "player": 2, "x_m": 96, "y_m": 96, "count": 2, "step_y_m": 8, "facing_deg": 180, "tag": "outpost"}
+  ],
+  "mission": {
+    "title": "First Command",
+    "briefing": "Welcome, commander. This short exercise covers the basics: moving units, building a base, training troops and attacking.\n\nFollow the messages at the top of the screen. The objectives on the left tell you what is next. F1 shows every control.",
+    "objectives": [
+      {"id": "move", "text": "Move your tanks into the marked gap in the ridge", "kind": "reach", "rect_m": [56, 56, 18, 18]},
+      {"id": "power", "text": "Build a microreactor", "kind": "build", "def": "us_microreactor", "after": "move"},
+      {"id": "barracks", "text": "Build a barracks", "kind": "build", "def": "us_barracks", "after": "power"},
+      {"id": "squads", "text": "Train three rifle squads", "kind": "build", "def": "us_rifle_squad", "count": 3, "after": "barracks"},
+      {"id": "outpost", "text": "Destroy the enemy outpost in the south-east", "kind": "destroy", "tag": "outpost", "after": "squads"},
+      {"id": "base", "text": "Keep your HQ standing", "kind": "protect", "tag": "hq"}
+    ],
+    "triggers": [
+      {"at_s": 1, "message": "Select your two tanks: click one, or drag a box around both (on touch: tap one, or hold, then drag). Then right-click (tap) the ground inside the gold square in the ridge."},
+      {"after": "move", "message": "Good. A base needs power. Select the engineer, pick Microreactor in the command grid at the lower right (or its hotkey), then click near your HQ to place it."},
+      {"after": "power", "message": "Power is on: the top bar shows how much you make and use. Now have the engineer build a barracks. Your truck keeps bringing credits from the supply site; leave it working."},
+      {"after": "barracks", "message": "Select the barracks and train three rifle squads from its menu. Right-click the ground with only the barracks selected to set where new troops gather."},
+      {"after": "squads", "message": "An enemy outpost is in the south-east. Select your whole army with Ctrl+A (or the Army button), press A (or Attack-move), then click near the outpost. Units attack-moving fight everything on the way."},
+      {"after": "outpost", "message": "Training complete. Hold Shift to queue waypoints, Ctrl+right-click to shell the ground with artillery, Backspace to jump to an attack. Try a skirmish, the Operations or the Gauntlet next."}
+    ]
+  }
+}
