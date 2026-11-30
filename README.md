@@ -13,10 +13,10 @@ It uses the classic 2000s base-building formula (builders, supply trucks, power,
 **In the game today:**
 
 - Skirmish against the computer on 13 maps (9 for 1v1, 4 for 2v2), three difficulties and five commander styles; or watch two computer players.
-- Operations (a short story campaign per faction) and the Gauntlet (seven computer commanders in a row).
+- A training mission, Operations (a short story campaign per faction) and the Gauntlet (seven computer commanders in a row).
 - LAN games for up to four players, and online games through a small relay server; computer players fill empty seats, and a player whose connection drops can rejoin.
 - A map editor with hills, rivers and bridges, and mods made of plain data files.
-- Touch and mouse/keyboard controls with control groups, queued waypoints (Shift) and radar alerts; a score screen after each match; colorblind-safe team colors, English and Spanish.
+- Touch and mouse/keyboard controls with control groups, select-army, queued waypoints (Shift), fire at the ground (Ctrl+right-click) and radar alerts; a map preview before and a score screen after each match; colorblind-safe team colors, English and Spanish.
 
 ## Quick start
 

@@ -23,7 +23,7 @@ Project Zero Hour is a free, open-source real-time strategy game in the classic 
 
 **Play your way**
 - Skirmish against the computer on 13 maps (9 for 1v1, 4 for 2v2), with three difficulties and five commander styles.
-- Operations: a short story campaign for each faction in one fictional 2026 crisis.
+- A training mission for newcomers, and Operations: a short story campaign for each faction in one fictional 2026 crisis.
 - The Gauntlet: beat seven computer commanders in a row.
 - LAN games for up to four players, and online games through a relay server. Computer players fill empty seats and take over for anyone who leaves, and a player whose connection drops can rejoin and take their seat back.
 - A map editor: draw your own maps with hills, rivers and bridges, mirrored for fairness, and play them at once.
