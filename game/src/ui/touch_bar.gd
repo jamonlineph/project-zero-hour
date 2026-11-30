@@ -13,6 +13,7 @@ const BUTTON_SIZE := Vector2(64, 56)
 
 var selection: SelectionController
 var box_toggle: Button
+var alert_button: Button   ## shown while there is a fresh radar alert (P4-09)
 var group_buttons: Array[Button] = []
 var _press_ms: Dictionary[int, int] = {}   ## group -> press time, while held
 
@@ -28,6 +29,9 @@ func setup(selection_controller: SelectionController) -> void:
 	box_toggle.name = "BoxToggle"
 	box_toggle.toggle_mode = true
 	box_toggle.toggled.connect(func(on: bool) -> void: selection.touch.box_mode = on)
+	alert_button = _make("Alert", "Jump to where you're under attack (Backspace)")   # P4-09
+	alert_button.name = "Alert"
+	alert_button.visible = false
 	for n: int in range(1, GROUPS + 1):
 		var b := _make(str(n), Loc.t("Tap: select group %d. Hold: store the selection as group %d") % [n, n])
 		b.name = "Group%d" % n

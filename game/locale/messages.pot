@@ -228,6 +228,10 @@ msgstr ""
 msgid "Airfield"
 msgstr ""
 
+#: game/src/ui/touch_bar.gd
+msgid "Alert"
+msgstr ""
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "All seven commanders beaten. Well done, commander."
 msgstr ""
@@ -340,6 +344,10 @@ msgstr ""
 msgid "Begin"
 msgstr ""
 
+#: game/src/ui/touch_bar.gd
+msgid "Box"
+msgstr ""
+
 #: game/data/units/eu_heavy_mbt.json
 msgid "Breakthrough Tank"
 msgstr ""
@@ -414,6 +422,10 @@ msgstr ""
 
 #: game/data/gauntlet.json
 msgid "Circuit researches everything and fills the sky with drones and aircraft. Bring anti-air."
+msgstr ""
+
+#: game/src/ui/touch_bar.gd
+msgid "Clear"
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_3.json
@@ -622,6 +634,10 @@ msgstr ""
 
 #: game/data/buildings/ae_procurement_office.json
 msgid "Defense Procurement Office"
+msgstr ""
+
+#: game/src/ui/touch_bar.gd
+msgid "Deselect all"
 msgstr ""
 
 #: game/data/maps/desert_crossroads/map.json
@@ -1076,6 +1092,10 @@ msgstr ""
 msgid "Joint Fires"
 msgstr ""
 
+#: game/src/ui/touch_bar.gd
+msgid "Jump to where you're under attack (Backspace)"
+msgstr ""
+
 #: game/data/scenarios/op_sandglass_2.json
 msgid "Keep the procurement office standing"
 msgstr ""
@@ -1334,6 +1354,10 @@ msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json
 msgid "One last push. Hold on."
+msgstr ""
+
+#: game/src/ui/touch_bar.gd
+msgid "One-finger drag selects instead of panning"
 msgstr ""
 
 #: game/src/ui/main_menu.gd game/src/ui/online_menu.gd

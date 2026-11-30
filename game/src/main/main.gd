@@ -32,6 +32,7 @@ var mission_ui: MissionUi   ## briefing and objectives of a scripted mission (P4
 ## Loading a saved game (P3-22): fast-forwarding until done.
 var loader: SaveLoader
 var stats := MatchStats.new()   ## for the score screen at the end
+var radar := RadarAlerts.new()   ## where we're under attack (P4-09)
 var _loading_label: Label
 
 
@@ -171,6 +172,8 @@ func _ready() -> void:
 	selection.placement = placement
 	selection.hotkey_handler = hud.command_grid.handle_key
 	hud.bind_controls(selection, rts_camera, placement)
+	hud.minimap.radar = radar   # radar alerts (P4-09)
+	hud.touch_bar.alert_button.pressed.connect(jump_to_alert)
 
 	pointer = PointerFeedback.new()
 	pointer.setup(selection)
@@ -199,10 +202,21 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and (event as InputEventKey).keycode == KEY_ESCAPE and not placement.active:
 		pause_menu.toggle()
 		return
+	if event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_BACKSPACE:
+		jump_to_alert()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).keycode == KEY_F9:
 		var path: String = "user://replays/replay_%d.json" % Time.get_unix_time_from_system()
 		var err: Error = runner.make_replay().save(path)
 		print("Replay saved to %s (%s)" % [ProjectSettings.globalize_path(path), error_string(err)])
+
+
+## The camera goes to the newest radar alert, then older ones on each press
+## (Backspace or the touch bar's Alert button, P4-09).
+func jump_to_alert() -> void:
+	var at: Variant = radar.next_jump()
+	if at != null:
+		rts_camera.focus_on(at as Vector3)
 
 
 func _process(_delta: float) -> void:
@@ -211,6 +225,10 @@ func _process(_delta: float) -> void:
 		return
 	game_view.sync(runner.alpha)
 	stats.observe(world, runner.pending_events)   # before the end screen reads it
+	var now: int = Time.get_ticks_msec()
+	if radar.observe_deaths(runner.pending_events, local_player, now) or radar.observe(world, local_player, now):
+		game_view.sounds.play_ui("under_attack")   # its own gap keeps it from repeating
+	hud.touch_bar.alert_button.visible = radar.has_fresh(now)
 	if world.game_over and not _game_over_shown:
 		_game_over_shown = true
 		var my_team: int = world.team_of(local_player)

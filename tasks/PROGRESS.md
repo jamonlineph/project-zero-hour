@@ -4,6 +4,20 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-09 radar alerts (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Radar alerts**: when the local player's units or buildings are hit or destroyed, the minimap pings the spot with a widening red ring for 4 s and the "under attack" sound plays.
+  - Hits within 40 m and 6 s of an earlier alert join it, so one fight raises one alert and one sound, not dozens.
+  - **Backspace**, or the touch bar's new **Alert** button (shown for 15 s after an attack), jumps the camera to the newest alert; pressing again goes back through older ones (up to 6 kept).
+  - `RadarAlerts` (`game/src/ui/radar_alerts.gd`) is UI only: it compares health every 250 ms and reads the sim's "died" events for units killed in one hit.
+  - The string extractor now reads touch-bar buttons made with `_make(`, which picked up five untranslated texts (Clear, Box, Deselect all and two tooltips); all are in Spanish now.
+- Tests:
+  - New `test_radar_alerts.gd` (4 tests): a hit raises one alert, nearby hits merge, a death raises one, the jump goes newest-first and then cycles back.
+  - `tools/run_tests.sh` -> all tests passed (491), smoke main/menu/lan ok; golden replays and determinism hash unchanged; `check_repo` ok. Screenshot shows the Alert button and a ping on the minimap.
+- Not verified: the alert sound and jump on a touch device.
+- Next: queued waypoint orders with Shift (the last P4-09 item; a sim change with an order queue per unit).
+- For the owner: none.
+
 ## 2026-11-30: P5-02 faction Commands; P4-09 score screen (Claude Code, branch claude/phase-0-wrapup)
 - Done (the owner asked to finish the game and decide what makes it play like the genre's classic; recorded as Q-9, with golden rule 1 kept: genre mechanics, original content):
   - **Faction Commands**, the genre's sub-faction mechanic. Each faction has its standard Command and two more (8 in all, `game/data/commands/`, see `docs/design/factions.md`).

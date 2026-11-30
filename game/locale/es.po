@@ -125,6 +125,10 @@ msgstr "Aeromóvil: los pelotones de asalto aéreo y los helicópteros de transp
 msgid "Airfield"
 msgstr "Aeródromo"
 
+#: game/src/ui/touch_bar.gd
+msgid "Alert"
+msgstr "Alerta"
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "All seven commanders beaten. Well done, commander."
 msgstr "Los siete comandantes, derrotados. Bien hecho, comandante."
@@ -177,6 +181,10 @@ msgstr "Derrotado"
 msgid "Begin"
 msgstr "Empezar"
 
+#: game/src/ui/touch_bar.gd
+msgid "Box"
+msgstr "Recuadro"
+
 #: game/data/buildings/bridge.json game/src/editor/map_editor.gd
 msgid "Bridge"
 msgstr "Puente"
@@ -220,6 +228,10 @@ msgstr "Elegir"
 #: game/src/ui/commander_panel.gd
 msgid "Chosen"
 msgstr "Elegido"
+
+#: game/src/ui/touch_bar.gd
+msgid "Clear"
+msgstr "Borrar"
 
 #: game/src/ui/commander_panel.gd
 msgid "Close"
@@ -316,6 +328,10 @@ msgstr "EMPATE"
 #: game/src/main/main.gd
 msgid "Defeat"
 msgstr "Derrota"
+
+#: game/src/ui/touch_bar.gd
+msgid "Deselect all"
+msgstr "Deseleccionar todo"
 
 #: game/data/maps/desert_crossroads/map.json
 msgid "Desert Crossroads"
@@ -493,6 +509,10 @@ msgstr "Unido como jugador %d (equipo %d). Esperando a que el anfitrión empiece
 msgid "Joined room %s as player %d (team %d). Waiting for player 1 to start."
 msgstr "En la sala %s como jugador %d (equipo %d). Esperando a que el jugador 1 empiece."
 
+#: game/src/ui/touch_bar.gd
+msgid "Jump to where you're under attack (Backspace)"
+msgstr "Ir a donde te atacan (Retroceso)"
+
 #: game/src/ui/lan_menu.gd game/src/ui/main_menu.gd
 msgid "LAN game"
 msgstr "Partida en red local"
@@ -624,6 +644,10 @@ msgstr "Casco Antiguo"
 #: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd
 msgid "On"
 msgstr "Sí"
+
+#: game/src/ui/touch_bar.gd
+msgid "One-finger drag selects instead of panning"
+msgstr "Arrastrar con un dedo selecciona en vez de desplazar"
 
 #: game/src/ui/main_menu.gd game/src/ui/online_menu.gd
 msgid "Online game"

@@ -294,4 +294,10 @@ T = {
  'Credits earned': 'Créditos ganados',
  'Powers used': 'Poderes usados',
  'You': 'Tú',
+ 'Alert': 'Alerta',
+ "Jump to where you're under attack (Backspace)": 'Ir a donde te atacan (Retroceso)',
+ 'Clear': 'Borrar',
+ 'Box': 'Recuadro',
+ 'Deselect all': 'Deseleccionar todo',
+ 'One-finger drag selects instead of panning': 'Arrastrar con un dedo selecciona en vez de desplazar',
 }

@@ -14,6 +14,7 @@ const FOG_REFRESH_SEC: float = 0.25
 var world: SimWorld
 var local_player_id: int = 1
 var rts_camera: RtsCamera
+var radar: RadarAlerts   ## pings where we're attacked (P4-09); null = none
 var _terrain: ImageTexture
 var _fog: ImageTexture
 var _fog_timer: float = 0.0
@@ -100,7 +101,21 @@ func _draw() -> void:
 	if _fog != null:
 		draw_texture_rect(_fog, rect, false)
 	_draw_camera_view()
+	_draw_pings()
 	draw_rect(rect, Color(1, 1, 1, 0.6), false, 1.0)
+
+
+## Radar alerts (P4-09): a red ring that keeps widening over each spot
+## where we're under attack, for a few seconds.
+func _draw_pings() -> void:
+	if radar == null:
+		return
+	var now: int = Time.get_ticks_msec()
+	for a: Dictionary in radar.pings(now):
+		var p: Vector2 = _ground_to_minimap(float(a["x"]), float(a["z"]))
+		var phase: float = float((now - int(a["ms"])) % 1000) / 1000.0
+		draw_arc(p, 4.0 + 12.0 * phase, 0.0, TAU, 24, Color(1.0, 0.25, 0.2, 1.0 - phase), 2.0)
+		draw_circle(p, 2.5, Color(1.0, 0.25, 0.2))
 
 
 func _draw_camera_view() -> void:

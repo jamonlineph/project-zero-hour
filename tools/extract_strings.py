@@ -4,7 +4,7 @@
 The English text is the message id (gettext). Collected:
 - from the UI scripts (game/src/ui, game/src/main, game/src/editor): Loc.t("...") texts and
   the string literals on lines that set what the player sees (.text =,
-  tooltip_text =, _button(...), _cycle(...), _header(...), _tool(...), "label": and
+  tooltip_text =, _button(...), _cycle(...), _header(...), _tool(...), _make(...), "label": and
   "tooltip": entries, open_game_over(...));
 - from game/data: names and descriptions of units, buildings, upgrades,
   powers and faction Commands; map names; AI personality names and descriptions; Gauntlet
@@ -28,7 +28,7 @@ LITERAL = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
 LOC_CALL = re.compile(r'Loc\.t\("((?:[^"\\\n]|\\.)*)"\)')
 # Where shown text starts on a line: after these, up to a ".name =" (node
 # names aren't shown) or the end of the line.
-SHOWN = re.compile(r'\.text = |tooltip_text = |placeholder_text = |_cycle\(|_header\(|_tool\(|"label": |"tooltip": |open_game_over\(')
+SHOWN = re.compile(r'\.text = |tooltip_text = |placeholder_text = |_cycle\(|_header\(|_tool\(|_make\(|"label": |"tooltip": |open_game_over\(')
 BUTTON = re.compile(r'_button\([^,()]+,\s*("(?:[^"\\\n]|\\.)*")')   # _button(parent, "Text", action)
 SKIP_LINE = re.compile(r'find_child|get_node|has_node|begins_with|ends_with|DevCapture|push_error|print\(|fps \| state')
 
