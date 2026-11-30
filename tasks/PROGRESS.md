@@ -4,6 +4,21 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-01 round-robin after the UAE pass; EU price trim (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Round-robin after the UAE change (every ordered pair, 2 games each, seed 1200; wins out of 12):
+    - Riverside: America 7, UAE 6, North Korea 6, EU 4 (1 draw).
+    - Frostwood: America 6, UAE 5, North Korea 7, EU 4 (2 draws).
+    - Before the UAE pass, the UAE had won 34 of 36 on Riverside.
+  - The EU was now the weakest. Its tank cost 1,150 for 1,100 hp against America's 1,000 for 1,200 hp with the same gun. The EU tank now costs 1,050 and the rifle squad 260 (was 275), partly undoing two price nerfs from when the EU was winning.
+  - The EU's matchups after the change (2 games each way per opponent):
+    - Riverside 6–6, Frostwood 4–7 with 1 draw: 43% of decided games, was 33%.
+    - Still behind North Korea (2–6 over both maps), ahead of America (6–2).
+- Tests: `tools/run_tests.sh` -> 524 tests, 0 failed, smoke main/menu/lan ok; golden replays and determinism hash unchanged; `check_repo` ok.
+- Not verified: other maps; more seeds would narrow the error bars (2 games a pairing is a coarse check).
+- Next: North Korea against the EU on more maps (it also led on Old Frontier, 12 of 15 decided games, P4-01).
+- For the owner: none.
+
 ## 2026-11-30: P4-09 select the army; Fire here on touch (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Select the army**: Ctrl+A (Shift+Ctrl+A adds to the selection) or the touch bar's new "Army" button selects every armed unit you have that can move and isn't inside a building. Builders and trucks stay out. The logic is `ControlGroups.army_ids`, which keeps `selection_controller.gd` small.
