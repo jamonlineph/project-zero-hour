@@ -74,7 +74,7 @@ Four sides, chosen by the owner on 2026-11-26: **America, the United Arab Emirat
 
 ## Commands: sub-faction variants (P5-02, done 2026-11-30)
 
-Before a match each side picks its faction's standard Command or one of two others, the way the genre's sub-faction commanders work (all names and content original). The faction button in the skirmish menu cycles through them ("You: America · Air Cavalry Command"); computer opponents and the Gauntlet's commanders use them too. A Command (`game/data/commands/<id>.json`, `CommandRules`) grants upgrades from the start, changes some prices and rules some units out:
+Before a match each side picks its faction's standard Command or one of two others, the way the genre's sub-faction commanders work (all names and content original). The faction button in the skirmish menu cycles through them ("You: America · Air Cavalry Command"); computer opponents and the Gauntlet's commanders use them too. In LAN and online games the host's two choices apply: "You" to the host's side, the other to the other side (in 2v2, to both players of each team). A Command (`game/data/commands/<id>.json`, `CommandRules`) grants upgrades from the start, changes some prices and rules some units out:
 
 | Faction | Command | Strengths | Costs |
 |---|---|---|---|

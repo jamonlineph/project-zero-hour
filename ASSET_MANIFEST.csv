@@ -19,6 +19,7 @@ game/assets/audio/sfx/rifle.wav,Project Zero Hour contributors,tools/gen_sounds.
 game/assets/audio/sfx/strike_incoming.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/ui_click.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/under_attack.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/unit_ready.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/upgrade_complete.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/fonts/Inter-Bold.otf,The Inter Project Authors,"https://github.com/rsms/inter (Inter 4.0, Debian fonts-inter package)",OFL-1.1,third-party,UI font (P2-17); OFL.txt is its license
 game/assets/fonts/Inter-Regular.otf,The Inter Project Authors,"https://github.com/rsms/inter (Inter 4.0, Debian fonts-inter package)",OFL-1.1,third-party,UI font (P2-17); OFL.txt is its license

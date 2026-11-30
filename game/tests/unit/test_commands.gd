@@ -182,3 +182,20 @@ func test_the_ai_mix_gains_its_commands_unit() -> void:
 	var w: SimWorld = _world("", "kp_shock_armor")
 	assert_eq(CommandRules.ai_units(w, 2).get("kp_assault_tank", 0), 2)
 	assert_true(CommandRules.ai_units(w, 1).is_empty(), "a standard Command has no units of its own")
+
+
+func test_lan_games_carry_the_hosts_commands() -> void:
+	var sc: Dictionary = MatchConfig.lan(_content(), "twin_ridge", "us", "kp", 10000, "us_air_cavalry", "kp_shock_armor")
+	var w: SimWorld = MatchSetup.build_from(_content(), sc, 3)
+	assert_eq(w.get_player(1).command, "us_air_cavalry")
+	assert_eq(w.get_player(2).command, "kp_shock_armor")
+	var humans: Array[int] = [1, 2, 3, 4]
+	var sc2: Dictionary = MatchConfig.lan_2v2(_content(), "pine_ridge", "us", "kp", 10000, humans,
+		"us_precision_strike", "kp_artillery_corps")
+	var w2: SimWorld = MatchSetup.build_from(_content(), sc2, 3)
+	assert_eq(w2.get_player(1).command, "us_precision_strike")
+	assert_eq(w2.get_player(3).command, "us_precision_strike", "the host's teammate got another Command")
+	assert_eq(w2.get_player(2).command, "kp_artillery_corps")
+	assert_eq(w2.get_player(4).command, "kp_artillery_corps")
+	var plain: SimWorld = MatchSetup.build_from(_content(), MatchConfig.lan(_content(), "twin_ridge", "us", "kp", 10000), 3)
+	assert_eq(plain.get_player(1).command, "", "a LAN game without Commands changed")

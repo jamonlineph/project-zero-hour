@@ -42,7 +42,7 @@ func test_weapon_sounds_follow_the_weapon() -> void:
 func test_every_sound_file_exists() -> void:
 	var names: Array = GameSounds.BY_DAMAGE.values() + GameSounds.BY_PROJECTILE.values()
 	names.append_array(["explosion_small", "explosion_large", "ui_click", "build_complete", "aps_intercept",
-		"power_alert", "strike_incoming", "upgrade_complete", "rank_up", "under_attack", "jam_static"])
+		"power_alert", "strike_incoming", "upgrade_complete", "rank_up", "under_attack", "jam_static", "unit_ready"])
 	names.append_array(GameSounds.ACKS)
 	for n: Variant in names:
 		assert_true(ResourceLoader.exists(GameSounds.SFX_DIR + str(n) + ".wav"), "missing sound " + str(n))
@@ -90,3 +90,17 @@ func test_music_loads_and_loops() -> void:
 	assert_eq(str(m.bus), "Music")
 	assert_true(m.stream.get_length() > 60.0, "the track is shorter than a minute")
 	m.free()
+
+
+func test_our_units_ready_play_a_cue_others_dont() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var s := GameSounds.new()
+	tree.root.add_child(s)
+	var w := SimWorld.new(1, 64, 64)
+	s.play_alert({"type": "produced", "player": 2, "def_id": "kp_mbt"}, w, 1)
+	assert_eq(s.played, 0, "an enemy's new unit played our cue")
+	s.play_alert({"type": "produced", "player": 1, "def_id": "us_mbt"}, w, 1)
+	assert_eq(s.played, 1)
+	s.play_alert({"type": "produced", "player": 1, "def_id": "us_mbt"}, w, 1)
+	assert_eq(s.played, 1, "two units at once played the cue twice")
+	s.free()

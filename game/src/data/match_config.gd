@@ -25,8 +25,10 @@ static func default_enemy(faction: String) -> String:
 
 
 ## A LAN 1v1 (P3-14a): two humans, no AI; player 1 hosts.
-static func lan(content: ContentDb, map_id: String, host_faction: String, client_faction: String, credits: int) -> Dictionary:
-	var sc: Dictionary = skirmish(content, map_id, host_faction, credits, false, "normal", client_faction)
+static func lan(content: ContentDb, map_id: String, host_faction: String, client_faction: String, credits: int,
+		host_command: String = "", client_command: String = "") -> Dictionary:
+	var sc: Dictionary = skirmish(content, map_id, host_faction, credits, false, "normal", client_faction, "balanced",
+		host_command, client_command)
 	(sc["players"] as Array)[1].erase("ai")
 	(sc["players"] as Array)[1].erase("difficulty")
 	sc["id"] = "lan"
@@ -37,9 +39,16 @@ static func lan(content: ContentDb, map_id: String, host_faction: String, client
 ## A LAN 2v2 (P3-14b) on a four-start map: the players in `humans` have a
 ## person at the controls, every other seat is a computer player (normal).
 ## Team 1 (players 1 and 3) plays the host's faction, team 2 the other one.
+## The host's two Commands (P5-02) go to each team's players, 1 and 3, 2 and 4.
 static func lan_2v2(content: ContentDb, map_id: String, host_faction: String, client_faction: String, credits: int,
-		humans: Array[int]) -> Dictionary:
-	var sc: Dictionary = skirmish_2v2(content, map_id, host_faction, credits, false, "normal", client_faction)
+		humans: Array[int], host_command: String = "", client_command: String = "") -> Dictionary:
+	var sc: Dictionary = skirmish_2v2(content, map_id, host_faction, credits, false, "normal", client_faction, "balanced",
+		"", "", host_command, client_command)
+	for p: Dictionary in sc["players"]:
+		if int(p["id"]) == 3:
+			_set_command(p, host_command)
+		elif int(p["id"]) == 4:
+			_set_command(p, client_command)
 	for p: Dictionary in sc["players"]:
 		if humans.has(int(p["id"])):
 			p.erase("ai")

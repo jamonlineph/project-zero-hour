@@ -217,6 +217,13 @@ def under_attack():
     return _norm(_lowpass(tone * gate, 0.5) * _env(s, 0.01, 0.6), 0.5)
 
 
+# --- P4-09 additions (after the others, so earlier sounds don't change) ---
+
+def unit_ready():
+    """A unit rolled out of a factory: two quick rising pips."""
+    return _tones(0.32, [(740.0, 0.0), (988.0, 0.11)], decay=1.6, peak=0.4)
+
+
 SOUNDS = {
     "rifle": rifle, "autocannon": autocannon, "cannon": cannon, "artillery": artillery,
     "missile": missile, "laser": laser, "explosion_small": explosion_small,
@@ -226,6 +233,8 @@ SOUNDS = {
     "ack_2": ack_2, "ack_3": ack_3, "aps_intercept": aps_intercept, "jam_static": jam_static,
     "power_alert": power_alert, "upgrade_complete": upgrade_complete, "rank_up": rank_up,
     "strike_incoming": strike_incoming, "under_attack": under_attack,
+    # P4-09
+    "unit_ready": unit_ready,
 }
 
 

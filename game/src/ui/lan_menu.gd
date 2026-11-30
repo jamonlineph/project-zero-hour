@@ -170,9 +170,10 @@ func start_match() -> void:
 	var sc: Dictionary
 	if _seats() == 4:
 		sc = MatchConfig.lan_2v2(content, str(menu.get("map_id")), str(menu.get("faction")), str(menu.get("enemy")),
-			credits, humans)
+			credits, humans, str(menu.get("command")), str(menu.get("enemy_command")))
 	else:
-		sc = MatchConfig.lan(content, str(menu.get("map_id")), str(menu.get("faction")), str(menu.get("enemy")), credits)
+		sc = MatchConfig.lan(content, str(menu.get("map_id")), str(menu.get("faction")), str(menu.get("enemy")), credits,
+			str(menu.get("command")), str(menu.get("enemy_command")))
 	var config: Dictionary = {"scenario": sc, "seed": int(Time.get_unix_time_from_system()) % 1000000,
 		"content_hash": content.content_hash}
 	session.start_match(config)

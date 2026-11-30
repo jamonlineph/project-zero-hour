@@ -19,6 +19,7 @@ Project Zero Hour is a free, open-source real-time strategy game in the classic 
 - **The UAE:** a sovereign fund that grows with your savings, procurement of top-tier units on demand, and swarm drones.
 - **North Korea:** mass, artillery, minefields, tank obstacles and electronic warfare.
 - **The EU:** tough, well-rounded forces, field medicine and a battlegroup doctrine you choose each match.
+- **Three Commands per faction:** before each match, pick a variant with its own strengths, limits and a unit no one else has.
 
 **Play your way**
 - Skirmish against the computer on 13 maps (9 for 1v1, 4 for 2v2), with three difficulties and five commander styles.

@@ -4,6 +4,22 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P5-02 Commands in LAN and online games; P4-09 unit-ready cue (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Commands in network games**: the host's two Command choices from the main menu ("You" and the other side) now go into LAN and online matches.
+    - 1v1: player 1 gets the host's Command, player 2 the other.
+    - 2v2: both players of each team share their side's Command.
+    - The whole scenario already travels to every machine, so nothing changed in the protocol.
+  - **Unit ready**: a short two-pip cue (a new generated sound, `unit_ready.wav`) plays when one of your units leaves a factory, at most every 1.2 s. "Build complete" already played for buildings.
+  - The README and the store text (`docs/store/listing.md`, F-Droid metadata regenerated) now mention the Commands; the README also lists waypoints, radar alerts and the score screen.
+- Tests:
+  - `test_commands.gd` gained a test (12 in all): LAN 1v1 and 2v2 matches carry the host's Commands to the right players; a LAN game without Commands is unchanged.
+  - `test_audio.gd` gained a test: our produced units play the cue, an enemy's don't, and two at once play it once.
+  - `tools/run_tests.sh` -> 509 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok (318 assets).
+- Not verified: a real LAN or online match with Commands on two devices (the smoke LAN test runs without Commands).
+- Next: balance passes on the Commands and their units with AI matches (P4-01); owner items in QUESTIONS.md.
+- For the owner: none.
+
 ## 2026-11-30: P5-02b a unit of its own for each Command (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Each of the eight faction Commands now has **a unit no one else can build**, the genre's sub-faction signature, with original names and designs:

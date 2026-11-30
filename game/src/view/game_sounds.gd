@@ -13,7 +13,7 @@ const POOL: int = 24
 const MIN_GAP_MS: int = 60
 ## Longer gaps for alerts, so a lost battle doesn't become a siren (P2-18).
 const GAPS_MS: Dictionary = {"under_attack": 8000, "strike_incoming": 1500, "power_alert": 500,
-	"jam_static": 300, "rank_up": 1000, "upgrade_complete": 500}
+	"jam_static": 300, "rank_up": 1000, "upgrade_complete": 500, "unit_ready": 1200}
 const ACKS: Array[String] = ["ack", "ack_2", "ack_3"]
 const SFX_DIR: String = "res://assets/audio/sfx/"
 ## Weapon sound by projectile, then by damage type.
@@ -117,6 +117,9 @@ func play_alert(ev: Dictionary, world: SimWorld, local_player_id: int) -> void:
 		"rank_up":
 			if mine:
 				play_ui("rank_up")
+		"produced":   # a unit of ours is ready (P4-09)
+			if mine:
+				play_ui("unit_ready")
 		"died":
 			if mine:
 				play_ui("under_attack")

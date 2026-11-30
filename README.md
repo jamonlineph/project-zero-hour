@@ -6,7 +6,7 @@ An open-source, modern-warfare **real-time strategy** game for **Android phones 
 
 It uses the classic 2000s base-building formula (builders, supply trucks, power, tech trees, veterancy, commander powers, superweapons) with original content built around what defines warfare in 2026: drones, electronic warfare and sensor networks.
 
-**Factions:** America, the United Arab Emirates, North Korea and the European Union, all four playable.
+**Factions:** America, the United Arab Emirates, North Korea and the European Union, all four playable, each with three Commands to choose from (sub-faction variants with their own bonuses, limits and a unit of their own).
 
 > **Status: the game is playable end to end with placeholder art (Phases 1–3 done in code, Phase 4 polish under way); waiting on device checks, the final art and the owner's launch items.** See [tasks/PROGRESS.md](tasks/PROGRESS.md) for the latest state and [docs/screenshots/](docs/screenshots/) for how it looks.
 
@@ -16,7 +16,7 @@ It uses the classic 2000s base-building formula (builders, supply trucks, power,
 - Operations (a short story campaign per faction) and the Gauntlet (seven computer commanders in a row).
 - LAN games for up to four players, and online games through a small relay server; computer players fill empty seats, and a player whose connection drops can rejoin.
 - A map editor with hills, rivers and bridges, and mods made of plain data files.
-- Touch and mouse/keyboard controls, colorblind-safe team colors, English and Spanish.
+- Touch and mouse/keyboard controls with control groups, queued waypoints (Shift) and radar alerts; a score screen after each match; colorblind-safe team colors, English and Spanish.
 
 ## Quick start
 
