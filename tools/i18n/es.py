@@ -325,4 +325,6 @@ T = {
  'Patrol here': 'Patrullar hasta aquí',
  'Rally here': 'Punto de reunión aquí',
  'Guard this': 'Proteger esto',
+ 'Army': 'Ejército',
+ 'Select every combat unit (Ctrl+A)': 'Seleccionar todas las unidades de combate (Ctrl+A)',
 }

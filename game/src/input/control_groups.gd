@@ -2,8 +2,9 @@ class_name ControlGroups
 extends RefCounted
 ## Control groups 1–9 (P1-23): Ctrl+N stores the selection, N recalls it,
 ## Shift+N adds the group to the selection, and pressing N twice quickly
-## jumps the camera to the group. Pure logic, so it is easy to test; the
-## SelectionController feeds it key presses and reads the results.
+## jumps the camera to the group. Ctrl+A selects the whole army (P4-09,
+## army_ids()). Pure logic, so it is easy to test; the SelectionController
+## feeds it key presses and reads the results.
 
 const DOUBLE_TAP_MS: int = 350
 
@@ -60,6 +61,9 @@ func center(n: int, world: SimWorld) -> Variant:
 func handle_key(key: InputEventKey, selection: SelectionController) -> bool:
 	if not key.pressed or key.echo:
 		return false
+	if key.physical_keycode == KEY_A and (key.ctrl_pressed or key.meta_pressed):
+		selection.select_ids(army_ids(selection.runner.world, selection.local_player_id), key.shift_pressed)
+		return true
 	var n: int = group_for_key(key.physical_keycode)
 	if n == 0:
 		return false
@@ -91,3 +95,16 @@ static func group_for_key(keycode: Key) -> int:
 	if keycode >= KEY_KP_1 and keycode <= KEY_KP_9:
 		return keycode - KEY_KP_0
 	return 0
+
+
+## Every combat unit `player` has on the map (P4-09: Ctrl+A or the touch
+## bar's Army button): armed units that move, not inside a building, not
+## timed or launched (strikes, decoys' sensors). Builders and trucks stay out.
+static func army_ids(world: SimWorld, player: int) -> Array[int]:
+	var out: Array[int] = []
+	for id: int in world.entity_ids:
+		var e: SimEntity = world.entities[id]
+		if e.player_id == player and not e.dead and e.mover != null and not e.weapons.is_empty() \
+				and e.inside_id == 0 and e.ttl == 0 and not e.sensor and e.strike == null:
+			out.append(id)
+	return out

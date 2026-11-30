@@ -268,6 +268,10 @@ msgstr ""
 msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators. Its own unit: the Assault Tank, a slow, very heavy tank whose machine gun also shoots down drones."
 msgstr ""
 
+#: game/src/ui/touch_bar.gd
+msgid "Army"
+msgstr ""
+
 #: game/data/buildings/kp_artillery_post.json
 msgid "Artillery Command Post"
 msgstr ""
@@ -1754,6 +1758,10 @@ msgstr ""
 
 #: game/data/buildings/eu_sat_station.json
 msgid "Sees 120 m around it."
+msgstr ""
+
+#: game/src/ui/touch_bar.gd
+msgid "Select every combat unit (Ctrl+A)"
 msgstr ""
 
 #: game/data/upgrades/us_self_driving_trucks.json

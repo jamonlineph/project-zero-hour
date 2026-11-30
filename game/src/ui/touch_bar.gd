@@ -3,6 +3,7 @@ extends HBoxContainer
 ## Touch buttons (P1-24) along the bottom edge, next to the minimap:
 ## - Clear: deselect everything.
 ## - Box: while on, a one-finger drag box-selects instead of panning.
+## - Army: select every combat unit (Ctrl+A, P4-09).
 ## - Queue: while on, moves and attacks join the end of each unit's route
 ##   (waypoints, P4-09), as with Shift on a keyboard.
 ## - 1–5: control groups. Tap selects (tap twice quickly to jump the camera);
@@ -28,6 +29,10 @@ func setup(selection_controller: SelectionController) -> void:
 	var clear := _make("Clear", "Deselect all")
 	clear.name = "Clear"
 	clear.pressed.connect(func() -> void: selection.select_ids([]))
+	var army := _make("Army", "Select every combat unit (Ctrl+A)")
+	army.name = "Army"
+	army.pressed.connect(func() -> void:
+		selection.select_ids(ControlGroups.army_ids(selection.runner.world, selection.local_player_id)))
 	box_toggle = _make("Box", "One-finger drag selects instead of panning")
 	box_toggle.name = "BoxToggle"
 	box_toggle.toggle_mode = true

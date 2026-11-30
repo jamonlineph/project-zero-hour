@@ -145,6 +145,10 @@ msgstr "Estados Unidos"
 msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators. Its own unit: the Assault Tank, a slow, very heavy tank whose machine gun also shoots down drones."
 msgstr "Puños blindados: los carros de combate y los VCI aguantan un 15% más de daño, y los carros de combate cuestan un 10% menos. Los pelotones de infantería cuestan un 25% más y no hay infiltrados. Su unidad propia: el Tanque de Asalto, un tanque lento y muy pesado cuya ametralladora también derriba drones."
 
+#: game/src/ui/touch_bar.gd
+msgid "Army"
+msgstr "Ejército"
+
 #: game/data/commands/kp_artillery_corps.json
 msgid "Artillery Corps"
 msgstr "Cuerpo de Artillería"
@@ -920,6 +924,10 @@ msgstr "Guardar repetición"
 #: game/src/editor/map_editor.gd
 msgid "Saved as %s. It's in the skirmish map list."
 msgstr "Guardado como %s. Ya está en la lista de mapas de escaramuza."
+
+#: game/src/ui/touch_bar.gd
+msgid "Select every combat unit (Ctrl+A)"
+msgstr "Seleccionar todas las unidades de combate (Ctrl+A)"
 
 #: game/src/ui/command_menus.gd
 msgid "Sell for %d credits (half the price, less if damaged)"

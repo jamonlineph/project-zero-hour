@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-09 select the army; Fire here on touch (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Select the army**: Ctrl+A (Shift+Ctrl+A adds to the selection) or the touch bar's new "Army" button selects every armed unit you have that can move and isn't inside a building. Builders and trucks stay out. The logic is `ControlGroups.army_ids`, which keeps `selection_controller.gd` small.
+  - The touch long-press menu offers **"Fire here"** when the selection has area weapons (fire at the ground, above).
+  - The radial menu's labels are now translatable: the extractor reads `out.append([...])`, and they are in Spanish.
+- Tests: `test_controls.gd` gained a test (combat units only: no trucks, engineers, enemies or buildings); `smoke_main` presses the Army button and checks it selects the combat units. `tools/run_tests.sh` -> 524 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: on a touch device.
+- Next: the round-robin on Riverside and Frostwood after the UAE pass (running).
+- For the owner: none.
+
 ## 2026-11-30: P4-01 UAE balance: its trucks earned far more (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - The UAE won 34 of 36 games in the 2026-11-29 Riverside round-robin, mostly by minute 7–9. That was too early for procurement or the sovereign fund to matter.

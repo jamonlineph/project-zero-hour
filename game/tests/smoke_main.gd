@@ -452,6 +452,14 @@ func _check_touch_controls(main: Node, world: SimWorld, selection: SelectionCont
 	if not bar.group_buttons[1].text.contains("(%d)" % own.size()):
 		problems.append("group button 2 does not show its size (%s)" % bar.group_buttons[1].text)
 
+	# Army (P4-09): every combat unit, the same set as `own` here.
+	selection.select_ids([])
+	(bar.find_child("Army", true, false) as Button).pressed.emit()
+	var army: Array[int] = own.duplicate()
+	army.sort()
+	if selection.selected != army:
+		problems.append("the Army button selected %s, not the combat units %s" % [selection.selected, army])
+
 	# Box mode: a one-finger drag selects instead of panning.
 	selection.select_ids([])
 	var box: Button = bar.find_child("BoxToggle", true, false)

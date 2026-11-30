@@ -55,3 +55,16 @@ func test_number_keys_map_to_groups() -> void:
 	assert_eq(ControlGroups.group_for_key(KEY_KP_3), 3)
 	assert_eq(ControlGroups.group_for_key(KEY_0), 0)
 	assert_eq(ControlGroups.group_for_key(KEY_A), 0)
+
+
+func test_select_army_takes_combat_units_only() -> void:
+	var db := ContentDb.new()
+	assert_true(db.load_all())
+	var w := SimWorld.new(3, 200, 200)
+	var tank: int = w.spawn_unit(db.get_unit("us_mbt"), 1, Fx.from_int(20), Fx.from_int(20))
+	var squad: int = w.spawn_unit(db.get_unit("us_rifle_squad"), 1, Fx.from_int(30), Fx.from_int(20))
+	w.spawn_unit(db.get_unit("us_logistics_truck"), 1, Fx.from_int(40), Fx.from_int(20))   # unarmed
+	w.spawn_unit(db.get_unit("us_engineer"), 1, Fx.from_int(50), Fx.from_int(20))          # unarmed
+	w.spawn_unit(db.get_unit("kp_mbt"), 2, Fx.from_int(60), Fx.from_int(20))               # not ours
+	w.spawn_building(db.get_building("us_bunker"), 1, 40, 40, true)                         # can't move
+	assert_eq(ControlGroups.army_ids(w, 1), [tank, squad] as Array[int])
