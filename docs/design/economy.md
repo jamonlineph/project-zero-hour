@@ -15,7 +15,7 @@
 | Faction | Gatherer | Twist |
 |---|---|---|
 | America | Logistics truck | Self-driving upgrade: +25% speed, no crew to kill |
-| UAE | Contracted truck | Cheap and fast, but unarmored. **Sovereign fund** pays interest on banked credits |
+| UAE | Contracted truck | A little faster than the others, otherwise the same load and price (since the 2026-11-30 balance pass; it used to carry more, load faster and cost less, which gave the UAE far more income). **Sovereign fund** pays interest on banked credits |
 | North Korea | Logistics truck | Armored: survives harassment better, but slower |
 | EU | Logistics truck | Repairs vehicles it drives past |
 
@@ -50,6 +50,6 @@ Infantry capture them in 5 s if no enemy infantry contests them.
 
 ## Procurement (UAE only, P3-12)
 
-- The procurement office lists a few top-tier units that can be ordered off-map at +30% cost.
-- A transport aircraft delivers them to a landing pad after 30 s. It can be shot down, and the order is lost.
-- In the game since P3-02e: the Defense Procurement Office (`ae_procurement_office`, its own landing pad) orders tanks, IFVs, rocket artillery and attack helicopters (`procurement_percent` 30, `delivery_s` 30). Orders queue at the office without using a factory; when one is due, a `ae_cargo_flight` (an aircraft strike with 900 hp) flies in from the UAE's map edge and drops the unit at the office (or where it was headed, if the office is gone). Cancelling refunds the full price. The UAE AI builds one late and buys there with its spare credits.
+- The procurement office lists a few top-tier units that can be ordered off-map at +50% cost.
+- A transport aircraft delivers them to a landing pad after 45 s. It can be shot down, and the order is lost.
+- In the game since P3-02e: the Defense Procurement Office (`ae_procurement_office`, its own landing pad) orders tanks, IFVs, rocket artillery and attack helicopters (`procurement_percent` 50, `delivery_s` 45; 30 and 30 before the 2026-11-30 balance pass). Orders queue at the office without using a factory; when one is due, a `ae_cargo_flight` (an aircraft strike with 900 hp) flies in from the UAE's map edge and drops the unit at the office (or where it was headed, if the office is gone). Cancelling refunds the full price. The UAE AI builds one late and buys there with its spare credits.

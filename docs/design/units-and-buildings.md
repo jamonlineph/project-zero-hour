@@ -13,7 +13,7 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 | Role | America (`us_`) | UAE (`ae_`) | North Korea (`kp_`) | EU (`eu_`) |
 |---|---|---|---|---|
 | Builder | Armored engineer vehicle `engineer` ✓ | Engineering vehicle `engineer` ✓ | Combat engineer vehicle `engineer` ✓ (also digs trenches) | Engineer tank `engineer` ✓ (repairs faster) |
-| Gatherer | Logistics truck `logistics_truck` ✓ (self-driving upgrade) | Contracted truck `logistics_truck` ✓ (fast, unarmored) | Armored logistics truck `logistics_truck` ✓ | Logistics truck `logistics_truck` ✓ (repairs vehicles nearby) |
+| Gatherer | Logistics truck `logistics_truck` ✓ (self-driving upgrade) | Contracted truck `logistics_truck` ✓ (a little faster) | Armored logistics truck `logistics_truck` ✓ | Logistics truck `logistics_truck` ✓ (repairs vehicles nearby) |
 | Basic infantry | Rifle squad `rifle_squad` ✓ | Rifle squad `rifle_squad` ✓ | Infantry squad `infantry_squad` ✓ (cheap, mass) | Rifle squad `rifle_squad` ✓ |
 | Anti-tank infantry | Top-attack missile team `at_team` ✓ | Missile team `at_team` ✓ | Missile team `at_team` ✓ (Bulsae-class) | Missile team `at_team` ✓ |
 | Specialist | Sniper team `sniper_team` ✓: spots for the kill chain, detects stealth | Special forces team `sf_team` ✓: calls precision strikes, disables buildings | Infiltration team `infiltrators` ✓: stealthy, sabotage | Combat medic team `medics` ✓: heals infantry |

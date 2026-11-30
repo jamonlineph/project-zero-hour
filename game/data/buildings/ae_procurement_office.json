@@ -23,8 +23,8 @@
     "ae_rocket_artillery",
     "ae_attack_heli"
   ],
-  "procurement_percent": 30,
-  "delivery_s": 30,
+  "procurement_percent": 50,
+  "delivery_s": 45,
   "delivery_strike": "ae_cargo_flight",
   "visual": {
     "model": "res://assets/models/buildings/ae_procurement_office.glb",

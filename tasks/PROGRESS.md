@@ -4,6 +4,26 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-01 UAE balance: its trucks earned far more (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - The UAE won 34 of 36 games in the 2026-11-29 Riverside round-robin, mostly by minute 7–9. That was too early for procurement or the sovereign fund to matter.
+  - The cause was its **contracted truck**: 350 per load (others 300), 2.5 s to load (others 3 s), 820 cm/s (others 600–700), and 500 credits (others 600). That is roughly 35–45% more income per truck.
+  - The truck is now like the others (300 per load, 3 s, 600 credits, 8 s to build), but still a little faster (750 cm/s).
+  - Also brought in line:
+    - The UAE tank's autoloader reloads in 2.9 s instead of 2.6 s, the same rate of fire as America's tank; it keeps its speed edge.
+    - Procurement costs +50% instead of +30% and arrives in 45 s instead of 30 s, so it stays an extra line and not a cheap second factory.
+  - Tried and rolled back: rifles 14 → 13 damage and the fund 3% → 2%. Both made no difference in short games; the rifle cut overcorrected along with the truck change.
+  - Riverside, seed 1200, 3 games each way against every faction:
+    - Truck change with the rifle cut: 6 wins, 9 losses, 3 draws.
+    - Final numbers: **7 wins, 9 losses, 2 draws** (EU 3–2–1, North Korea 2–4, America 2–3–1).
+  - Docs updated (`economy.md`, `factions.md`, `units-and-buildings.md`).
+- Tests:
+  - `test_procurement.gd` now reads the office's premium and delivery time from its data in the mechanics tests (price charged, no early arrival, the rush halves the wait); the data test pins the new 50% and 45 s.
+  - `tools/run_tests.sh` -> 523 tests, 0 failed, smoke main/menu/lan ok; golden replays and determinism hash unchanged (they don't use the UAE); `check_repo` ok.
+- Not verified: other maps; matchups that don't involve the UAE weren't re-run.
+- Next: re-run the full round-robin on several maps (P4-01).
+- For the owner: none.
+
 ## 2026-11-30: P4-09 fire at the ground (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Force-fire on the ground**, a genre staple. Ctrl+right-click a point, or press the new "Fire at" button (it shares the jammers' slot in the command grid) and tap or click.
