@@ -317,3 +317,12 @@ game/assets/models/units/us_tiltrotor.glb,Project Zero Hour contributors,"blende
 game/assets/models/units/us_wingman_drone.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_wingman_drone)",CC-BY-SA-4.0,script,placeholder
 game/assets/sprites/units/kp_mbt_8dir.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_mbt)",CC-BY-SA-4.0,script,placeholder
 game/assets/sprites/units/us_mbt_8dir.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/textures/camo_ae.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/camo_eu.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/camo_kp.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/camo_us.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/concrete.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/ground.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/metal.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/roof.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/rubber.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder

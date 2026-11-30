@@ -28,6 +28,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import sf_common as common  # noqa: E402
+import sf_finish  # noqa: E402
 from sf_generators import ARCHETYPES  # noqa: E402
 
 REPO = os.path.dirname(HERE)
@@ -63,6 +64,10 @@ def manifest_row(rel_path, spec_id):
 def build_one(spec, palette, args):
     common.reset_scene()
     ARCHETYPES[spec["archetype"]](spec, palette)
+    rigged = spec["archetype"] == "infantry"
+    if not rigged:
+        sf_finish.bevel()   # applied on export; a rig keeps its modifiers, so infantry skip it
+    sf_finish.bake_shading()
     tris = common.triangle_count(common.asset_objects())
     category = spec["category"]
     rows = []
@@ -72,10 +77,11 @@ def build_one(spec, palette, args):
     rows.append(manifest_row(glb_rel, spec["id"]))
 
     if not args.no_icons or args.sheets:
-        common.add_lights()
+        sf_finish.render_look(spec["archetype"] == "building")
+        sf_finish.icon_lights()
     if not args.no_icons:
         common.setup_render(ICON_SIZE, args.engine, args.samples)
-        common.place_camera(azimuth_deg=-35, elevation_deg=30)
+        common.place_camera(azimuth_deg=-35, elevation_deg=30, padding=0.95)
         icon_rel = "game/assets/icons/%s/%s.png" % (category, spec["id"])
         common.render_to(os.path.join(REPO, icon_rel))
         rows.append(manifest_row(icon_rel, spec["id"]))

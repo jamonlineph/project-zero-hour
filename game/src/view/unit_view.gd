@@ -375,6 +375,7 @@ static func yaw_from_sim_angle(sim_angle: float) -> float:
 func _make_model(def: UnitDef, radius_m: float, team_color: Color) -> Node3D:
 	var instance: Node3D = ModAssets.load_model(def.model_path) if def != null else null   # or a mod's .glb (P3-17)
 	if instance != null:
+		ModelLook.apply(instance, false)   # shared textures and baked shading (art pass)
 		TeamColors.apply(instance, team_color)
 		return instance
 	return _make_placeholder(def, radius_m, team_color)
@@ -387,6 +388,7 @@ func _make_building_model(def: BuildingDef, e: SimEntity, team_color: Color) -> 
 		return BridgeModel.make(e.building.w * 2.0, e.building.h * 2.0)   # P3-11
 	var instance: Node3D = ModAssets.load_model(def.model_path) if def != null else null   # or a mod's .glb (P3-17)
 	if instance != null:
+		ModelLook.apply(instance, true)
 		TeamColors.apply(instance, team_color)
 		return instance
 	# Placeholder: a block the size of the footprint with a team-colored band.

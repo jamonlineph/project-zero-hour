@@ -15,6 +15,10 @@ uniform float unexplored_brightness = 0.04;
 // the ground reads as earth and grass rather than flat paint. 0 = off (units,
 // buildings and props).
 uniform float detail_strength = 0.0;
+// Ground texture (art pass, 2026-11-30): a generated grey detail image
+// (tools/gen_textures.py) multiplied over the biome colors, one tile per 5 m.
+uniform sampler2D ground_texture : source_color, filter_linear_mipmap, repeat_enable;
+uniform float ground_strength = 0.0;
 
 varying vec3 world_pos;
 
@@ -44,6 +48,10 @@ void fragment() {
 		float patches = value_noise(world_pos.xz * 0.12) - 0.5;   // ~8 m patches
 		float grain = value_noise(world_pos.xz * 1.7) - 0.5;      // ~0.6 m grain
 		base *= 1.0 + detail_strength * (0.16 * patches + 0.10 * grain);
+	}
+	if (ground_strength > 0.0) {
+		vec3 g = texture(ground_texture, world_pos.xz / 5.0).rgb * 1.25;
+		base *= mix(vec3(1.0), g, ground_strength);
 	}
 	ALBEDO = base * light;
 	ROUGHNESS = roughness_value;

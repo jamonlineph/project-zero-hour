@@ -122,3 +122,32 @@ The owner asked for art that looks like the classic games. Their art can't be co
 - Rebuild with `tools/build_assets.sh` (all assets) or `--only <ids>`.
 
 Still to do: infantry, drones, the special building styles (bunker, trench, SAM, obstacles), textures (camouflage, panel lines, baked ambient occlusion) and unit portraits.
+
+## Art pass 2: textures, baked shading, better shapes (2026-11-30)
+
+The owner found the first pass still poor. The second pass changes how every generated model is finished, and redoes the shapes that looked worst:
+
+- **Shared textures** (`tools/gen_textures.py`, numpy and Pillow, fixed seed): tileable 512 px images in `game/assets/textures/`:
+  - a camouflage per faction (`camo_us`, `camo_ae`, `camo_kp`, `camo_eu`), with grime, faint panel seams and a few chips
+  - `metal`, `rubber` (with tread), `concrete` and `roof`
+  - `ground`, the terrain's detail layer
+- **The finishing pass** (`blender/sf_finish.py`, run by `build_assets.py` on every model):
+  - a bevel on every part big enough to show it
+  - ambient occlusion baked by Cycles into the `shade` color attribute, limited to nearby surfaces, with buried corners ignored, times a darkening toward the ground; exported as the model's vertex colors
+- **In the game** (`ModelLook`, `game/src/view/model_look.gd`):
+  - Each generated material gets its shared texture, mapped from all sides (triplanar, one tile per 4 m) and multiplied by the baked shading.
+  - Vehicles' `<faction>_body` gets the faction camouflage; `_accent` gets the same, darker.
+  - Buildings' `<faction>_body` gets concrete painted halfway between the faction color and light concrete.
+  - `metal` and `dark` get scratched metal and rubber.
+  - `team_color` and `glass` keep their color, with the shading.
+  - Models without baked shading (mods, hand-made art) are left as they are.
+  - Textures aren't embedded in the .glb files, so every model stays small.
+- **Icons** use the same textures and rules (box projection in Blender), with key, fill and rim lights and tighter framing.
+- **Shapes redone:**
+  - tanks: `loft` (a solid between two outlines) gives a low hull with sloped sides and a long glacis, and a bigger wedge-fronted turret
+  - infantry: tapered legs and torso, boots, plate carrier, pouches, backpack, helmet with brim and goggles, gloves, a detailed rifle; same rig and animations
+  - drones: a quadcopter with a shaped body, angled arms, motors and legs; a fixed-wing with V-tail and pusher prop
+  - bunkers, trenches, air-defense sites and tank obstacles: new `blender/sf_structures.py`
+- **Terrain:** the `ground` texture is multiplied over the biome colors (`fog_terrain.gdshader`, one tile per 5 m).
+
+Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_assets.sh`. Budgets still hold: tanks about 2,400 triangles, squads about 3,000, buildings 900–1,300.

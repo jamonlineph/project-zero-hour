@@ -14,7 +14,7 @@ rotor_l and rotor_r, so the view can spin them.
 import bmesh
 from mathutils import Vector
 
-from sf_common import _object_from_bmesh, box, chamfer_box, cylinder, empty, prism_x, set_origin
+from sf_common import _object_from_bmesh, box, chamfer_box, cylinder, empty, loft, prism_x, set_origin, sphere
 
 
 def plate(name, outline, thickness, z, material, parent=None):
@@ -165,3 +165,46 @@ def jet(spec, palette):
     empty("muzzle_0", (0, y0 - 0.1, lift + h * 0.45), parent=body)
     for i, sy in enumerate((0.3, 0.75)):   # landing gear, so it sits on the ground when parked
         box(f"gear_{i}", (0.08, 0.08, lift), (0, y0 + length * sy, lift / 2), m["metal"], body)
+
+
+def drone(spec, palette):
+    """Small drones (art pass): a quadcopter with a shaped body, motors on
+    angled arms, landing legs and a camera ball; or with "wing", a
+    fixed-wing recon drone with a slender body, V-tail and pusher prop.
+    Hover height is handled in Godot."""
+    from sf_generators import _materials
+    m = _materials(spec, palette)
+    size = spec.get("size", 1.2)
+    if spec.get("wing"):
+        length = size * 0.9
+        body = prism_x("body", [(-length / 2, size * 0.1), (-length * 0.38, size * 0.17), (length * 0.3, size * 0.16),
+                                (length / 2, size * 0.12), (length / 2, size * 0.07), (-length * 0.4, size * 0.04)],
+                       size * 0.14, m["body"])
+        plate("wing", [(-size * 0.72, -length * 0.02), (size * 0.72, -length * 0.02), (size * 0.72, length * 0.1), (-size * 0.72, length * 0.1)],
+              0.03, size * 0.16, m["accent"], body)
+        for side, sx in (("l", -1), ("r", 1)):
+            fin = [(0, length * 0.36), (sx * size * 0.2, length * 0.44), (sx * size * 0.2, length * 0.5), (0, length * 0.48)]
+            if sx > 0:
+                fin.reverse()
+            tail = plate(f"tail_{side}", fin, 0.025, size * 0.15, m["accent"], body)
+            tail.rotation_euler = (0.0, sx * 0.6, 0.0)   # a V-tail
+        box("team_plate", (size * 0.1, length * 0.3, 0.02), (0, 0, size * 0.18), m["team"], body)
+        hub_y = length / 2 + 0.03   # pusher prop: a hub on the tail, blades facing backwards
+        prop = cylinder("prop_hub", size * 0.025, 0.04, (0, hub_y, size * 0.1), m["metal"], axis="Y", segments=6, parent=body)
+        box("prop_blades", (size * 0.26, 0.02, size * 0.03), (0, hub_y, size * 0.1), m["dark"], prop)
+        sphere("camera_pod", size * 0.06, (0, -length * 0.3, size * 0.03), m["glass"], parent=body)
+        return
+    body = loft("body", [(-size * 0.17, -size * 0.25), (size * 0.17, -size * 0.25), (size * 0.17, size * 0.25), (-size * 0.17, size * 0.25)], size * 0.05,
+                [(-size * 0.12, -size * 0.18), (size * 0.12, -size * 0.18), (size * 0.12, size * 0.2), (-size * 0.12, size * 0.2)], size * 0.17,
+                m["body"])
+    box("team_plate", (size * 0.2, size * 0.26, 0.02), (0, 0, size * 0.175), m["team"], body)
+    for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
+        arm = box(f"arm_{i}", (size * 0.05, size * 0.4, size * 0.04), (sx * size * 0.2, sy * size * 0.2, size * 0.12), m["dark"], body)
+        arm.rotation_euler = (0.0, 0.0, sx * sy * 0.785)
+        mx, my = sx * size * 0.38, sy * size * 0.38
+        cylinder(f"motor_{i}", size * 0.05, size * 0.07, (mx, my, size * 0.15), m["metal"], segments=8, parent=body)
+        _rotor(f"rotor_{i}_hub", m, body, (mx, my, size * 0.2), size * 0.16, blades=2)
+        if size >= 1.0:   # swarm drones come by the dozen: keep them light
+            box(f"leg_{i}", (0.02, 0.02, size * 0.08), (sx * size * 0.12, sy * size * 0.16, size * 0.02), m["dark"], body)
+    if size >= 1.0:
+        sphere("camera_pod", size * 0.07, (0, -size * 0.24, size * 0.04), m["glass"], parent=body)

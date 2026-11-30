@@ -4,6 +4,26 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: art pass 2: textures, baked shading, better shapes (Claude Code, branch claude/phase-0-wrapup)
+- Done (the owner called the art terrible and asked for much better 3D art, from Blender where possible; still original, see Q-9 and golden rule 1):
+  - **Textures** (new `tools/gen_textures.py`):
+    - nine tileable 512 px images in `game/assets/textures/`: four faction camouflages, metal, rubber, concrete, roof gravel and terrain ground
+    - generated from filtered noise with a fixed seed, with manifest rows and credits
+  - **Finishing pass for every model** (new `blender/sf_finish.py`): bevels on every sizeable part, and ambient occlusion baked by Cycles times a darkening toward the ground, exported as the models' vertex colors.
+  - **In the game** (new `ModelLook`): the shared textures go on by material name (camouflage on vehicles and infantry, painted concrete on buildings, metal and rubber), triplanar, times the baked shading. Metalness is capped (no sky reflections). Textures are shared, not embedded, so the models stay small.
+  - **Shapes redone:**
+    - tanks: a low hull with sloped sides and glacis, and a big wedge-fronted turret, via a new `loft` helper
+    - infantry: tapered legs and torso, boots, plate carrier, pouches, pack, helmet with brim and goggles, gloves, a detailed rifle
+    - drones: a shaped quadcopter, and a fixed-wing with V-tail and pusher prop
+    - bunkers, trenches, air-defense sites and tank obstacles: new `blender/sf_structures.py`
+  - **Icons**: the same textures and baked shading, key/fill/rim lights, tighter framing.
+  - **Terrain**: the generated ground texture is multiplied over the biome colors.
+  - All 145 models and icons rebuilt. Budgets hold (tanks ~2,400 triangles, squads ~3,000; the swarm drone was cut to 344).
+- Tests: new `test_model_look.gd` (4 tests: camouflage on vehicles with shading on; light painted concrete on buildings; team color left for TeamColors, which still tints it; a mod's model without baked shading left alone). `tools/run_tests.sh` -> 533 tests, 0 failed, smoke main/menu/lan ok; golden replays and determinism hash unchanged; `check_repo` ok.
+- Not verified: on a phone (triplanar textures cost a little more per pixel than plain colors; to check against the Mobile renderer's budget).
+- Next: hand-made final art can replace any model; the generators are a much better stand-in now. Possible next steps: decals (unit numbers, insignia of our own), building variety per faction, and normal maps.
+- For the owner: screenshots in `docs/screenshots/art/`; say which parts still look worst and I'll do those next.
+
 ## 2026-11-30: art pass 2: helicopters and jets, spinning rotors (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - All 14 aircraft had used the drone generator, so helicopters looked like quadcopters. New original generators in `blender/sf_aircraft.py`:

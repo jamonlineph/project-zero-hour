@@ -89,6 +89,24 @@ def prism_x(name, profile, width, material, x=0.0, parent=None):
     return _object_from_bmesh(name, bm, material, parent)
 
 
+def loft(name, bottom, z0, top, z1, material, parent=None):
+    """A solid between two plan outlines with the same number of (x, y)
+    points: `bottom` at height z0 and `top` at z1. Sloped sides, wedge
+    fronts and tapered turrets in one piece (art pass)."""
+    bm = bmesh.new()
+    low = [bm.verts.new((x, y, z0)) for x, y in bottom]
+    high = [bm.verts.new((x, y, z1)) for x, y in top]
+    bm.faces.new(low)
+    bm.faces.new(list(reversed(high)))
+    n = len(bottom)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((low[i], low[j], high[j], high[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    return _object_from_bmesh(name, bm, material, parent)
+
+
 def chamfer_box(name, size, location, material, chamfer=0.08, parent=None):
     """A box with its edges cut at 45 degrees (`chamfer` meters), which
     catches light on every edge and reads as armor plate from above."""
@@ -150,15 +168,19 @@ def set_origin(obj, world_point):
 
 
 def asset_objects():
-    """Every object in the scene except cameras and lights."""
-    return [o for o in bpy.context.scene.objects if o.type not in {"CAMERA", "LIGHT"}]
+    """Every object in the scene except cameras, lights and the icons'
+    shadow catcher."""
+    return [o for o in bpy.context.scene.objects
+            if o.type not in {"CAMERA", "LIGHT"} and not o.name.startswith("shadow_catcher")]
 
 
 def triangle_count(objects):
+    """Triangles as exported: with modifiers (the finishing bevels) applied."""
     total = 0
+    depsgraph = bpy.context.evaluated_depsgraph_get()
     for obj in objects:
         if obj.type == "MESH":
-            for poly in obj.data.polygons:
+            for poly in obj.evaluated_get(depsgraph).data.polygons:
                 total += len(poly.vertices) - 2
     return total
 
@@ -168,7 +190,7 @@ def triangle_count(objects):
 def export_glb(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     for obj in bpy.context.scene.objects:
-        obj.select_set(obj.type not in {"CAMERA", "LIGHT"})
+        obj.select_set(obj in asset_objects())
     rigged = any(o.type == "ARMATURE" for o in bpy.context.scene.objects)
     extra = {}
     if rigged:
@@ -183,6 +205,8 @@ def export_glb(path):
         export_yup=True,
         export_cameras=False,
         export_lights=False,
+        export_vertex_color="NAME",   # the baked shading (sf_finish), as COLOR_0
+        export_vertex_color_name="shade",
         **extra,
     )
 

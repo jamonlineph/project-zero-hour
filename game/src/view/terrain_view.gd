@@ -65,6 +65,9 @@ func build(def: MapDef, fog: FogOfWar) -> void:
 	var mat: ShaderMaterial = fog.make_material(Color.WHITE)
 	mat.set_shader_parameter("use_vertex_color", true)
 	mat.set_shader_parameter("detail_strength", 1.0)   # ground grain (P3-23d)
+	if ResourceLoader.exists("res://assets/textures/ground.png"):   # ground texture (art pass)
+		mat.set_shader_parameter("ground_texture", load("res://assets/textures/ground.png"))
+		mat.set_shader_parameter("ground_strength", 0.8)
 	material_override = mat
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 

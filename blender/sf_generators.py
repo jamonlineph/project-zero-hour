@@ -12,8 +12,9 @@ negative X rotation raises the front (-Y) of a part.
 
 import sf_rig  # noqa: E402
 import sf_aircraft  # noqa: E402  (helicopters and jets, art pass 2026-11-30)
+import sf_structures  # noqa: E402  (special building styles, art pass 2026-11-30)
 import sf_vehicles  # noqa: E402  (tracked vehicles, art pass 2026-11-30)
-from sf_common import TEAM_MATERIAL, box, chamfer_box, cylinder, empty, get_material, prism_x, set_origin, sphere
+from sf_common import TEAM_MATERIAL, box, chamfer_box, cylinder, empty, get_material, loft, prism_x, set_origin, sphere
 
 
 def _materials(spec, palette):
@@ -25,6 +26,7 @@ def _materials(spec, palette):
         "metal": get_material("metal", (0.25, 0.26, 0.27), roughness=0.5, metallic=0.6),
         "team": get_material(TEAM_MATERIAL, palette["team_color_preview"], roughness=0.6),
         "glass": get_material("glass", (0.12, 0.18, 0.22), roughness=0.2),
+        "skin": get_material("skin", (0.74, 0.56, 0.44), roughness=0.85),
     }
 
 
@@ -138,8 +140,11 @@ def wheeled(spec, palette):
 
 
 def infantry(spec, palette):
-    """A small squad of low-poly soldiers, scaled up for readability, on the
-    shared infantry rig with its animations (sf_rig, P2-16)."""
+    """A small squad of soldiers, scaled up for readability, on the shared
+    infantry rig with its animations (sf_rig, P2-16). Art pass (2026-11-30):
+    tapered trousers and boots, a tapered torso with a team-colored plate
+    carrier, pouches and a backpack, a helmet with a brim and goggles,
+    sleeves and gloves, and a rifle with a stock, magazine and barrel."""
     m = _materials(spec, palette)
     figures = spec.get("figures", 4)
     s = spec.get("scale", 1.3)
@@ -155,41 +160,50 @@ def infantry(spec, palette):
     for i, (ox, oy) in enumerate(origins):
         def part(obj, bone):
             sf_rig.attach(obj, arm, sf_rig.bone_name(i, bone))
-        part(box(f"leg_l_{i}", (0.15 * s, 0.22 * s, 0.85 * s), (ox - 0.09 * s, oy, 0.425 * s), m["dark"]), "leg_l")
-        part(box(f"leg_r_{i}", (0.15 * s, 0.22 * s, 0.85 * s), (ox + 0.09 * s, oy, 0.425 * s), m["dark"]), "leg_r")
-        part(box(f"torso_{i}", (0.42 * s, 0.26 * s, 0.6 * s), (ox, oy, 1.15 * s), m["body"]), "spine")
-        part(box(f"vest_{i}", (0.44 * s, 0.2 * s, 0.32 * s), (ox, oy + 0.06 * s, 1.18 * s), m["team"]), "spine")
-        part(sphere(f"head_{i}", 0.13 * s, (ox, oy, 1.6 * s), m["body"]), "head")
-        part(sphere(f"helmet_{i}", 0.15 * s, (ox, oy, 1.66 * s), m["body"], scale=(1.0, 1.0, 0.65)), "head")
-        part(box(f"arm_l_{i}", (0.1 * s, 0.34 * s, 0.12 * s), (ox - 0.24 * s, oy - 0.16 * s, 1.25 * s), m["body"]), "arm_l")
-        part(box(f"arm_r_{i}", (0.1 * s, 0.34 * s, 0.12 * s), (ox + 0.24 * s, oy - 0.16 * s, 1.25 * s), m["body"]), "arm_r")
+        _soldier(i, ox, oy, s, m, part)
         if weapon == "launcher" and i % 2 == 0:
-            part(cylinder(f"launcher_{i}", 0.09 * s, 1.1 * s, (ox + 0.2 * s, oy - 0.1 * s, 1.5 * s), m["accent"], axis="Y"), "arm_r")
+            tube = cylinder(f"launcher_{i}", 0.09 * s, 1.1 * s, (ox + 0.2 * s, oy - 0.1 * s, 1.5 * s), m["accent"], axis="Y", segments=10)
+            part(tube, "arm_r")
+            part(cylinder(f"launcher_cap_{i}", 0.11 * s, 0.12 * s, (ox + 0.2 * s, oy - 0.62 * s, 1.5 * s), m["dark"], axis="Y", segments=10), "arm_r")
         elif weapon == "drone_case" and i % 2 == 0:
-            part(box(f"case_{i}", (0.5 * s, 0.25 * s, 0.6 * s), (ox, oy + 0.3 * s, 1.2 * s), m["accent"]), "spine")
+            part(chamfer_box(f"case_{i}", (0.5 * s, 0.25 * s, 0.6 * s), (ox, oy + 0.32 * s, 1.2 * s), m["accent"], 0.04 * s), "spine")
         else:
-            part(box(f"rifle_{i}", (0.06 * s, 0.75 * s, 0.08 * s), (ox + 0.22 * s, oy - 0.25 * s, 1.15 * s), m["metal"]), "arm_r")
+            _rifle(i, ox, oy, s, m, part)
     sf_rig.add_animations(arm, figures)
 
 
-def drone(spec, palette):
-    """Quadcopter or small fixed-wing drone. Hover height is handled in Godot."""
-    m = _materials(spec, palette)
-    size = spec.get("size", 1.2)
-    if spec.get("wing"):
-        body = box("body", (size * 0.16, size * 0.8, size * 0.14), (0, 0, size * 0.1), m["body"])
-        box("wing", (size * 1.4, size * 0.2, 0.03), (0, -size * 0.05, size * 0.15), m["accent"], body)
-        box("tail", (size * 0.5, size * 0.1, 0.03), (0, size * 0.36, size * 0.15), m["accent"], body)
-        box("team_plate", (size * 0.12, size * 0.3, 0.02), (0, 0, size * 0.18), m["team"], body)
-        cylinder("prop", size * 0.12, 0.02, (0, size * 0.42, size * 0.1), m["metal"], axis="Y", parent=body)
-        box("camera_pod", (size * 0.1, size * 0.1, size * 0.08), (0, -size * 0.3, size * 0.0), m["glass"], body)
-        return
-    body = box("body", (size * 0.35, size * 0.5, size * 0.15), (0, 0, size * 0.1), m["body"])
-    box("team_plate", (size * 0.25, size * 0.3, 0.02), (0, 0, size * 0.18), m["team"], body)
-    for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
-        box(f"arm_{i}", (size * 0.08, size * 0.08, size * 0.04), (sx * size * 0.3, sy * size * 0.3, size * 0.12), m["dark"], body)
-        cylinder(f"rotor_{i}", size * 0.2, 0.02, (sx * size * 0.42, sy * size * 0.42, size * 0.16), m["metal"], parent=body)
-    box("camera_pod", (size * 0.1, size * 0.1, size * 0.1), (0, -size * 0.22, size * 0.02), m["glass"], body)
+def _soldier(i, ox, oy, s, m, part):
+    """One soldier's body parts, each attached to its bone."""
+    for side, sx in (("l", -1), ("r", 1)):
+        x = ox + sx * 0.1 * s
+        part(loft(f"leg_{side}_{i}", _rect(x, oy, 0.17 * s, 0.22 * s), 0.12 * s, _rect(x, oy, 0.2 * s, 0.24 * s), 0.88 * s, m["accent"]), "leg_" + side)
+        part(chamfer_box(f"boot_{side}_{i}", (0.17 * s, 0.28 * s, 0.14 * s), (x, oy - 0.03 * s, 0.07 * s), m["dark"], 0.03 * s), "leg_" + side)
+        part(box(f"sleeve_{side}_{i}", (0.12 * s, 0.32 * s, 0.13 * s), (ox + sx * 0.26 * s, oy - 0.14 * s, 1.27 * s), m["body"]), "arm_" + side)
+        part(box(f"glove_{side}_{i}", (0.1 * s, 0.1 * s, 0.1 * s), (ox + sx * 0.26 * s, oy - 0.33 * s, 1.27 * s), m["dark"]), "arm_" + side)
+    # Torso: wider at the shoulders than at the belt.
+    part(loft(f"torso_{i}", _rect(ox, oy, 0.36 * s, 0.24 * s), 0.86 * s, _rect(ox, oy, 0.46 * s, 0.27 * s), 1.42 * s, m["body"]), "spine")
+    part(chamfer_box(f"vest_{i}", (0.46 * s, 0.3 * s, 0.34 * s), (ox, oy, 1.2 * s), m["team"], 0.04 * s), "spine")
+    for k, px in enumerate((-0.12, 0.0, 0.12)):
+        part(box(f"pouch_{i}_{k}", (0.1 * s, 0.07 * s, 0.11 * s), (ox + px * s, oy - 0.17 * s, 1.05 * s), m["accent"]), "spine")
+    part(chamfer_box(f"pack_{i}", (0.34 * s, 0.16 * s, 0.4 * s), (ox, oy + 0.22 * s, 1.18 * s), m["accent"], 0.04 * s), "spine")
+    part(cylinder(f"neck_{i}", 0.06 * s, 0.1 * s, (ox, oy, 1.47 * s), m["skin"], segments=6), "head")
+    part(sphere(f"head_{i}", 0.12 * s, (ox, oy, 1.6 * s), m["skin"]), "head")
+    part(sphere(f"helmet_{i}", 0.155 * s, (ox, oy + 0.01 * s, 1.67 * s), m["body"], scale=(1.0, 1.05, 0.7)), "head")
+    part(cylinder(f"brim_{i}", 0.165 * s, 0.03 * s, (ox, oy + 0.01 * s, 1.62 * s), m["accent"], segments=12), "head")
+    part(box(f"goggles_{i}", (0.2 * s, 0.05 * s, 0.05 * s), (ox, oy - 0.13 * s, 1.67 * s), m["glass"]), "head")
+
+
+def _rifle(i, ox, oy, s, m, part):
+    """A rifle held across the body: stock, receiver, magazine, barrel."""
+    x, z = ox + 0.22 * s, 1.15 * s
+    part(box(f"rifle_{i}", (0.07 * s, 0.4 * s, 0.1 * s), (x, oy - 0.2 * s, z), m["metal"]), "arm_r")
+    part(box(f"stock_{i}", (0.06 * s, 0.2 * s, 0.12 * s), (x, oy + 0.08 * s, z - 0.02 * s), m["dark"]), "arm_r")
+    part(box(f"magazine_{i}", (0.05 * s, 0.07 * s, 0.14 * s), (x, oy - 0.22 * s, z - 0.1 * s), m["dark"]), "arm_r")
+    part(cylinder(f"muzzle_bar_{i}", 0.02 * s, 0.3 * s, (x, oy - 0.55 * s, z + 0.02 * s), m["dark"], axis="Y", segments=6), "arm_r")
+
+
+def _rect(x, y, w, d):
+    return [(x - w / 2, y - d / 2), (x + w / 2, y - d / 2), (x + w / 2, y + d / 2), (x - w / 2, y + d / 2)]
 
 
 def building(spec, palette):
@@ -257,61 +271,7 @@ def _block_details(m, main, w, d, h):
     box("roof_hatch", (0.8, 0.8, 0.12), (w * 0.22, d * 0.24, top + 0.06), m["dark"], main)
 
 
-def _bunker(spec, m, w, d, h):
-    """Low concrete bunker with a sloped front and a firing slit."""
-    base = box("base", (w, d, 0.3), (0, 0, 0.15), m["metal"])
-    main = box("main", (w * 0.85, d * 0.8, h), (0, d * 0.05, 0.3 + h / 2), m["body"], base)
-    slope = box("slope", (w * 0.85, d * 0.3, h * 0.6), (0, -d * 0.3, 0.3 + h * 0.3), m["accent"], main)
-    set_origin(slope, (0, -d * 0.3, 0.3 + h * 0.3))
-    slope.rotation_euler = (-0.5, 0, 0)
-    box("slit", (w * 0.5, 0.1, h * 0.12), (0, -d * 0.36, 0.3 + h * 0.72), m["dark"], main)
-    box("team_band", (w * 0.87, d * 0.4, h * 0.12), (0, d * 0.25, 0.3 + h * 0.9), m["team"], main)
-    empty("muzzle_0", (0, -d * 0.4, 0.3 + h * 0.72), parent=main)
-
-
-def _trench(spec, m, w, d, h):
-    """A line of sandbag walls along the width, open to the rear."""
-    base = box("base", (w, d, 0.1), (0, 0, 0.05), m["dark"])
-    for i, sy in enumerate((-1, 1)):
-        box(f"wall_{i}", (w, d * 0.22, h), (0, sy * d * 0.38, 0.1 + h / 2), m["body"], base)
-    for i in range(int(w // 2)):
-        box(f"sandbag_{i}", (1.6, d * 0.25, 0.25), (-w / 2 + 1 + i * 2, -d * 0.38, 0.1 + h + 0.12), m["accent"], base)
-    box("team_post", (0.2, 0.2, h * 1.6), (w * 0.45, d * 0.38, 0.1 + h * 0.8), m["team"], base)
-    empty("muzzle_0", (0, -d * 0.45, 0.1 + h), parent=base)
-
-
-def _sam(spec, m, w, d, h):
-    """Air-defense site: slab, turntable, an angled launcher box and a radar."""
-    base = box("base", (w, d, 0.3), (0, 0, 0.15), m["metal"])
-    table = cylinder("turret", min(w, d) * 0.3, 0.4, (0, d * 0.05, 0.5), m["accent"], segments=16, parent=base)
-    rack = box("barrel", (w * 0.5, d * 0.55, h * 0.45), (0, d * 0.05, 0.7 + h * 0.3), m["body"], table)
-    for i, (sx, sz) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
-        cylinder(f"tube_{i}", w * 0.08, 0.1, (sx * w * 0.12, -d * 0.24, 0.7 + h * 0.3 + sz * h * 0.1), m["dark"], axis="Y", parent=rack)
-        empty(f"muzzle_{i}", (sx * w * 0.12, -d * 0.26, 0.7 + h * 0.3 + sz * h * 0.1), parent=rack)
-    box("team_band", (w * 0.52, d * 0.1, h * 0.1), (0, d * 0.3, 0.7 + h * 0.4), m["team"], rack)
-    set_origin(table, (0, d * 0.05, 0.3))
-    set_origin(rack, (0, d * 0.05, 0.7 + h * 0.3))
-    rack.rotation_euler = (-0.6, 0, 0)
-    cylinder("radar_mast", 0.08, h * 0.8, (w * 0.4, d * 0.38, 0.3 + h * 0.4), m["metal"], parent=base)
-    box("radar_panel", (w * 0.25, 0.08, h * 0.3), (w * 0.4, d * 0.36, 0.3 + h * 0.85), m["dark"], base)
-
-
-def _teeth(spec, m, w, d, h):
-    """Tank obstacles (P3-10b): rows of stepped concrete blocks on gravel,
-    close enough to stop a vehicle, far enough apart for a soldier."""
-    base = box("base", (w, d, 0.08), (0, 0, 0.04), m["dark"])
-    rows = max(2, int(d // 1.6))
-    cols = max(2, int(w // 1.6))
-    for r in range(rows):
-        for c in range(cols):
-            x = -w / 2 + (c + 0.5) * w / cols + (0.3 if r % 2 else -0.3)
-            y = -d / 2 + (r + 0.5) * d / rows
-            block = box(f"tooth_{r}_{c}", (0.8, 0.8, h * 0.55), (x, y, 0.08 + h * 0.275), m["body"], base)
-            box(f"tooth_top_{r}_{c}", (0.5, 0.5, h * 0.45), (x, y, 0.08 + h * 0.775), m["body"], block)
-    box("team_post", (0.15, 0.15, h * 1.3), (w * 0.46, d * 0.46, 0.08 + h * 0.65), m["team"], base)
-
-
-STYLES = {"bunker": _bunker, "trench": _trench, "sam": _sam, "teeth": _teeth}
+STYLES = sf_structures.STYLES   # bunker, trench, SAM site, tank obstacles (art pass)
 
 
 def _extras(spec, m, parent, width, length, top):
@@ -344,7 +304,7 @@ ARCHETYPES = {
     "tracked": sf_vehicles.tracked,
     "wheeled": wheeled,
     "infantry": infantry,
-    "drone": drone,
+    "drone": sf_aircraft.drone,
     "building": building,
     "heli": sf_aircraft.heli,
     "jet": sf_aircraft.jet,
