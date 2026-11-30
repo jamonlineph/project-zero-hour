@@ -214,7 +214,8 @@ func _production_menu(world: SimWorld, building: SimEntity) -> Array[Dictionary]
 			"label": "%s\n%d%s" % [Loc.t(def.name), cost, " (x%d)" % queued if queued > 0 else ""],
 			"icon": _icon(def.icon_path),
 			"enabled": ok,
-			"tooltip": Loc.t("%s (%d credits). Right-click or Shift+key cancels one.%s") % [Loc.t(def.name), cost, "" if ok else _missing(world, def.requires, cost)],
+			"tooltip": Loc.t("%s (%d credits). Right-click or Shift+key cancels one.%s") % [Loc.t(def.name), cost, "" if ok else _missing(world, def.requires, cost)] \
+				+ "\n" + UnitHints.text(world.content, def),   # strong against / weak to (P4-09)
 			"action": func() -> void: _runner.submit(SimCommand.make_produce(bid, unit_id)),
 			"alt_action": func() -> void: _cancel_last(bid, unit_id),
 		})

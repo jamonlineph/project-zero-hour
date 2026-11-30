@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P4-09 strong/weak hints in build tooltips (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - A unit's build tooltip now ends with **"Strong against: …. Weak to: …."**, as the genre's build menus do.
+  - The line is worked out from the damage table (`UnitHints`, UI only), so it stays true when numbers change. "Strong against" lists the armor classes one of its weapons can reach at 100% effect or more. "Weak to" lists the damage types that hit its own armor class that hard, worst first.
+  - The 15 new texts are in Spanish.
+- Tests: new `test_unit_hints.gd` (5 tests): a tank beats vehicles and fears anti-tank weapons; riflemen beat infantry and fear thermobaric weapons most; air defense beats aircraft; every armed unit has a strength and every unit a line; an unarmed truck lists only threats. `tools/run_tests.sh` -> 514 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: how the longer tooltip reads on a small phone screen.
+- Next: balance checks of the Commands against the standard ones (AI matches with `cmd=`).
+- For the owner: none.
+
 ## 2026-11-30: P5-02 Commands in LAN and online games; P4-09 unit-ready cue (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Commands in network games**: the host's two Command choices from the main menu ("You" and the other side) now go into LAN and online matches.

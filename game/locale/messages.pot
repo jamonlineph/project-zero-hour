@@ -1876,6 +1876,10 @@ msgstr ""
 msgid "Strike Package Airfield"
 msgstr ""
 
+#: game/src/ui/unit_hints.gd
+msgid "Strong against: %s."
+msgstr ""
+
 #: game/src/ui/main_menu.gd
 msgid "Style: %s"
 msgstr ""
@@ -2204,6 +2208,10 @@ msgstr ""
 msgid "We can see their whole base now. Finish it."
 msgstr ""
 
+#: game/src/ui/unit_hints.gd
+msgid "Weak to: %s."
+msgstr ""
+
 #: game/data/scenarios/op_homecoming_2.json
 msgid "What is left of the renegade command has gathered at the river crossing, with everything it could carry. It will throw it all at you early.\n\nSurvive their first rush, then destroy their base. Both bridges matter: hold one, and you choose where the fight happens."
 msgstr ""
@@ -2280,16 +2288,68 @@ msgstr ""
 msgid "\nQueue: %s (%d%%)%s"
 msgstr ""
 
+#: game/src/ui/unit_hints.gd
+msgid "air defense"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "aircraft"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "anti-tank weapons"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "artillery and explosives"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "autocannons"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "buildings"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "counter-drone weapons"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "drones"
+msgstr ""
+
 #: game/src/ui/main_menu.gd
 msgid "early development build"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "infantry"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "light vehicles"
 msgstr ""
 
 #: game/src/ui/command_menus.gd
 msgid "needs %s"
 msgstr ""
 
+#: game/src/ui/unit_hints.gd
+msgid "rifles and machine guns"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "tanks"
+msgstr ""
+
 #: game/src/ui/command_menus.gd
 msgid "target point"
+msgstr ""
+
+#: game/src/ui/unit_hints.gd
+msgid "thermobaric weapons"
 msgstr ""
 
 #: game/src/ui/lan_menu.gd
