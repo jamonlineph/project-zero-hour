@@ -1,0 +1,17 @@
+{
+  "id": "eu_rapid_reaction",
+  "faction": "eu",
+  "name": "Rapid Reaction Force",
+  "description": "Air-mobile: air-assault squads and transport and attack helicopters cost 20% less, and the helicopters fly 15% faster. No heavy breakthrough tanks.",
+  "upgrades": [
+    "eu_rapid_reaction_drills"
+  ],
+  "cost_percent": {
+    "eu_air_assault": -20,
+    "eu_transport_heli": -20,
+    "eu_attack_heli": -20
+  },
+  "banned": [
+    "eu_heavy_mbt"
+  ]
+}

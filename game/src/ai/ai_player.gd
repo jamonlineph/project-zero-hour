@@ -174,7 +174,7 @@ func _keep_builders(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> vo
 		if b.building.built and b.building.queue.is_empty():
 			for unit_id: String in b.building.produces:
 				var def: UnitDef = world.content.get_unit(unit_id)
-				if def != null and def.builder and world.get_player(player_id).credits >= def.cost:
+				if def != null and def.builder and world.get_player(player_id).credits >= ProductionSystem.price(world, b.def_id, def, player_id):
 					cmds.append(SimCommand.make_produce(b.id, unit_id))
 					return
 
@@ -194,7 +194,7 @@ func _build(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> int:
 			return 0
 		if not b.building.built:
 			return 0   # one construction at a time
-	var next: String = _next_in_build_order(mine)
+	var next: String = _next_in_build_order(world, mine)
 	if next == "":
 		next = _superweapon_to_build(world, mine)
 	var laying: bool = next == ""
@@ -207,11 +207,12 @@ func _build(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> int:
 	var def: BuildingDef = world.content.get_building(next)
 	if def == null or not world.has_requirements(player_id, def.requires):
 		return 0
+	var cost: int = CommandRules.cost(world, player_id, def.id, def.cost)   # its Command's price (P5-02)
 	if laying:   # minefields only from money the army doesn't need (P3-10b)
-		if world.get_player(player_id).credits < def.cost + AiArmy.MINE_RESERVE:
+		if world.get_player(player_id).credits < cost + AiArmy.MINE_RESERVE:
 			return 0
-	elif world.get_player(player_id).credits < def.cost:
-		return def.cost
+	elif world.get_player(player_id).credits < cost:
+		return cost
 	var spot: Vector2i
 	if laying:
 		spot = AiArmy.mine_spot(world, def, mine.hq, AiArmy.count_of(mine.buildings, next))
@@ -241,9 +242,11 @@ func _someone_builds(mine: _Mine, building_id: int) -> bool:
 	return false
 
 
-func _next_in_build_order(mine: _Mine) -> String:
+func _next_in_build_order(world: SimWorld, mine: _Mine) -> String:
 	var needed: Dictionary[String, int] = {}
 	for id: String in build_order:
+		if not CommandRules.allowed(world, player_id, id):
+			continue   # its Command rules it out (P5-02)
 		needed[id] = needed.get(id, 0) + 1
 		var have: int = 0
 		for b: SimEntity in mine.buildings:
@@ -284,7 +287,7 @@ func _gatherers(world: SimWorld, mine: _Mine, cmds: Array[SimCommand], reserve: 
 	if mine.gatherers.size() >= max_gatherers or gatherer_unit == "":
 		return
 	var def: UnitDef = world.content.get_unit(gatherer_unit)
-	if def == null or world.get_player(player_id).credits - reserve < def.cost:
+	if def == null or world.get_player(player_id).credits - reserve < CommandRules.cost(world, player_id, def.id, def.cost):
 		return
 	for b: SimEntity in mine.buildings:
 		if b.building.built and b.building.produces.has(gatherer_unit) and not b.building.queue.has(gatherer_unit):

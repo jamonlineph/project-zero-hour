@@ -1,0 +1,19 @@
+{
+  "id": "us_air_cavalry_training",
+  "_doc": "Granted by a faction Command (P5-02) at the start of a match, never researched.",
+  "faction": "us",
+  "name": "Air Cavalry Training",
+  "scope": "global",
+  "cost": 0,
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "us_attack_heli",
+    "us_tiltrotor",
+    "us_stealth_fighter"
+  ],
+  "effects": {
+    "max_hp_percent": 20
+  },
+  "granted": true
+}

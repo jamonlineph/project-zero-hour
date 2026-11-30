@@ -109,6 +109,18 @@ msgstr "2c2 con aliado"
 msgid "A map has at most 4 starts. Erase one first."
 msgstr "Un mapa tiene como mucho 4 inicios. Borra uno primero."
 
+#: game/data/commands/us_air_cavalry.json
+msgid "Air Cavalry Command"
+msgstr "Mando de Caballería Aérea"
+
+#: game/data/upgrades/us_air_cavalry_training.json
+msgid "Air Cavalry Training"
+msgstr "Instrucción de caballería aérea"
+
+#: game/data/commands/eu_rapid_reaction.json
+msgid "Air-mobile: air-assault squads and transport and attack helicopters cost 20% less, and the helicopters fly 15% faster. No heavy breakthrough tanks."
+msgstr "Aeromóvil: los pelotones de asalto aéreo y los helicópteros de transporte y de ataque cuestan un 20% menos, y los helicópteros vuelan un 15% más rápido. Sin carros pesados de ruptura."
+
 #: game/data/maps/airfield/map.json
 msgid "Airfield"
 msgstr "Aeródromo"
@@ -125,6 +137,14 @@ msgstr "Aliado: %s"
 msgid "America"
 msgstr "Estados Unidos"
 
+#: game/data/commands/kp_shock_armor.json
+msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators."
+msgstr "Puños blindados: los carros de combate y los VCI aguantan un 15% más de daño, y los carros de combate cuestan un 10% menos. Los pelotones de infantería cuestan un 25% más y no hay infiltrados."
+
+#: game/data/commands/kp_artillery_corps.json
+msgid "Artillery Corps"
+msgstr "Cuerpo de Artillería"
+
 #: game/src/ui/command_menus.gd
 msgid "Attack-move"
 msgstr "Avanzar atacando"
@@ -136,6 +156,14 @@ msgstr "Volver"
 #: game/data/ai/personalities.json
 msgid "Balanced"
 msgstr "Equilibrado"
+
+#: game/data/commands/eu_bastion.json
+msgid "Bastion Command"
+msgstr "Mando Bastión"
+
+#: game/data/upgrades/eu_bastion_radars.json
+msgid "Bastion Radars"
+msgstr "Radares de bastión"
 
 #: game/src/ui/settings_menu.gd
 msgid "Battery saver (30 fps, lower resolution, no shadows)"
@@ -156,6 +184,14 @@ msgstr "Puente"
 #: game/src/editor/map_editor.gd
 msgid "Building: %s"
 msgstr "Edificio: %s"
+
+#: game/src/ui/match_stats.gd
+msgid "Buildings built"
+msgstr "Edificios construidos"
+
+#: game/src/ui/match_stats.gd
+msgid "Buildings lost"
+msgstr "Edificios perdidos"
 
 #: game/src/ui/upgrade_menu.gd
 msgid "Buy %s for %d selected unit(s)"
@@ -225,6 +261,10 @@ msgstr "Conectando con %s..."
 msgid "Controls"
 msgstr "Controles"
 
+#: game/data/upgrades/kp_corps_gunnery.json
+msgid "Corps Gunnery"
+msgstr "Artillería de cuerpo"
+
 #: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Could not connect to %s."
 msgstr "No se pudo conectar con %s."
@@ -253,6 +293,10 @@ msgstr "Crear una sala"
 msgid "Credits"
 msgstr "Créditos"
 
+#: game/src/ui/match_stats.gd
+msgid "Credits earned"
+msgstr "Créditos ganados"
+
 #: game/src/ui/credits_menu.gd
 msgid "Credits file missing."
 msgstr "Falta el archivo de créditos."
@@ -277,6 +321,14 @@ msgstr "Derrota"
 msgid "Desert Crossroads"
 msgstr "Cruce del Desierto"
 
+#: game/data/commands/ae_desert_lightning.json
+msgid "Desert Lightning Command"
+msgstr "Mando Relámpago del Desierto"
+
+#: game/src/ui/match_stats.gd
+msgid "Destroyed"
+msgstr "Destruidos"
+
 #: game/src/ui/settings_menu.gd
 msgid "Determinism check (compare a phone with a desktop)"
 msgstr "Prueba de determinismo (comparar un móvil con un ordenador)"
@@ -292,6 +344,10 @@ msgstr "Pantalla"
 #: game/src/main/main.gd
 msgid "Draw"
 msgstr "Empate"
+
+#: game/data/commands/ae_swarm_command.json
+msgid "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more."
+msgstr "Primero los drones: los lanzadores de enjambres, los drones de reconocimiento y el complejo de drones cuestan un 25% menos, y los drones de enjambre golpean un 20% más fuerte. El blindaje pesado se compra con mesura: los carros de combate cuestan un 20% más."
 
 #: game/src/data/match_config.gd
 msgid "EU"
@@ -345,6 +401,10 @@ msgstr "Salir todos"
 msgid "Fight"
 msgstr "Combatir"
 
+#: game/data/commands/us_precision_strike.json
+msgid "Find, fix and finish from far away: rocket artillery and loitering-munition teams reach 20% farther and hit 15% harder, and recon drones, recon teams and the network center cost 25% less. No attack helicopters."
+msgstr "Localizar, fijar y rematar desde lejos: la artillería de cohetes y los equipos de municiones merodeadoras llegan un 20% más lejos y golpean un 15% más fuerte, y los drones de reconocimiento, los equipos de reconocimiento y el centro de red cuestan un 25% menos. Sin helicópteros de ataque."
+
 #: game/src/ui/settings_menu.gd
 msgid "Frame rate limit"
 msgstr "Límite de fotogramas"
@@ -385,6 +445,10 @@ msgstr "Escoltar"
 msgid "Hard"
 msgstr "Difícil"
 
+#: game/data/commands/us_air_cavalry.json
+msgid "Helicopters and jets carry the fight: attack helicopters, tiltrotors and stealth fighters cost 20% less and take 20% more damage before they go down, and airbases cost 20% less. The armored brigades are thinner: main battle tanks cost 20% more, and there is no rocket artillery."
+msgstr "Helicópteros y cazas llevan el combate: los helicópteros de ataque, los convertiplanos y los cazas furtivos cuestan un 20% menos y aguantan un 20% más de daño, y las bases aéreas cuestan un 20% menos. Las brigadas blindadas son más escasas: los carros de combate cuestan un 20% más y no hay artillería de cohetes."
+
 #: game/src/editor/map_editor.gd
 msgid "Hill"
 msgstr "Colina"
@@ -392,6 +456,10 @@ msgstr "Colina"
 #: game/src/ui/command_menus.gd
 msgid "Hold"
 msgstr "Mantener posición"
+
+#: game/data/commands/eu_bastion.json
+msgid "Hold the line: bunkers, point defenses and SAM sites cost 25% less, and air-defense vehicles reach 20% farther. No fighters."
+msgstr "Mantener la línea: los búnkeres, las defensas de punto y las baterías SAM cuestan un 25% menos, y los vehículos antiaéreos llegan un 20% más lejos. Sin cazas."
 
 #: game/src/ui/lan_menu.gd
 msgid "Host a game on this device"
@@ -437,6 +505,10 @@ msgstr "Idioma"
 msgid "License: %s\n"
 msgstr "Licencia: %s\n"
 
+#: game/data/upgrades/ae_lightning_drills.json
+msgid "Lightning Drills"
+msgstr "Ejercicios relámpago"
+
 #: game/src/ui/load_menu.gd game/src/ui/main_menu.gd
 msgid "Load game"
 msgstr "Cargar partida"
@@ -472,6 +544,10 @@ msgstr "Nombre del mapa"
 #: game/src/ui/main_menu.gd
 msgid "Map: %s   (tap to change)"
 msgstr "Mapa: %s   (toca para cambiar)"
+
+#: game/data/commands/kp_artillery_corps.json
+msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. Main battle tanks cost 20% more, and there are no strike jets."
+msgstr "Cañones en masa: los obuses y la artillería de cohetes llegan un 15% más lejos y cuestan un 15% menos, y el puesto de artillería cuesta un 25% menos. Los carros de combate cuestan un 20% más y no hay aviones de ataque."
 
 #: game/src/ui/hud.gd
 msgid "Menu"
@@ -625,7 +701,7 @@ msgstr "Coloca dos o cuatro inicios, luego rocas, suministros y edificios; las c
 msgid "Play"
 msgstr "Jugar"
 
-#: game/src/ui/superweapon_timers.gd
+#: game/src/ui/match_stats.gd game/src/ui/superweapon_timers.gd
 msgid "Player %d"
 msgstr "Jugador %d"
 
@@ -636,6 +712,18 @@ msgstr "El jugador %d ha vuelto."
 #: game/src/main/main.gd
 msgid "Player %d left the game. A computer took over."
 msgstr "El jugador %d ha abandonado la partida. La computadora ocupa su puesto."
+
+#: game/src/ui/match_stats.gd
+msgid "Powers used"
+msgstr "Poderes usados"
+
+#: game/data/commands/us_precision_strike.json
+msgid "Precision Strike Command"
+msgstr "Mando de Ataque de Precisión"
+
+#: game/data/upgrades/us_precision_targeting.json
+msgid "Precision Targeting"
+msgstr "Puntería de precisión"
 
 #: game/src/ui/settings_menu.gd
 msgid "Press a key..."
@@ -660,6 +748,14 @@ msgstr "Aleatorio"
 #: game/src/ui/commander_panel.gd
 msgid "Rank %d"
 msgstr "Rango %d"
+
+#: game/data/upgrades/eu_rapid_reaction_drills.json
+msgid "Rapid Reaction Drills"
+msgstr "Ejercicios de reacción rápida"
+
+#: game/data/commands/eu_rapid_reaction.json
+msgid "Rapid Reaction Force"
+msgstr "Fuerza de Reacción Rápida"
 
 #: game/src/editor/map_editor.gd
 msgid "Ready to play: %d players."
@@ -785,6 +881,14 @@ msgstr "Ajustes"
 msgid "Shadows"
 msgstr "Sombras"
 
+#: game/data/commands/kp_shock_armor.json
+msgid "Shock Armor Corps"
+msgstr "Cuerpo Acorazado de Choque"
+
+#: game/data/upgrades/kp_shock_plating.json
+msgid "Shock Plating"
+msgstr "Blindaje de choque"
+
 #: game/src/editor/map_editor.gd
 msgid "Size: %d m"
 msgstr "Tamaño: %d m"
@@ -792,6 +896,10 @@ msgstr "Tamaño: %d m"
 #: game/src/ui/settings_menu.gd
 msgid "Sound"
 msgstr "Sonido"
+
+#: game/data/commands/ae_desert_lightning.json
+msgid "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them."
+msgstr "La velocidad es blindaje: los vehículos de incursión, los VCI y los equipos de fuerzas especiales se mueven un 15% más rápido, y los vehículos de incursión cuestan un 25% menos. Sin obuses ni artillería de cohetes: la fuerza avanza demasiado rápido para ellos."
 
 #: game/src/ui/command_menus.gd
 msgid "Spoof"
@@ -836,6 +944,14 @@ msgstr "Suministro"
 #: game/src/ui/selection_text.gd
 msgid "Supply site   %d credits left"
 msgstr "Punto de suministro   quedan %d créditos"
+
+#: game/data/commands/ae_swarm_command.json
+msgid "Swarm Command"
+msgstr "Mando de Enjambre"
+
+#: game/data/upgrades/ae_swarm_tuning.json
+msgid "Swarm Tuning"
+msgstr "Ajuste de enjambre"
 
 #: game/src/ui/touch_bar.gd
 msgid "Tap: select group %d. Hold: store the selection as group %d"
@@ -925,6 +1041,14 @@ msgstr "EAU"
 msgid "Undo"
 msgstr "Deshacer"
 
+#: game/src/ui/match_stats.gd
+msgid "Units built"
+msgstr "Unidades fabricadas"
+
+#: game/src/ui/match_stats.gd
+msgid "Units lost"
+msgstr "Unidades perdidas"
+
 #: game/src/ui/settings_menu.gd
 msgid "Unlimited"
 msgstr "Sin límite"
@@ -952,6 +1076,10 @@ msgstr "Agua"
 #: game/src/ui/operations_menu.gd
 msgid "Won"
 msgstr "Ganada"
+
+#: game/src/ui/match_stats.gd
+msgid "You"
+msgstr "Tú"
 
 #: game/src/ui/main_menu.gd
 msgid "You: %s"

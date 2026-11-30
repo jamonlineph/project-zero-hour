@@ -50,17 +50,20 @@ static func _build(world: SimWorld, c: SimCommand) -> void:
 	var id: int = world.spawn_building(def, c.player_id, origin.x, origin.y, false)
 	if id == 0:
 		return
-	player.credits -= def.cost
+	player.credits -= CommandRules.cost(world, c.player_id, def.id, def.cost)
 	world.events.append({"type": "placed", "id": id, "def_id": def.id, "player": c.player_id})
 	for e: SimEntity in builders:
 		_assign_builder(world, e, id, false)
 
 
 ## Why the player can't start this building now, or "" if they can: credits,
-## required buildings, commander rank, or the limit (one superweapon, P3-03).
+## required buildings, commander rank, or the limit (one superweapon, P3-03),
+## or the player's Command rules it out (P5-02).
 static func blocker(world: SimWorld, player_id: int, def: BuildingDef) -> String:
 	var player: SimPlayer = world.get_player(player_id)
-	if player.credits < def.cost:
+	if not CommandRules.allowed(world, player_id, def.id):
+		return "not available to your Command"
+	if player.credits < CommandRules.cost(world, player_id, def.id, def.cost):
 		return "not enough credits"
 	if not world.has_requirements(player_id, def.requires):
 		return "missing a required building"
@@ -94,11 +97,12 @@ static func _produce(world: SimWorld, c: SimCommand) -> void:
 		return
 	var def: UnitDef = world.content.get_unit(c.def_id)
 	var player: SimPlayer = world.get_player(c.player_id)
-	if def == null or player.credits < ProductionSystem.price(world, b.def_id, def) or not world.has_requirements(c.player_id, def.requires):
+	if def == null or player.credits < ProductionSystem.price(world, b.def_id, def, c.player_id) \
+			or not world.has_requirements(c.player_id, def.requires) or not CommandRules.allowed(world, c.player_id, def.id):
 		return
 	if def.requires_unlock != "" and not player.powers.has(def.requires_unlock):
 		return   # a commander unlock is needed first (P2-09)
-	player.credits -= ProductionSystem.price(world, b.def_id, def)
+	player.credits -= ProductionSystem.price(world, b.def_id, def, c.player_id)
 	b.building.queue.append(def.id)
 
 
@@ -112,7 +116,7 @@ static func _cancel(world: SimWorld, c: SimCommand) -> void:
 		b.building.queue_progress = 0
 	if world.content != null:
 		var def: UnitDef = world.content.get_unit(unit_id)
-		world.get_player(c.player_id).credits += ProductionSystem.price(world, b.def_id, def) if def != null \
+		world.get_player(c.player_id).credits += ProductionSystem.price(world, b.def_id, def, c.player_id) if def != null \
 			else world.content.cost_of(unit_id)
 
 

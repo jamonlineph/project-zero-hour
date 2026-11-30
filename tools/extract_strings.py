@@ -6,8 +6,8 @@ The English text is the message id (gettext). Collected:
   the string literals on lines that set what the player sees (.text =,
   tooltip_text =, _button(...), _cycle(...), _header(...), _tool(...), "label": and
   "tooltip": entries, open_game_over(...));
-- from game/data: names and descriptions of units, buildings, upgrades and
-  powers; map names; AI personality names and descriptions; Gauntlet
+- from game/data: names and descriptions of units, buildings, upgrades,
+  powers and faction Commands; map names; AI personality names and descriptions; Gauntlet
   intros; faction names from MatchConfig; difficulty names.
 
 Usage: python3 tools/extract_strings.py          writes the template
@@ -78,7 +78,7 @@ def _from_data(found):
     data = os.path.join(ROOT, "game", "data")
     with open(os.path.join(data, "index.json"), encoding="utf-8") as f:
         index = json.load(f)
-    for key in ("units", "buildings", "upgrades", "powers", "maps"):
+    for key in ("units", "buildings", "upgrades", "powers", "maps", "commands"):
         for res in index.get(key, []):
             path = os.path.join(data, res.replace("res://data/", ""))
             with open(path, encoding="utf-8") as f:

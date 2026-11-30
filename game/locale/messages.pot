@@ -180,6 +180,14 @@ msgstr ""
 msgid "Active Protection Kit"
 msgstr ""
 
+#: game/data/commands/us_air_cavalry.json
+msgid "Air Cavalry Command"
+msgstr ""
+
+#: game/data/upgrades/us_air_cavalry_training.json
+msgid "Air Cavalry Training"
+msgstr ""
+
 #: game/data/upgrades/eu_air_mobile_doctrine.json
 msgid "Air Mobile Doctrine"
 msgstr ""
@@ -206,6 +214,10 @@ msgstr ""
 
 #: game/data/units/eu_shorad.json
 msgid "Air-Defense Vehicle"
+msgstr ""
+
+#: game/data/commands/eu_rapid_reaction.json
+msgid "Air-mobile: air-assault squads and transport and attack helicopters cost 20% less, and the helicopters fly 15% faster. No heavy breakthrough tanks."
 msgstr ""
 
 #: game/data/buildings/ae_airbase.json game/data/buildings/eu_airbase.json game/data/buildings/us_airbase.json
@@ -248,8 +260,16 @@ msgstr ""
 msgid "Armored Engineer Vehicle"
 msgstr ""
 
+#: game/data/commands/kp_shock_armor.json
+msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators."
+msgstr ""
+
 #: game/data/buildings/kp_artillery_post.json
 msgid "Artillery Command Post"
+msgstr ""
+
+#: game/data/commands/kp_artillery_corps.json
+msgid "Artillery Corps"
 msgstr ""
 
 #: game/data/units/kp_spotter_officer.json
@@ -292,6 +312,14 @@ msgstr ""
 msgid "Barracks can train the special recon team, a long-sighted spotter."
 msgstr ""
 
+#: game/data/commands/eu_bastion.json
+msgid "Bastion Command"
+msgstr ""
+
+#: game/data/upgrades/eu_bastion_radars.json
+msgid "Bastion Radars"
+msgstr ""
+
 #: game/data/gauntlet.json
 msgid "Bastion digs in behind bunkers and air defense. Break the wall before the big wave comes."
 msgstr ""
@@ -326,6 +354,14 @@ msgstr ""
 
 #: game/src/editor/map_editor.gd
 msgid "Building: %s"
+msgstr ""
+
+#: game/src/ui/match_stats.gd
+msgid "Buildings built"
+msgstr ""
+
+#: game/src/ui/match_stats.gd
+msgid "Buildings lost"
 msgstr ""
 
 #: game/data/buildings/eu_bunker.json
@@ -377,7 +413,7 @@ msgid "Chosen"
 msgstr ""
 
 #: game/data/gauntlet.json
-msgid "Circuit researches everything and fills the sky with aircraft. Bring anti-air."
+msgid "Circuit researches everything and fills the sky with drones and aircraft. Bring anti-air."
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_3.json
@@ -500,6 +536,10 @@ msgstr ""
 msgid "Coordinates the coalition's fires. Researches Joint Fires: longer range for howitzers."
 msgstr ""
 
+#: game/data/upgrades/kp_corps_gunnery.json
+msgid "Corps Gunnery"
+msgstr ""
+
 #: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Could not connect to %s."
 msgstr ""
@@ -530,6 +570,10 @@ msgstr ""
 
 #: game/src/ui/credits_menu.gd game/src/ui/main_menu.gd
 msgid "Credits"
+msgstr ""
+
+#: game/src/ui/match_stats.gd
+msgid "Credits earned"
 msgstr ""
 
 #: game/src/ui/credits_menu.gd
@@ -584,6 +628,10 @@ msgstr ""
 msgid "Desert Crossroads"
 msgstr ""
 
+#: game/data/commands/ae_desert_lightning.json
+msgid "Desert Lightning Command"
+msgstr ""
+
 #: game/data/units/ae_raider.json
 msgid "Desert Raider"
 msgstr ""
@@ -614,6 +662,10 @@ msgstr ""
 
 #: game/data/scenarios/op_long_watch_2.json
 msgid "Destroy the rogue command's base on the ridge"
+msgstr ""
+
+#: game/src/ui/match_stats.gd
+msgid "Destroyed"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -674,6 +726,10 @@ msgstr ""
 
 #: game/data/powers/us_wingman_patrol.json
 msgid "Drone-Wingman Patrol"
+msgstr ""
+
+#: game/data/commands/ae_swarm_command.json
+msgid "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more."
 msgstr ""
 
 #: game/src/data/match_config.gd
@@ -782,6 +838,10 @@ msgstr ""
 
 #: game/src/ui/gauntlet_menu.gd
 msgid "Fight"
+msgstr ""
+
+#: game/data/commands/us_precision_strike.json
+msgid "Find, fix and finish from far away: rocket artillery and loitering-munition teams reach 20% farther and hit 15% harder, and recon drones, recon teams and the network center cost 25% less. No attack helicopters."
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_1.json
@@ -916,6 +976,10 @@ msgstr ""
 msgid "Heavy Rocket Launcher"
 msgstr ""
 
+#: game/data/commands/us_air_cavalry.json
+msgid "Helicopters and jets carry the fight: attack helicopters, tiltrotors and stealth fighters cost 20% less and take 20% more damage before they go down, and airbases cost 20% less. The armored brigades are thinner: main battle tanks cost 20% more, and there is no rocket artillery."
+msgstr ""
+
 #: game/src/editor/map_editor.gd
 msgid "Hill"
 msgstr ""
@@ -926,6 +990,10 @@ msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json
 msgid "Hold the depot for eight minutes"
+msgstr ""
+
+#: game/data/commands/eu_bastion.json
+msgid "Hold the line: bunkers, point defenses and SAM sites cost 25% less, and air-defense vehicles reach 20% farther. No fighters."
 msgstr ""
 
 #: game/data/scenarios/op_clear_sky_1.json
@@ -1064,6 +1132,10 @@ msgstr ""
 msgid "Light Utility Truck"
 msgstr ""
 
+#: game/data/upgrades/ae_lightning_drills.json
+msgid "Lightning Drills"
+msgstr ""
+
 #: game/src/ui/load_menu.gd game/src/ui/main_menu.gd
 msgid "Load game"
 msgstr ""
@@ -1134,6 +1206,10 @@ msgstr ""
 
 #: game/data/upgrades/kp_massed_fires.json
 msgid "Massed Fires"
+msgstr ""
+
+#: game/data/commands/kp_artillery_corps.json
+msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. Main battle tanks cost 20% more, and there are no strike jets."
 msgstr ""
 
 #: game/src/ui/hud.gd
@@ -1340,7 +1416,7 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: game/src/ui/superweapon_timers.gd
+#: game/src/ui/match_stats.gd game/src/ui/superweapon_timers.gd
 msgid "Player %d"
 msgstr ""
 
@@ -1364,8 +1440,20 @@ msgstr ""
 msgid "Power Station"
 msgstr ""
 
+#: game/src/ui/match_stats.gd
+msgid "Powers used"
+msgstr ""
+
 #: game/data/powers/us_precision_rockets.json
 msgid "Precision Rocket Strike"
+msgstr ""
+
+#: game/data/commands/us_precision_strike.json
+msgid "Precision Strike Command"
+msgstr ""
+
+#: game/data/upgrades/us_precision_targeting.json
+msgid "Precision Targeting"
 msgstr ""
 
 #: game/data/units/ae_guard_unit.json
@@ -1402,6 +1490,14 @@ msgstr ""
 
 #: game/src/ui/commander_panel.gd
 msgid "Rank %d"
+msgstr ""
+
+#: game/data/upgrades/eu_rapid_reaction_drills.json
+msgid "Rapid Reaction Drills"
+msgstr ""
+
+#: game/data/commands/eu_rapid_reaction.json
+msgid "Rapid Reaction Force"
 msgstr ""
 
 #: game/data/upgrades/kp_reactive_armor.json
@@ -1604,6 +1700,14 @@ msgstr ""
 msgid "Shadows"
 msgstr ""
 
+#: game/data/commands/kp_shock_armor.json
+msgid "Shock Armor Corps"
+msgstr ""
+
+#: game/data/upgrades/kp_shock_plating.json
+msgid "Shock Plating"
+msgstr ""
+
 #: game/data/units/us_shorad.json
 msgid "Short-Range Air Defense"
 msgstr ""
@@ -1642,6 +1746,10 @@ msgstr ""
 
 #: game/data/units/us_recon_team.json
 msgid "Special Recon Team"
+msgstr ""
+
+#: game/data/commands/ae_desert_lightning.json
+msgid "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them."
 msgstr ""
 
 #: game/src/ui/command_menus.gd
@@ -1724,8 +1832,16 @@ msgstr ""
 msgid "Supply site   %d credits left"
 msgstr ""
 
+#: game/data/commands/ae_swarm_command.json
+msgid "Swarm Command"
+msgstr ""
+
 #: game/data/units/ae_swarm_drone.json
 msgid "Swarm Drone"
+msgstr ""
+
+#: game/data/upgrades/ae_swarm_tuning.json
+msgid "Swarm Tuning"
 msgstr ""
 
 #: game/data/units/ae_swarm_launcher.json
@@ -1940,6 +2056,14 @@ msgstr ""
 msgid "Undo"
 msgstr ""
 
+#: game/src/ui/match_stats.gd
+msgid "Units built"
+msgstr ""
+
+#: game/src/ui/match_stats.gd
+msgid "Units lost"
+msgstr ""
+
 #: game/src/ui/settings_menu.gd
 msgid "Unlimited"
 msgstr ""
@@ -2038,6 +2162,10 @@ msgstr ""
 
 #: game/src/ui/operations_menu.gd
 msgid "Won"
+msgstr ""
+
+#: game/src/ui/match_stats.gd
+msgid "You"
 msgstr ""
 
 #: game/data/scenarios/op_homecoming_1.json

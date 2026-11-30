@@ -73,3 +73,7 @@ Format:
   - **None:** the raiders get no special rule (at 11.5 m/s they're already the fastest UAE ground unit).
 - **Agent's recommendation:** high ground: sight and range (+25% vision, seen only up close from below); terrain: roads and rough ground, with the raiders ignoring rough ground. Both are integer rules that fit the deterministic sim and the editor.
 - **Answer:**
+
+### Q-9 · Direction for finishing the game — ANSWERED 2026-11-30
+- **Answer:** "Do your best to complete the game. Decide what's best to make it like Generals: Zero Hour" (owner). The owner delegates the design calls needed for that.
+- **Agent's note (binding with the answer):** golden rule 1 still applies. "Like Zero Hour" means its genre mechanics, pace and classic look, built from original content: no names, units, powers, maps, story, art or UI layouts from that game. First steps taken under this answer: faction Commands (sub-faction variants, P5-02), a post-match score screen, radar alerts and queued waypoint orders.

@@ -22,6 +22,7 @@ var ai_personalities: Dictionary = {}  ## raw AI personalities, see AiPersonalit
 ## The cross-device determinism check (P1-37); see data/determinism_check.json.
 var determinism_check: Dictionary = {}
 var upgrades: Dictionary[String, UpgradeDef] = {}
+var commands: Dictionary[String, CommandDef] = {}   ## faction Commands (P5-02)
 var strikes: Dictionary[String, StrikeDef] = {}
 var powers: Dictionary[String, PowerDef] = {}
 ## Skirmish setup data from rules.json (see MatchConfig).
@@ -53,6 +54,7 @@ func load_all(index_path: String = INDEX_PATH, mod_dirs: PackedStringArray = [])
 	ai_personalities = {}
 	determinism_check = {}
 	upgrades.clear()
+	commands.clear()
 	strikes.clear()
 	powers.clear()
 	damage_matrix = DamageMatrix.new()
@@ -108,6 +110,8 @@ func _load_index(index: Dictionary, base: String) -> void:
 		_load_map(at.call(path))
 	for path: Variant in index.get("upgrades", []):
 		_load_upgrade(at.call(path))
+	for path: Variant in index.get("commands", []):
+		CommandLoader.load_command(self, at.call(path))
 	for path: Variant in index.get("strikes", []):
 		_load_strike(at.call(path))
 	for path: Variant in index.get("powers", []):
@@ -204,6 +208,7 @@ func _check_references() -> void:
 	for u: UnitDef in units.values():
 		if u.requires_unlock != "" and not powers.has(u.requires_unlock):
 			errors.append("unit %s requires unknown power '%s'" % [u.id, u.requires_unlock])
+	CommandLoader.validate(self)
 	for up: UpgradeDef in upgrades.values():
 		if up.scope == "global" and not up.granted and not buildings.has(up.researched_at):
 			errors.append("upgrade %s is researched at unknown building '%s'" % [up.id, up.researched_at])
@@ -281,6 +286,20 @@ func powers_for(faction: String) -> Array[PowerDef]:
 
 func get_strike(id: String) -> StrikeDef:
 	return strikes.get(id, null)
+
+
+func get_command(id: String) -> CommandDef:
+	return commands.get(id, null)
+
+
+## The Commands a faction offers besides its standard one, in id order.
+func commands_of(faction: String) -> Array[String]:
+	var out: Array[String] = []
+	for id: String in commands:
+		if commands[id].faction == faction:
+			out.append(id)
+	out.sort()
+	return out
 
 
 func get_upgrade(id: String) -> UpgradeDef:

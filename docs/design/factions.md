@@ -72,13 +72,19 @@ Four sides, chosen by the owner on 2026-11-26: **America, the United Arab Emirat
 - No attacks on civilians, no terror tactics, no suicide infantry.
 - Story and mission text (Phase 4) is a fictional 2026 crisis, not a real war.
 
-## Sub-faction variants (after 1.0)
+## Commands: sub-faction variants (P5-02, done 2026-11-30)
 
-Each faction gets 2–3 variants with roster changes and bonuses, chosen before a match. Examples:
+Before a match each side picks its faction's standard Command or one of two others, the way the genre's sub-faction commanders work (all names and content original). The faction button in the skirmish menu cycles through them ("You: America · Air Cavalry Command"); computer opponents and the Gauntlet's commanders use them too. A Command (`game/data/commands/<id>.json`, `CommandRules`) grants upgrades from the start, changes some prices and rules some units out:
 
-| Faction | Variants |
-|---|---|
-| America | Armored, Expeditionary (air-mobile), Unmanned (drone-heavy) |
-| North Korea | Artillery Corps, Electronic Warfare, Light Infantry |
-| UAE | Drone Industry, Special Operations, Air Defense |
-| EU | (the battlegroup doctrines above already play this role) |
+| Faction | Command | Strengths | Costs |
+|---|---|---|---|
+| America | Air Cavalry Command | attack helicopters, tiltrotors and stealth fighters −20% price and +20% health; airbases −20% | main battle tanks +20%; no rocket artillery |
+| America | Precision Strike Command | rocket artillery and loitering teams +20% range, +15% damage; recon drones and teams, network center −25% | no attack helicopters |
+| UAE | Swarm Command | swarm launchers, recon drones and the drone complex −25%; swarm drones +20% damage | main battle tanks +20% |
+| UAE | Desert Lightning Command | raiders, IFVs and special forces +15% speed; raiders −25% | no howitzers or rocket artillery |
+| North Korea | Artillery Corps | howitzers and rocket artillery +15% range and −15% price; artillery post −25% | main battle tanks +20%; no strike jets |
+| North Korea | Shock Armor Corps | main battle tanks and IFVs +15% health; main battle tanks −10% | infantry squads +25%; no infiltrators |
+| EU | Rapid Reaction Force | air-assault squads, transport and attack helicopters −20%; helicopters +15% speed | no heavy breakthrough tanks |
+| EU | Bastion Command | bunkers, point defenses and SAM sites −25%; air-defense vehicles +20% range | no fighters |
+
+The EU's battlegroup doctrines (above) still work on top of its Commands. Numbers are first-pass: tune them with AI matches and playtests (P4-01).

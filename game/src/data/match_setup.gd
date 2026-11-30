@@ -6,7 +6,8 @@ extends RefCounted
 ##
 ## Scenario JSON (game/data/scenarios/<id>.json):
 ##   "map": map id, "victory": "buildings" | "units" | "none",
-##   "players": [{"id": 1, "team": 1, "faction": "us", "credits": 10000}],
+##   "players": [{"id": 1, "team": 1, "faction": "us", "credits": 10000,
+##                "command": "us_air_cavalry"}],   (command: optional, P5-02)
 ##   "spawns":  [{"def": "us_mbt", "player": 1, "x_m": 30, "y_m": 56,
 ##                "count": 3, "step_x_m": 0, "step_y_m": 8, "facing_deg": 0,
 ##                "built": true}]
@@ -38,6 +39,9 @@ static func build_from(content: ContentDb, sc: Dictionary, seed_value: int) -> S
 		player.team = world.team_of(pid)
 		player.faction = str(pd.get("faction", ""))
 		player.credits = int(pd.get("credits", 0))
+		var command: CommandDef = content.get_command(str(pd.get("command", "")))
+		if command != null and command.faction == player.faction:   # P5-02
+			player.command = command.id
 	for site: PackedInt32Array in map_def.supply_sites:
 		world.spawn_supply_site(Fx.from_int(site[0]), Fx.from_int(site[1]), site[2])
 	# Town houses are neutral buildings infantry can garrison (P3-05).
@@ -64,6 +68,8 @@ static func build_from(content: ContentDb, sc: Dictionary, seed_value: int) -> S
 	if sc.has("mission"):
 		world.mission = MissionLoader.build(sc["mission"])
 		world.victory_rule = "mission"
+	for pid: int in world.player_team:
+		CommandRules.apply_start(world, pid)   # the Commands' upgrades, starting units included
 	return world
 
 

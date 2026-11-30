@@ -4,6 +4,25 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-11-30: P5-02 faction Commands; P4-09 score screen (Claude Code, branch claude/phase-0-wrapup)
+- Done (the owner asked to finish the game and decide what makes it play like the genre's classic; recorded as Q-9, with golden rule 1 kept: genre mechanics, original content):
+  - **Faction Commands**, the genre's sub-faction mechanic. Each faction has its standard Command and two more (8 in all, `game/data/commands/`, see `docs/design/factions.md`).
+  - A Command grants upgrades from the start (new granted upgrades, one each), changes prices (`cost_percent`) and rules units or buildings out (`banned`).
+  - `CommandRules` is the one place every price and "may they build this" check goes through: building placement, production, refunds, the HUD's menus and the AI. Ruled-out items are hidden in the HUD and skipped by the AI's mix and build order.
+  - `SimPlayer.command` is hashed only when set, so golden replays are unchanged.
+  - The skirmish menu's faction buttons now cycle each faction's Commands ("You: America · Air Cavalry Command", with the description as a tooltip). Six of the seven Gauntlet commanders lead a Command that fits their style.
+  - The menu's developer options moved to `MenuDevArgs` (keeping `main_menu.gd` under 400 lines), with new `--command=` and `--enemy-command=`.
+  - **Score screen**: the end of a match shows a table per player: units built, lost and destroyed, buildings built and lost, credits earned, powers used. `MatchStats` counts from the sim's events (UI only).
+  - Command and score texts are extractable and in Spanish (the extractor now reads Command files).
+- Tests:
+  - New `test_commands.gd` (8 tests): two Commands per faction; prices change only for that player and are what production charges; ruled-out units and buildings are refused; upgrades apply to units built later; another faction's Command is ignored; two AIs with Commands never order a ruled-out unit; Commands change the state hash and stay deterministic.
+  - New `test_match_stats.gd` (3 tests).
+  - `test_gauntlet` checks the commanders' Commands reach the match. `test_upgrades`' count went from 18 to 26 for the 8 new upgrades. `smoke_menu` cycles all twelve faction choices.
+  - `tools/run_tests.sh` -> 487 tests, 0 failed, smoke main/menu/lan ok; golden replays and determinism hash unchanged; `check_repo` ok.
+- Not verified: Command balance (first-pass numbers); the score screen at the end of a real match (screenshot next). LAN and online games still use standard Commands.
+- Next: radar alerts and queued waypoints (P4-09), then unique units per Command.
+- For the owner: the eight Commands and their numbers are in `docs/design/factions.md`; rename or retune any of them freely.
+
 ## 2026-11-29: P3-23b Mill River, a fourth 2v2 map (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Mill River (2v2), `mill_river`: temperate, 384 m, mirrored across x = 192. Two allied bases a side with a pine forest between each pair.

@@ -108,6 +108,16 @@ func _run() -> void:
 			failures.append("the Gauntlet screen has no fight button for the next commander")
 		gauntlet.queue_free()
 		await process_frame
+		# Commands (P5-02): the faction button steps through each faction's
+		# Commands; twelve presses (four factions, three each) come back round.
+		var faction_button: Button = menu.find_child("Faction", true, false)
+		faction_button.pressed.emit()
+		if str(menu.get("command")) == "" or not faction_button.text.contains("·"):
+			failures.append("the faction button didn't step into a Command (%s)" % faction_button.text)
+		for i: int in 11:
+			faction_button.pressed.emit()
+		if str(menu.get("faction")) != "us" or str(menu.get("command")) != "":
+			failures.append("twelve presses didn't come back to America's standard Command")
 		# 2v2 (P3-23b): the mode button switches to a four-start map and back.
 		var mode_button: Button = menu.find_child("Mode", true, false)
 		mode_button.pressed.emit()

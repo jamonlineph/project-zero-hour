@@ -52,3 +52,10 @@ func test_a_gauntlet_match_is_a_tagged_skirmish() -> void:
 	assert_eq(enemy["personality"], c["personality"])
 	assert_eq(enemy["difficulty"], c["difficulty"])
 	assert_eq(sc["players"][0]["faction"], "eu")
+	# Commanders lead Commands of their faction (P5-02): Hammer leads Air Cavalry.
+	assert_eq(enemy["command"], "us_air_cavalry")
+	var w: SimWorld = MatchSetup.build_from(_content(), sc, 3)
+	assert_eq(w.get_player(2).command, "us_air_cavalry", "the commander's Command didn't reach the match")
+	for cmd: Dictionary in Gauntlet.commanders():
+		if cmd.has("command"):
+			assert_eq(_content().get_command(str(cmd["command"])).faction, cmd["faction"], "%s leads another faction's Command" % cmd["call_sign"])

@@ -635,6 +635,7 @@ Split big tasks into `P1-04a`, `P1-04b`, … before starting.
 | P4-05 | Store listing assets: screenshots, trailer captured in-game — 🔄 2026-11-29 (Claude Code): draft listing text, screenshot order and content-rating notes in `docs/store/listing.md`; eight screenshots in `docs/screenshots/`; `--hide-help` hides the HUD's help text for clean captures. Left: captures from a phone with the final art, a feature graphic and icon, a trailer, and the name check (owner) |
 | P4-06 | Credits screen and legal notices — ✅ v1 2026-11-28 (Claude Code): Credits in the main menu (`CreditsMenu`): the game, its licenses, every asset author and license from `game/data/credits.json` (generated from the manifest by `tools/gen_credits.py`; `check_repo` fails when it is stale), and the Godot Engine license and third-party notices. Left for the owner: a privacy policy (P4-07) |
 | P4-07 | Legal review of the name and trademarks; privacy policy |
+| P4-09 | Genre staples the classic games have (owner's direction 2026-11-30, Q-9; our own designs) — 🔄 2026-11-30 (Claude Code): a score screen at the end of a match ✅ (`MatchStats`: units built, lost and destroyed, buildings built and lost, credits earned, powers used, per player, under Victory/Defeat; `test_match_stats.gd`); radar alerts (minimap pings where we're attacked, a key and button to jump there) ⬜; queued waypoint orders ⬜ |
 | P4-08 | Launch checklist ([08-testing-and-qa.md](../docs/08-testing-and-qa.md)) — 🔄 2026-11-29 (Claude Code): `tools/launch_check.py` checks what it can from the repo (one name everywhere, placeholder assets, credits, store text limits and screenshots, privacy policy, Android target API level and version, release builds) and reads the owner's boxes in the checklist; `--strict` for release day. A draft privacy policy for the owner to review (`docs/store/privacy-policy.md`). Left: the final art (296 placeholder assets), the owner's items (name, policy, Play console, F-Droid, beta crash rate) |
 
 ## Phase 5: Launch and live (epics)
@@ -642,6 +643,6 @@ Split big tasks into `P1-04a`, `P1-04b`, … before starting.
 | ID | Epic |
 |---|---|
 | P5-01 | 1.0 release on Google Play, F-Droid, GitHub and itch.io |
-| P5-02 | Sub-faction variants |
+| P5-02 | Sub-faction variants — ✅ v1 2026-11-30 (Claude Code, at the owner's request to make the game play like the genre's classic): faction Commands, two per faction besides the standard one (`game/data/commands/`, `CommandDef`, `CommandRules`): starting upgrades, price changes, ruled-out units and buildings; the skirmish menu's faction buttons cycle through them; the AI and the Gauntlet's commanders use them; `test_commands.gd`. Later: unique units per Command, Commands in LAN and online games |
 | P5-03 | New nation design (candidates in [factions.md](../docs/design/factions.md)) |
 | P5-04 | Community maps and tournaments |

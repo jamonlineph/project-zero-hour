@@ -179,18 +179,20 @@ func _build_menu(world: SimWorld) -> Array[Dictionary]:
 	var entries: Array[Dictionary] = []
 	var player: SimPlayer = world.get_player(_selection.local_player_id)
 	for def: BuildingDef in world.content.buildings.values():
-		if def.faction != player.faction or entries.size() >= 12:
+		if def.faction != player.faction or entries.size() >= 12 \
+				or not CommandRules.allowed(world, _selection.local_player_id, def.id):   # P5-02
 			continue
 		var why: String = BaseCommands.blocker(world, _selection.local_player_id, def)
 		var ok: bool = why == ""
-		var reason: String = _missing(world, def.requires, def.cost)
+		var cost: int = CommandRules.cost(world, _selection.local_player_id, def.id, def.cost)
+		var reason: String = _missing(world, def.requires, cost)
 		if not ok and reason == "":
 			reason = " - " + why   # rank or limit (superweapons, P3-03)
 		entries.append({
-			"label": "%s\n%d" % [Loc.t(def.name), def.cost],
+			"label": "%s\n%d" % [Loc.t(def.name), cost],
 			"icon": _icon(def.icon_path),
 			"enabled": ok,
-			"tooltip": Loc.t("%s (%d credits)%s") % [Loc.t(def.name), def.cost, "" if ok else reason],
+			"tooltip": Loc.t("%s (%d credits)%s") % [Loc.t(def.name), cost, "" if ok else reason],
 			"action": func() -> void: _placement.begin(def.id),
 		})
 	return entries
@@ -201,10 +203,10 @@ func _production_menu(world: SimWorld, building: SimEntity) -> Array[Dictionary]
 	var player: SimPlayer = world.get_player(_selection.local_player_id)
 	for unit_id: String in building.building.produces:
 		var def: UnitDef = world.content.get_unit(unit_id)
-		if def == null:
+		if def == null or not CommandRules.allowed(world, _selection.local_player_id, unit_id):   # P5-02
 			continue
 		var queued: int = building.building.queue.count(unit_id)
-		var cost: int = ProductionSystem.price(world, building.def_id, def)   # procurement premium (P3-02e)
+		var cost: int = ProductionSystem.price(world, building.def_id, def, _selection.local_player_id)   # P3-02e, P5-02
 		var ok: bool = player.credits >= cost and world.has_requirements(_selection.local_player_id, def.requires) \
 			and building.building.queue.size() < SimBuilding.MAX_QUEUE
 		var bid: int = building.id

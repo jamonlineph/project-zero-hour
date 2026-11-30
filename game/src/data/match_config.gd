@@ -63,7 +63,8 @@ static func human_ids(sc: Dictionary) -> Array[int]:
 ## `enemy` is the computer's faction (default_enemy when empty); a mirror
 ## match (same faction) is allowed.
 static func skirmish(content: ContentDb, map_id: String, faction: String, credits: int, watch_only: bool = false,
-		difficulty: String = "normal", enemy: String = "", personality: String = "balanced") -> Dictionary:
+		difficulty: String = "normal", enemy: String = "", personality: String = "balanced",
+		command: String = "", enemy_command: String = "") -> Dictionary:
 	var map: MapDef = content.get_map(map_id)
 	if enemy == "":
 		enemy = default_enemy(faction)
@@ -72,6 +73,8 @@ static func skirmish(content: ContentDb, map_id: String, faction: String, credit
 		{"id": 2, "team": 2, "faction": enemy, "credits": credits, "ai": enemy + "_default", "difficulty": difficulty,
 			"personality": personality},
 	]
+	_set_command(players[0], command)
+	_set_command(players[1], enemy_command)
 	if watch_only:
 		players[0]["ai"] = faction + "_default"
 		players[0]["difficulty"] = "normal"
@@ -87,7 +90,7 @@ static func skirmish(content: ContentDb, map_id: String, faction: String, credit
 ## a mirrored 2v2 map the odd players are west and the even ones east.
 static func skirmish_2v2(content: ContentDb, map_id: String, faction: String, credits: int, watch_only: bool = false,
 		difficulty: String = "normal", enemy: String = "", personality: String = "balanced",
-		ally: String = "", enemy2: String = "") -> Dictionary:
+		ally: String = "", enemy2: String = "", command: String = "", enemy_command: String = "") -> Dictionary:
 	var map: MapDef = content.get_map(map_id)
 	if enemy == "":
 		enemy = default_enemy(faction)
@@ -106,10 +109,18 @@ static func skirmish_2v2(content: ContentDb, map_id: String, faction: String, cr
 			p["difficulty"] = difficulty
 			p["personality"] = personality
 		players.append(p)
+	_set_command(players[0], command)
+	_set_command(players[1], enemy_command)
 	return {
 		"id": "skirmish", "name": "Skirmish 2v2", "map": map_id, "victory": "buildings",
 		"players": players, "spawns": _start_kits(content, map, players),
 	}
+
+
+## A faction Command (P5-02) for a scenario player; "" leaves the standard one.
+static func _set_command(player: Dictionary, command: String) -> void:
+	if command != "":
+		player["command"] = command
 
 
 ## Each player's starting units (rules start_kit) at its start position:

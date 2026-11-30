@@ -1,0 +1,18 @@
+{
+  "id": "eu_bastion_radars",
+  "_doc": "Granted by a faction Command (P5-02) at the start of a match, never researched.",
+  "faction": "eu",
+  "name": "Bastion Radars",
+  "scope": "global",
+  "cost": 0,
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "eu_lr_sam",
+    "eu_shorad"
+  ],
+  "effects": {
+    "range_percent": 20
+  },
+  "granted": true
+}

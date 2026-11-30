@@ -10,6 +10,8 @@ const DEFAULT_MAP: String = "riverside"
 var content: ContentDb
 var faction: String = "us"
 var enemy: String = "kp"   ## the computer's faction (P3-02a)
+var command: String = ""         ## your faction's Command (P5-02); "" = standard
+var enemy_command: String = ""   ## the computer's
 var credits_index: int = 1
 var difficulty: String = "normal"   ## the computer opponent (P2-11)
 var personality: String = "random"   ## its style (P3-13b, AiPersonality)
@@ -145,43 +147,7 @@ func _ready() -> void:
 	_refresh_labels()
 	DevCapture.attach_if_requested(self)
 	# `godot --path game -- --scenario=<id>` skips the menu and starts that match.
-	for arg: String in OS.get_cmdline_user_args():
-		if arg.begins_with("--scenario="):
-			var id: String = arg.trim_prefix("--scenario=")
-			if content.scenarios.has(id):
-				_start.call_deferred(content.scenarios[id])
-			else:
-				push_error("Unknown scenario '%s'" % id)
-		elif arg == "--open=load":
-			open_load.call_deferred()
-		elif arg == "--open=lan":
-			open_lan.call_deferred()
-		elif arg == "--open=online":
-			open_online.call_deferred()
-		elif arg == "--open=credits":
-			open_credits.call_deferred()
-		elif arg == "--open=gauntlet":
-			open_gauntlet.call_deferred()
-		elif arg == "--open=operations":
-			open_operations.call_deferred()
-		elif arg == "--open=editor":
-			open_map_editor.call_deferred()
-		elif arg == "--mode=2v2":   # the 2v2 setup (screenshots)
-			_cycle_mode.call_deferred()
-		elif arg == "--open=editor-saved":   # with the first saved map open (screenshots)
-			(func() -> void: open_map_editor().open_next()).call_deferred()
-		# `-- --watch=<map> [--side=<faction>]` starts computer vs computer on
-		# that map; --side picks player 1's faction (the HUD's point of view).
-		elif arg.begins_with("--watch="):
-			var watch_map: String = arg.trim_prefix("--watch=")
-			faction = DevCapture.arg("side", faction)
-			enemy = DevCapture.arg("enemy", MatchConfig.default_enemy(faction))
-			if content.maps.has(watch_map) and MatchConfig.FACTIONS.has(faction) and MatchConfig.FACTIONS.has(enemy):
-				map_id = watch_map
-				team_mode = content.maps[watch_map].start_positions.size() >= 4
-				start_watch.call_deferred()
-			else:
-				push_error("Unknown map '%s'" % watch_map)
+	MenuDevArgs.apply(self)   # developer options (screenshots, test games)
 
 
 func start_skirmish() -> void:
@@ -197,10 +163,13 @@ func _scenario(watch: bool) -> Dictionary:
 	var credits: int = content.skirmish_credits[credits_index]
 	if team_mode:
 		return MatchConfig.skirmish_2v2(content, map_id, faction, credits, watch,
-			"normal" if watch else difficulty, enemy, "balanced" if watch else personality, ally, enemy2)
+			"normal" if watch else difficulty, enemy, "balanced" if watch else personality, ally, enemy2,
+			command, enemy_command)
 	if watch:
-		return MatchConfig.skirmish(content, map_id, faction, credits, true, "normal", enemy)
-	return MatchConfig.skirmish(content, map_id, faction, credits, false, difficulty, enemy, personality)
+		return MatchConfig.skirmish(content, map_id, faction, credits, true, "normal", enemy, "balanced",
+			command, enemy_command)
+	return MatchConfig.skirmish(content, map_id, faction, credits, false, difficulty, enemy, personality,
+		command, enemy_command)
 
 
 func start_sandbox() -> void:
@@ -294,16 +263,37 @@ func _start(scenario: Dictionary) -> void:
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 
+## Each faction, then each of its Commands (P5-02), then the next faction.
 func _cycle_faction() -> void:
-	var ids: Array = MatchConfig.FACTIONS.keys()
-	faction = ids[(ids.find(faction) + 1) % ids.size()]
+	var next: Array = _next_side(faction, command)
+	faction = next[0]
+	command = next[1]
 	_refresh_labels()
 
 
 func _cycle_enemy() -> void:
-	var ids: Array = MatchConfig.FACTIONS.keys()
-	enemy = ids[(ids.find(enemy) + 1) % ids.size()]
+	var next: Array = _next_side(enemy, enemy_command)
+	enemy = next[0]
+	enemy_command = next[1]
 	_refresh_labels()
+
+
+## [faction, command] after the given one: the faction's Commands in turn,
+## then the next faction with its standard Command.
+func _next_side(f: String, c: String) -> Array:
+	var commands: Array[String] = content.commands_of(f)
+	var i: int = commands.find(c)   # -1 for the standard Command
+	if i + 1 < commands.size():
+		return [f, commands[i + 1]]
+	var ids: Array = MatchConfig.FACTIONS.keys()
+	return [ids[(ids.find(f) + 1) % ids.size()], ""]
+
+
+## "America" or "America · Air Cavalry Command".
+func _side_name(f: String, c: String) -> String:
+	var name: String = Loc.t(MatchConfig.FACTIONS[f])
+	var def: CommandDef = content.get_command(c)
+	return name if def == null else "%s · %s" % [name, Loc.t(def.name)]
 
 
 func _cycle_ally() -> void:
@@ -368,8 +358,12 @@ func _cycle_credits() -> void:
 func _refresh_labels() -> void:
 	var map: MapDef = content.get_map(map_id)
 	_map_button.text = Loc.t("Map: %s   (tap to change)") % (Loc.t(map.name) if map != null else map_id)
-	_faction_button.text = Loc.t("You: %s") % Loc.t(MatchConfig.FACTIONS[faction])
-	_enemy_button.text = Loc.t("Enemy: %s") % Loc.t(MatchConfig.FACTIONS[enemy])
+	_faction_button.text = Loc.t("You: %s") % _side_name(faction, command)
+	_enemy_button.text = Loc.t("Enemy: %s") % _side_name(enemy, enemy_command)
+	var mine: CommandDef = content.get_command(command)
+	_faction_button.tooltip_text = Loc.t(mine.description) if mine != null else ""
+	var theirs: CommandDef = content.get_command(enemy_command)
+	_enemy_button.tooltip_text = Loc.t(theirs.description) if theirs != null else ""
 	_credits_button.text = Loc.t("Credits: %d") % content.skirmish_credits[credits_index]
 	_mode_button.text = Loc.t("Mode: %s") % (Loc.t("2v2 with ally") if team_mode else "1v1")
 	_team_row.visible = team_mode

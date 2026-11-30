@@ -31,6 +31,7 @@ var director: CameraDirector
 var mission_ui: MissionUi   ## briefing and objectives of a scripted mission (P4-04b)
 ## Loading a saved game (P3-22): fast-forwarding until done.
 var loader: SaveLoader
+var stats := MatchStats.new()   ## for the score screen at the end
 var _loading_label: Label
 
 
@@ -209,11 +210,13 @@ func _process(_delta: float) -> void:
 		_continue_loading()
 		return
 	game_view.sync(runner.alpha)
+	stats.observe(world, runner.pending_events)   # before the end screen reads it
 	if world.game_over and not _game_over_shown:
 		_game_over_shown = true
 		var my_team: int = world.team_of(local_player)
 		var won: bool = world.winner_team != 0 and world.winner_team == my_team
-		pause_menu.open_game_over("Draw" if world.winner_team == 0 else ("Victory" if won else "Defeat"))
+		pause_menu.open_game_over("Draw" if world.winner_team == 0 else ("Victory" if won else "Defeat"),
+			stats.table(world, local_player))
 		if won and _gauntlet_step >= 0:
 			Gauntlet.record_win(_gauntlet_step)   # the next commander unlocks (P4-03)
 		if mission_ui != null:

@@ -1,0 +1,16 @@
+{
+  "id": "ae_desert_lightning",
+  "faction": "ae",
+  "name": "Desert Lightning Command",
+  "description": "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them.",
+  "upgrades": [
+    "ae_lightning_drills"
+  ],
+  "cost_percent": {
+    "ae_raider": -25
+  },
+  "banned": [
+    "ae_howitzer",
+    "ae_rocket_artillery"
+  ]
+}

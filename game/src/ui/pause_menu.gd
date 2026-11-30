@@ -9,6 +9,8 @@ var runner: SimRunner
 var _title: Label
 var _resume: Button
 var _save_button: Button
+var _box: VBoxContainer
+var _score: Control   ## the score table at the end of a match (MatchStats)
 
 
 func setup(sim_runner: SimRunner) -> void:
@@ -29,6 +31,7 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	center.add_child(box)
+	_box = box
 	_title = Label.new()
 	_title.add_theme_font_size_override("font_size", 48)
 	_title.add_theme_font_override("font", UiTheme.bold_font())
@@ -52,8 +55,15 @@ func open_paused() -> void:
 		runner.paused = true
 
 
-func open_game_over(text: String) -> void:
+## The end of the match, with the score table (MatchStats) under the title.
+func open_game_over(text: String, score: Control = null) -> void:
 	_title.text = text
+	if _score != null:
+		_score.queue_free()
+	_score = score
+	if score != null:
+		_box.add_child(score)
+		_box.move_child(score, _title.get_index() + 1)
 	_resume.visible = false
 	_save_button.visible = false
 	visible = true

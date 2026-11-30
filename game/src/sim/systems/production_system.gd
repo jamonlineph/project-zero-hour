@@ -53,11 +53,12 @@ static func step(world: SimWorld) -> void:
 
 ## What `def` costs at a building: its price, plus the procurement premium at
 ## a procurement office (P3-02e).
-static func price(world: SimWorld, building_def_id: String, def: UnitDef) -> int:
+static func price(world: SimWorld, building_def_id: String, def: UnitDef, player_id: int = 0) -> int:
+	var cost: int = CommandRules.cost(world, player_id, def.id, def.cost)   # the player's Command (P5-02)
 	var bdef: BuildingDef = world.content.get_building(building_def_id) if world.content != null else null
 	if bdef == null or bdef.procurement_percent <= 0:
-		return def.cost
-	return (def.cost * (100 + bdef.procurement_percent)) / 100
+		return cost
+	return (cost * (100 + bdef.procurement_percent)) / 100
 
 
 ## A unit that arrives by air (P3-12b, the EU's air-assault squad): a

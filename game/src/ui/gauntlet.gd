@@ -44,10 +44,12 @@ static func _save(n: int) -> void:
 
 ## The skirmish for step `step` against the player's faction, tagged with the
 ## step so the end of the match can record a win.
-static func scenario(content: ContentDb, step: int, faction: String, credits: int) -> Dictionary:
+## Each commander may lead one of their faction's Commands (P5-02), and the
+## player plays theirs (`command`).
+static func scenario(content: ContentDb, step: int, faction: String, credits: int, command: String = "") -> Dictionary:
 	var c: Dictionary = commanders()[step]
 	var sc: Dictionary = MatchConfig.skirmish(content, str(c["map"]), faction, credits, false,
-		str(c["difficulty"]), str(c["faction"]), str(c["personality"]))
+		str(c["difficulty"]), str(c["faction"]), str(c["personality"]), command, str(c.get("command", "")))
 	sc["name"] = "Gauntlet %d: %s" % [step + 1, c["call_sign"]]
 	sc["gauntlet_step"] = step
 	return sc

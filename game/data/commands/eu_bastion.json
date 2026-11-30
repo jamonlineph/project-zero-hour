@@ -1,0 +1,17 @@
+{
+  "id": "eu_bastion",
+  "faction": "eu",
+  "name": "Bastion Command",
+  "description": "Hold the line: bunkers, point defenses and SAM sites cost 25% less, and air-defense vehicles reach 20% farther. No fighters.",
+  "upgrades": [
+    "eu_bastion_radars"
+  ],
+  "cost_percent": {
+    "eu_bunker": -25,
+    "eu_point_defense": -25,
+    "eu_sam_site": -25
+  },
+  "banned": [
+    "eu_fighter"
+  ]
+}

@@ -256,7 +256,25 @@
     "res://data/upgrades/eu_logistics_network.json",
     "res://data/upgrades/eu_heavy_armor_doctrine.json",
     "res://data/upgrades/eu_air_mobile_doctrine.json",
-    "res://data/upgrades/eu_air_defense_doctrine.json"
+    "res://data/upgrades/eu_air_defense_doctrine.json",
+    "res://data/upgrades/us_air_cavalry_training.json",
+    "res://data/upgrades/us_precision_targeting.json",
+    "res://data/upgrades/ae_swarm_tuning.json",
+    "res://data/upgrades/ae_lightning_drills.json",
+    "res://data/upgrades/kp_corps_gunnery.json",
+    "res://data/upgrades/kp_shock_plating.json",
+    "res://data/upgrades/eu_rapid_reaction_drills.json",
+    "res://data/upgrades/eu_bastion_radars.json"
+  ],
+  "commands": [
+    "res://data/commands/us_air_cavalry.json",
+    "res://data/commands/us_precision_strike.json",
+    "res://data/commands/ae_swarm_command.json",
+    "res://data/commands/ae_desert_lightning.json",
+    "res://data/commands/kp_artillery_corps.json",
+    "res://data/commands/kp_shock_armor.json",
+    "res://data/commands/eu_rapid_reaction.json",
+    "res://data/commands/eu_bastion.json"
   ],
   "strikes": [
     "res://data/strikes/guided_rocket.json",

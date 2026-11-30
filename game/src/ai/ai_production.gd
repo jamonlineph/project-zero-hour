@@ -40,7 +40,8 @@ static func produce(world: SimWorld, ai: AiPlayer, army: Array[SimEntity], build
 		var best: String = ""
 		var best_score: int = 0
 		for u: String in b.building.produces:
-			if not mix.has(u) or (spotters >= ai.max_spotters and unarmed_spotter(world, u)):
+			if not mix.has(u) or (spotters >= ai.max_spotters and unarmed_spotter(world, u)) \
+					or not CommandRules.allowed(world, ai.player_id, u):
 				continue
 			var def: UnitDef = world.content.get_unit(u)
 			if def == null or not world.has_requirements(ai.player_id, def.requires):
@@ -60,7 +61,7 @@ static func produce(world: SimWorld, ai: AiPlayer, army: Array[SimEntity], build
 		return a["score"] > c["score"] or (a["score"] == c["score"] and a["building"] < c["building"]))
 	for choice: Dictionary in choices:
 		var def: UnitDef = world.content.get_unit(choice["unit"])
-		var cost: int = ProductionSystem.price(world, world.get_entity(choice["building"]).def_id, def)   # P3-02e
+		var cost: int = ProductionSystem.price(world, world.get_entity(choice["building"]).def_id, def, ai.player_id)   # P3-02e, P5-02
 		if credits < cost:
 			break
 		cmds.append(SimCommand.make_produce(choice["building"], choice["unit"]))
