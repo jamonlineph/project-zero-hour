@@ -216,6 +216,29 @@ func update_status(e: SimEntity) -> void:
 		status.refresh(e.hp, e.max_hp, e.vet_rank, _selected)
 
 
+var _stun_label: Label3D
+
+## A blue "EMP" over a unit an EMP has stopped (P4-10, HeroAbilities).
+func show_stunned(stunned: bool) -> void:
+	if not stunned:
+		if _stun_label != null:
+			_stun_label.visible = false
+		return
+	if _stun_label == null:
+		_stun_label = Label3D.new()
+		_stun_label.name = "Stunned"
+		_stun_label.text = "EMP"
+		_stun_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_stun_label.no_depth_test = true
+		_stun_label.modulate = Color(0.45, 0.75, 1.0)
+		_stun_label.outline_modulate = Color(0.05, 0.1, 0.2)
+		_stun_label.font_size = 40
+		_stun_label.pixel_size = 0.02
+		_stun_label.position = Vector3(0.0, 4.2, 0.0)
+		add_child(_stun_label)
+	_stun_label.visible = true
+
+
 ## Turns the turret toward a world point and raises the barrel by
 ## `elevation` radians. has_target = false returns both to rest.
 func aim(target: Vector3, has_target: bool, elevation: float, delta: float) -> void:

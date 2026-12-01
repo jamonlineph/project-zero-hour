@@ -54,7 +54,7 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 
 ## Heroes (P4-10, one per faction; our own designs)
 
-A hero is a single elite unit: commander rank 3 to train, one per player at a time (alive or queued; a fallen hero can be trained again), two abilities each. Two ability kinds are new with them: **EMP** (enemy vehicles and drones in an area can neither move nor fire for a while; infantry, aircraft and buildings aren't affected) and **Rally** (the hero's side nearby gets health back at once and reloads faster for a while; used at once, no target). Computers train their hero when they can afford it and use both abilities (`HeroAbilities`, `AiProduction._hero`, `AiTactics`).
+A hero is a single elite unit: commander rank 3 to train, one per player at a time (alive or queued; a fallen hero can be trained again), two abilities each. Two ability kinds are new with them: **EMP** (enemy vehicles and drones in an area can neither move nor fire for a while, shown by a blue "EMP" over them; infantry, aircraft and buildings aren't affected) and **Rally** (the hero's side nearby gets health back at once and reloads faster for a while; used at once, no target). Computers train their hero when they can afford it and use both abilities (`HeroAbilities`, `AiProduction._hero`, `AiTactics`).
 
 | Faction | Hero | Trained at | Cost | Abilities |
 |---|---|---|---|---|

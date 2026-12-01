@@ -163,3 +163,13 @@ func test_a_computer_rallies_in_a_fight() -> void:
 	_spawn(w, "us_rifle_squad", 1, 125, 100)
 	_run(w, 1)
 	assert_true(AiTactics._rally_worth(w, hero, a), "no rally with an enemy 25 m away")
+
+
+func test_a_stunned_unit_shows_it() -> void:
+	var v := UnitView.new()
+	v.show_stunned(true)
+	var label: Label3D = v.find_child("Stunned", false, false)
+	assert_true(label != null and label.visible, "no EMP marker over a stunned unit")
+	v.show_stunned(false)
+	assert_false(label.visible)
+	v.free()

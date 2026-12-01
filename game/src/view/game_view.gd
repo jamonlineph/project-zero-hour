@@ -59,6 +59,7 @@ func sync(alpha: float) -> void:
 		v.visible = is_shown(e)
 		if v.visible:
 			v.update_status(e)
+			v.show_stunned(e.stunned_until > world.tick)
 			_aim(e, v, delta)
 			_show_upgrades(e, v)
 			if e.decoy_of != "":
