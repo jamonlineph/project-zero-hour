@@ -26,6 +26,7 @@ Read these in order the first time. After that, read only what your task needs.
 | [maps-and-modes.md](design/maps-and-modes.md) | Map rules and game modes |
 | [ai-opponent.md](design/ai-opponent.md) | The skirmish AI |
 | [vertical-slice.md](design/vertical-slice.md) | Exact Phase 2 scope with first-pass numbers |
+| [look-and-feel-plan.md](design/look-and-feel-plan.md) | What the game still needs to feel and look like the classic 2000s military RTS, in stages (P4-11 to P4-24) |
 
 ## Decisions (`decisions/`)
 

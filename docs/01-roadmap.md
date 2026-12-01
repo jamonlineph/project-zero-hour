@@ -115,6 +115,7 @@ Open beta.
 ## Phase 4: Polish
 
 - Balance passes using AI-vs-AI simulations and beta replays.
+- The look-and-feel plan ([design/look-and-feel-plan.md](design/look-and-feel-plan.md), P4-11 to P4-24): battle effects, damage states, voices and music, terrain, models, interface art, pace.
 - Performance on low-end devices.
 - Gauntlet mode and the operations campaign.
 - Store listings, rating questionnaire, privacy policy.
