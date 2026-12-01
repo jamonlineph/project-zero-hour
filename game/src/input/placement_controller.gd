@@ -7,6 +7,7 @@ extends Node3D
 ## buttons confirm or cancel.
 
 signal placement_changed(active: bool)
+signal rejected   ## a place was asked for where the building can't go (P4-14: a buzz)
 
 const OK_COLOR := Color(0.3, 1.0, 0.4, 0.45)
 const BAD_COLOR := Color(1.0, 0.25, 0.2, 0.45)
@@ -65,7 +66,10 @@ func cancel() -> void:
 
 ## Places the building with the selected builders if the spot is valid.
 func confirm() -> bool:
-	if not active or not valid:
+	if not active:
+		return false
+	if not valid:
+		rejected.emit()
 		return false
 	runner.submit(SimCommand.make_build(selection.selected, building_id, center.x, center.y))
 	cancel()

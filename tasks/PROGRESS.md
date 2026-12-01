@@ -4,6 +4,18 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-01: P4-14 sound pass 2 (Claude Code, branch claude/phase-0-wrapup)
+- Done (sounds made by the agent at the owner's word, Q-11):
+  - **Weapons and explosions** rebuilt in layers in `tools/gen_sounds.py`: a sharp crack, a body and a tail that echoes off the terrain; big blasts end with debris rattling down. Each sound now has its own random stream, so adding a sound no longer changes the others (all files were regenerated once).
+  - **In the game**: every battle sound plays at a slightly different pitch and level (`AudioStreamRandomizer`), far ones are muffled as well as quieter, and a compressor on the SFX bus keeps a big fight from clipping.
+  - **Engine loops** (`tools/gen_sounds_world.py`, `EngineSounds`): a diesel with track clatter, rotor slap, a jet roar and a drone's four motors, on the 4 nearest moving vehicles the player can see (chosen every 6 frames; a unit keeps its player while it stays near, and each loop starts at a random point).
+  - **Ambience** per biome, quietly under everything (wind and birds; gusting wind and sand; whistling cold wind). Loops are seamless by construction.
+  - **Buildings and interface**: placing (thud and clanks), selling (falling whir), the placement ghost appearing (swish), a refused spot (buzz, new `PlacementController.rejected`), and a long rolling blast for superweapons.
+- Tests: new `test_sound_pass2.gd` (8: files and loops; the engine per vehicle kind; the nearest moving vehicles are heard, parked and far ones aren't; hidden enemies are silent; ambience per biome; variety, muffling and the compressor; placing and selling; a refused spot). Full run below.
+- Not verified: how it sounds. I checked the files by numbers only (levels, energy per band, no clicks at the loop seams); the owner should listen to a battle and say what's too loud or too quiet.
+- Next: P4-21 interface art, P4-17 terrain pass 2.
+- For the owner: none.
+
 ## 2026-12-01: P4-22 feedback and controls (Claude Code, branch claude/phase-0-wrapup)
 - Done: Ctrl+Q selects the army on screen, Ctrl+W every unit of the selected types across the map, Ctrl+F makes the camera follow the first selected unit (panning or the unit's death ends it; `RtsCamera.follow_target`). A promotion shows a banner pointing to the Commander panel, with the announcer's line (P4-15). Top-rank veterans show bigger, brighter pips. Edge scrolling and jump-to-last-event already existed.
 - Tests: `test_controls.gd` +2 (same types map-wide; the camera lets go of a unit that's gone) -> 8 passed.

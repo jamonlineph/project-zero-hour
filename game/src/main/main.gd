@@ -184,6 +184,7 @@ func _ready() -> void:
 	placement.name = "Placement"
 	add_child(placement)
 	placement.setup(runner, rts_camera, selection)
+	VoiceCues.wire_sounds(game_view.sounds, placement, map_def.biome)   # P4-14
 	selection.placement = placement
 	selection.hotkey_handler = hud.command_grid.handle_key
 	hud.bind_controls(selection, rts_camera, placement)

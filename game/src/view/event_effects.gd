@@ -46,7 +46,7 @@ static func _giant(gv: GameView, at: Vector3, ground: float, radius_m: float) ->
 	gv.marks.ring(Vector3(at.x, ground, at.z), radius_m * 1.7)
 	gv.marks.column(Vector3(at.x, ground + 2.0, at.z), clampf(radius_m * 0.3, 2.5, 5.0), 8.0)
 	gv.flash()
-	gv.sounds.play_at("explosion_large", at)
+	gv.sounds.play_at("explosion_huge", at)
 
 
 ## Everyone sees where a superweapon will land, as soon as it's launched.

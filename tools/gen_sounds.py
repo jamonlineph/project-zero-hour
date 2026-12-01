@@ -4,7 +4,11 @@
 Every sound is synthesized here from noise, sine waves and envelopes, with a
 fixed random seed, so the files are original, reproducible and licensed like
 the rest of the project's assets (CC BY-SA 4.0). The P2-18 audio pass added
-alerts, protection, jamming and acknowledgement sounds. Writes game/assets/audio/sfx/*.wav and updates ASSET_MANIFEST.csv.
+alerts, protection, jamming and acknowledgement sounds. Sound pass 2 (P4-14)
+layered the weapons and explosions (a sharp crack, a body, and a tail that
+echoes off the terrain) and gave each sound its own random stream; the loops,
+ambience and building sounds are in tools/gen_sounds_world.py. Writes
+game/assets/audio/sfx/*.wav and updates ASSET_MANIFEST.csv.
 
 Usage: python3 tools/gen_sounds.py
 """
@@ -12,6 +16,7 @@ Usage: python3 tools/gen_sounds.py
 import csv
 import os
 import wave
+import zlib
 
 import numpy as np
 
@@ -19,7 +24,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO, "game", "assets", "audio", "sfx")
 MANIFEST = os.path.join(REPO, "ASSET_MANIFEST.csv")
 RATE = 22050
-RNG = np.random.default_rng(20261126)
+SEED = 20261126
+RNG = np.random.default_rng(SEED)   # reseeded per sound in main(), so adding one changes no other
 
 
 def _t(seconds):
@@ -53,38 +59,92 @@ def _norm(x, peak=0.85):
     return x * (peak / m) if m > 0 else x
 
 
+def _highpass(x, strength):
+    return x - _lowpass(x, strength)
+
+
+def _decay(seconds, rate):
+    return np.exp(-_t(seconds) * rate)
+
+
+def _delayed(x, seconds, total):
+    """`x` starting `seconds` in, in a buffer `total` samples long."""
+    out = np.zeros(total)
+    at = int(RATE * seconds)
+    n = min(len(x), total - at)
+    if n > 0:
+        out[at:at + n] = x[:n]
+    return out
+
+
+def _tail(x, delays, gain):
+    """Echoes off hills and buildings: darker, quieter copies of `x`."""
+    out = x.copy()
+    for k, d in enumerate(delays):
+        out += _delayed(_lowpass(x, 0.6 + 0.1 * k), d, len(x)) * gain * (0.6 ** k)
+    return out
+
+
+def _sweep(seconds, f0, f1, power=1.0):
+    t = _t(seconds)
+    f = f1 + (f0 - f1) * (1.0 - t / seconds) ** power
+    return np.sin(2 * np.pi * np.cumsum(f) / RATE)
+
+
+def _rattle(seconds, start, count, strength=0.5):
+    """Debris landing: short dull clicks thinning out after `start`."""
+    out = np.zeros(int(RATE * seconds))
+    for _ in range(count):
+        at = start + (seconds - start) * RNG.random() ** 1.8
+        click = _lowpass(_noise(0.03), strength) * _decay(0.03, 160) * RNG.uniform(0.2, 1.0)
+        out += _delayed(click, at, len(out))
+    return out
+
+
 def rifle():
-    s = 0.14
-    return _norm(_lowpass(_noise(s), 0.35) * _env(s, 0.002, 6.0))
+    s = 0.32
+    crack = _highpass(_noise(s), 0.5) * _decay(s, 140)
+    body = _lowpass(_noise(s), 0.35) * _env(s, 0.002, 9.0)
+    return _norm(_tail(0.7 * crack + body, [0.07, 0.15], 0.35))
 
 
 def autocannon():
-    s = 0.22
-    t = _t(s)
-    thump = np.sin(2 * np.pi * 110 * t) * _env(s, 0.001, 5.0)
-    return _norm(0.7 * _lowpass(_noise(s), 0.5) * _env(s, 0.001, 5.0) + 0.6 * thump)
+    s = 0.34
+    crack = _highpass(_noise(s), 0.4) * _decay(s, 90)
+    thump = _sweep(s, 130, 60, 2.0) * _env(s, 0.001, 6.0)
+    clank = sum(np.sin(2 * np.pi * f * _t(s)) for f in (1210, 1730, 2470)) * _decay(s, 45) * 0.12
+    body = _lowpass(_noise(s), 0.55) * _env(s, 0.001, 6.0)
+    return _norm(_tail(0.6 * crack + 0.7 * thump + 0.6 * body + _delayed(clank, 0.04, int(RATE * s)), [0.09], 0.3))
 
 
 def cannon():
-    s = 0.7
-    t = _t(s)
-    boom = np.sin(2 * np.pi * (70 - 30 * t / s) * t) * _env(s, 0.002, 3.5)
-    return _norm(0.8 * _lowpass(_noise(s), 0.8) * _env(s, 0.002, 4.0) + 0.7 * boom)
+    """A tank gun: a hard crack, a deep boom and a long rolling tail."""
+    s = 1.4
+    crack = _highpass(_noise(s), 0.3) * _decay(s, 70)
+    boom = _sweep(s, 95, 34, 3.0) * _env(s, 0.002, 5.0)
+    blast = _lowpass(_noise(s), 0.75) * _env(s, 0.002, 6.0)
+    roll = _lowpass(_noise(s), 0.93) * _env(s, 0.06, 2.0)
+    return _norm(_tail(0.55 * crack + 0.8 * boom + 0.6 * blast + 0.7 * roll, [0.28, 0.55], 0.32))
 
 
 def artillery():
-    s = 1.0
-    t = _t(s)
-    boom = np.sin(2 * np.pi * (55 - 20 * t / s) * t) * _env(s, 0.003, 3.0)
-    return _norm(0.9 * _lowpass(_noise(s), 0.9) * _env(s, 0.003, 3.0) + 0.8 * boom)
+    """A howitzer: a heavier, slower boom with a longer echo."""
+    s = 1.9
+    crack = _highpass(_noise(s), 0.25) * _decay(s, 55)
+    boom = _sweep(s, 70, 26, 3.0) * _env(s, 0.003, 4.0)
+    blast = _lowpass(_noise(s), 0.8) * _env(s, 0.003, 5.0)
+    roll = _lowpass(_noise(s), 0.95) * _env(s, 0.1, 1.8)
+    return _norm(_tail(0.45 * crack + 0.9 * boom + 0.6 * blast + 0.8 * roll, [0.35, 0.8], 0.35))
 
 
 def missile():
-    s = 0.9
+    """Ignition pop, then a rushing whoosh that fades as it flies off."""
+    s = 1.0
     t = _t(s)
-    hiss = _lowpass(_noise(s), 0.6) * _env(s, 0.08, 1.5)
-    tone = 0.15 * np.sin(2 * np.pi * (300 + 500 * t / s) * t) * _env(s, 0.05, 2.0)
-    return _norm(hiss + tone)
+    pop = _highpass(_noise(s), 0.4) * _decay(s, 60) * 0.6
+    rush = _lowpass(_highpass(_noise(s), 0.2), 0.45) * _env(s, 0.06, 1.6)
+    tone = 0.12 * _sweep(s, 900, 420) * _env(s, 0.04, 2.0)
+    return _norm(pop + rush * (1.0 - 0.3 * t / s) + tone)
 
 
 def laser():
@@ -97,16 +157,19 @@ def laser():
 
 
 def explosion_small():
-    s = 0.7
-    return _norm(_lowpass(_noise(s), 0.85) * _env(s, 0.003, 3.0))
+    s = 1.0
+    crack = _highpass(_noise(s), 0.35) * _decay(s, 60)
+    crunch = _lowpass(_noise(s), 0.8) * _env(s, 0.003, 4.0)
+    thud = _sweep(s, 80, 40, 2.0) * _env(s, 0.002, 6.0)
+    return _norm(0.5 * crack + crunch + 0.6 * thud + 0.5 * _rattle(s, 0.25, 9))
 
 
 def explosion_large():
-    s = 1.6
-    t = _t(s)
-    rumble = _lowpass(_noise(s), 0.95) * _env(s, 0.004, 2.2)
-    sub = 0.5 * np.sin(2 * np.pi * (45 - 15 * t / s) * t) * _env(s, 0.004, 2.5)
-    return _norm(rumble + sub)
+    s = 2.2
+    crack = _highpass(_noise(s), 0.3) * _decay(s, 45)
+    sub = _sweep(s, 55, 24, 2.5) * _env(s, 0.004, 3.0)
+    rumble = _lowpass(_noise(s), 0.95) * _env(s, 0.01, 1.8)
+    return _norm(_tail(0.45 * crack + 0.8 * sub + rumble + 0.45 * _rattle(s, 0.35, 22), [0.4], 0.3))
 
 
 def ui_click():
@@ -131,8 +194,7 @@ def build_complete():
     return _norm(np.sin(phase) * _env(s, 0.005, 1.2), 0.5)
 
 
-# --- P2-18 additions (kept after the originals: the shared random stream
-# stays in the same order, so the first sounds don't change) -------------
+# --- P2-18 additions ------------------------------------------------------
 
 def _tones(seconds, steps, attack=0.005, decay=1.2, peak=0.5):
     """Notes in sequence: steps = [(frequency, start_seconds), ...]."""
@@ -217,7 +279,7 @@ def under_attack():
     return _norm(_lowpass(tone * gate, 0.5) * _env(s, 0.01, 0.6), 0.5)
 
 
-# --- P4-09 additions (after the others, so earlier sounds don't change) ---
+# --- P4-09 additions ------------------------------------------------------
 
 def unit_ready():
     """A unit rolled out of a factory: two quick rising pips."""
@@ -264,7 +326,9 @@ def update_manifest(rows):
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     rows = []
+    global RNG
     for name, make in SOUNDS.items():
+        RNG = np.random.default_rng([SEED, zlib.crc32(name.encode())])
         path = os.path.join(OUT_DIR, name + ".wav")
         write_wav(path, make())
         rel = os.path.relpath(path, REPO).replace(os.sep, "/")

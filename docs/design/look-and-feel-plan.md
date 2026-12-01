@@ -28,7 +28,7 @@ Every item below is built from our own designs, generated or commissioned, under
 | Match pace | Computer matches end in about 8–13 minutes on Riverside; never measured against a target for human play | ◐ |
 | **Unit voices and an announcer** | ✅ 2026-12-01 (P4-15): generated radio voices, 13 announcements and replies per faction, subtitles | ✅ |
 | **Music** | ✅ 2026-12-01 (P4-16): the main theme plus a battle theme that comes in with the fighting, and victory and defeat stings | ✅ |
-| **Sound effects** | About 20 generated sounds; no engine loops, no distance variants, no ambience | ◐ |
+| **Sound effects** | ✅ 2026-12-01 (P4-14): layered weapons and explosions with terrain echoes, pitch and level variety, distance muffling, engine and rotor loops on the nearest moving vehicles, ambience per biome, building and interface sounds | ✅ |
 | Feedback moments | Rank-up and unit-ready cues exist, but they're small | ◐ |
 | Multiplayer staples | LAN and online play; no chat, no observers; at most 4 players | ◐ |
 

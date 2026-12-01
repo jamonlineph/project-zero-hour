@@ -161,3 +161,11 @@ Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_asset
 - **Damage:** `DamageFx`: smoke below half health and fire below a quarter on vehicles, aircraft and buildings (checked every 4th frame per unit, at most 60 emitters), burning wrecks, trails on strike missiles and jets, dust behind moving vehicles.
 - **Events:** `EventEffects` turns hits and deaths into these: a building goes up in four blasts across its footprint over a second, then a dust cloud.
 - **Budget:** the battery-saver setting halves particle counts. Measured on the perf harness's 300-unit battle: about 0.13 ms a frame for the damage checks and under 0.01 ms for projectiles.
+
+## Sound pass 2 (2026-12-01, P4-14)
+
+- **Weapons and explosions** (`tools/gen_sounds.py`) are built in layers: a sharp crack, a body (a falling low tone and filtered noise), and a darker tail that echoes back as if off hills and buildings. Big blasts end with debris rattling down. Each sound has its own random stream, so adding one doesn't change the others.
+- **In the game** (`GameSounds`), each battle sound plays a little higher or lower and louder or softer every time, far ones are muffled as well as quieter, and a compressor on the SFX bus keeps a large fight from clipping.
+- **Loops** (`tools/gen_sounds_world.py`) are seamless by construction: noise is filtered in the frequency domain, pulses wrap around the end, and every tone and swell makes a whole number of cycles over the loop. Engines: a diesel with track clatter, rotor slap, a jet's roar and a drone's four motors. `EngineSounds` gives them to the 4 nearest moving vehicles the player can see.
+- **Ambience** per biome, about 17 dB under the battle: wind and birds (temperate), gusting wind and blowing sand (desert), a whistling cold wind (winter).
+- **Interface and buildings:** a swish when the placement ghost appears, a buzz for a refused spot, a thud and clanks when a building is placed, a falling whir when one is sold, and a long rolling blast for superweapons.

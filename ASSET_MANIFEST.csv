@@ -6,21 +6,33 @@ game/assets/audio/music/victory.ogg,Project Zero Hour contributors,tools/gen_mus
 game/assets/audio/sfx/ack.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/ack_2.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/ack_3.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/ambience_desert.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/ambience_temperate.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/ambience_winter.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
 game/assets/audio/sfx/aps_intercept.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/artillery.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/autocannon.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/build_complete.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/building_placed.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,placeholder (P4-14)
+game/assets/audio/sfx/building_sold.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,placeholder (P4-14)
 game/assets/audio/sfx/cannon.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/drone_loop.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/engine_loop.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/explosion_huge.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,placeholder (P4-14)
 game/assets/audio/sfx/explosion_large.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/explosion_small.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/jam_static.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/jet_loop.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
 game/assets/audio/sfx/laser.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/missile.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/power_alert.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/rank_up.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/rifle.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/rotor_loop.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
 game/assets/audio/sfx/strike_incoming.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/ui_click.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/ui_error.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,placeholder (P4-14)
+game/assets/audio/sfx/ui_open.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,placeholder (P4-14)
 game/assets/audio/sfx/under_attack.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/unit_ready.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/upgrade_complete.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder

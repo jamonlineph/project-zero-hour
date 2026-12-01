@@ -24,6 +24,7 @@ var crates: CratesView   ## salvage crates (P4-10)
 var marks: GroundMarks          ## scorch marks and shockwave rings (P4-11)
 var projectiles: ProjectileView ## shells and missiles in flight (P4-11)
 var damage: DamageFx            ## smoke and fire on hurt units, burning wrecks, dust (P4-12)
+var listen_at: Vector3 = Vector3.ZERO   ## where engines are heard from with no camera (tests)
 
 
 func setup(sim_world: SimWorld, content_db: ContentDb) -> void:
@@ -77,6 +78,18 @@ func sync(alpha: float) -> void:
 				v.set_decoy_look(not world.are_enemies(local_player_id, e.player_id)
 						or DecoySystem.is_known_decoy(world, local_player_id, e))
 	damage.update(world, _views, effects)   # smoke, fire, dust (P4-12)
+	sounds.engines.update(world, _views, screen_middle())   # engine loops (P4-14)
+
+
+## The ground point in the middle of the screen, where the camera looks.
+func screen_middle() -> Vector3:
+	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam == null:
+		return listen_at
+	var dir: Vector3 = -cam.global_transform.basis.z
+	if dir.y > -0.05:
+		return Vector3(cam.global_position.x, 0.0, cam.global_position.z)
+	return cam.global_position + dir * (-cam.global_position.y / dir.y)
 
 
 ## Fog of war: enemies show only where this player sees; neutral things such

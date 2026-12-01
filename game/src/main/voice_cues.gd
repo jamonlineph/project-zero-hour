@@ -4,7 +4,8 @@ extends RefCounted
 ## units answer orders in their faction's voice, the announcer reports
 ## attacks and the end of the match, and its lines show as subtitles when
 ## the setting is on. The other announcements come from sim events in
-## GameSounds.play_alert.
+## GameSounds.play_alert. Since P4-14 it also starts the biome's ambience and
+## gives building placement its sounds.
 
 
 static var _low_power: bool = false   ## the local player's grid was short last frame
@@ -17,6 +18,16 @@ static func wire(sounds: GameSounds, selection: SelectionController, hud: Hud, f
 	sounds.voice.announced.connect(func(text: String) -> void:
 		if text != "" and GameSettings.current().subtitles:
 			hud.show_notice(Loc.t(text), 3.0))
+
+
+## The ambience loop, and placement: a swish when the ghost appears, a buzz
+## when the spot is refused.
+static func wire_sounds(sounds: GameSounds, placement: PlacementController, biome: String) -> void:
+	sounds.start_ambience(biome)
+	placement.placement_changed.connect(func(active: bool) -> void:
+		if active:
+			sounds.play_ui("ui_open"))
+	placement.rejected.connect(func() -> void: sounds.play_ui("ui_error"))
 
 
 ## "attack" for orders that fight, "move" for the rest.

@@ -7,6 +7,11 @@ extends Node3D
 ## Buses: Master, Music, SFX, UI, Voice (volumes from GameSettings). Each
 ## sound plays at most once per MIN_GAP_MS, so 300 rifles firing together
 ## don't turn into noise or run out of players.
+##
+## Sound pass 2 (P4-14): battle sounds vary a little in pitch and level each
+## time, far-off ones are muffled as well as quieter, and a compressor on the
+## SFX bus keeps a big fight from clipping. Engine loops follow the nearest
+## moving vehicles (EngineSounds), and each biome has a quiet ambience loop.
 
 const BUSES: Array[String] = ["Music", "SFX", "UI", "Voice"]
 const POOL: int = 24
@@ -16,6 +21,11 @@ const GAPS_MS: Dictionary = {"under_attack": 8000, "strike_incoming": 1500, "pow
 	"jam_static": 300, "rank_up": 1000, "upgrade_complete": 500, "unit_ready": 1200}
 const ACKS: Array[String] = ["ack", "ack_2", "ack_3"]
 const SFX_DIR: String = "res://assets/audio/sfx/"
+const AMBIENCE_DB: float = -17.0
+const PITCH_VARIETY: float = 1.08     ## AudioStreamRandomizer.random_pitch for battle sounds
+const LEVEL_VARIETY_DB: float = 1.5
+const MUFFLE_HZ: float = 3200.0       ## far sounds lose what's above this...
+const MUFFLE_DB: float = -22.0        ## ...by up to this much
 ## Weapon sound by projectile, then by damage type.
 const BY_PROJECTILE: Dictionary = {"ballistic": "artillery", "guided": "missile"}
 const BY_DAMAGE: Dictionary = {
@@ -25,7 +35,10 @@ const BY_DAMAGE: Dictionary = {
 }
 
 var voice: VoicePlayer   ## the announcer and unit replies (P4-15)
+var engines: EngineSounds   ## engine and rotor loops (P4-14)
+var ambience: AudioStreamPlayer   ## the biome's background loop (P4-14)
 var _streams: Dictionary[String, AudioStream] = {}
+var _varied: Dictionary[String, AudioStream] = {}
 var _players: Array[AudioStreamPlayer3D] = []
 var _next: int = 0
 var _ui: AudioStreamPlayer
@@ -42,11 +55,23 @@ static func ensure_buses() -> void:
 		var index: int = AudioServer.bus_count - 1
 		AudioServer.set_bus_name(index, bus)
 		AudioServer.set_bus_send(index, "Master")
+		if bus == "SFX":   # a big fight shouldn't clip (P4-14)
+			var squeeze := AudioEffectCompressor.new()
+			squeeze.threshold = -12.0
+			squeeze.ratio = 3.0
+			AudioServer.add_bus_effect(index, squeeze)
 
 
 func _init() -> void:
 	voice = VoicePlayer.new()
 	add_child(voice)
+	engines = EngineSounds.new()
+	add_child(engines)
+	ambience = AudioStreamPlayer.new()
+	ambience.name = "Ambience"
+	ambience.bus = "SFX"
+	ambience.volume_db = AMBIENCE_DB
+	add_child(ambience)
 
 
 func _ready() -> void:
@@ -65,6 +90,8 @@ func _build() -> void:
 		p.unit_size = 25.0
 		p.max_distance = 220.0
 		p.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
+		p.attenuation_filter_cutoff_hz = MUFFLE_HZ
+		p.attenuation_filter_db = MUFFLE_DB
 		add_child(p)
 		_players.append(p)
 	_ui = AudioStreamPlayer.new()
@@ -75,7 +102,7 @@ func _build() -> void:
 ## Plays a named battle sound at a world position. Returns false if it was
 ## skipped (unknown sound, or the same sound played a moment ago).
 func play_at(sound: String, at: Vector3, now_ms: int = -1) -> bool:
-	var stream: AudioStream = _stream(sound)
+	var stream: AudioStream = _varied_stream(sound)
 	if stream == null or not _ready_to_play(sound, now_ms):
 		return false
 	_build()
@@ -87,6 +114,17 @@ func play_at(sound: String, at: Vector3, now_ms: int = -1) -> bool:
 		p.play()
 	played += 1
 	return true
+
+
+## Starts the biome's ambience loop (wind, birds, blowing sand), quietly.
+func start_ambience(biome: String) -> bool:
+	var loop: AudioStream = looped("ambience_" + biome)
+	if loop == null:
+		loop = looped("ambience_temperate")
+	ambience.stream = loop
+	if loop != null and ambience.is_inside_tree():
+		ambience.play()
+	return loop != null
 
 
 ## Plays an interface sound (not positioned).
@@ -136,6 +174,9 @@ func play_alert(ev: Dictionary, world: SimWorld, local_player_id: int) -> void:
 				play_ui("unit_ready")
 				var def: UnitDef = world.content.get_unit(str(ev.get("def_id", ""))) if world.content != null else null
 				voice.announce("hero_ready" if def != null and def.hero else "unit_ready")
+		"placed", "sold":   # P4-14
+			if mine:
+				play_ui("building_placed" if ev["type"] == "placed" else "building_sold")
 		"built":
 			var b: BuildingDef = world.content.get_building(str(ev.get("def_id", ""))) if world.content != null else null
 			if mine:
@@ -166,6 +207,33 @@ func _ready_to_play(sound: String, now_ms: int) -> bool:
 		return false
 	_last_ms[sound] = now
 	return true
+
+
+## A sound loaded to loop seamlessly (the engine and ambience loops), or null.
+static func looped(sound: String) -> AudioStream:
+	var path: String = SFX_DIR + sound + ".wav"
+	var wav: AudioStreamWAV = load(path) as AudioStreamWAV if ResourceLoader.exists(path) else null
+	if wav != null and wav.loop_mode == AudioStreamWAV.LOOP_DISABLED:
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_begin = 0
+		wav.loop_end = int(wav.get_length() * wav.mix_rate)
+	return wav
+
+
+## A battle sound that plays a little higher or lower, louder or softer, each time.
+func _varied_stream(sound: String) -> AudioStream:
+	if _varied.has(sound):
+		return _varied[sound]
+	var base: AudioStream = _stream(sound)
+	var varied: AudioStream = null
+	if base != null:
+		var r := AudioStreamRandomizer.new()
+		r.add_stream(-1, base)
+		r.random_pitch = PITCH_VARIETY
+		r.random_volume_offset_db = LEVEL_VARIETY_DB
+		varied = r
+	_varied[sound] = varied
+	return varied
 
 
 func _stream(sound: String) -> AudioStream:
