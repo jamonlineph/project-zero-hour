@@ -54,8 +54,8 @@ func _count(w: SimWorld, def_id: String) -> int:
 
 func test_the_office_is_data() -> void:
 	var b: BuildingDef = _content().get_building("ae_procurement_office")
-	assert_eq(b.procurement_percent, 50)   # 30 until the UAE balance pass (P4-01, 2026-11-30)
-	assert_eq(b.delivery_ticks, 45 * SimWorld.TICK_RATE)
+	assert_eq(b.procurement_percent, 45)   # 30, then 50 in the 2026-11-30 pass; 45 since the 2026-12-01 recheck (P4-01)
+	assert_eq(b.delivery_ticks, 40 * SimWorld.TICK_RATE)
 	assert_true(_content().get_strike(b.delivery_strike) != null)
 	assert_true(AiPlayer.from_preset(_content(), "ae_default", 1).build_order.has("ae_procurement_office"))
 

@@ -62,7 +62,7 @@ Format:
 - **Answer:**
 
 
-### Q-8 · High ground and terrain types: what should they do? — OPEN
+### Q-8 · High ground and terrain types: what should they do? — ANSWERED 2026-12-01 (delegated)
 - **Context:** two backlog items wait on a game-design rule only you can set. Maps already have heights (hills, cliffs, river banks), but height changes nothing in a fight, and the ground has no types (road, sand, mud). P3-23 wants a high-ground map, and P3-02d wants the UAE's desert raiders to be fast off-road.
 - **Options for high ground:**
   - **Sight and range:** units on higher ground see further (for example +25% vision when 2 m or more above the target) and lower units can't see them until they're close. Classic, easy to read.
@@ -72,7 +72,7 @@ Format:
   - **Roads and rough ground:** maps paint roads (faster for wheeled vehicles, +25%) and rough ground (slower for wheeled vehicles, −25%; tracked and infantry unaffected). The raiders ignore rough ground. Needs a ground-type layer per map and in the editor.
   - **None:** the raiders get no special rule (at 11.5 m/s they're already the fastest UAE ground unit).
 - **Agent's recommendation:** high ground: sight and range (+25% vision, seen only up close from below); terrain: roads and rough ground, with the raiders ignoring rough ground. Both are integer rules that fit the deterministic sim and the editor.
-- **Answer:**
+- **Answer (decided by the agent under the owner's delegation, Q-9 and 2026-11-30 "you decide what's best for the game"):** **None for now**, for both. The classic games this one plays like give heights no combat effect, the maps are balanced without one, and both rules would need every map's balance measured again. Heights stay cosmetic and movement-only; the raiders get no terrain rule. The owner can reopen this any time; the recommended rules above are ready to build then.
 
 ### Q-9 · Direction for finishing the game — ANSWERED 2026-11-30
 - **Answer:** "Do your best to complete the game. Decide what's best to make it like Generals: Zero Hour" (owner). The owner delegates the design calls needed for that.

@@ -6,17 +6,17 @@
   "armor_class": "light_vehicle",
   "status": "first-pass numbers (P3-02g); income brought in line with the other factions' trucks in the UAE balance pass (P4-01, 2026-11-30): it was 350 per 2.5 s load at 820 cm/s for 500 credits",
   "max_hp": 550,
-  "cost": 600,
-  "speed_cm_per_s": 750,
+  "cost": 575,
+  "speed_cm_per_s": 770,
   "turn_rate_deg_per_s": 140,
   "radius_cm": 220,
   "vision_cm": 3500,
-  "build_time_ms": 8000,
+  "build_time_ms": 7800,
   "requires": [],
   "weapons": [],
   "gatherer": {
-    "capacity": 300,
-    "load_ms": 3000,
+    "capacity": 315,
+    "load_ms": 2850,
     "unload_ms": 2000
   },
   "visual": {

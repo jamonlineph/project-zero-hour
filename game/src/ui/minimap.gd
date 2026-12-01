@@ -107,6 +107,10 @@ func _draw() -> void:
 		var color: Color = Color(0.85, 0.7, 0.3) if e.supply != null else TeamColors.for_player(e.player_id)
 		var r: float = 3.0 if e.building != null else 1.6
 		draw_rect(Rect2(p - Vector2(r, r), Vector2(r, r) * 2.0), color)
+	for i: int in range(0, world.crates.size(), SalvageSystem.STRIDE):   # salvage crates (P4-10)
+		if reveal_all or world.can_see(local_player_id, world.crates[i], world.crates[i + 1]):
+			var c: Vector2 = _ground_to_minimap(Fx.to_float(world.crates[i]), Fx.to_float(world.crates[i + 1]))
+			draw_rect(Rect2(c - Vector2(2, 2), Vector2(4, 4)), Color(1.0, 0.85, 0.3))
 	if _fog != null and not reveal_all:
 		draw_texture_rect(_fog, rect, false)
 	for r: Rect2 in MissionMarkers.open_areas(world):   # where a mission asks you to go (P4-09)

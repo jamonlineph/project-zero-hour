@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-01: P4-01 balance recheck after the neutral-side fix (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Faction round-robin on Riverside with stances and heroes, after the neutral-side fix: every ordered pair, 4 computer-vs-computer games each (24 per faction). America 16, North Korea 14, EU 13, UAE 5. North Korea vs EU, the old problem pair, came out 4–4. No more "no result" games (they were the bug).
+  - The UAE was the outlier. Its 2026-11-30 cuts were measured while the bug wiped the map's supply sites, so half of them went back: the contracted truck costs 575 (was 600, 500 before the cut), drives 7.7 m/s (7.5; 8.2), builds in 7.8 s (8; 7), carries 315 (300; 350) and loads in 2.85 s (3; 2.5); procurement costs +45% (50%; 30%) and arrives in 40 s (45; 30). Probes, 4 games each way against each faction: with the full revert the UAE won 16 of 24 (too strong); with these numbers 13 of 24 (4/8 against the EU, 4/8 against North Korea with one draw, 5/8 against America).
+  - Salvage crates show on the minimap as gold dots (view only).
+- Tests: `test_procurement.gd`'s pinned numbers follow the data (45%, 40 s). Full run: `tools/run_tests.sh` -> 570 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok. Q-8 (high ground) decided under the delegation: none for now.
+- Not verified: other maps (only Riverside was measured); 4 games per pair is a small sample.
+- Next: free-for-all fairness on the four-start maps (running), then other maps.
+- For the owner: none.
+
 ## 2026-12-01: fix: the neutral side was "defeated", wiping supply sites and towns (Claude Code, branch claude/phase-0-wrapup)
 - Found while checking why UAE matches stalled with "no result": in a UAE computer's match, every supply site, house, bridge and capturable building vanished at once (149,400 credits of supply left, then none).
 - Cause: the UAE computer's Emergency Procurement check (`AiStrategy._aim`) asked `ProductionSystem.price` without a player, which defaulted to 0; the Command price lookup (`CommandRules.def_of`) called `world.get_player(0)`, which creates a player record; one second later `VictorySystem` found that "player" had no buildings and defeated it, killing everything it owned: the whole neutral side. Present since faction Commands (P5-02); it skewed every balance number for the UAE since then.
