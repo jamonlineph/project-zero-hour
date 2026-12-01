@@ -393,4 +393,5 @@ T = {
  'building': 'el edificio',
  'needs commander rank %d': 'requiere rango de comandante %d',
  'only one at a time': 'solo uno a la vez',
+ '(skipping ahead…)': '(avanzando…)',
 }

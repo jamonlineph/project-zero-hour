@@ -8,6 +8,10 @@ extends RefCounted
 ## state hashes are checked on the way, so a replay from another version of
 ## the game says when it stops matching.
 
+## Jumping ahead (P4-10): SKIP_TICKS_PER_FRAME ticks are run each frame
+## until the target, without playing their sounds and effects.
+const SKIP_TICKS_PER_FRAME: int = 150
+
 ## Where replays are kept (F9 and the pause menu save there); tests point it
 ## elsewhere so they never touch a player's replays.
 static var dir: String = "user://replays/"
@@ -19,6 +23,9 @@ var runner: SimRunner
 var content_differs: bool = false
 ## The first recorded checkpoint that didn't match, or -1.
 var desync_tick: int = -1
+## Jumping ahead to this tick, or -1 (skip()).
+var skip_until: int = -1
+var _paused_before_skip: bool = false
 
 
 ## Replays in `dir`, newest first: [{"path", "map", "seconds", "saved_at"}].
@@ -84,6 +91,39 @@ func _check(tick: int, hash_value: int) -> void:
 
 func finished() -> bool:
 	return runner.world.tick >= replay.end_tick
+
+
+## Jumps `seconds` ahead (no further than the end), a chunk per frame
+## (advance_skip). Playback holds still meanwhile, then carries on as before.
+func skip(seconds: int) -> void:
+	if finished():
+		return
+	if skip_until < 0:
+		_paused_before_skip = runner.paused
+	skip_until = mini(maxi(skip_until, runner.world.tick) + seconds * SimWorld.TICK_RATE, replay.end_tick)
+	runner.paused = true
+
+
+func skipping() -> bool:
+	return skip_until >= 0
+
+
+## Runs up to `max_ticks` of a jump; the skipped ticks' events are dropped
+## (no minute of explosions at once). True once the jump is done.
+func advance_skip(max_ticks: int = SKIP_TICKS_PER_FRAME) -> bool:
+	if skip_until < 0:
+		return true
+	var n: int = 0
+	while runner.world.tick < skip_until and n < max_ticks:
+		if not runner.try_step():
+			break
+		n += 1
+	runner.pending_events.clear()
+	if runner.world.tick >= skip_until or n == 0:
+		skip_until = -1
+		runner.paused = _paused_before_skip
+		return true
+	return false
 
 
 ## The next playback speed after the current one (1x, 2x, 4x, 8x, 1x...).

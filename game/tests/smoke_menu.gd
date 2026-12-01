@@ -296,8 +296,16 @@ func _check_replay_viewer() -> PackedStringArray:
 			await process_frame
 		if runner.world.tick == tick:
 			problems.append("the replay doesn't play")
-		if current_scene.find_child("ReplayBar", true, false) == null:
+		var bar: Node = current_scene.find_child("ReplayBar", true, false)
+		if bar == null:
 			problems.append("no replay bar while watching")
+		else:   # +1:00 jumps ahead (P4-10)
+			var before_skip: int = runner.world.tick
+			(bar.find_child("Skip", true, false) as Button).pressed.emit()
+			for i: int in 20:
+				await process_frame
+			if runner.world.tick < mini(before_skip + 60 * SimWorld.TICK_RATE, viewer.replay.end_tick):
+				problems.append("+1:00 didn't jump ahead (tick %d -> %d)" % [before_skip, runner.world.tick])
 		var hud: Hud = current_scene.get("hud")
 		if not (current_scene.get("fog") as FogOfWar).reveal_all or not hud.minimap.reveal_all:
 			problems.append("a replay is watched under fog of war")

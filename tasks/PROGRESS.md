@@ -4,6 +4,13 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-01: P4-10 replay seeking (Claude Code, branch claude/phase-0-wrapup)
+- Done: "+1:00" on the replay bar jumps a minute ahead (never past the end). `ReplayViewer.skip` holds playback, `advance_skip` runs 150 ticks a frame until the target and drops the skipped ticks' events (no minute of explosions at once), then playback carries on as it was. Pause does nothing while a jump runs. Spanish for "(skipping ahead…)".
+- Tests: `test_replay_viewer.gd` +1 (the jump lands on exactly the state of steady playback, spread over frames, quietly, and stops at the end) -> 6 passed; smoke_menu presses +1:00 on a watched replay -> ok. Only replay code changed, so the full suite wasn't rerun.
+- Not verified: jumping back (would need a rebuild from the start; not done).
+- Next: North Korea–EU balance and free-for-all fairness with the new stances and heroes (P4-10).
+- For the owner: none.
+
 ## 2026-12-01: P4-10 hero units (Claude Code, branch claude/phase-0-wrapup)
 - Done (design delegated by the owner, recorded as Q-10; all our own designs):
   - **Four heroes**, one per faction, commander rank 3, one at a time (alive or queued; a fallen one can be trained again): America's **Pathfinder Commander** (stealthy infantry; EMP Charge, Laser Designation), North Korea's **Artillery Marshal** (spotter officer; Rocket Barrage, Rally the Troops), the UAE's **Falcon Command Vehicle** (Drone Swarm, Field Command), the EU's **Cyber Warfare Command Vehicle** (jamming field; Blackout, Cyber Intrusion). Table in docs/design/units-and-buildings.md, "Heroes".

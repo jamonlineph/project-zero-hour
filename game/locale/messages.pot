@@ -112,6 +112,10 @@ msgstr ""
 msgid "(recorded with other game data)"
 msgstr ""
 
+#: game/src/ui/replay_bar.gd
+msgid "(skipping ahead…)"
+msgstr ""
+
 #: game/src/ui/upgrade_menu.gd
 msgid ". Needs commander rank %d."
 msgstr ""

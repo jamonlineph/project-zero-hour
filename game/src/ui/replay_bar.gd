@@ -30,10 +30,13 @@ func _ready() -> void:
 	_pause.name = "Pause"
 	_speed = _button(row, "1x", faster)
 	_speed.name = "Speed"
+	_button(row, "+1:00", func() -> void: viewer.skip(60)).name = "Skip"   # jump a minute ahead (P4-10)
 	_refresh()
 
 
 func toggle_pause() -> void:
+	if viewer.skipping():
+		return   # the jump ahead holds playback still until it's done
 	viewer.runner.paused = not viewer.runner.paused
 	_refresh()
 
@@ -44,6 +47,8 @@ func faster() -> void:
 
 
 func _process(_delta: float) -> void:
+	if viewer != null and viewer.skipping():
+		viewer.advance_skip()
 	_refresh()
 
 
@@ -51,7 +56,9 @@ func _refresh() -> void:
 	if viewer == null or _label == null:
 		return
 	var text: String = Loc.t("Replay %s") % viewer.position_text()
-	if viewer.finished():
+	if viewer.skipping():
+		text += "  " + Loc.t("(skipping ahead…)")
+	elif viewer.finished():
 		text = Loc.t("End of replay (%s)") % viewer.position_text()
 	elif viewer.desync_tick >= 0:
 		text += "  " + Loc.t("(no longer matches: recorded with another version)")

@@ -114,6 +114,38 @@ func test_speed_cycles_and_the_clock_reads_minutes() -> void:
 	(w[0] as SimRunner).free()
 
 
+func test_jumping_ahead_lands_on_the_same_state_quietly() -> void:
+	var rec: SimRunner = _record(6 * SimWorld.TICK_RATE)
+	var data: Dictionary = rec.make_replay().to_dict()
+	var w: Array = _watch(data)
+	var r: SimRunner = w[0]
+	var viewer: ReplayViewer = w[1]
+	var steady: SimRunner = _watch(data)[0]
+	for i: int in 2 * SimWorld.TICK_RATE + 3:
+		steady.try_step()
+	r.paused = false
+	viewer.skip(2)
+	assert_true(viewer.skipping() and r.paused, "playback didn't hold still for the jump")
+	var frames: int = 0
+	while not viewer.advance_skip(10) and frames < 100:
+		frames += 1
+	assert_true(frames >= 2, "the jump didn't spread over frames")
+	assert_false(viewer.skipping())
+	assert_false(r.paused, "playback didn't carry on after the jump")
+	assert_eq(r.world.tick, 2 * SimWorld.TICK_RATE)
+	assert_true(r.pending_events.is_empty(), "the skipped ticks' events would all play at once")
+	for i: int in 3:
+		r.try_step()
+	assert_eq(r.world.state_hash(), steady.world.state_hash(), "the jump changed the match")
+	viewer.skip(600)   # past the end: stops there
+	while not viewer.advance_skip():
+		pass
+	assert_true(viewer.finished())
+	rec.free()
+	r.free()
+	steady.free()
+
+
 func test_saved_replays_are_listed_newest_first() -> void:
 	ReplayViewer.dir = TEST_DIR
 	_clean()
