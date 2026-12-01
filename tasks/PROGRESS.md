@@ -4,6 +4,14 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-01: fix: the neutral side was "defeated", wiping supply sites and towns (Claude Code, branch claude/phase-0-wrapup)
+- Found while checking why UAE matches stalled with "no result": in a UAE computer's match, every supply site, house, bridge and capturable building vanished at once (149,400 credits of supply left, then none).
+- Cause: the UAE computer's Emergency Procurement check (`AiStrategy._aim`) asked `ProductionSystem.price` without a player, which defaulted to 0; the Command price lookup (`CommandRules.def_of`) called `world.get_player(0)`, which creates a player record; one second later `VictorySystem` found that "player" had no buildings and defeated it, killing everything it owned: the whole neutral side. Present since faction Commands (P5-02); it skewed every balance number for the UAE since then.
+- Fixed three ways: the AI passes its own player id; `CommandRules.def_of` never creates a player by asking; `VictorySystem` never defeats player 0.
+- Tests: new `test_neutral_player.gd` (2: the neutral side survives the victory check even with a player 0 record; a price check creates no player). With the related tests: 31 passed; golden replays unchanged. Full run: `tools/run_tests.sh` -> 569 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Next: the faction round-robin and free-for-all checks, rerun on the fix.
+- For the owner: earlier balance notes about the UAE (P4-01, P2-11c) were measured with this bug and should be read with care.
+
 ## 2026-12-01: P4-10 replay seeking (Claude Code, branch claude/phase-0-wrapup)
 - Done: "+1:00" on the replay bar jumps a minute ahead (never past the end). `ReplayViewer.skip` holds playback, `advance_skip` runs 150 ticks a frame until the target and drops the skipped ticks' events (no minute of explosions at once), then playback carries on as it was. Pause does nothing while a jump runs. Spanish for "(skipping ahead…)".
 - Tests: `test_replay_viewer.gd` +1 (the jump lands on exactly the state of steady playback, spread over frames, quietly, and stops at the end) -> 6 passed; smoke_menu presses +1:00 on a watched replay -> ok. Only replay code changed, so the full suite wasn't rerun.

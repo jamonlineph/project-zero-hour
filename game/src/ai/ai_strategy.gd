@@ -89,7 +89,7 @@ static func _aim(world: SimWorld, ai: AiPlayer, def: PowerDef, hq: SimEntity, ar
 			for id: int in world.entity_ids:
 				var o: SimEntity = world.entities[id]
 				if o.player_id == ai.player_id and o.building != null and not o.building.queue.is_empty() \
-						and ProductionSystem.price(world, o.def_id, world.content.get_unit(o.building.queue[0])) \
+						and ProductionSystem.price(world, o.def_id, world.content.get_unit(o.building.queue[0]), ai.player_id) \
 						> world.content.get_unit(o.building.queue[0]).cost:
 					return Vector2i.ZERO
 			return null

@@ -18,7 +18,8 @@ static func step(world: SimWorld) -> void:
 		return
 	var ids: Array[int] = []
 	for pid: int in world.players:
-		ids.append(pid)
+		if pid != 0:   # neutral (supply sites, towns, capturable buildings) is never defeated
+			ids.append(pid)
 	ids.sort()
 	if ids.is_empty():
 		return

@@ -7,6 +7,8 @@ extends RefCounted
 
 
 static func def_of(world: SimWorld, player_id: int) -> CommandDef:
+	if not world.players.has(player_id):
+		return null   # never create a player by asking (asking for neutral player 0 once wiped the map's neutral buildings)
 	var p: SimPlayer = world.get_player(player_id)
 	if p == null or p.command == "" or world.content == null:
 		return null
