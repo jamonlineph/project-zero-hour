@@ -204,14 +204,6 @@ msgstr ""
 msgid "Active Protection Kit"
 msgstr ""
 
-#: game/src/ui/command_menus.gd
-msgid "Aggressive"
-msgstr ""
-
-#: game/src/ui/command_menus.gd
-msgid "Aggressive: go after enemies that come near, then come back. Hold ground: never move on their own. Hold fire: shoot only when told to. Press to change"
-msgstr ""
-
 #: game/data/commands/us_air_cavalry.json
 msgid "Air Cavalry Command"
 msgstr ""
@@ -908,6 +900,14 @@ msgstr ""
 msgid "Enemy: %s"
 msgstr ""
 
+#: game/src/ui/command_menus.gd
+msgid "Engage"
+msgstr ""
+
+#: game/src/ui/command_menus.gd
+msgid "Engage (aggressive): go after enemies that come near, then come back. Hold (hold ground): never move on their own. No fire (hold fire): shoot only when told to. Press to change"
+msgstr ""
+
 #: game/src/ui/credits_menu.gd
 msgid "Engine licenses"
 msgstr ""
@@ -1184,16 +1184,8 @@ msgstr ""
 msgid "Hill"
 msgstr ""
 
-#: game/src/ui/radial_menu.gd
+#: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
 msgid "Hold"
-msgstr ""
-
-#: game/src/ui/command_menus.gd
-msgid "Hold fire"
-msgstr ""
-
-#: game/src/ui/command_menus.gd
-msgid "Hold ground"
 msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json
@@ -1510,6 +1502,10 @@ msgstr ""
 
 #: game/src/ui/mission_ui.gd
 msgid "New objective: %s"
+msgstr ""
+
+#: game/src/ui/command_menus.gd
+msgid "No fire"
 msgstr ""
 
 #: game/src/ui/replay_menu.gd

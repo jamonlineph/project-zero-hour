@@ -129,14 +129,6 @@ msgstr "Un misil balístico pesado que se divide en 6 cabezas sobre el objetivo.
 msgid "A map has at most 4 starts. Erase one first."
 msgstr "Un mapa tiene como mucho 4 inicios. Borra uno primero."
 
-#: game/src/ui/command_menus.gd
-msgid "Aggressive"
-msgstr "Agresiva"
-
-#: game/src/ui/command_menus.gd
-msgid "Aggressive: go after enemies that come near, then come back. Hold ground: never move on their own. Hold fire: shoot only when told to. Press to change"
-msgstr "Agresiva: perseguir a los enemigos que se acercan y volver. Mantener terreno: no moverse por su cuenta. Alto el fuego: disparar solo cuando se ordena. Pulsa para cambiar"
-
 #: game/data/commands/us_air_cavalry.json
 msgid "Air Cavalry Command"
 msgstr "Mando de Caballería Aérea"
@@ -481,6 +473,14 @@ msgstr "Enemigo 3: %s"
 msgid "Enemy: %s"
 msgstr "Enemigo: %s"
 
+#: game/src/ui/command_menus.gd
+msgid "Engage"
+msgstr "Combatir"
+
+#: game/src/ui/command_menus.gd
+msgid "Engage (aggressive): go after enemies that come near, then come back. Hold (hold ground): never move on their own. No fire (hold fire): shoot only when told to. Press to change"
+msgstr "Combatir (agresiva): perseguir a los enemigos que se acercan y volver. Mantener (mantener terreno): no moverse por su cuenta. Sin fuego (alto el fuego): disparar solo cuando se ordena. Pulsa para cambiar"
+
 #: game/src/ui/credits_menu.gd
 msgid "Engine licenses"
 msgstr "Licencias del motor"
@@ -613,17 +613,9 @@ msgstr "Helicópteros y cazas llevan el combate: los helicópteros de ataque, lo
 msgid "Hill"
 msgstr "Colina"
 
-#: game/src/ui/radial_menu.gd
+#: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
 msgid "Hold"
 msgstr "Mantener posición"
-
-#: game/src/ui/command_menus.gd
-msgid "Hold fire"
-msgstr "Alto el fuego"
-
-#: game/src/ui/command_menus.gd
-msgid "Hold ground"
-msgstr "Mantener terreno"
 
 #: game/data/commands/eu_bastion.json
 msgid "Hold the line: bunkers, point defenses and SAM sites cost 25% less, and air-defense vehicles reach 20% farther. No fighters. Its own unit: the Mortar Carrier, a tracked heavy mortar that fires quick shells on attackers in front of the line."
@@ -764,6 +756,10 @@ msgstr "Los movimientos y ataques se suman al final de la ruta de cada unidad en
 #: game/src/ui/mission_ui.gd
 msgid "New objective: %s"
 msgstr "Nuevo objetivo: %s"
+
+#: game/src/ui/command_menus.gd
+msgid "No fire"
+msgstr "Sin fuego"
 
 #: game/src/ui/replay_menu.gd
 msgid "No replays yet. Save one from the pause menu (or F9) during a match."

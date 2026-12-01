@@ -346,7 +346,6 @@ T = {
  'Aggressive': 'Agresiva',
  'Hold ground': 'Mantener terreno',
  'Hold fire': 'Alto el fuego',
- 'Aggressive: go after enemies that come near, then come back. Hold ground: never move on their own. Hold fire: shoot only when told to. Press to change': 'Agresiva: perseguir a los enemigos que se acercan y volver. Mantener terreno: no moverse por su cuenta. Alto el fuego: disparar solo cuando se ordena. Pulsa para cambiar',
  'Watch computers': 'Ver a las computadoras',
  'Options': 'Opciones',
  'Skirmish options': 'Opciones de escaramuza',
@@ -394,4 +393,7 @@ T = {
  'needs commander rank %d': 'requiere rango de comandante %d',
  'only one at a time': 'solo uno a la vez',
  '(skipping ahead…)': '(avanzando…)',
+ 'Engage': 'Combatir',
+ 'No fire': 'Sin fuego',
+ 'Engage (aggressive): go after enemies that come near, then come back. Hold (hold ground): never move on their own. No fire (hold fire): shoot only when told to. Press to change': 'Combatir (agresiva): perseguir a los enemigos que se acercan y volver. Mantener (mantener terreno): no moverse por su cuenta. Sin fuego (alto el fuego): disparar solo cuando se ordena. Pulsa para cambiar',
 }

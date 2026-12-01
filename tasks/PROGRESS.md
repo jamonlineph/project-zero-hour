@@ -4,6 +4,13 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-01: polish: short stance labels, `--open=options`, performance check (Claude Code, branch claude/phase-0-wrapup)
+- Done: the Stance button read "Stance: Aggres…" (the grid fits about 8 characters a line); it now shows "Engage", "Hold" or "No fire", with the full names in its tooltip. `--open=options` opens the Options screen for screenshots. Screenshots: `features/skirmish_options.png`, `features/stance_button.png`.
+- Tests: smoke_main ok; `tools/run_perf.sh` -> ok (sim +9% in the 300-unit battle and +6% in the march against the baseline, within the 20% limit; the view numbers, with their looser limit, also pass).
+- Not verified: the Spanish "Hold" label ("Mantener posición") is longer than the button and gets cut.
+- Next: recorded voice lines (owner), then more maps or art as the owner prefers.
+- For the owner: none.
+
 ## 2026-12-01: P4-10 free-for-all fairness (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Four computers on each four-start map, the factions rotated through the starts (4 games a map): the southern starts (3 and 4) won all 11 decided games, whichever faction played them.

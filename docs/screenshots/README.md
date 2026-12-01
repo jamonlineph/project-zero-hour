@@ -110,6 +110,8 @@ All placeholder art: Blender grey-box models from `blender/build_assets.py`.
 | `operations/training_first_command.png` | The training mission's first step: the message, the objectives and the gold area to reach, on the ground and the minimap (P4-09; shot from a copy without the briefing) |
 | `features/menu_free_for_all.png` | The skirmish menu in free-for-all: three computer enemies, each faction picked on its own button; the four-start map's preview (P4-09, `--mode=ffa`) |
 | `features/replays_list.png` | Main menu → Replays: saved replays, newest first, with map and length (P4-09, `--open=replays`) |
+| `features/skirmish_options.png` | The skirmish Options screen (P4-10): superweapons, starting force, salvage crates, game speed (`--open=options`) |
+| `features/stance_button.png` | Three tanks selected on the sandbox; the command grid's Stance button (D) shows "Engage", the default aggressive stance (P4-10) |
 | `features/heroes.png` | The four heroes (P4-10), with a squad on each side for scale: America's Pathfinder Commander (blue beret) and North Korea's Artillery Marshal (red) at the back; the UAE's Falcon Command Vehicle and the EU's Cyber Warfare Command Vehicle in front (a staged scene) |
 | `features/replay_watching.png` | Watching a recorded four-player free-for-all: the replay bar (time, Pause, speed), no fog, all four players on the minimap (P4-09, `--replay=<file>`) |
 

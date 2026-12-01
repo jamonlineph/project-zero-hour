@@ -85,10 +85,11 @@ func _unit_orders() -> Array[Dictionary]:
 ## The Stance button (P4-10; Hold is the H key): shows the selection's
 ## stance, and a press moves every selected unit on to the next one.
 func _stance_entry() -> Dictionary:
-	var names: Array[String] = [Loc.t("Aggressive"), Loc.t("Hold ground"), Loc.t("Hold fire")]
+	# Short, to fit the grid button: aggressive, hold ground, hold fire.
+	var names: Array[String] = [Loc.t("Engage"), Loc.t("Hold"), Loc.t("No fire")]
 	var now: int = selection_stance()
 	return {"label": Loc.t("Stance:\n%s") % names[maxi(now, 0)],
-		"tooltip": "Aggressive: go after enemies that come near, then come back. Hold ground: never move on their own. Hold fire: shoot only when told to. Press to change",
+		"tooltip": "Engage (aggressive): go after enemies that come near, then come back. Hold (hold ground): never move on their own. No fire (hold fire): shoot only when told to. Press to change",
 		"action": func() -> void:
 			if not _selection.selected.is_empty():
 				_runner.submit(SimCommand.make_set_stance(_selection.selected, (maxi(now, 0) + 1) % 3))}
