@@ -29,6 +29,8 @@ var _space_dragging: bool = false
 ## F5–F8 -> {"position", "yaw", "distance"}
 var _bookmarks: Dictionary[int, Dictionary] = {}
 var _shake: float = 0.0   ## meters of camera shake left (P3-20 setting scales it)
+## A view the camera keeps centered (Ctrl+F, P4-22); panning lets it go.
+var follow_target: Node3D = null
 
 
 func _ready() -> void:
@@ -54,6 +56,7 @@ func focus_on(ground_point: Vector3) -> void:
 
 ## Drag-to-pan: the ground under the finger or cursor follows it.
 func pan_screen(screen_delta: Vector2) -> void:
+	follow_target = null
 	var mpp: float = _meters_per_pixel()
 	var right: Vector3 = global_transform.basis.x
 	var forward: Vector3 = -global_transform.basis.z
@@ -141,12 +144,18 @@ func _process(delta: float) -> void:
 	if edge_pan_enabled:
 		move += _edge_pan_direction()
 	if move != Vector2.ZERO:
+		follow_target = null   # steering the camera ends a follow
 		move = move.limit_length(1.0)
 		var speed: float = key_pan_speed * (distance / 40.0)
 		var right: Vector3 = global_transform.basis.x
 		var back: Vector3 = global_transform.basis.z
 		position += (right * move.x + back * move.y) * speed * delta
 		_clamp_focus()
+	if follow_target != null:
+		if is_instance_valid(follow_target) and follow_target.is_inside_tree() and follow_target.visible:
+			focus_on(follow_target.global_position)
+		else:
+			follow_target = null   # it died, or went out of sight
 	var turn: float = Input.get_axis("cam_rotate_left", "cam_rotate_right")
 	if turn != 0.0:
 		rotate_by(-turn * rotate_speed * delta)

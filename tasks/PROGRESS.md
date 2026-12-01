@@ -4,6 +4,13 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-01: P4-22 feedback and controls (Claude Code, branch claude/phase-0-wrapup)
+- Done: Ctrl+Q selects the army on screen, Ctrl+W every unit of the selected types across the map, Ctrl+F makes the camera follow the first selected unit (panning or the unit's death ends it; `RtsCamera.follow_target`). A promotion shows a banner pointing to the Commander panel, with the announcer's line (P4-15). Top-rank veterans show bigger, brighter pips. Edge scrolling and jump-to-last-event already existed.
+- Tests: `test_controls.gd` +2 (same types map-wide; the camera lets go of a unit that's gone) -> 8 passed.
+- Not verified: the follow camera on touch screens (there's no touch button for it yet).
+- Next: P4-14 sound pass, P4-21 interface art, P4-17 terrain.
+- For the owner: none.
+
 ## 2026-12-01: P4-15 voices, P4-16 music, P4-13 superweapon spectacle, P4-18 lighting (Claude Code, branch claude/phase-0-wrapup)
 - Done (voices, music and art supplied by the agent at the owner's word, Q-11):
   - **Voices**: `tools/gen_voices.py` makes 49 lines with espeak-ng (rule-based formant synthesis, no MBROLA, no AI model) through a radio filter; all our own wording. The announcer covers 13 events: base or forces under attack, unit ready, hero ready, construction finished, low power, enemy superweapon detected, incoming strike, promotion, research complete, structure lost, victory and defeat. Each faction has three select, move and attack replies in its own voice. `VoicePlayer` (Voice bus) never lets replies overlap and spaces announcements per event; urgent ones get through. `VoiceCues` connects orders, radar alerts, low power and the end of the match. The subtitle text lives in the generated `VoiceLines` (code, so it's always exported); a new setting shows the announcer's lines, with Spanish subtitles.

@@ -68,3 +68,26 @@ func test_select_army_takes_combat_units_only() -> void:
 	w.spawn_unit(db.get_unit("kp_mbt"), 2, Fx.from_int(60), Fx.from_int(20))               # not ours
 	w.spawn_building(db.get_building("us_bunker"), 1, 40, 40, true)                         # can't move
 	assert_eq(ControlGroups.army_ids(w, 1), [tank, squad] as Array[int])
+
+
+func test_selecting_every_unit_of_the_selected_types() -> void:
+	var db := ContentDb.new()
+	assert_true(db.load_all())
+	var w := SimWorld.new(1, 128, 128)
+	var t1: int = w.spawn_unit(db.get_unit("us_mbt"), 1, Fx.from_int(10), Fx.from_int(10))
+	var t2: int = w.spawn_unit(db.get_unit("us_mbt"), 1, Fx.from_int(100), Fx.from_int(100))
+	var sq: int = w.spawn_unit(db.get_unit("us_rifle_squad"), 1, Fx.from_int(20), Fx.from_int(10))
+	var enemy: int = w.spawn_unit(db.get_unit("us_mbt"), 2, Fx.from_int(50), Fx.from_int(50))
+	assert_eq(ControlGroups.same_types(w, 1, [t1] as Array[int]), [t1, t2] as Array[int])
+	assert_eq(ControlGroups.same_types(w, 1, [t1, sq] as Array[int]), [t1, t2, sq] as Array[int])
+	assert_false(ControlGroups.same_types(w, 1, [t1] as Array[int]).has(enemy))
+
+
+func test_the_camera_lets_go_of_a_unit_that_is_gone() -> void:
+	var cam := RtsCamera.new()
+	var target := Node3D.new()   # never shown in the world: as good as gone
+	cam.follow_target = target
+	cam._process(0.1)
+	assert_true(cam.follow_target == null, "the camera kept following a unit that isn't there")
+	cam.free()
+	target.free()

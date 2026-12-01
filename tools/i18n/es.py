@@ -410,4 +410,5 @@ T = {
  'Victory. The field is ours.': 'Victoria. El campo es nuestro.',
  'Defeat. All units, withdraw.': 'Derrota. Todas las unidades, retirada.',
  'Subtitles for the announcer': 'Subtítulos del anunciador',
+ 'Promoted to rank %d. New command powers: open the Commander panel.': 'Ascenso al rango %d. Nuevos poderes de mando: abre el panel del Comandante.',
 }

@@ -61,8 +61,18 @@ func center(n: int, world: SimWorld) -> Variant:
 func handle_key(key: InputEventKey, selection: SelectionController) -> bool:
 	if not key.pressed or key.echo:
 		return false
-	if key.physical_keycode == KEY_A and (key.ctrl_pressed or key.meta_pressed):
+	var ctrl: bool = key.ctrl_pressed or key.meta_pressed
+	if key.physical_keycode == KEY_A and ctrl:
 		selection.select_ids(army_ids(selection.runner.world, selection.local_player_id), key.shift_pressed)
+		return true
+	if key.physical_keycode == KEY_Q and ctrl:   # the army on screen (P4-22)
+		selection.select_ids(on_screen(selection, army_ids(selection.runner.world, selection.local_player_id)), key.shift_pressed)
+		return true
+	if key.physical_keycode == KEY_W and ctrl:   # every unit of the selected types, map-wide (P4-22)
+		selection.select_ids(same_types(selection.runner.world, selection.local_player_id, selection.selected))
+		return true
+	if key.physical_keycode == KEY_F and ctrl and not selection.selected.is_empty():   # follow (P4-22)
+		selection.rts_camera.follow_target = selection.game_view.get_view(selection.selected[0])
 		return true
 	var n: int = group_for_key(key.physical_keycode)
 	if n == 0:
@@ -108,3 +118,34 @@ static func army_ids(world: SimWorld, player: int) -> Array[int]:
 				and e.inside_id == 0 and e.ttl == 0 and not e.sensor and e.strike == null:
 			out.append(id)
 	return out
+
+
+## The ids among `ids` whose views are on the screen.
+static func on_screen(selection: SelectionController, ids: Array[int]) -> Array[int]:
+	var out: Array[int] = []
+	var cam: Camera3D = selection.rts_camera.camera
+	var rect: Rect2 = selection.get_viewport().get_visible_rect() if selection.is_inside_tree() else Rect2()
+	for id: int in ids:
+		var v: UnitView = selection.game_view.get_view(id)
+		if v == null or not v.visible or cam == null or cam.is_position_behind(v.global_position):
+			continue
+		if rect.has_point(cam.unproject_position(v.global_position)):
+			out.append(id)
+	return out
+
+
+## Every unit of the player's of the same types as `selected` (buildings
+## aren't included), in id order.
+static func same_types(world: SimWorld, player: int, selected: Array[int]) -> Array[int]:
+	var types: Dictionary[String, bool] = {}
+	for id: int in selected:
+		var e: SimEntity = world.get_entity(id)
+		if e != null and e.building == null:
+			types[e.def_id] = true
+	var out: Array[int] = []
+	for id: int in world.entity_ids:
+		var e: SimEntity = world.entities[id]
+		if e.player_id == player and not e.dead and e.inside_id == 0 and types.has(e.def_id):
+			out.append(id)
+	return out
+

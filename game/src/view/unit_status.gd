@@ -11,6 +11,7 @@ const PIP_GAP: float = 0.42
 static var _bg_material: StandardMaterial3D
 static var _fill_materials: Array[StandardMaterial3D] = []
 static var _pip_material: StandardMaterial3D
+static var _top_pip_material: StandardMaterial3D   ## the top rank's brighter pips (P4-22)
 
 var bar_width: float = 2.0
 var _bg: MeshInstance3D
@@ -83,6 +84,9 @@ func _set_pips(rank: int) -> void:
 		_pips.append(_quad("Pip%d" % _pips.size(), mesh, _pip_material))
 	for i: int in _pips.size():
 		_pips[i].visible = i < rank
+		# The top rank stands out: bigger, brighter pips (P4-22).
+		_pips[i].material_override = _top_pip_material if rank >= 3 else _pip_material
+		_pips[i].scale = Vector3.ONE * (1.35 if rank >= 3 else 1.0)
 
 
 func _quad(node_name: String, mesh: QuadMesh, material: StandardMaterial3D) -> MeshInstance3D:
@@ -102,6 +106,7 @@ static func _ensure_materials() -> void:
 	for c: Color in [Color(0.3, 0.95, 0.35), Color(0.95, 0.8, 0.2), Color(0.95, 0.25, 0.2)]:
 		_fill_materials.append(_billboard(c, 1))
 	_pip_material = _billboard(Color(1.0, 0.82, 0.25), 1)
+	_top_pip_material = _billboard(Color(1.0, 0.95, 0.55), 1)
 
 
 static func _billboard(color: Color, priority: int) -> StandardMaterial3D:

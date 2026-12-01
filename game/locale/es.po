@@ -977,6 +977,10 @@ msgstr "Puntería de precisión"
 msgid "Press a key..."
 msgstr "Pulsa una tecla..."
 
+#: game/src/ui/hud.gd
+msgid "Promoted to rank %d. New command powers: open the Commander panel."
+msgstr "Ascenso al rango %d. Nuevos poderes de mando: abre el panel del Comandante."
+
 #: game/src/view/voice_lines.gd
 msgid "Promotion received. New command powers available."
 msgstr "Ascenso recibido. Nuevos poderes de mando disponibles."

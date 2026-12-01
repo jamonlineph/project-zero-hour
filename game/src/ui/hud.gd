@@ -8,7 +8,7 @@ extends CanvasLayer
 ## - Place / Cancel buttons while placing a building (for touch)
 ## Layout uses anchors so it reflows when a Googlebook window is resized.
 
-const HELP_TEXT := "Mouse: click/drag select, right-click move/attack/gather/repair (or set rally with only buildings selected), A+click attack-move, Shift queues waypoints, Ctrl+right-click fire at ground, G+click guard, S stop, H hold, grid keys Q-W-E-R / A-S-D-F / Z-X-C-V, Ctrl+1-9 set group, 1-9 select (twice: jump), Ctrl+A select army, right-click the minimap to send them there, Ctrl+F5-F8 save view, F5-F8 go to view, wheel zoom, middle-drag, Space+drag or arrows pan, , . rotate, Backspace jump to alert, F9 save replay, F1 hide help\nTouch: tap select, tap enemy attack, tap ground move, drag pan, hold then drag box-select, double-tap select type, pinch zoom/rotate, Queue button for waypoints, use the grid buttons"
+const HELP_TEXT := "Mouse: click/drag select, right-click move/attack/gather/repair (or set rally with only buildings selected), A+click attack-move, Shift queues waypoints, Ctrl+right-click fire at ground, G+click guard, S stop, H hold, grid keys Q-W-E-R / A-S-D-F / Z-X-C-V, Ctrl+1-9 set group, 1-9 select (twice: jump), Ctrl+A select army (Ctrl+Q: on screen), Ctrl+W all of the selected types, Ctrl+F follow, right-click the minimap to send them there, Ctrl+F5-F8 save view, F5-F8 go to view, wheel zoom, middle-drag, Space+drag or arrows pan, , . rotate, Backspace jump to alert, F9 save replay, F1 hide help\nTouch: tap select, tap enemy attack, tap ground move, drag pan, hold then drag box-select, double-tap select type, pinch zoom/rotate, Queue button for waypoints, use the grid buttons"
 const REFRESH_SEC: float = 0.25
 const FUND_SECONDS: float = 5.0   ## how long "+N fund" stays in the top bar (P3-02b)
 
@@ -223,6 +223,8 @@ func _on_ticked(tick: int) -> void:
 		if ev.get("type") == "interest" and int(ev.get("player", 0)) == _runner.local_player_id:
 			_fund_gain = int(ev["amount"])
 			_fund_shown = FUND_SECONDS
+		elif ev.get("type") == "rank_up" and int(ev.get("player", 0)) == _runner.local_player_id:   # P4-22
+			show_notice(Loc.t("Promoted to rank %d. New command powers: open the Commander panel.") % int(ev.get("rank", 0)), 6.0)
 	# Hashing every tick is wasteful; once per second is enough for a debug line.
 	if tick % SimWorld.TICK_RATE == 0:
 		_last_hash = _runner.world.state_hash()

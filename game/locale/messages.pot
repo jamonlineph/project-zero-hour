@@ -1780,6 +1780,10 @@ msgstr ""
 msgid "Procurement"
 msgstr ""
 
+#: game/src/ui/hud.gd
+msgid "Promoted to rank %d. New command powers: open the Commander panel."
+msgstr ""
+
 #: game/src/view/voice_lines.gd
 msgid "Promotion received. New command powers available."
 msgstr ""
