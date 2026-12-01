@@ -65,6 +65,7 @@ This file is the single source of truth for every AI agent working in this repo:
 | Update translations after changing UI text (docs/localization.md) | `python3 tools/extract_strings.py`, then `python3 tools/i18n/build_po.py es` for each language (`check_repo` says when it's needed) |
 | Rebuild placeholder sounds | `python3 tools/gen_sounds.py` (needs numpy; writes `game/assets/audio/sfx/` and the manifest rows) |
 | Rebuild the music track | `python3 tools/gen_music.py` (needs numpy and ffmpeg; writes `game/assets/audio/music/main_theme.ogg` and its manifest row) |
+| Rebuild the voice lines (announcer, unit replies) | `python3 tools/gen_voices.py` (needs numpy, espeak-ng and ffmpeg; writes `game/assets/audio/voice/` and the manifest rows) |
 | Re-import assets after adding files | `godot --headless --path game --import` |
 | Regenerate golden replays (only after an intended change to sim rules or data; say why in the commit) | `tools/regen_golden_replays.sh` |
 | Run the game | `godot --path game`, or open `game/project.godot` and press F5 |

@@ -151,3 +151,13 @@ The owner found the first pass still poor. The second pass changes how every gen
 - **Terrain:** the `ground` texture is multiplied over the biome colors (`fog_terrain.gdshader`, one tile per 5 m).
 
 Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_assets.sh`. Budgets still hold: tanks about 2,400 triangles, squads about 3,000, buildings 900–1,300.
+
+## Effects pass 2 (2026-12-01, P4-11 and P4-12)
+
+- **Sprites:** `tools/gen_textures.py` also writes `game/assets/textures/fx/`: a smoke puff, a flame, a soft glow, a shockwave ring and a scorch mark, generated from noise (white or colored, with alpha; the particle color ramps tint them).
+- **Looks:** `game/src/view/fx_look.gd` builds every particle system: one-shot bursts for `CombatEffects` (muzzle, explosion, smoke, death, fire, debris, sparks, dust), and looping smoke and fire for damage and missile trails. Puffs turn at random and grow over their life. Looping looks share their materials (built once).
+- **Ground:** `GroundMarks`: pooled scorch marks that fade after 45 s and shockwave rings for big blasts (splash of 4 m or more, destroyed vehicles and buildings).
+- **In flight:** `ProjectileView` draws the sim's projectiles: artillery shells on a high arc as hot slugs, guided missiles on a low arc with a smoke trail.
+- **Damage:** `DamageFx`: smoke below half health and fire below a quarter on vehicles, aircraft and buildings (checked every 4th frame per unit, at most 60 emitters), burning wrecks, trails on strike missiles and jets, dust behind moving vehicles.
+- **Events:** `EventEffects` turns hits and deaths into these: a building goes up in four blasts across its footprint over a second, then a dust cloud.
+- **Budget:** the battery-saver setting halves particle counts. Measured on the perf harness's 300-unit battle: about 0.13 ms a frame for the damage checks and under 0.01 ms for projectiles.

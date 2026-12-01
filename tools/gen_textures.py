@@ -131,6 +131,66 @@ def textures():
     return out
 
 
+# Effect sprites (P4-11): white or colored shapes with alpha, tinted by the
+# particle color ramps in game/src/view/fx_look.gd. A separate generator so
+# adding them didn't change the textures above.
+fx_rng = np.random.default_rng(20261201)
+
+
+def _radial(size):
+    c = (size - 1) / 2.0
+    yy, xx = np.mgrid[0:size, 0:size]
+    return np.sqrt((xx - c) ** 2 + (yy - c) ** 2) / c   # 0 at the center, 1 at the edge
+
+
+def _fx_noise(scale, size):
+    white = fx_rng.standard_normal((size, size))
+    fy = np.fft.fftfreq(size)[:, None]
+    fx = np.fft.fftfreq(size)[None, :]
+    out = np.real(np.fft.ifft2(np.fft.fft2(white) * np.exp(-((fx * fx + fy * fy) * (scale * scale)) * 4.0)))
+    out -= out.min()
+    return out / max(out.max(), 1e-9)
+
+
+def fx_textures():
+    out = {}
+    n = 128
+    r = _radial(n)
+    # Smoke puff: a soft lumpy ball (white, alpha in the lumps).
+    lumps = 0.6 + 0.4 * _fx_noise(10.0, n)
+    a = np.clip(1.0 - r, 0, 1) ** 1.4 * lumps
+    a = np.clip(a * 1.6, 0, 1)
+    shade = 0.75 + 0.25 * _fx_noise(14.0, n)
+    out["fx_puff"] = np.dstack([shade, shade, shade, a])
+    # Flame: a hot core fading out, ragged at the edge (tinted by the ramp).
+    rag = 0.7 + 0.3 * _fx_noise(6.0, n)
+    a = np.clip((1.0 - r * 1.1) * rag * 1.8, 0, 1)
+    core = np.clip(1.0 - r * 1.6, 0, 1)
+    out["fx_flame"] = np.dstack([np.ones((n, n)), 0.55 + 0.45 * core, 0.2 + 0.8 * core ** 2, a])
+    # Glow: a plain soft dot (sparks, muzzle flashes, missile exhaust).
+    g = np.clip(1.0 - r, 0, 1) ** 2.2
+    out["fx_glow"] = np.dstack([np.ones((n, n)), np.ones((n, n)), np.ones((n, n)), g])
+    # Shockwave ring: a thin bright band near the edge.
+    m = 256
+    rr = _radial(m)
+    band = np.exp(-((rr - 0.85) / 0.06) ** 2)
+    out["fx_ring"] = np.dstack([np.ones((m, m)), np.ones((m, m)), np.ones((m, m)), band])
+    # Scorch mark: a dark irregular blotch, darkest in the middle.
+    blot = _fx_noise(30.0, m)
+    edge = np.clip(1.0 - rr + (blot - 0.5) * 0.5, 0, 1)
+    a = np.clip(edge * 1.8, 0, 1) ** 1.2 * (0.75 + 0.25 * _fx_noise(8.0, m))
+    dark = 0.05 + 0.1 * _fx_noise(12.0, m)
+    out["fx_scorch"] = np.dstack([dark, dark * 0.95, dark * 0.9, np.clip(a, 0, 0.92)])
+    return out
+
+
+def save_rgba(name, img):
+    os.makedirs(os.path.join(OUT_DIR, "fx"), exist_ok=True)
+    path = os.path.join(OUT_DIR, "fx", name + ".png")
+    Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGBA").save(path, optimize=True)
+    return os.path.relpath(path, REPO).replace(os.sep, "/")
+
+
 def update_manifest(rows):
     with open(MANIFEST, newline="", encoding="utf-8") as f:
         existing = list(csv.reader(f))
@@ -149,6 +209,11 @@ def main():
     rows = []
     for name, img in textures().items():
         rel = save(name, img)
+        rows.append([rel, "Project Zero Hour contributors", "tools/gen_textures.py (procedural)",
+                     "CC-BY-SA-4.0", "script", "placeholder"])
+        print("[gen_textures] %s" % rel)
+    for name, img in fx_textures().items():
+        rel = save_rgba(name, img)
         rows.append([rel, "Project Zero Hour contributors", "tools/gen_textures.py (procedural)",
                      "CC-BY-SA-4.0", "script", "placeholder"])
         print("[gen_textures] %s" % rel)

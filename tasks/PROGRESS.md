@@ -4,6 +4,18 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-01: P4-11 effects pass 2, P4-12 damage states (Claude Code, branch claude/phase-0-wrapup)
+- Done (the owner: "ok start doing those", and decided that the agent supplies voices, music and art, Q-11):
+  - Generated effect sprites (smoke puff, flame, glow, shockwave ring, scorch mark) in `game/assets/textures/fx/` from `tools/gen_textures.py` (a separate seed, so the other textures are byte-identical).
+  - `FxLook` builds every particle look; `CombatEffects` uses it and gains fire, debris, sparks and dust. Effect pools are now built at construction, so they also work before the node is in the tree (the test runner).
+  - New: `GroundMarks` (scorch marks, shockwave rings), `ProjectileView` (shells and missiles visible in flight, missile smoke trails), `DamageFx` (smoke and fire on hurt vehicles, aircraft and buildings, burning wrecks, strike trails, vehicle dust), `EventEffects` (what hits and deaths look like; buildings go up in four blasts and a dust cloud).
+  - Voice lines generated for the next step (P4-15, not wired yet): `tools/gen_voices.py`, 49 lines in `game/assets/audio/voice/`.
+- Tests: new `test_effects_pass2.gd` (5). `tools/run_tests.sh` -> 575 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok. Screenshots: `features/effects_battle_hits.png`, `features/effects_battle_wrecks.png`.
+- Performance: measured on the harness's 300-unit battle, the damage checks cost about 0.13 ms a frame and projectiles under 0.01 ms. `tools/run_perf.sh` on this machine swings ±15% between runs (sim-only scenarios too) and flags the view scenarios, which were already borderline on CI since art pass 2 (CI run of 2026-12-01 00:52: view +58%, effects +86%). The view baselines will be re-recorded from CI's own numbers after this push.
+- Not verified: the effects on a phone (GPU particles; the battery saver halves them).
+- Next: P4-15 voices (wire the generated lines), P4-13 superweapon spectacle, P4-16 music.
+- For the owner: screenshots above; Q-11 records your decision on voices, music and art.
+
 ## 2026-12-01: look-and-feel plan (Claude Code, branch claude/phase-0-wrapup)
 - Done: at the owner's request, a plan for making the game feel and look like *Generals – Zero Hour* in spirit (genre feel and classic look; nothing copied, per golden rule 1): `docs/design/look-and-feel-plan.md`. It scores where the game stands, then lists 14 tasks in six stages, each with a "done when" check and a size; they are in BACKLOG.md as P4-11 to P4-24. The game already plays like the genre; the gaps are sound and spectacle (voices, music, fire and smoke, damage states, terrain, themed interface).
 - Tests: docs only; `check_repo` ok.

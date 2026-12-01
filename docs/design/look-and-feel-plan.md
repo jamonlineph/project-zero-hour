@@ -40,8 +40,8 @@ Every item below is built from our own designs, generated or commissioned, under
 | Unit models | Generated in Blender, art pass 2: textures, baked shading, team colors | ◐ |
 | Buildings | One shared generator; factions differ by color more than by shape | ◐ |
 | Animations | Infantry rig, turrets, rotors; no tread motion, recoil or aircraft banking | ◐ |
-| **Battle effects** | Four kinds (muzzle flash, explosion, smoke, death); no fire, debris, trails or scorch marks | ◐ |
-| **Damage states** | Health bars only: damaged units and buildings don't smoke or burn | ✗ |
+| **Battle effects** | ✅ 2026-12-01 (P4-11): textured fireballs, smoke, fire, sparks, debris, dust, scorch marks, shockwave rings; shells and missiles visible in flight with trails | ✅ |
+| **Damage states** | ✅ 2026-12-01 (P4-12): smoke below half health, fire below a quarter; burning wrecks; buildings go up in stages | ✅ |
 | Deaths and wrecks | Dark wrecks that sink away; bridges collapse; buildings don't crumble | ◐ |
 | Construction | Buildings rise out of the ground; no scaffolding or work effects | ◐ |
 | **Terrain** | Biome colors and one ground texture; no roads, rock, cliffs or painted detail | ◐ |

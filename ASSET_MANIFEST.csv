@@ -21,6 +21,56 @@ game/assets/audio/sfx/ui_click.wav,Project Zero Hour contributors,tools/gen_soun
 game/assets/audio/sfx/under_attack.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/unit_ready.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/upgrade_complete.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/voice/ae_attack_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_attack_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_attack_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_move_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_move_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_move_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_select_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_select_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_select_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_base_attack.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_build_complete.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_defeat.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_hero_ready.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_low_power.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_rank_up.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_research_done.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_strike_incoming.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_structure_lost.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_superweapon_detected.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_unit_ready.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_units_attack.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_victory.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_attack_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_attack_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_attack_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_move_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_move_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_move_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_select_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_select_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_select_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_attack_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_attack_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_attack_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_move_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_move_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_move_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_select_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_select_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_select_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/lines.json,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,subtitles for the voice lines
+game/assets/audio/voice/us_attack_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_attack_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_attack_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_move_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_move_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_move_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_select_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_select_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_select_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
 game/assets/fonts/Inter-Bold.otf,The Inter Project Authors,"https://github.com/rsms/inter (Inter 4.0, Debian fonts-inter package)",OFL-1.1,third-party,UI font (P2-17); OFL.txt is its license
 game/assets/fonts/Inter-Regular.otf,The Inter Project Authors,"https://github.com/rsms/inter (Inter 4.0, Debian fonts-inter package)",OFL-1.1,third-party,UI font (P2-17); OFL.txt is its license
 game/assets/fonts/Inter-SemiBold.otf,The Inter Project Authors,"https://github.com/rsms/inter (Inter 4.0, Debian fonts-inter package)",OFL-1.1,third-party,UI font (P2-17); OFL.txt is its license
@@ -330,6 +380,11 @@ game/assets/textures/camo_eu.png,Project Zero Hour contributors,tools/gen_textur
 game/assets/textures/camo_kp.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/textures/camo_us.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/textures/concrete.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/fx/fx_flame.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/fx/fx_glow.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/fx/fx_puff.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/fx/fx_ring.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/fx/fx_scorch.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/textures/ground.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/textures/metal.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/textures/roof.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder

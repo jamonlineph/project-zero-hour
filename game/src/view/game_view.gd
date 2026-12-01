@@ -21,6 +21,9 @@ var routes: WaypointLines
 ## Where open "reach" objectives ask the player to go (P4-09).
 var markers: MissionMarkers
 var crates: CratesView   ## salvage crates (P4-10)
+var marks: GroundMarks          ## scorch marks and shockwave rings (P4-11)
+var projectiles: ProjectileView ## shells and missiles in flight (P4-11)
+var damage: DamageFx            ## smoke and fire on hurt units, burning wrecks, dust (P4-12)
 
 
 func setup(sim_world: SimWorld, content_db: ContentDb) -> void:
@@ -36,6 +39,12 @@ func setup(sim_world: SimWorld, content_db: ContentDb) -> void:
 	add_child(markers)
 	crates = CratesView.new()
 	add_child(crates)
+	marks = GroundMarks.new()
+	add_child(marks)
+	projectiles = ProjectileView.new()
+	add_child(projectiles)
+	damage = DamageFx.new()
+	add_child(damage)
 
 
 ## Call once per frame after the sim has stepped. alpha = progress into the tick.
@@ -43,6 +52,8 @@ func sync(alpha: float) -> void:
 	markers.ground_height = ground_height
 	markers.refresh(world)
 	crates.refresh(world, local_player_id, ground_height, reveal_all, get_process_delta_time() if is_inside_tree() else 0.0)
+	projectiles.ground_height = ground_height
+	projectiles.refresh(world, local_player_id, reveal_all, alpha)
 	for id: int in world.entity_ids:
 		if not _views.has(id):
 			_create_view(world.entities[id])
@@ -65,6 +76,7 @@ func sync(alpha: float) -> void:
 			if e.decoy_of != "":
 				v.set_decoy_look(not world.are_enemies(local_player_id, e.player_id)
 						or DecoySystem.is_known_decoy(world, local_player_id, e))
+	damage.update(world, _views, effects)   # smoke, fire, dust (P4-12)
 
 
 ## Fog of war: enemies show only where this player sees; neutral things such
@@ -122,7 +134,11 @@ func _remove_view(id: int) -> void:
 			_wreck_material = StandardMaterial3D.new()
 			_wreck_material.albedo_color = Color(0.12, 0.11, 0.1)
 			_wreck_material.roughness = 1.0
+		var burns: bool = v.kind == UnitView.Kind.VEHICLE or v.kind == UnitView.Kind.BUILDING
+		var already: bool = damage.burning(id)   # already on fire: its flames stay on the wreck
 		v.become_wreck(_wreck_material)
+		if burns and not already:
+			damage.burn_wreck(v, v.kind == UnitView.Kind.BUILDING)   # P4-12
 		wrecks_made += 1
 	else:
 		v.queue_free()
@@ -166,27 +182,11 @@ func play_events(events: Array[Dictionary]) -> void:
 							CombatEffects.LASER_COLOR if beam else CombatEffects.TRACER_COLOR)
 				sounds.play_at(GameSounds.weapon_sound(weapon), from)
 			"hit":
-				if not world.can_see(local_player_id, ev["x"], ev["y"]):
-					continue
-				var radius_m: float = Fx.to_float(ev["radius"])
-				var at := Vector3(Fx.to_float(ev["x"]), 0.0, Fx.to_float(ev["y"]))
-				at.y = _ground(at.x, at.z) + 0.6
-				effects.play(CombatEffects.Kind.EXPLOSION, at, clampf(0.4 + radius_m * 0.25, 0.4, 3.0))
-				if radius_m > 0.0:
-					sounds.play_at("explosion_small", at)
+				if reveal_all or world.can_see(local_player_id, ev["x"], ev["y"]):
+					EventEffects.hit(self, ev)   # effects pass 2 (P4-11)
 			"died":
-				if not world.can_see(local_player_id, ev["x"], ev["y"]):
-					continue
-				var at := Vector3(Fx.to_float(ev["x"]), 0.0, Fx.to_float(ev["y"]))
-				at.y = _ground(at.x, at.z) + 0.8
-				var unit: UnitDef = content.get_unit(str(ev["def_id"])) if content != null else null
-				if unit != null and unit.is_infantry():
-					effects.play(CombatEffects.Kind.EXPLOSION, at, 0.6)
-				else:
-					var big: float = 2.0 if unit == null else 1.0   # buildings blow up bigger
-					effects.play(CombatEffects.Kind.DEATH, at, big)
-					effects.play(CombatEffects.Kind.SMOKE, at, big)
-					sounds.play_at("explosion_large", at)
+				if reveal_all or world.can_see(local_player_id, ev["x"], ev["y"]):
+					EventEffects.died(self, ev)
 			"intercepted", "intercept_failed":
 				# Active protection firing (P2-06).
 				if not world.can_see(local_player_id, ev["x"], ev["y"]):

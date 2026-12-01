@@ -1,7 +1,8 @@
 class_name CombatEffects
 extends Node3D
-## Pooled combat effects (P1-28): muzzle flashes, tracers, explosions, smoke
-## and death blasts. Every effect type has a fixed pool that is reused round
+## Pooled combat effects (P1-28; textured and extended in the effects pass 2,
+## P4-11, with fire, debris, sparks and dust; looks in FxLook): muzzle
+## flashes, tracers, explosions, smoke and death blasts. Every effect type has a fixed pool that is reused round
 ## robin, so a big fight never allocates nodes. View only: driven by sim
 ## events through GameView.play_events().
 ##
@@ -9,9 +10,10 @@ extends Node3D
 ## below cover that with room to spare). The battery-saver setting halves
 ## particle amounts.
 
-enum Kind { MUZZLE, EXPLOSION, SMOKE, DEATH }
+enum Kind { MUZZLE, EXPLOSION, SMOKE, DEATH, FIRE, DEBRIS, SPARKS, DUST }   ## same order as FxLook.Kind
 
-const POOL_SIZES: Dictionary = {Kind.MUZZLE: 32, Kind.EXPLOSION: 48, Kind.SMOKE: 24, Kind.DEATH: 16}
+const POOL_SIZES: Dictionary = {Kind.MUZZLE: 32, Kind.EXPLOSION: 48, Kind.SMOKE: 32, Kind.DEATH: 16,
+	Kind.FIRE: 16, Kind.DEBRIS: 16, Kind.SPARKS: 32, Kind.DUST: 24}
 const TRACER_POOL: int = 32
 const TRACER_SECONDS: float = 0.09
 const TRACER_COLOR := Color(1.0, 0.85, 0.45)
@@ -24,13 +26,15 @@ var _next_tracer: int = 0
 var played: int = 0          ## effects started (for tests and the perf harness)
 
 
-func _ready() -> void:
+## Pools are built at construction, so the effects work before the node
+## enters the tree (tests run there).
+func _init() -> void:
 	name = "CombatEffects"
 	var saver: bool = GameSettings.current().battery_saver
 	for kind: int in POOL_SIZES:
 		var pool: Array[GPUParticles3D] = []
 		for i: int in POOL_SIZES[kind]:
-			var p: GPUParticles3D = _make(kind, saver)
+			var p: GPUParticles3D = FxLook.burst(kind, saver)
 			add_child(p)
 			pool.append(p)
 		_pools[kind] = pool
@@ -74,82 +78,6 @@ func tracer(from: Vector3, to: Vector3, color: Color = TRACER_COLOR) -> void:
 	tween.tween_property(mat, "albedo_color:a", 0.0, TRACER_SECONDS)
 	tween.tween_callback(func() -> void: t.visible = false)
 	played += 1
-
-
-func _make(kind: int, saver: bool) -> GPUParticles3D:
-	var p := GPUParticles3D.new()
-	p.one_shot = true
-	p.emitting = false
-	p.explosiveness = 0.95
-	p.local_coords = false
-	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var m := ParticleProcessMaterial.new()
-	m.direction = Vector3.UP
-	m.gravity = Vector3(0, -2.0, 0)
-	var quad := QuadMesh.new()
-	var draw := StandardMaterial3D.new()
-	draw.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	draw.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	draw.vertex_color_use_as_albedo = true
-	draw.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	var ramp := Gradient.new()
-	match kind:
-		Kind.MUZZLE:
-			p.amount = 4
-			p.lifetime = 0.08
-			m.spread = 25.0
-			m.initial_velocity_min = 2.0
-			m.initial_velocity_max = 4.0
-			m.scale_min = 0.6
-			m.scale_max = 1.0
-			quad.size = Vector2(0.6, 0.6)
-			draw.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-			ramp.colors = PackedColorArray([Color(1.0, 0.9, 0.5, 1.0), Color(1.0, 0.5, 0.1, 0.0)])
-		Kind.EXPLOSION:
-			p.amount = 12
-			p.lifetime = 0.5
-			m.spread = 80.0
-			m.initial_velocity_min = 3.0
-			m.initial_velocity_max = 7.0
-			m.scale_min = 0.8
-			m.scale_max = 1.6
-			quad.size = Vector2(1.2, 1.2)
-			draw.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-			ramp.colors = PackedColorArray([Color(1.0, 0.85, 0.4, 1.0), Color(0.9, 0.3, 0.05, 0.8), Color(0.2, 0.2, 0.2, 0.0)])
-		Kind.SMOKE:
-			p.amount = 10
-			p.lifetime = 2.5
-			p.explosiveness = 0.6
-			m.spread = 30.0
-			m.gravity = Vector3(0.3, 0.8, 0)
-			m.initial_velocity_min = 0.5
-			m.initial_velocity_max = 1.5
-			m.scale_min = 1.5
-			m.scale_max = 3.0
-			quad.size = Vector2(1.5, 1.5)
-			ramp.colors = PackedColorArray([Color(0.25, 0.24, 0.22, 0.7), Color(0.4, 0.4, 0.4, 0.0)])
-		Kind.DEATH:
-			p.amount = 24
-			p.lifetime = 0.9
-			m.spread = 90.0
-			m.initial_velocity_min = 4.0
-			m.initial_velocity_max = 10.0
-			m.scale_min = 1.0
-			m.scale_max = 2.4
-			quad.size = Vector2(1.6, 1.6)
-			draw.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-			ramp.colors = PackedColorArray([Color(1.0, 0.95, 0.6, 1.0), Color(1.0, 0.4, 0.05, 0.9), Color(0.15, 0.15, 0.15, 0.0)])
-	if saver:
-		p.amount = maxi(2, p.amount / 2)
-	var tex := GradientTexture1D.new()
-	tex.gradient = ramp
-	m.color_ramp = tex
-	p.process_material = m
-	quad.material = draw
-	p.draw_pass_1 = quad
-	# Effects can fly a little way from their origin; keep them from culling.
-	p.visibility_aabb = AABB(Vector3(-12, -4, -12), Vector3(24, 24, 24))
-	return p
 
 
 func _make_tracer() -> MeshInstance3D:
