@@ -4,6 +4,17 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-01: P4-10 free-for-all fairness (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - Four computers on each four-start map, the factions rotated through the starts (4 games a map): the southern starts (3 and 4) won all 11 decided games, whichever faction played them.
+  - Diagnosis: with all four on the same faction and the player numbers swapped between north and south, the south still won, so it was the position, not the player order. The cause: computers choose building spots by trying directions in a fixed order (toward the front, then south, then north). That search was mirrored east–west for fairness (P2-11b) but not north–south, so northern bases built toward the middle (and their neighbor) and southern ones toward the edge.
+  - Fix: `AiPlayer._find_spot` mirrors the search for bases on the south half too. Starts on the midline (every 1v1 map but Desert Crossroads, where both bases flip alike) lay out exactly as before. After the fix, 12 games on Pine Ridge: 2 won from the north, 3 from the south, 7 ran to the 35-minute cap (four equal computers grind each other down).
+  - Tools used (not in the repo): scratch scripts running `MatchConfig.skirmish_ffa` matches headless.
+- Tests: `tools/run_tests.sh` -> 570 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
+- Not verified: the other three four-start maps after the fix (the bias had the same cause there).
+- Next: spoken unit acknowledgements need recorded voices (see "For the owner").
+- For the owner: voice lines need voice actors or recordings under an allowed license (CC-BY, CC-BY-SA, CC0); the selection acknowledgements are `game/assets/audio/sfx/ack.wav`, `ack_2.wav` and `ack_3.wav` (`GameSounds.play_ack` picks one), so recorded lines can replace them without code changes.
+
 ## 2026-12-01: P4-01 balance recheck after the neutral-side fix (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - Faction round-robin on Riverside with stances and heroes, after the neutral-side fix: every ordered pair, 4 computer-vs-computer games each (24 per faction). America 16, North Korea 14, EU 13, UAE 5. North Korea vs EU, the old problem pair, came out 4–4. No more "no result" games (they were the bug).
