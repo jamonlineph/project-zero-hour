@@ -104,6 +104,8 @@ static func _produce(world: SimWorld, c: SimCommand) -> void:
 		return
 	if def.requires_unlock != "" and not player.powers.has(def.requires_unlock):
 		return   # a commander unlock is needed first (P2-09)
+	if HeroAbilities.blocker(world, c.player_id, def) != "":
+		return   # heroes: the rank, and one at a time (P4-10)
 	player.credits -= ProductionSystem.price(world, b.def_id, def, c.player_id)
 	b.building.queue.append(def.id)
 

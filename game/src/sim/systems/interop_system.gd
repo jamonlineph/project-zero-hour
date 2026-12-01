@@ -39,9 +39,12 @@ static func _mixed(world: SimWorld, e: SimEntity) -> bool:
 
 ## Reload time for a weapon of this unit, with the bonus.
 static func reload_ticks(world: SimWorld, e: SimEntity, w: SimWeapon) -> int:
-	if not e.interop:
-		return w.reload_ticks
-	var pct: int = world.rules.interop_reload_percent
-	if world.rules.interop_doubler != "" and world.get_player(e.player_id).powers.has(world.rules.interop_doubler):
-		pct *= 2
-	return maxi(1, (w.reload_ticks * (100 - pct)) / 100)
+	var ticks: int = w.reload_ticks
+	if e.interop:
+		var pct: int = world.rules.interop_reload_percent
+		if world.rules.interop_doubler != "" and world.get_player(e.player_id).powers.has(world.rules.interop_doubler):
+			pct *= 2
+		ticks = maxi(1, (w.reload_ticks * (100 - pct)) / 100)
+	if e.rallied_until > world.tick:   # a hero's rally (P4-10, HeroAbilities)
+		ticks = maxi(1, (ticks * 100) / (100 + e.rally_reload))
+	return ticks

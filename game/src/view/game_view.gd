@@ -135,6 +135,18 @@ func play_events(events: Array[Dictionary]) -> void:
 			"salvage":   # P4-10
 				if int(ev["player"]) == local_player_id:
 					sounds.play_ui("upgrade_complete")
+			"emp", "rally":   # hero abilities (P4-10): a burst over the area, blue or gold
+				if not reveal_all and not world.can_see(local_player_id, ev["x"], ev["y"]):
+					continue
+				var at := Vector3(Fx.to_float(ev["x"]), 0.0, Fx.to_float(ev["y"]))
+				at.y = _ground(at.x, at.z) + 1.0
+				var r: float = Fx.to_float(ev["radius"])
+				effects.tracer(at + Vector3(-r, 0.2, 0.0), at + Vector3(r, 0.2, 0.0),
+					CombatEffects.LASER_COLOR if ev["type"] == "emp" else Color(1.0, 0.8, 0.3))
+				effects.tracer(at + Vector3(0.0, 0.2, -r), at + Vector3(0.0, 0.2, r),
+					CombatEffects.LASER_COLOR if ev["type"] == "emp" else Color(1.0, 0.8, 0.3))
+				effects.play(CombatEffects.Kind.SMOKE, at, clampf(r * 0.15, 0.6, 3.0))
+				sounds.play_at("jam_static" if ev["type"] == "emp" else "rank_up", at)
 			"fired":
 				var shooter: UnitView = _views.get(ev["attacker"], null)
 				if shooter == null or not shooter.visible:

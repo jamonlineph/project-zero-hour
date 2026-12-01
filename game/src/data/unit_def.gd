@@ -47,6 +47,8 @@ var aps_charges: int = 0        ## active protection charges (P2-06)
 var cage_hits: int = 0          ## drone hits cage armor softens (P2-06)
 var decoy_of: String = ""       ## decoys: the unit id it imitates (P2-08)
 var requires_unlock: String = ""  ## a commander unlock (power id) needed to build it (P2-09)
+var hero: bool = false          ## a hero (P4-10): one per player at a time, alive or queued
+var requires_rank: int = 0      ## commander rank needed to train it (P4-10)
 ## Flown in instead of walking out (P3-12b): a cargo strike that brings the
 ## finished unit from the player's map edge to the rally point.
 var arrives_by: String = ""

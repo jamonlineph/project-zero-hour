@@ -52,6 +52,17 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 | Close-in defense | Gun turret `point_defense` ✓ (drones and aircraft) | Laser turret `point_defense` ✓ | Anti-aircraft gun nest `aa_guns` ✓ | Gun-missile turret `point_defense` ✓ |
 | Superweapon | Hypersonic battery `hypersonic_battery` ✓ | Strike package airfield `strike_package` ✓ | Heavy missile site `heavy_missile_site` ✓ | Cruise missile battery `cruise_battery` ✓ |
 
+## Heroes (P4-10, one per faction; our own designs)
+
+A hero is a single elite unit: commander rank 3 to train, one per player at a time (alive or queued; a fallen hero can be trained again), two abilities each. Two ability kinds are new with them: **EMP** (enemy vehicles and drones in an area can neither move nor fire for a while; infantry, aircraft and buildings aren't affected) and **Rally** (the hero's side nearby gets health back at once and reloads faster for a while; used at once, no target). Computers train their hero when they can afford it and use both abilities (`HeroAbilities`, `AiProduction._hero`, `AiTactics`).
+
+| Faction | Hero | Trained at | Cost | Abilities |
+|---|---|---|---|---|
+| America | Pathfinder Commander (infantry; stealthy, sees stealth, carbine and anti-tank missile) | Barracks | 1500 | EMP Charge (12 m, up to 30 m away, 12 s); Laser Designation (3 guided rockets, 90 m) |
+| North Korea | Artillery Marshal (infantry officer; spotter) | Barracks | 1400 | Rocket Barrage (8 heavy rockets, 150 m); Rally the Troops (30 m: +25% health, reloads 25% faster, 15 s) |
+| UAE | Falcon Command Vehicle (fast wheeled; machine gun and counter-drone gun) | Vehicle depot | 1800 | Drone Swarm (4 strike drones, 100 m); Field Command (25 m: +30% health, reloads 20% faster, 15 s) |
+| EU | Cyber Warfare Command Vehicle (wheeled; machine gun, jamming field) | Vehicle works | 1800 | Blackout (EMP, 18 m, up to 70 m away, 10 s); Cyber Intrusion (hacks a building within 60 m for 30 s) |
+
 ## Superweapons (one per faction, countdown visible to everyone)
 
 All conventional. Each resolves as sim entities that can be intercepted where that makes sense.

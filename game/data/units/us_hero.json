@@ -1,0 +1,52 @@
+{
+  "id": "us_hero",
+  "faction": "us",
+  "role": "hero",
+  "name": "Pathfinder Commander",
+  "armor_class": "infantry",
+  "status": "first-pass numbers (P4-10 heroes, our own designs)",
+  "_doc": "America's hero: works ahead of the army unseen, shorts out enemy armor and calls in rockets.",
+  "hero": true,
+  "requires_rank": 3,
+  "max_hp": 700,
+  "cost": 1500,
+  "speed_cm_per_s": 560,
+  "radius_cm": 80,
+  "vision_cm": 7000,
+  "build_time_ms": 30000,
+  "requires": [
+    "us_barracks"
+  ],
+  "stealth": true,
+  "detection_cm": 3000,
+  "weapons": [
+    "us_hero_carbine",
+    "us_at_missile"
+  ],
+  "abilities": [
+    {
+      "id": "emp_charge",
+      "kind": "emp",
+      "name": "EMP Charge",
+      "description": "Shorts out enemy vehicles and drones within 12 m of a point up to 30 m away: they can't move or fire for 12 s.",
+      "range_cm": 3000,
+      "radius_cm": 1200,
+      "duration_s": 12,
+      "cooldown_s": 60
+    },
+    {
+      "id": "laser_designation",
+      "kind": "strike",
+      "name": "Laser Designation",
+      "description": "Calls 3 guided rockets on a point the team can see within 90 m. Air defense can shoot them down.",
+      "range_cm": 9000,
+      "strike": "guided_rocket",
+      "count": 3,
+      "cooldown_s": 90
+    }
+  ],
+  "visual": {
+    "model": "res://assets/models/units/us_hero.glb",
+    "icon": "res://assets/icons/units/us_hero.png"
+  }
+}

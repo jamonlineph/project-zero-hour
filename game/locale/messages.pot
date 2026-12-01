@@ -176,6 +176,10 @@ msgstr ""
 msgid "A gun and short-range missiles against drones and aircraft."
 msgstr ""
 
+#: game/data/buildings/kp_heavy_missile_site.json
+msgid "A heavy ballistic missile that splits into 6 warheads over the target. Shoot it down before it arrives."
+msgstr ""
+
 #: game/data/buildings/kp_gun_position.json
 msgid "A long-range gun dug in under concrete: slow, tough and hard to silence."
 msgstr ""
@@ -308,6 +312,10 @@ msgstr ""
 msgid "Artillery Corps"
 msgstr ""
 
+#: game/data/units/kp_hero.json
+msgid "Artillery Marshal"
+msgstr ""
+
 #: game/data/units/kp_spotter_officer.json
 msgid "Artillery Spotter Officer"
 msgstr ""
@@ -388,6 +396,10 @@ msgstr ""
 msgid "Begin"
 msgstr ""
 
+#: game/data/units/eu_hero.json
+msgid "Blackout"
+msgstr ""
+
 #: game/src/ui/touch_bar.gd
 msgid "Box"
 msgstr ""
@@ -442,6 +454,22 @@ msgstr ""
 
 #: game/data/upgrades/kp_ifv_cage_kit.json
 msgid "Cage Armor Kit"
+msgstr ""
+
+#: game/data/units/ae_sf_team.json
+msgid "Call Strike"
+msgstr ""
+
+#: game/data/units/ae_sf_team.json
+msgid "Calls 2 guided rockets on a point the team can see within 70 m. Air defense can shoot them down."
+msgstr ""
+
+#: game/data/units/us_hero.json
+msgid "Calls 3 guided rockets on a point the team can see within 90 m. Air defense can shoot them down."
+msgstr ""
+
+#: game/data/units/kp_hero.json
+msgid "Calls 8 heavy rockets on a point the team can see within 150 m. They scatter; air defense can shoot them down."
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -656,8 +684,20 @@ msgstr ""
 msgid "Cruise Missile Battery"
 msgstr ""
 
+#: game/data/buildings/eu_cruise_battery.json
+msgid "Cruise Missile Salvo"
+msgstr ""
+
 #: game/data/powers/eu_cyber_defense.json
 msgid "Cyber Defense"
+msgstr ""
+
+#: game/data/units/eu_hero.json
+msgid "Cyber Intrusion"
+msgstr ""
+
+#: game/data/units/eu_hero.json
+msgid "Cyber Warfare Command Vehicle"
 msgstr ""
 
 #: game/data/powers/us_cyberattack.json
@@ -756,6 +796,10 @@ msgstr ""
 msgid "Development Sandbox"
 msgstr ""
 
+#: game/data/units/ae_sf_team.json
+msgid "Disable Building"
+msgstr ""
+
 #: game/src/ui/settings_menu.gd
 msgid "Display"
 msgstr ""
@@ -792,6 +836,10 @@ msgstr ""
 msgid "Drone Operations Center"
 msgstr ""
 
+#: game/data/units/ae_hero.json
+msgid "Drone Swarm"
+msgstr ""
+
 #: game/data/powers/ae_drone_swarm.json
 msgid "Drone Swarm Strike"
 msgstr ""
@@ -810,6 +858,10 @@ msgstr ""
 
 #: game/data/units/ae_dune_hunter.json
 msgid "Dune Hunter"
+msgstr ""
+
+#: game/data/units/us_hero.json
+msgid "EMP Charge"
 msgstr ""
 
 #: game/src/data/match_config.gd
@@ -908,12 +960,20 @@ msgstr ""
 msgid "Extended-Range Shells"
 msgstr ""
 
+#: game/data/units/ae_hero.json
+msgid "Falcon Command Vehicle"
+msgstr ""
+
 #: game/data/scenarios/op_homecoming_1.json
 msgid "Ferry Crossing"
 msgstr ""
 
 #: game/data/gauntlet.json
 msgid "Ferryman holds the canal. Three bridges, and every one of them is covered."
+msgstr ""
+
+#: game/data/units/ae_hero.json
+msgid "Field Command"
 msgstr ""
 
 #: game/data/buildings/eu_field_hospital.json game/data/buildings/field_hospital.json
@@ -966,6 +1026,10 @@ msgstr ""
 
 #: game/data/ai/personalities.json
 msgid "Fortifies its base with extra defenses and attacks late, in big waves."
+msgstr ""
+
+#: game/data/buildings/ae_strike_package.json
+msgid "Four strike jets fly in from off the map and bomb the area. Fighters and air defense can shoot them down."
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -1056,6 +1120,10 @@ msgstr ""
 msgid "Gun-Missile Turret"
 msgstr ""
 
+#: game/data/units/eu_hero.json
+msgid "Hacks an enemy building within 60 m: no production, research, power or fire for 30 s."
+msgstr ""
+
 #: game/data/gauntlet.json
 msgid "Hammer storms the old town street by street. Fast, relentless and well supplied."
 msgstr ""
@@ -1090,6 +1158,10 @@ msgstr ""
 
 #: game/data/units/us_heavy_gunship.json
 msgid "Heavy Gunship"
+msgstr ""
+
+#: game/data/buildings/kp_heavy_missile_site.json
+msgid "Heavy Missile"
 msgstr ""
 
 #: game/data/buildings/kp_heavy_missile_site.json
@@ -1150,6 +1222,10 @@ msgstr ""
 
 #: game/data/buildings/us_hypersonic_battery.json
 msgid "Hypersonic Battery"
+msgstr ""
+
+#: game/data/buildings/us_hypersonic_battery.json
+msgid "Hypersonic Strike"
 msgstr ""
 
 #: game/data/units/eu_ifv.json game/data/units/kp_ifv.json game/data/units/us_ifv.json
@@ -1244,6 +1320,10 @@ msgstr ""
 msgid "Laser Counter-Drone Vehicle"
 msgstr ""
 
+#: game/data/units/us_hero.json
+msgid "Laser Designation"
+msgstr ""
+
 #: game/data/powers/ae_laser_shield.json
 msgid "Laser Shield"
 msgstr ""
@@ -1254,6 +1334,10 @@ msgstr ""
 
 #: game/data/units/ae_laser_cuas.json
 msgid "Laser Vehicle"
+msgstr ""
+
+#: game/data/units/ae_hero.json
+msgid "Launches 4 strike drones at a point the team can see within 100 m. Air defense can shoot them down."
 msgstr ""
 
 #: game/data/operations.json
@@ -1500,6 +1584,10 @@ msgstr ""
 msgid "On"
 msgstr ""
 
+#: game/data/buildings/us_hypersonic_battery.json
+msgid "One heavy, precise missile with little warning. Very hard to shoot down."
+msgstr ""
+
 #: game/data/scenarios/op_long_watch_1.json
 msgid "One last push. Hold on."
 msgstr ""
@@ -1558,6 +1646,10 @@ msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "Pan at the screen edge (mouse)"
+msgstr ""
+
+#: game/data/units/us_hero.json
+msgid "Pathfinder Commander"
 msgstr ""
 
 #: game/src/ui/command_menus.gd
@@ -1684,6 +1776,10 @@ msgstr ""
 msgid "Rally here"
 msgstr ""
 
+#: game/data/units/kp_hero.json
+msgid "Rally the Troops"
+msgstr ""
+
 #: game/src/ui/main_menu.gd
 msgid "Random"
 msgstr ""
@@ -1800,7 +1896,7 @@ msgstr ""
 msgid "Rock"
 msgstr ""
 
-#: game/data/powers/kp_rocket_barrage.json
+#: game/data/powers/kp_rocket_barrage.json game/data/units/kp_hero.json
 msgid "Rocket Barrage"
 msgstr ""
 
@@ -1830,6 +1926,14 @@ msgstr ""
 
 #: game/data/ai/personalities.json
 msgid "Rusher"
+msgstr ""
+
+#: game/data/units/kp_infiltrators.json
+msgid "Sabotage"
+msgstr ""
+
+#: game/data/units/ae_sf_team.json game/data/units/kp_infiltrators.json
+msgid "Sabotages an enemy building within 8 m of its walls: no production, research, power or fire for 25 s."
 msgstr ""
 
 #: game/data/maps/salt_flats/map.json
@@ -1934,6 +2038,14 @@ msgstr ""
 
 #: game/data/units/us_shorad.json
 msgid "Short-Range Air Defense"
+msgstr ""
+
+#: game/data/units/us_hero.json
+msgid "Shorts out enemy vehicles and drones within 12 m of a point up to 30 m away: they can't move or fire for 12 s."
+msgstr ""
+
+#: game/data/units/eu_hero.json
+msgid "Shuts down enemy vehicles and drones within 18 m of a point up to 70 m away: they can't move or fire for 10 s."
 msgstr ""
 
 #: game/data/scenarios/op_homecoming_1.json
@@ -2054,6 +2166,10 @@ msgstr ""
 
 #: game/data/units/kp_strike_jet.json
 msgid "Strike Jet"
+msgstr ""
+
+#: game/data/buildings/ae_strike_package.json
+msgid "Strike Package"
 msgstr ""
 
 #: game/data/buildings/ae_strike_package.json
@@ -2300,6 +2416,10 @@ msgstr ""
 msgid "Turtle"
 msgstr ""
 
+#: game/data/buildings/eu_cruise_battery.json
+msgid "Twelve low-flying cruise missiles on the area. Short-range air defense near the target can stop them."
+msgstr ""
+
 #: game/data/maps/twin_ridge/map.json
 msgid "Twin Ridge"
 msgstr ""
@@ -2330,6 +2450,14 @@ msgstr ""
 
 #: game/src/ui/match_stats.gd
 msgid "Units lost"
+msgstr ""
+
+#: game/data/units/ae_hero.json
+msgid "Units within 25 m get 30% of their health back and reload 20% faster for 15 s."
+msgstr ""
+
+#: game/data/units/kp_hero.json
+msgid "Units within 30 m get a quarter of their health back and reload 25% faster for 15 s."
 msgstr ""
 
 #: game/src/ui/replay_menu.gd
@@ -2520,6 +2648,10 @@ msgstr ""
 msgid "autocannons"
 msgstr ""
 
+#: game/src/ui/command_menus.gd
+msgid "building"
+msgstr ""
+
 #: game/src/ui/unit_hints.gd
 msgid "buildings"
 msgstr ""
@@ -2546,6 +2678,14 @@ msgstr ""
 
 #: game/src/ui/command_menus.gd
 msgid "needs %s"
+msgstr ""
+
+#: game/src/ui/command_menus.gd
+msgid "needs commander rank %d"
+msgstr ""
+
+#: game/src/ui/command_menus.gd
+msgid "only one at a time"
 msgstr ""
 
 #: game/src/ui/unit_hints.gd

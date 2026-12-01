@@ -1,0 +1,14 @@
+{
+  "id": "us_hero_carbine",
+  "status": "first-pass numbers (P4-10 heroes, our own designs)",
+  "damage": 30,
+  "damage_type": "small_arms",
+  "range_cm": 4000,
+  "reload_ms": 800,
+  "projectile": "instant",
+  "targets": [
+    "ground",
+    "drone",
+    "air"
+  ]
+}

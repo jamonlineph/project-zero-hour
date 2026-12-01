@@ -37,8 +37,8 @@ static func step(world: SimWorld) -> void:
 		if e.aircraft != null and e.aircraft.jet and e.aircraft.docked:
 			continue
 		# Jammed drones can't fire; spoofed ones fire only at their spoofed target.
-		if e.drone != null and e.drone.jammed:
-			continue
+		if (e.drone != null and e.drone.jammed) or e.stunned_until > world.tick:
+			continue   # (nor can anything an EMP hit, P4-10)
 		if e.drone != null and e.drone.spoofed_ticks > 0:
 			_fire_spoofed(world, e)
 			continue

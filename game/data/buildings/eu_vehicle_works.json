@@ -27,7 +27,8 @@
     "eu_heavy_mbt",
     "eu_lr_sam",
     "eu_wheeled_gun",
-    "eu_mortar_carrier"
+    "eu_mortar_carrier",
+    "eu_hero"
   ],
   "visual": {
     "model": "res://assets/models/buildings/eu_vehicle_works.glb",

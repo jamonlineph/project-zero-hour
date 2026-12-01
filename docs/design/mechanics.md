@@ -31,6 +31,7 @@ Status: ✅ built · 🔄 in progress · ⬜ planned
 | Weapons | Range, reload, instant / ballistic / guided projectiles, splash (enemies only), min range, target categories | P1-08 | ✅ |
 | Damage types × armor classes | Damage multiplier table (`game/data/damage_matrix.json`, [combat.md](combat.md)) | P1-09 | ✅ |
 | Attack orders | Attack unit, attack-move, stop, hold position (guard later) | P1-10 | ✅ |
+| Heroes | One elite unit per faction from commander rank 3, one at a time; EMP (enemy vehicles and drones stop) and Rally (heal, faster reloads) abilities (`HeroAbilities`; units-and-buildings.md) | P4-10 | ✅ |
 | Salvage crates (skirmish option) | A destroyed vehicle leaves a crate worth 20% of its cost; the first ground unit of any side to reach it collects the credits; crates last 90 s (`SalvageSystem`) | P4-10 | ✅ |
 | Stances | Aggressive (default: idle units engage enemies that come near and return to their spot, within a 30 m leash), hold ground, hold fire (`Stances`) | P4-10 | ✅ |
 | Queued orders | A move, attack-move or attack given with Shift waits for the unit's current order to end, then starts; a group keeps its layout from step to step; an attack on a target that died or went out of sight is skipped; any other order drops the queue (`Waypoints`, in the sim and the replay) | P4-09 | ✅ |

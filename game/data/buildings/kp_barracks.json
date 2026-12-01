@@ -20,7 +20,8 @@
     "kp_infantry_squad",
     "kp_at_team",
     "kp_spotter_officer",
-    "kp_infiltrators"
+    "kp_infiltrators",
+    "kp_hero"
   ],
   "visual": {
     "model": "res://assets/models/buildings/kp_barracks.glb",

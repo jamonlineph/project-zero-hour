@@ -77,6 +77,11 @@ var order_from_y: int = 0
 ## ints each (order, x, y, target entity).
 var waypoints: Array[int] = []
 var stance: int = Stance.AGGRESSIVE
+## Hero abilities (P4-10, HeroAbilities): an EMP stops it until this tick; a
+## rally speeds its reloads by rally_reload percent until rallied_until.
+var stunned_until: int = 0
+var rallied_until: int = 0
+var rally_reload: int = 0
 ## Chasing an enemy on its own (an aggressive unit, Stances): it returns to
 ## home_x/home_y when the enemy is gone or it strays too far.
 var engaged: bool = false
@@ -113,6 +118,10 @@ func write_hash(h: SimHash) -> void:
 		h.add_int(order_from_y)
 	if stance != Stance.AGGRESSIVE:   # stances (P4-10): only when not the default
 		h.add_int(stance)
+	if stunned_until != 0 or rallied_until != 0:   # hero abilities (P4-10)
+		h.add_int(stunned_until)
+		h.add_int(rallied_until)
+		h.add_int(rally_reload)
 	if engaged:
 		h.add_int(home_x)
 		h.add_int(home_y)

@@ -13,6 +13,7 @@ extends RefCounted
 ##   map. Its cooldown is the charge, which starts when the building is
 ##   finished (start_charge) and again after each launch; everyone can see
 ##   it count down. A disabled or unfinished building can't fire.
+## - "emp" and "rally" (P4-10, heroes): see HeroAbilities.
 
 
 static func apply_command(world: SimWorld, c: SimCommand) -> void:
@@ -89,4 +90,8 @@ static func _use(world: SimWorld, e: SimEntity, a: AbilityDef, c: SimCommand) ->
 			t.building.disabled_until = maxi(t.building.disabled_until, world.tick + a.duration_ticks)
 			world.events.append({"type": "disabled", "id": t.id, "until": t.building.disabled_until})
 			return true
+		"emp":
+			return HeroAbilities.emp(world, e, a, c.target_x, c.target_y)
+		"rally":
+			return HeroAbilities.rally(world, e, a)
 	return false

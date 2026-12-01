@@ -1,0 +1,53 @@
+{
+  "id": "eu_hero",
+  "faction": "eu",
+  "role": "hero",
+  "name": "Cyber Warfare Command Vehicle",
+  "armor_class": "light_vehicle",
+  "status": "first-pass numbers (P4-10 heroes, our own designs)",
+  "_doc": "The EU's hero: a jamming command vehicle that blacks out enemy armor and hacks buildings from afar.",
+  "hero": true,
+  "requires_rank": 3,
+  "max_hp": 1600,
+  "cost": 1800,
+  "speed_cm_per_s": 700,
+  "turn_rate_deg_per_s": 90,
+  "radius_cm": 300,
+  "vision_cm": 7000,
+  "build_time_ms": 30000,
+  "requires": [
+    "eu_vehicle_works"
+  ],
+  "weapons": [
+    "eu_hmg"
+  ],
+  "jammer": {
+    "radius_cm": 3000,
+    "strength": 1
+  },
+  "abilities": [
+    {
+      "id": "blackout",
+      "kind": "emp",
+      "name": "Blackout",
+      "description": "Shuts down enemy vehicles and drones within 18 m of a point up to 70 m away: they can't move or fire for 10 s.",
+      "range_cm": 7000,
+      "radius_cm": 1800,
+      "duration_s": 10,
+      "cooldown_s": 75
+    },
+    {
+      "id": "cyber_intrusion",
+      "kind": "disable",
+      "name": "Cyber Intrusion",
+      "description": "Hacks an enemy building within 60 m: no production, research, power or fire for 30 s.",
+      "range_cm": 6000,
+      "duration_s": 30,
+      "cooldown_s": 60
+    }
+  ],
+  "visual": {
+    "model": "res://assets/models/units/eu_hero.glb",
+    "icon": "res://assets/icons/units/eu_hero.png"
+  }
+}

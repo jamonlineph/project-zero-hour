@@ -123,15 +123,23 @@ func _ability_entries(slots: int) -> Array[Dictionary]:
 				if s != null and s.def_id == e.def_id and world.tick >= int(s.ability_ready.get(a.id, 0)):
 					ready = true
 			var aid: String = a.id
-			var label: String = a.name
+			var instant: bool = a.kind == "rally"   # needs no target: used at once (P4-10)
+			var user: int = e.id
+			var label: String = Loc.t(a.name)
 			if a.kind == "superweapon" and not ready:
 				var left: int = maxi(0, int(e.ability_ready.get(a.id, 0)) - world.tick) / SimWorld.TICK_RATE
-				label = "%s\n%d:%02d" % [a.name, left / 60, left % 60]
+				label = "%s\n%d:%02d" % [Loc.t(a.name), left / 60, left % 60]
 			out.append({"label": label, "enabled": ready,
-				"tooltip": Loc.t("%s Then tap or click the %s.") % [a.description, "building" if a.kind == "disable" else "target point"],
+				"tooltip": Loc.t(a.description) if instant else Loc.t("%s Then tap or click the %s.") % [Loc.t(a.description),
+					Loc.t("building") if a.kind == "disable" else Loc.t("target point")],
 				"action": func() -> void:
 					_selection.disarm()
-					_selection.ability_armed = aid})
+					if instant:
+						var u: SimEntity = _runner.world.get_entity(user)
+						if u != null:
+							_runner.submit(SimCommand.make_use_ability(_selection.selected, aid, u.x, u.y))
+					else:
+						_selection.ability_armed = aid})
 	return out
 
 
@@ -228,19 +236,31 @@ func _production_menu(world: SimWorld, building: SimEntity) -> Array[Dictionary]
 			continue
 		var queued: int = building.building.queue.count(unit_id)
 		var cost: int = ProductionSystem.price(world, building.def_id, def, _selection.local_player_id)   # P3-02e, P5-02
+		var hero_block: String = _hero_block(world, def)   # heroes: rank, one at a time (P4-10)
 		var ok: bool = player.credits >= cost and world.has_requirements(_selection.local_player_id, def.requires) \
-			and building.building.queue.size() < SimBuilding.MAX_QUEUE
+			and building.building.queue.size() < SimBuilding.MAX_QUEUE and hero_block == ""
 		var bid: int = building.id
 		entries.append({
 			"label": "%s\n%d%s" % [Loc.t(def.name), cost, " (x%d)" % queued if queued > 0 else ""],
 			"icon": _icon(def.icon_path),
 			"enabled": ok,
-			"tooltip": Loc.t("%s (%d credits). Right-click or Shift+key cancels one.%s") % [Loc.t(def.name), cost, "" if ok else _missing(world, def.requires, cost)] \
+			"tooltip": Loc.t("%s (%d credits). Right-click or Shift+key cancels one.%s") % [Loc.t(def.name), cost,
+				"" if ok else _missing(world, def.requires, cost) + hero_block] \
 				+ "\n" + UnitHints.text(world.content, def),   # strong against / weak to (P4-09)
 			"action": func() -> void: _runner.submit(SimCommand.make_produce(bid, unit_id)),
 			"alt_action": func() -> void: _cancel_last(bid, unit_id),
 		})
 	return entries
+
+
+## Why a hero can't be trained now (P4-10, HeroAbilities), as " - ...", or "".
+func _hero_block(world: SimWorld, def: UnitDef) -> String:
+	var pid: int = _selection.local_player_id
+	if def.requires_rank > world.get_player(pid).rank:
+		return " - " + Loc.t("needs commander rank %d") % def.requires_rank
+	if def.hero and HeroAbilities.has_hero(world, pid, def.id):
+		return " - " + Loc.t("only one at a time")
+	return ""
 
 
 func _cancel_last(building_id: int, unit_id: String) -> void:

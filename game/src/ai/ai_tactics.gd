@@ -88,6 +88,11 @@ static func use_abilities(world: SimWorld, units: Array[SimEntity], cmds: Array[
 		for a: AbilityDef in def.abilities:
 			if world.tick < int(e.ability_ready.get(a.id, 0)):
 				continue
+			if a.kind == "rally":   # heroes (P4-10): when the units around are fighting
+				if _rally_worth(world, e, a):
+					cmds.append(SimCommand.make_use_ability([e.id], a.id, e.x, e.y))
+					break
+				continue
 			var reach: int = a.range + (SimWorld.MAX_UNIT_RADIUS if a.kind == "disable" else 0)
 			var target: SimEntity = _ability_target(world, e, a, reach)
 			if target != null:
@@ -103,6 +108,8 @@ static func _ability_target(world: SimWorld, e: SimEntity, a: AbilityDef, reach:
 			continue
 		if a.kind == "disable" and (t.building == null or t.building.is_disabled(world.tick)):
 			continue
+		if a.kind == "emp" and (t.building != null or not HeroAbilities.EMP_CLASSES.has(t.armor_class) or t.stunned_until > world.tick):
+			continue   # an EMP only stops vehicles (P4-10)
 		if not world.can_see(e.player_id, t.x, t.y):
 			continue
 		# Buildings first, then the nearest; ids break ties.
@@ -111,6 +118,23 @@ static func _ability_target(world: SimWorld, e: SimEntity, a: AbilityDef, reach:
 			best = t
 			best_score = score
 	return best
+
+
+## A rally is worth it when an enemy is within 40 m and at least three of
+## our units (the hero included) would get it.
+static func _rally_worth(world: SimWorld, e: SimEntity, a: AbilityDef) -> bool:
+	var enemy_near: bool = false
+	for t: SimEntity in world.query_enemies(e.player_id, e.x, e.y, 40 * Fx.ONE):
+		if not t.dead and t.building == null and world.can_see(e.player_id, t.x, t.y):
+			enemy_near = true
+			break
+	if not enemy_near:
+		return false
+	var friends: int = 0
+	for t: SimEntity in world.query_radius(e.x, e.y, a.radius):
+		if not t.dead and t.building == null and t.player_id == e.player_id:
+			friends += 1
+	return friends >= 3
 
 
 ## True if one of our superweapons is charged (P3-03).

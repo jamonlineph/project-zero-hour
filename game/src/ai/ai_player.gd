@@ -106,11 +106,12 @@ func think(world: SimWorld) -> Array[SimCommand]:
 		_seed(world)
 	var mine := _Mine.new(world, player_id)
 	_keep_builders(world, mine, cmds)
-	var reserve: int = _build(world, mine, cmds)
+	var hero_hold: int = AiProduction.hero_pending(world, self, mine.buildings)   # save for the hero first (P4-10)
+	var reserve: int = _build(world, mine, cmds, hero_hold)
 	_gatherers(world, mine, cmds, reserve)
 	AiProduction.produce(world, self, mine.army, mine.buildings, cmds, reserve)
 	_military(world, mine, cmds)
-	AiStrategy.research(world, self, mine.buildings, reserve, cmds)
+	AiStrategy.research(world, self, mine.buildings, reserve + hero_hold, cmds)
 	if difficulty != "easy" or (world.tick / think_interval) % 2 == 0:
 		AiStrategy.powers(world, self, mine.hq, mine.army, cmds)
 	return cmds
@@ -181,7 +182,7 @@ func _keep_builders(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> vo
 
 ## Places the next building of the build order. Returns credits to keep in
 ## reserve for it (0 if nothing is waiting).
-func _build(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> int:
+func _build(world: SimWorld, mine: _Mine, cmds: Array[SimCommand], hero_hold: int = 0) -> int:
 	var idle: SimEntity = null
 	for e: SimEntity in mine.builders:
 		if e.builder.target_id == 0 and not e.mover.has_target:
@@ -211,7 +212,7 @@ func _build(world: SimWorld, mine: _Mine, cmds: Array[SimCommand]) -> int:
 	if laying:   # minefields only from money the army doesn't need (P3-10b)
 		if world.get_player(player_id).credits < cost + AiArmy.MINE_RESERVE:
 			return 0
-	elif world.get_player(player_id).credits < cost:
+	elif world.get_player(player_id).credits < cost + hero_hold:
 		return cost
 	var spot: Vector2i
 	if laying:

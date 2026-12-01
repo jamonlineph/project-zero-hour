@@ -7,7 +7,7 @@ The English text is the message id (gettext). Collected:
   tooltip_text =, _button(...), _cycle(...), _header(...), _tool(...), _make(...), "label": and
   "tooltip": entries, open_game_over(...));
 - from game/data: names and descriptions of units, buildings, upgrades,
-  powers and faction Commands; map names; AI personality names and descriptions; Gauntlet
+  powers and faction Commands, and of unit and building abilities; map names; AI personality names and descriptions; Gauntlet
   intros; faction names from MatchConfig; difficulty names.
 
 Usage: python3 tools/extract_strings.py          writes the template
@@ -87,6 +87,10 @@ def _from_data(found):
             _add(found, d.get("name", ""), rel)
             if key != "maps":
                 _add(found, d.get("description", ""), rel)
+            for a in d.get("abilities", []) if isinstance(d, dict) else []:   # unit and building abilities
+                if isinstance(a, dict):
+                    _add(found, a.get("name", ""), rel)
+                    _add(found, a.get("description", ""), rel)
     pers = os.path.join(data, "ai", "personalities.json")
     with open(pers, encoding="utf-8") as f:
         for k, v in json.load(f).items():

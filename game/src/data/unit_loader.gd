@@ -126,6 +126,8 @@ static func load_unit(db: ContentDb, path: String) -> void:
 	u.cage_hits = int(src.get("cage_hits", 0))
 	u.decoy_of = str(src.get("decoy_of", ""))
 	u.requires_unlock = str(src.get("requires_unlock", ""))
+	u.hero = bool(src.get("hero", false))   # one at a time (P4-10, HeroRules)
+	u.requires_rank = int(src.get("requires_rank", 0))
 	u.arrives_by = str(src.get("arrives_by", ""))
 	var jam: Variant = src.get("jammer", null)
 	if jam is Dictionary:
@@ -188,6 +190,11 @@ static func parse_ability(db: ContentDb, src: Variant, path: String) -> AbilityD
 	a.strike_id = str(d.get("strike", ""))
 	a.count = maxi(1, int(d.get("count", 1)))
 	a.duration_ticks = ContentDb.ms_to_ticks(int(d.get("duration_s", 0)) * 1000)
+	a.radius = Fx.from_ratio(int(d.get("radius_cm", 0)), 100)
+	a.heal_percent = int(d.get("heal_percent", 0))
+	a.reload_percent = int(d.get("reload_percent", 0))
+	if (a.kind == "emp" or a.kind == "rally") and (a.radius <= 0 or a.duration_ticks <= 0):
+		db.errors.append("%s: %s ability '%s' needs radius_cm and duration_s" % [path, a.kind, a.id])
 	if (a.kind == "strike" or a.kind == "superweapon") and a.strike_id == "":
 		db.errors.append("%s: strike ability '%s' needs a strike" % [path, a.id])
 	return a

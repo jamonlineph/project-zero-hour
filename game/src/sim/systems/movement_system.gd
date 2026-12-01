@@ -12,8 +12,8 @@ static func step(world: SimWorld) -> void:
 	for id: int in world.entity_ids:
 		var e: SimEntity = world.entities[id]
 		var m: SimMover = e.mover
-		if m == null or not m.has_target or m.needs_path or m.paused:
-			continue
+		if m == null or not m.has_target or m.needs_path or m.paused or e.stunned_until > world.tick:
+			continue   # (an EMP'd vehicle stands still, P4-10)
 		var wx: int = m.target_x
 		var wy: int = m.target_y
 		if m.path_index < m.path.size():

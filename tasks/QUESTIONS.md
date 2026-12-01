@@ -77,3 +77,7 @@ Format:
 ### Q-9 · Direction for finishing the game — ANSWERED 2026-11-30
 - **Answer:** "Do your best to complete the game. Decide what's best to make it like Generals: Zero Hour" (owner). The owner delegates the design calls needed for that.
 - **Agent's note (binding with the answer):** golden rule 1 still applies. "Like Zero Hour" means its genre mechanics, pace and classic look, built from original content: no names, units, powers, maps, story, art or UI layouts from that game. First steps taken under this answer: faction Commands (sub-faction variants, P5-02), a post-match score screen, radar alerts and queued waypoint orders.
+
+### Q-10 · Hero units: what should they be? — ANSWERED 2026-12-01
+- **Answer:** "Finish the missing features and continue working on it. You decide what's best for the game" (owner, 2026-11-30), on top of Q-9. The agent designed one original hero per faction (docs/design/units-and-buildings.md, "Heroes"): an infantry commander for America and North Korea, a command vehicle for the UAE and the EU, commander rank 3, one at a time, with the new EMP and Rally abilities. Nothing is taken from another game's heroes; the owner can rename or rework them at any time.
+

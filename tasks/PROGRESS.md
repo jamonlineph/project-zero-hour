@@ -4,6 +4,18 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-01: P4-10 hero units (Claude Code, branch claude/phase-0-wrapup)
+- Done (design delegated by the owner, recorded as Q-10; all our own designs):
+  - **Four heroes**, one per faction, commander rank 3, one at a time (alive or queued; a fallen one can be trained again): America's **Pathfinder Commander** (stealthy infantry; EMP Charge, Laser Designation), North Korea's **Artillery Marshal** (spotter officer; Rocket Barrage, Rally the Troops), the UAE's **Falcon Command Vehicle** (Drone Swarm, Field Command), the EU's **Cyber Warfare Command Vehicle** (jamming field; Blackout, Cyber Intrusion). Table in docs/design/units-and-buildings.md, "Heroes".
+  - **New ability kinds** (`HeroAbilities`): `emp` stops enemy vehicles and drones in an area (no moving, no firing: `SimEntity.stunned_until`, checked by MovementSystem and CombatSystem); `rally` heals the hero's side nearby at once and speeds their reloads for a while (`rallied_until`, `rally_reload`, through `InteropSystem.reload_ticks`). Both hashed only when set. `UnitDef.hero` and `requires_rank` with the training rule in `BaseCommands` and the build button's tooltip.
+  - **Computers** train their hero (`AiProduction._hero`): with half its price in hand they save for the rest, and new buildings and research wait (`hero_pending`); poorer than that, the army comes first. They fire EMPs at vehicles only and rally when an enemy is within 40 m and at least three of their units would get it (`AiTactics`). Checked in computer-vs-computer matches on Riverside: heroes out around 5:00–5:30, every ability used.
+  - Ability names and descriptions of every unit and building are now translatable (the extractor reads them; the grid shows `Loc.t`), with Spanish for all of them.
+  - Hero models and icons from the Blender generators (beret, shoulder boards and radio whip on the infantry heroes; command vehicles with an electronics mast).
+- Tests: new `test_heroes.gd` (6: one hero per faction at rank 3 from one building; rank and one-at-a-time rules; EMP stops a tank, not infantry, and wears off; rally heals a quarter, speeds reloads and wears off; a computer trains its hero, saves for it, but not when poor; a computer rallies only in a fight). `tools/run_tests.sh` -> 566 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok. Screenshot: `docs/screenshots/features/heroes.png`.
+- Not verified: hero balance in human play; whether the UAE and EU should field theirs sooner (they cost 1800).
+- Next: replay seeking, North Korea–EU balance, free-for-all fairness (P4-10).
+- For the owner: rename or rework the heroes any time (Q-10).
+
 ## 2026-11-30: P4-10 skirmish options and salvage crates (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Options screen** (`SkirmishOptionsMenu`, "Options" beside "Watch computers", which was shortened from "Watch computer vs computer"): Superweapons on/off, Starting force (base only, or a small army of two infantry squads, an anti-tank team and two tanks: rules `start_army`), Salvage crates on/off, Game speed 75–150%. `SkirmishOptions.apply` writes them into the scenario (`superweapons`, `salvage`, extra `spawns`, `game_speed`), so replays and saves carry them; the defaults add nothing, so older scenarios play exactly as before.

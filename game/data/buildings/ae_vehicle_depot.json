@@ -25,7 +25,8 @@
     "ae_laser_cuas",
     "ae_shorad",
     "ae_howitzer",
-    "ae_dune_hunter"
+    "ae_dune_hunter",
+    "ae_hero"
   ],
   "visual": {
     "model": "res://assets/models/buildings/ae_vehicle_depot.glb",
