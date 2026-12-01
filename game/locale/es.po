@@ -149,6 +149,10 @@ msgstr "Aeródromo"
 msgid "Alert"
 msgstr "Alerta"
 
+#: game/src/view/voice_lines.gd
+msgid "Alert. Enemy strike weapon detected."
+msgstr "Alerta. Arma de ataque enemiga detectada."
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "All seven commanders beaten. Well done, commander."
 msgstr "Los siete comandantes, derrotados. Bien hecho, comandante."
@@ -329,6 +333,10 @@ msgstr "Confirmar antes de vender un edificio"
 msgid "Connecting to %s..."
 msgstr "Conectando con %s..."
 
+#: game/src/view/voice_lines.gd
+msgid "Construction finished."
+msgstr "Construcción terminada."
+
 #: game/src/ui/settings_menu.gd
 msgid "Controls"
 msgstr "Controles"
@@ -400,6 +408,10 @@ msgstr "EMPATE"
 #: game/src/main/main.gd
 msgid "Defeat"
 msgstr "Derrota"
+
+#: game/src/view/voice_lines.gd
+msgid "Defeat. All units, withdraw."
+msgstr "Derrota. Todas las unidades, retirada."
 
 #: game/src/ui/touch_bar.gd
 msgid "Deselect all"
@@ -521,6 +533,10 @@ msgstr "Vehículo de mando Halcón"
 msgid "Field Command"
 msgstr "Mando de campaña"
 
+#: game/src/view/voice_lines.gd
+msgid "Field commander deployed."
+msgstr "Comandante de campo desplegado."
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "Fight"
 msgstr "Combatir"
@@ -640,6 +656,10 @@ msgstr "Casa"
 #: game/data/buildings/us_hypersonic_battery.json
 msgid "Hypersonic Strike"
 msgstr "Ataque hipersónico"
+
+#: game/src/view/voice_lines.gd
+msgid "Incoming strike. Take cover."
+msgstr "Ataque entrante. A cubierto."
 
 #: game/src/ui/settings_menu.gd
 msgid "Interface size"
@@ -869,6 +889,10 @@ msgstr "Operaciones"
 msgid "Options"
 msgstr "Opciones"
 
+#: game/src/view/voice_lines.gd
+msgid "Our forces are taking fire."
+msgstr "Nuestras fuerzas están bajo fuego."
+
 #: game/src/main/main.gd
 msgid "Out of sync with the other player at tick %d. A replay was saved to %s: please send it with a bug report."
 msgstr "Desincronizado con el otro jugador en el tick %d. Se guardó una repetición en %s: envíala con un informe de error."
@@ -933,6 +957,10 @@ msgstr "El jugador %d ha vuelto."
 msgid "Player %d left the game. A computer took over."
 msgstr "El jugador %d ha abandonado la partida. La computadora ocupa su puesto."
 
+#: game/src/view/voice_lines.gd
+msgid "Power grid overloaded."
+msgstr "Red eléctrica sobrecargada."
+
 #: game/src/ui/match_stats.gd
 msgid "Powers used"
 msgstr "Poderes usados"
@@ -948,6 +976,10 @@ msgstr "Puntería de precisión"
 #: game/src/ui/settings_menu.gd
 msgid "Press a key..."
 msgstr "Pulsa una tecla..."
+
+#: game/src/view/voice_lines.gd
+msgid "Promotion received. New command powers available."
+msgstr "Ascenso recibido. Nuevos poderes de mando disponibles."
 
 #: game/src/ui/settings_menu.gd
 msgid "Quality preset"
@@ -1036,6 +1068,10 @@ msgstr "Repeticiones"
 #: game/src/ui/upgrade_menu.gd
 msgid "Research %s (%d credits)%s"
 msgstr "Investigar %s (%d créditos)%s"
+
+#: game/src/view/voice_lines.gd
+msgid "Research complete."
+msgstr "Investigación completada."
 
 #: game/src/ui/settings_menu.gd
 msgid "Reset"
@@ -1229,6 +1265,10 @@ msgstr "Fuerte contra: %s."
 msgid "Style: %s"
 msgstr "Estilo: %s"
 
+#: game/src/ui/settings_menu.gd
+msgid "Subtitles for the announcer"
+msgstr "Subtítulos del anunciador"
+
 #: game/src/ui/skirmish_options_menu.gd
 msgid "Superweapons: %s"
 msgstr "Superarmas: %s"
@@ -1349,6 +1389,10 @@ msgstr "EAU"
 msgid "Undo"
 msgstr "Deshacer"
 
+#: game/src/view/voice_lines.gd
+msgid "Unit deployed."
+msgstr "Unidad desplegada."
+
 #: game/src/ui/match_stats.gd
 msgid "Units built"
 msgstr "Unidades fabricadas"
@@ -1385,6 +1429,14 @@ msgstr "VICTORIA"
 msgid "Victory"
 msgstr "Victoria"
 
+#: game/src/view/voice_lines.gd
+msgid "Victory. The field is ours."
+msgstr "Victoria. El campo es nuestro."
+
+#: game/src/view/voice_lines.gd
+msgid "Warning. Hostile fire on our base."
+msgstr "Atención. Fuego enemigo sobre nuestra base."
+
 #: game/src/ui/main_menu.gd
 msgid "Watch computers"
 msgstr "Ver a las computadoras"
@@ -1392,6 +1444,10 @@ msgstr "Ver a las computadoras"
 #: game/src/editor/map_editor.gd
 msgid "Water"
 msgstr "Agua"
+
+#: game/src/view/voice_lines.gd
+msgid "We lost a structure."
+msgstr "Hemos perdido una estructura."
 
 #: game/src/ui/unit_hints.gd
 msgid "Weak to: %s."

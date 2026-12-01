@@ -26,8 +26,8 @@ Every item below is built from our own designs, generated or commissioned, under
 | Sub-factions (Commands), heroes, veterancy | Two Commands per faction, one hero each, three veteran ranks | ✅ |
 | Classic unit tricks | Garrison, transports, stealth, mines, crushing, salvage crates, stances, waypoints, control groups | ✅ |
 | Match pace | Computer matches end in about 8–13 minutes on Riverside; never measured against a target for human play | ◐ |
-| **Unit voices and an announcer** | Radio chirps only; no spoken lines at all | ✗ |
-| **Music** | One generated track | ◐ |
+| **Unit voices and an announcer** | ✅ 2026-12-01 (P4-15): generated radio voices, 13 announcements and replies per faction, subtitles | ✅ |
+| **Music** | ✅ 2026-12-01 (P4-16): the main theme plus a battle theme that comes in with the fighting, and victory and defeat stings | ✅ |
 | **Sound effects** | About 20 generated sounds; no engine loops, no distance variants, no ambience | ◐ |
 | Feedback moments | Rank-up and unit-ready cues exist, but they're small | ◐ |
 | Multiplayer staples | LAN and online play; no chat, no observers; at most 4 players | ◐ |
@@ -45,7 +45,7 @@ Every item below is built from our own designs, generated or commissioned, under
 | Deaths and wrecks | Dark wrecks that sink away; bridges collapse; buildings don't crumble | ◐ |
 | Construction | Buildings rise out of the ground; no scaffolding or work effects | ◐ |
 | **Terrain** | Biome colors and one ground texture; no roads, rock, cliffs or painted detail | ◐ |
-| Lighting | One sun and environment for every biome | ◐ |
+| Lighting | ✅ 2026-12-01 (P4-18): sun, sky and exposure per biome | ✅ |
 | **Interface** | Clear, but plain dark buttons; no themed frames, portraits or faction skins | ◐ |
 | Menus and loading | Plain lists of buttons | ◐ |
 

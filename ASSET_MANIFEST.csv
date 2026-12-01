@@ -1,5 +1,8 @@
 path,author,source,license,generated_by,notes
+game/assets/audio/music/battle_theme.ogg,Project Zero Hour contributors,tools/gen_music_battle.py (procedural),CC-BY-SA-4.0,script,music: battle theme (P4-16)
+game/assets/audio/music/defeat.ogg,Project Zero Hour contributors,tools/gen_music_battle.py (procedural),CC-BY-SA-4.0,script,music: defeat sting (P4-16)
 game/assets/audio/music/main_theme.ogg,Project Zero Hour contributors,tools/gen_music.py (procedural),CC-BY-SA-4.0,script,music: main theme (P2-18)
+game/assets/audio/music/victory.ogg,Project Zero Hour contributors,tools/gen_music_battle.py (procedural),CC-BY-SA-4.0,script,music: victory sting (P4-16)
 game/assets/audio/sfx/ack.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/ack_2.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/audio/sfx/ack_3.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
@@ -61,7 +64,6 @@ game/assets/audio/voice/kp_move_3.ogg,Project Zero Hour contributors,"tools/gen_
 game/assets/audio/voice/kp_select_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
 game/assets/audio/voice/kp_select_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
 game/assets/audio/voice/kp_select_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
-game/assets/audio/voice/lines.json,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,subtitles for the voice lines
 game/assets/audio/voice/us_attack_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
 game/assets/audio/voice/us_attack_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
 game/assets/audio/voice/us_attack_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)

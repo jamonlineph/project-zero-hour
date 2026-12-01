@@ -31,6 +31,7 @@ var director: CameraDirector
 var mission_ui: MissionUi   ## briefing and objectives of a scripted mission (P4-04b)
 ## Loading a saved game (P3-22): fast-forwarding until done.
 var loader: SaveLoader
+var music: MusicPlayer   ## calm or battle music by the fighting, stings at the end (P4-16)
 var viewer: ReplayViewer   ## watching a replay (P4-09), or null
 var stats := MatchStats.new()   ## for the score screen at the end
 var radar := RadarAlerts.new()   ## where we're under attack (P4-09)
@@ -40,7 +41,8 @@ var _loading_label: Label
 func _ready() -> void:
 	InputActions.register()
 	UiTheme.apply(get_tree())
-	add_child(MusicPlayer.new())
+	music = MusicPlayer.new()
+	add_child(music)
 	content = ContentDb.new()
 	if not content.load_all(ContentDb.INDEX_PATH, ModLoader.mod_dirs()):   # mods (P3-17)
 		for message: String in content.errors:
@@ -171,6 +173,7 @@ func _ready() -> void:
 	selection.name = "SelectionController"
 	selection.setup(runner, game_view, rts_camera, hud.selection_box, local_player)
 	selection.selection_changed.connect(hud.on_selection_changed)
+	VoiceCues.wire(game_view.sounds, selection, hud, world.get_player(local_player).faction)   # P4-15
 	selection.selection_changed.connect(func(ids: Array[int]) -> void:
 		if not ids.is_empty():
 			game_view.sounds.play_ack())
@@ -244,12 +247,15 @@ func _process(_delta: float) -> void:
 	stats.observe(world, runner.pending_events)   # before the end screen reads it
 	var now: int = Time.get_ticks_msec()
 	if radar.observe_deaths(runner.pending_events, local_player, now) or radar.observe(world, local_player, now):
-		game_view.sounds.play_ui("under_attack")   # its own gap keeps it from repeating
+		VoiceCues.under_attack(game_view.sounds, radar)   # the alarm and the announcer (P4-15)
+	VoiceCues.check_power(game_view.sounds, world.get_player(local_player))
 	hud.touch_bar.alert_button.visible = radar.has_fresh(now)
 	if world.game_over and not _game_over_shown:
 		_game_over_shown = true
 		var my_team: int = world.team_of(local_player)
 		var won: bool = world.winner_team != 0 and world.winner_team == my_team
+		VoiceCues.game_over(game_view.sounds, won, world.winner_team == 0)
+		music.play_sting(won)
 		pause_menu.open_game_over("Draw" if world.winner_team == 0 else ("Victory" if won else "Defeat"),
 			stats.table(world, local_player))
 		if won and _gauntlet_step >= 0:
@@ -257,6 +263,7 @@ func _process(_delta: float) -> void:
 		if mission_ui != null:
 			mission_ui.finished(won)   # the next mission of the operation unlocks (P4-04b)
 	game_view.play_events(runner.pending_events)
+	music.note_combat(MusicPlayer.combat_in(runner.pending_events, world, local_player))
 	_shake_for(runner.pending_events)
 	for ev: Dictionary in runner.pending_events:   # "Ally: attack here" was sent (P3-23b)
 		if ev["type"] == "ally_call" and int(ev["player"]) == local_player:
@@ -348,29 +355,7 @@ func _start_focus() -> Vector3:
 
 
 func _build_environment() -> void:
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	var sky := Sky.new()
-	sky.sky_material = ProceduralSkyMaterial.new()
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	# Checked on a real render: full sky ambient plus the sun washed every
-	# color out to near white. Less ambient keeps the muted palette readable.
-	env.ambient_light_energy = 0.45
-	env.ambient_light_sky_contribution = 0.6
-	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 0.9
-	var world_env := WorldEnvironment.new()
-	world_env.environment = env
-	add_child(world_env)
-
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-50.0, -35.0, 0.0)
-	sun.shadow_enabled = true
-	sun.light_energy = 0.9
-	sun.add_to_group("shadow_lights")   # GameSettings turns shadows on and off
-	add_child(sun)
+	Lighting.build(self, map_def.biome)   # sun, sky and exposure per biome (P4-18)
 
 	# Terrain materials darken under the local player's fog of war (P1-27).
 	fog = FogOfWar.new()

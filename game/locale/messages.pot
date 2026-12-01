@@ -256,6 +256,10 @@ msgstr ""
 msgid "Alert"
 msgstr ""
 
+#: game/src/view/voice_lines.gd
+msgid "Alert. Enemy strike weapon detected."
+msgstr ""
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "All seven commanders beaten. Well done, commander."
 msgstr ""
@@ -612,6 +616,10 @@ msgstr ""
 msgid "Connecting to %s..."
 msgstr ""
 
+#: game/src/view/voice_lines.gd
+msgid "Construction finished."
+msgstr ""
+
 #: game/data/scenarios/op_long_watch_1.json
 msgid "Contact east: infantry and carriers."
 msgstr ""
@@ -722,6 +730,10 @@ msgstr ""
 
 #: game/src/main/main.gd
 msgid "Defeat"
+msgstr ""
+
+#: game/src/view/voice_lines.gd
+msgid "Defeat. All units, withdraw."
 msgstr ""
 
 #: game/data/buildings/ae_procurement_office.json
@@ -988,6 +1000,10 @@ msgstr ""
 msgid "Field Repair"
 msgstr ""
 
+#: game/src/view/voice_lines.gd
+msgid "Field commander deployed."
+msgstr ""
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "Fight"
 msgstr ""
@@ -1222,6 +1238,10 @@ msgstr ""
 
 #: game/data/buildings/us_hypersonic_battery.json
 msgid "Hypersonic Strike"
+msgstr ""
+
+#: game/src/view/voice_lines.gd
+msgid "Incoming strike. Take cover."
 msgstr ""
 
 #: game/data/units/eu_ifv.json game/data/units/kp_ifv.json game/data/units/us_ifv.json
@@ -1636,6 +1656,10 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
+#: game/src/view/voice_lines.gd
+msgid "Our forces are taking fire."
+msgstr ""
+
 #: game/src/main/main.gd
 msgid "Out of sync with the other player at tick %d. A replay was saved to %s: please send it with a bug report."
 msgstr ""
@@ -1716,6 +1740,10 @@ msgstr ""
 msgid "Power Station"
 msgstr ""
 
+#: game/src/view/voice_lines.gd
+msgid "Power grid overloaded."
+msgstr ""
+
 #: game/data/scenarios/op_training_1.json
 msgid "Power is on: the top bar shows how much you make and use. Now have the engineer build a barracks. Your truck keeps bringing credits from the supply site; leave it working."
 msgstr ""
@@ -1750,6 +1778,10 @@ msgstr ""
 
 #: game/data/scenarios/op_sandglass_2.json
 msgid "Procurement"
+msgstr ""
+
+#: game/src/view/voice_lines.gd
+msgid "Promotion received. New command powers available."
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -1854,6 +1886,10 @@ msgstr ""
 
 #: game/src/ui/upgrade_menu.gd
 msgid "Research %s (%d credits)%s"
+msgstr ""
+
+#: game/src/view/voice_lines.gd
+msgid "Research complete."
 msgstr ""
 
 #: game/data/ai/personalities.json
@@ -2184,6 +2220,10 @@ msgstr ""
 msgid "Style: %s"
 msgstr ""
 
+#: game/src/ui/settings_menu.gd
+msgid "Subtitles for the announcer"
+msgstr ""
+
 #: game/src/ui/skirmish_options_menu.gd
 msgid "Superweapons: %s"
 msgstr ""
@@ -2444,6 +2484,10 @@ msgstr ""
 msgid "Undo"
 msgstr ""
 
+#: game/src/view/voice_lines.gd
+msgid "Unit deployed."
+msgstr ""
+
 #: game/src/ui/match_stats.gd
 msgid "Units built"
 msgstr ""
@@ -2528,8 +2572,16 @@ msgstr ""
 msgid "Victory"
 msgstr ""
 
+#: game/src/view/voice_lines.gd
+msgid "Victory. The field is ours."
+msgstr ""
+
 #: game/data/gauntlet.json
 msgid "Viper throws everything at you before your factories are warm. Hold the first rush."
+msgstr ""
+
+#: game/src/view/voice_lines.gd
+msgid "Warning. Hostile fire on our base."
 msgstr ""
 
 #: game/src/ui/main_menu.gd
@@ -2542,6 +2594,10 @@ msgstr ""
 
 #: game/data/scenarios/op_clear_sky_3.json
 msgid "We can see their whole base now. Finish it."
+msgstr ""
+
+#: game/src/view/voice_lines.gd
+msgid "We lost a structure."
 msgstr ""
 
 #: game/src/ui/unit_hints.gd

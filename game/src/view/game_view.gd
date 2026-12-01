@@ -187,6 +187,8 @@ func play_events(events: Array[Dictionary]) -> void:
 			"died":
 				if reveal_all or world.can_see(local_player_id, ev["x"], ev["y"]):
 					EventEffects.died(self, ev)
+			"superweapon_fired":   # its aim point pulses for everyone (P4-13)
+				EventEffects.superweapon_fired(self, ev)
 			"intercepted", "intercept_failed":
 				# Active protection firing (P2-06).
 				if not world.can_see(local_player_id, ev["x"], ev["y"]):
@@ -200,6 +202,26 @@ func play_events(events: Array[Dictionary]) -> void:
 			"built":
 				if int(ev["player"]) == local_player_id:
 					sounds.play_ui("build_complete")
+
+
+## A white flash over the whole screen for a superweapon-sized blast (P4-13).
+var flashes: int = 0
+var _flash: ColorRect
+
+func flash() -> void:
+	flashes += 1
+	if not is_inside_tree():
+		return
+	if _flash == null:
+		var layer := CanvasLayer.new()
+		layer.layer = 5
+		add_child(layer)
+		_flash = ColorRect.new()
+		_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		layer.add_child(_flash)
+	_flash.color = Color(1.0, 0.97, 0.9, 0.55)
+	_flash.create_tween().tween_property(_flash, "color:a", 0.0, 0.5)
 
 
 func _ground(x: float, z: float) -> float:

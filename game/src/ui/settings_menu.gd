@@ -85,6 +85,8 @@ func _build_rows() -> void:
 		settings.camera_shake = (settings.camera_shake + 2) % 3).name = "CameraShake"
 	_cycle("Confirm before selling a building", "On" if settings.confirm_sell else "Off",
 		func() -> void: settings.confirm_sell = not settings.confirm_sell).name = "ConfirmSell"
+	_cycle("Subtitles for the announcer", "On" if settings.subtitles else "Off",
+		func() -> void: settings.subtitles = not settings.subtitles).name = "Subtitles"
 	_cycle("Language", Loc.LANGUAGES.get(settings.language, settings.language), func() -> void:
 		var codes: Array = Loc.LANGUAGES.keys()
 		settings.language = codes[(codes.find(settings.language) + 1) % codes.size()]).name = "Language"

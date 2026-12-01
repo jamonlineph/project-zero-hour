@@ -15,6 +15,9 @@ extends Node
 ## See docs/design/controls-and-ui.md.
 
 signal selection_changed(ids: Array[int])
+## An order went out to the selection (its SimCommand.Type), for the units'
+## spoken replies (P4-15).
+signal ordered(command_type: int)
 ## A finger held still on the battlefield (the HUD opens the radial menu).
 signal long_pressed(screen_pos: Vector2)
 
@@ -140,6 +143,7 @@ func queueing() -> bool:
 func submit_order(c: SimCommand) -> void:
 	c.queued = queueing()
 	runner.submit(c)
+	ordered.emit(int(c.type))   # the units answer (P4-15, VoiceCues)
 
 
 ## Runs a pending order (attack-move, patrol, power, ability, spoof, guard)

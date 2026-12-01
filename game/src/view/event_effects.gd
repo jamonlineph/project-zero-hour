@@ -12,6 +12,8 @@ extends RefCounted
 ##   a dust cloud, debris, a shockwave and a large scorch mark.
 
 const BIG_BLAST_M: float = 4.0   ## splash radius from which blasts throw debris and a ring
+const GIANT_BLAST_M: float = 10.0   ## superweapon-sized: a column, a flash, a wide ring (P4-13)
+const TARGET_SECONDS: float = 10.0  ## how long a superweapon's aim point pulses
 
 
 static func hit(gv: GameView, ev: Dictionary) -> void:
@@ -29,7 +31,28 @@ static func hit(gv: GameView, ev: Dictionary) -> void:
 	if radius_m >= BIG_BLAST_M:
 		gv.effects.play(CombatEffects.Kind.DEBRIS, at + Vector3(0.0, ground + 0.5, 0.0), 0.8)
 		gv.marks.ring(Vector3(at.x, ground, at.z), radius_m)
+	if radius_m >= GIANT_BLAST_M:
+		_giant(gv, at, ground, radius_m)
+		return
 	gv.sounds.play_at("explosion_small", at)
+
+
+## A superweapon-sized blast: a huge fireball, a second wide ring, a rising
+## smoke column that lingers, and a white flash on the screen.
+static func _giant(gv: GameView, at: Vector3, ground: float, radius_m: float) -> void:
+	gv.effects.play(CombatEffects.Kind.DEATH, at + Vector3(0.0, ground + 2.0, 0.0), clampf(radius_m * 0.35, 3.0, 6.0))
+	gv.effects.play(CombatEffects.Kind.SPARKS, at + Vector3(0.0, ground + 1.0, 0.0), 3.0)
+	gv.effects.play(CombatEffects.Kind.DEBRIS, at + Vector3(0.0, ground + 1.0, 0.0), 2.0)
+	gv.marks.ring(Vector3(at.x, ground, at.z), radius_m * 1.7)
+	gv.marks.column(Vector3(at.x, ground + 2.0, at.z), clampf(radius_m * 0.3, 2.5, 5.0), 8.0)
+	gv.flash()
+	gv.sounds.play_at("explosion_large", at)
+
+
+## Everyone sees where a superweapon will land, as soon as it's launched.
+static func superweapon_fired(gv: GameView, ev: Dictionary) -> void:
+	var at := Vector3(Fx.to_float(ev["x"]), 0.0, Fx.to_float(ev["y"]))
+	gv.marks.target(Vector3(at.x, gv._ground(at.x, at.z), at.z), 12.0, TARGET_SECONDS)
 
 
 static func died(gv: GameView, ev: Dictionary) -> void:

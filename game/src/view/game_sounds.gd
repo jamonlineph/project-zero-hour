@@ -24,6 +24,7 @@ const BY_DAMAGE: Dictionary = {
 	"thermobaric": "artillery",
 }
 
+var voice: VoicePlayer   ## the announcer and unit replies (P4-15)
 var _streams: Dictionary[String, AudioStream] = {}
 var _players: Array[AudioStreamPlayer3D] = []
 var _next: int = 0
@@ -41,6 +42,11 @@ static func ensure_buses() -> void:
 		var index: int = AudioServer.bus_count - 1
 		AudioServer.set_bus_name(index, bus)
 		AudioServer.set_bus_send(index, "Master")
+
+
+func _init() -> void:
+	voice = VoicePlayer.new()
+	add_child(voice)
 
 
 func _ready() -> void:
@@ -97,7 +103,11 @@ func play_ui(sound: String, now_ms: int = -1) -> bool:
 
 
 ## A radio acknowledgement, one of a few variants (view-side randomness).
+## A selection reply: a unit's voice line (P4-15), or a radio chirp when
+## there's none.
 func play_ack() -> bool:
+	if voice.reply("select"):
+		return true
 	return play_ui(ACKS[randi() % ACKS.size()])
 
 
@@ -111,18 +121,32 @@ func play_alert(ev: Dictionary, world: SimWorld, local_player_id: int) -> void:
 		"strike_launched":
 			if not mine:
 				play_ui("strike_incoming")
+				voice.announce("strike_incoming")
 		"researched", "upgraded":
 			if mine:
 				play_ui("upgrade_complete")
+				if ev["type"] == "researched":
+					voice.announce("research_done")
 		"rank_up":
 			if mine:
 				play_ui("rank_up")
+				voice.announce("rank_up")
 		"produced":   # a unit of ours is ready (P4-09)
 			if mine:
 				play_ui("unit_ready")
+				var def: UnitDef = world.content.get_unit(str(ev.get("def_id", ""))) if world.content != null else null
+				voice.announce("hero_ready" if def != null and def.hero else "unit_ready")
+		"built":
+			var b: BuildingDef = world.content.get_building(str(ev.get("def_id", ""))) if world.content != null else null
+			if mine:
+				voice.announce("build_complete")
+			elif b != null and b.is_superweapon() and world.are_enemies(local_player_id, int(ev.get("player", 0))):
+				voice.announce("superweapon_detected")
 		"died":
 			if mine:
 				play_ui("under_attack")
+				if world.content != null and world.content.get_building(str(ev.get("def_id", ""))) != null:
+					voice.announce("structure_lost")
 		"jammed_shot":
 			if world.can_see(local_player_id, ev["x"], ev["y"]):
 				play_at("jam_static", Vector3(Fx.to_float(ev["x"]), 1.0, Fx.to_float(ev["y"])))

@@ -39,6 +39,8 @@ var colorblind_colors: bool = false
 var language: String = ""
 ## Accessibility (P3-20): selling a building needs a second tap within 3 s.
 var confirm_sell: bool = true
+## Announcer lines also shown as text (P4-15).
+var subtitles: bool = true
 ## Accessibility (P3-20): camera shake on big explosions, 0 off, 1 reduced, 2 full.
 var camera_shake: int = 2
 ## Bus name -> linear volume 0..1.
@@ -153,6 +155,7 @@ func save_to(path: String) -> Error:
 	cfg.set_value("video", "battery_saver", battery_saver)
 	cfg.set_value("accessibility", "colorblind_colors", colorblind_colors)
 	cfg.set_value("accessibility", "confirm_sell", confirm_sell)
+	cfg.set_value("accessibility", "subtitles", subtitles)
 	cfg.set_value("accessibility", "camera_shake", camera_shake)
 	cfg.set_value("ui", "ui_scale", ui_scale)
 	cfg.set_value("ui", "language", language)
@@ -185,6 +188,7 @@ func load_from(path: String) -> void:
 	battery_saver = bool(cfg.get_value("video", "battery_saver", battery_saver))
 	colorblind_colors = bool(cfg.get_value("accessibility", "colorblind_colors", colorblind_colors))
 	confirm_sell = bool(cfg.get_value("accessibility", "confirm_sell", confirm_sell))
+	subtitles = bool(cfg.get_value("accessibility", "subtitles", subtitles))
 	camera_shake = clampi(int(cfg.get_value("accessibility", "camera_shake", camera_shake)), 0, 2)
 	ui_scale = clampf(float(cfg.get_value("ui", "ui_scale", ui_scale)), 0.5, 2.0)
 	language = str(cfg.get_value("ui", "language", language))

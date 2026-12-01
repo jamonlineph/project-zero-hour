@@ -4,6 +4,17 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-01: P4-15 voices, P4-16 music, P4-13 superweapon spectacle, P4-18 lighting (Claude Code, branch claude/phase-0-wrapup)
+- Done (voices, music and art supplied by the agent at the owner's word, Q-11):
+  - **Voices**: `tools/gen_voices.py` makes 49 lines with espeak-ng (rule-based formant synthesis, no MBROLA, no AI model) through a radio filter; all our own wording. The announcer covers 13 events: base or forces under attack, unit ready, hero ready, construction finished, low power, enemy superweapon detected, incoming strike, promotion, research complete, structure lost, victory and defeat. Each faction has three select, move and attack replies in its own voice. `VoicePlayer` (Voice bus) never lets replies overlap and spaces announcements per event; urgent ones get through. `VoiceCues` connects orders, radar alerts, low power and the end of the match. The subtitle text lives in the generated `VoiceLines` (code, so it's always exported); a new setting shows the announcer's lines, with Spanish subtitles.
+  - **Music**: `tools/gen_music_battle.py` composes a battle theme (E minor, 132 BPM, 58 s loop) and victory and defeat stings with gen_music's building blocks. `MusicPlayer` raises an intensity from the hits and deaths the player can see; above 6 the battle theme fades in over the main theme, and after 10 s of quiet it fades out. At the end the loops fade and the sting plays once.
+  - **Superweapons**: the aim point pulses red for every player as soon as one is launched; blasts of 10 m or more add a huge fireball, a second wide ring, a smoke column that lingers 8 s and a white screen flash.
+  - **Lighting**: `Lighting` presets per biome (temperate, desert, winter); main.gd builds the environment with one call.
+- Tests: new `test_voice.gd` (6); `test_audio.gd` +2 (the music follows the fighting; only visible combat counts); `test_effects_pass2.gd` +2 (superweapon aim and giant blast; light per biome). Full run: 577 passed and `test_effects_pass2` didn't load because a new class was added during the run; re-run after an import: those 7 and the voice and audio tests pass (23), smoke main/menu/lan ok; `check_repo` ok. Screenshot: `features/lighting_by_biome.png`.
+- Not verified: how the generated voices and music sound to a person (no listening here): the owner should listen and say what to change.
+- Next: P4-22 feedback and controls, P4-14 sound pass, P4-21 interface art, P4-17 terrain.
+- For the owner: listen to the voices and the battle music in a skirmish.
+
 ## 2026-12-01: P4-11 effects pass 2, P4-12 damage states (Claude Code, branch claude/phase-0-wrapup)
 - Done (the owner: "ok start doing those", and decided that the agent supplies voices, music and art, Q-11):
   - Generated effect sprites (smoke puff, flame, glow, shockwave ring, scorch mark) in `game/assets/textures/fx/` from `tools/gen_textures.py` (a separate seed, so the other textures are byte-identical).
@@ -11,7 +22,7 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
   - New: `GroundMarks` (scorch marks, shockwave rings), `ProjectileView` (shells and missiles visible in flight, missile smoke trails), `DamageFx` (smoke and fire on hurt vehicles, aircraft and buildings, burning wrecks, strike trails, vehicle dust), `EventEffects` (what hits and deaths look like; buildings go up in four blasts and a dust cloud).
   - Voice lines generated for the next step (P4-15, not wired yet): `tools/gen_voices.py`, 49 lines in `game/assets/audio/voice/`.
 - Tests: new `test_effects_pass2.gd` (5). `tools/run_tests.sh` -> 575 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok. Screenshots: `features/effects_battle_hits.png`, `features/effects_battle_wrecks.png`.
-- Performance: measured on the harness's 300-unit battle, the damage checks cost about 0.13 ms a frame and projectiles under 0.01 ms. `tools/run_perf.sh` on this machine swings ±15% between runs (sim-only scenarios too) and flags the view scenarios, which were already borderline on CI since art pass 2 (CI run of 2026-12-01 00:52: view +58%, effects +86%). The view baselines will be re-recorded from CI's own numbers after this push.
+- Performance: measured on the harness's 300-unit battle, the damage checks cost about 0.13 ms a frame and projectiles under 0.01 ms. `tools/run_perf.sh` on this machine swings ±15% between runs (sim-only scenarios too) and flags the view scenarios, which were already borderline on CI since art pass 2 (CI run of 2026-12-01 00:52: view +58%, effects +86%). Update: CI's own run of this push passed the harness easily (view_300 0.246 against a baseline of 0.298, effects_50 0.264 against 0.289), so the baseline stays as it is.
 - Not verified: the effects on a phone (GPU particles; the battery saver halves them).
 - Next: P4-15 voices (wire the generated lines), P4-13 superweapon spectacle, P4-16 music.
 - For the owner: screenshots above; Q-11 records your decision on voices, music and art.

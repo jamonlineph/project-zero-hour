@@ -143,3 +143,31 @@ func test_a_destroyed_tank_burns_on_its_wreck() -> void:
 			flames += 1
 	assert_true(flames >= 2, "the wreck doesn't burn and smoke")
 	gv.free()
+
+
+func test_superweapons_show_their_aim_and_land_big() -> void:
+	var w := _world()
+	var gv: GameView = _view(w)
+	gv.reveal_all = true
+	gv.play_events([{"type": "superweapon_fired", "player": 2, "def_id": "kp_heavy_missile_site",
+		"x": Fx.from_int(80), "y": Fx.from_int(80)}] as Array[Dictionary])
+	assert_eq(gv.marks.targets_shown, 1, "no aim marker for a superweapon")
+	gv.play_events([{"type": "hit", "x": Fx.from_int(80), "y": Fx.from_int(80), "radius": Fx.from_int(15)}] as Array[Dictionary])
+	assert_eq(gv.marks.columns_made, 1, "a giant blast left no smoke column")
+	assert_eq(gv.flashes, 1, "a giant blast didn't flash")
+	assert_eq(gv.marks.rings_made, 2)
+	gv.play_events([{"type": "hit", "x": Fx.from_int(40), "y": Fx.from_int(40), "radius": Fx.from_int(6)}] as Array[Dictionary])
+	assert_eq(gv.flashes, 1, "an ordinary blast flashed the screen")
+	gv.free()
+
+
+func test_each_biome_has_its_own_light() -> void:
+	var holder := Node3D.new()
+	var sun: DirectionalLight3D = Lighting.build(holder, "winter")
+	assert_true(sun.rotation_degrees.x > -45.0, "the winter sun isn't low")
+	assert_eq(holder.get_child_count(), 2, "no environment or no sun")
+	var desert: Dictionary = Lighting.preset("desert")
+	var temperate: Dictionary = Lighting.preset("temperate")
+	assert_true(desert["energy"] > temperate["energy"] and desert["pitch"] < temperate["pitch"])
+	assert_eq(Lighting.preset("no_such_biome"), temperate)
+	holder.free()

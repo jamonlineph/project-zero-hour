@@ -104,3 +104,37 @@ func test_our_units_ready_play_a_cue_others_dont() -> void:
 	s.play_alert({"type": "produced", "player": 1, "def_id": "us_mbt"}, w, 1)
 	assert_eq(s.played, 1, "two units at once played the cue twice")
 	s.free()
+
+
+func test_the_music_follows_the_fighting() -> void:
+	var m := MusicPlayer.new()
+	assert_true(m.battle.stream is AudioStreamOggVorbis, "no battle track")
+	assert_true((m.battle.stream as AudioStreamOggVorbis).loop)
+	assert_false(m.in_battle)
+	m.note_combat(MusicPlayer.BATTLE_AT + 1.0)
+	m.step(0.1)
+	assert_true(m.in_battle, "a fight didn't start the battle music")
+	for i: int in int(MusicPlayer.CALM_AFTER_S * 10.0) + 200:
+		m.step(0.1)
+	assert_false(m.in_battle, "the battle music never calmed down")
+	m.play_sting(true)
+	m.note_combat(50.0)
+	m.step(0.1)
+	assert_false(m.in_battle, "the music went back to battle after the match ended")
+	m.free()
+
+
+func test_combat_counts_only_what_the_player_sees() -> void:
+	var w := SimWorld.new(1, 64, 64)
+	var none: float = MusicPlayer.combat_in([{"type": "hit", "x": Fx.from_int(30), "y": Fx.from_int(30), "radius": 0}] as Array[Dictionary], w, 1)
+	assert_eq(none, 0.0, "a hit in the fog raised the music")
+	w.spawn_unit(_db_unit("us_mbt"), 1, Fx.from_int(30), Fx.from_int(30))
+	w.vision.update(w)
+	var seen: float = MusicPlayer.combat_in([{"type": "died", "x": Fx.from_int(32), "y": Fx.from_int(30)}] as Array[Dictionary], w, 1)
+	assert_eq(seen, 3.0)
+
+
+func _db_unit(id: String) -> UnitDef:
+	var db := ContentDb.new()
+	assert_true(db.load_all())
+	return db.get_unit(id)
