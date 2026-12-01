@@ -174,6 +174,7 @@ func start_match() -> void:
 	else:
 		sc = MatchConfig.lan(content, str(menu.get("map_id")), str(menu.get("faction")), str(menu.get("enemy")), credits,
 			str(menu.get("command")), str(menu.get("enemy_command")))
+	sc = SkirmishOptions.apply(content, sc)   # the host's Options screen (P4-10); game speed stays single player
 	var config: Dictionary = {"scenario": sc, "seed": int(Time.get_unix_time_from_system()) % 1000000,
 		"content_hash": content.content_hash}
 	session.start_match(config)

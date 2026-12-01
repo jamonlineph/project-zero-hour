@@ -32,7 +32,7 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
   - The main menu's screen openers share one `_open` helper (it was going past 400 lines); the 2v2/FFA row labels moved to `MenuSides.team_row`.
   - Hero models (art only for the next step): `us_hero`, `kp_hero` (one figure with a beret, shoulder boards and a radio whip) and `ae_hero`, `eu_hero` (command vehicles with an electronics mast and whips), from the Blender generators.
 - Tests: new `test_skirmish_options.gd` (8: defaults change nothing; superweapons off for players and computers; a starting army on each side; game speed; options cycle; salvage dropped, collected and paid; crates expire and need the option; the screen's labels). smoke_menu: the Options screen opens and its Superweapons row toggles. `tools/run_tests.sh` -> 560 tests, 0 failed, smoke main/menu/lan ok; `check_repo` ok.
-- Not verified: options in LAN/online games (the LAN menu doesn't apply them yet).
+- Not verified: options in LAN/online games (the LAN menu doesn't apply them yet). Update 2026-12-01: the host's options now go into the LAN/online scenario too (`LanMenu.start_match`; game speed stays single player); smoke_lan ok.
 - Next: hero units (P4-10).
 - For the owner: none.
 
