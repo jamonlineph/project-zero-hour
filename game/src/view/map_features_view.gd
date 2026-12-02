@@ -1,10 +1,13 @@
 class_name MapFeaturesView
 extends Node3D
-## Map scenery that isn't ground (P2-12): the water surface and obstacles
+## Map scenery that isn't ground (P2-12): the water surface (rippling since
+## P4-17, water.gdshader) and obstacles
 ## from MapDef, styled by the map's biome (Biomes, P3-23). Town houses
 ## (P3-05, HouseModel) and bridges (P3-11, BridgeModel) are buildings.
 ## Placeholder shapes in the classic military RTS look; they use fog
 ## materials so unexplored areas stay dark. View only.
+
+const WATER_SHADER: Shader = preload("res://src/view/water.gdshader")
 
 var _fog: FogOfWar
 var _ground: Callable
@@ -40,6 +43,12 @@ func _add_water(def: MapDef) -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(x1 - x0, z1 - z0)
 	var water := _mesh(plane, _pal["water"], "Water")
+	if _fog != null:   # ripples and glints (P4-17); still ice in winter
+		var mat: ShaderMaterial = _fog.make_material(_pal["water"], WATER_SHADER)
+		mat.set_shader_parameter("ripple_strength", 0.0 if def.biome == "winter" else 0.35)
+		mat.set_shader_parameter("alpha_value", 0.95 if def.biome == "winter" else 0.85)
+		water.material_override = mat
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	water.position = Vector3((x0 + x1) / 2.0, def.water_level_cm / 100.0, (z0 + z1) / 2.0)
 
 

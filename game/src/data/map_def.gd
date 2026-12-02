@@ -36,6 +36,10 @@ var biome: String = "temperate"
 ## [{"rect": Rect2i in meters, "color": "#rrggbb"}]; TerrainView blends each
 ## in over a soft edge.
 var ground_patches: Array[Dictionary] = []
+## Roads (view only, P4-17): [{"width": meters, "points": PackedVector2Array
+## in meters}]. TerrainView paints them as gravel tracks; the sim never reads
+## them. Planned along vehicle paths by RoadPlanner (tools/gen_roads.sh).
+var roads: Array[Dictionary] = []
 ## The looks a map can pick (the view styles each one: Biomes, P3-23).
 const BIOMES: PackedStringArray = ["temperate", "desert", "winter"]
 

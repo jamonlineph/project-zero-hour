@@ -226,16 +226,19 @@ func test_old_frontier_barriers_stop_vehicles_only() -> void:
 
 
 ## Ground patches (view only, P3-23c): Salt Flats' salt is loaded, mirrored,
-## and the ground in its middle comes out much lighter than the desert sand.
+## covers the ground in its middle and not the bases, and is much lighter than
+## the desert sand (terrain layers since P4-17).
 func test_salt_flats_ground_patch() -> void:
 	var m: MapDef = _db().get_map("salt_flats")
 	assert_eq(m.ground_patches.size(), 1)
 	var r: Rect2i = m.ground_patches[0]["rect"]
 	assert_eq(r.position.x, m.width_m - r.end.x, "the salt flat isn't mirrored")
-	var pal: Dictionary = Biomes.palette(m.biome)
-	var inside: Color = TerrainView._color(m, 192.0, 192.0, m.height_at_m(192.0, 192.0), 0.0, 4.0, pal)
-	var outside: Color = TerrainView._color(m, 40.0, 140.0, m.height_at_m(40.0, 140.0), 0.0, 4.0, pal)
-	assert_true(inside.get_luminance() > outside.get_luminance() + 0.1, "the salt flat isn't lighter than the sand")
+	assert_true(TerrainLayers._patch(m, 192.0, 192.0).x > 0.95, "the middle isn't salt")
+	assert_eq(TerrainLayers._patch(m, 40.0, 140.0).x, 0.0, "salt reaches the bases")
+	var salt := Color.html(str(m.ground_patches[0]["color"]))
+	var sand: Image = (load(TerrainLayers.TEXTURE_DIR + "sand.png") as Texture2D).get_image()
+	sand.resize(1, 1, Image.INTERPOLATE_BILINEAR)
+	assert_true(salt.get_luminance() > sand.get_pixel(0, 0).get_luminance() + 0.1, "the salt flat isn't lighter than the sand")
 
 
 func _flood(map: SimMap, from: Vector2i) -> Dictionary[Vector2i, bool]:

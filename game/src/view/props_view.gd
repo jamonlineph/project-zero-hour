@@ -70,7 +70,7 @@ func build(def: MapDef, fog: FogOfWar) -> void:
 
 
 ## True where a prop may stand: dry, not steep, away from bases, buildings,
-## obstacles, roads (bridges) and supply sites.
+## obstacles, roads, bridges and supply sites.
 func _clear(def: MapDef, x: float, z: float) -> bool:
 	if x < 2.0 or z < 2.0 or x > def.width_m - 2.0 or z > def.height_m - 2.0:
 		return false
@@ -92,7 +92,18 @@ func _clear(def: MapDef, x: float, z: float) -> bool:
 		for r: PackedInt32Array in rects:
 			if x > r[0] - 2.0 and x < r[0] + r[2] + 2.0 and z > r[1] - 2.0 and z < r[1] + r[3] + 2.0:
 				return false
-	return true
+	return not on_road(def, Vector2(x, z), 1.5)
+
+
+## True within `margin` meters of a road's edge (P4-17).
+static func on_road(def: MapDef, p: Vector2, margin: float) -> bool:
+	for road: Dictionary in def.roads:
+		var pts: PackedVector2Array = road["points"]
+		var reach: float = float(road["width"]) * 0.5 + margin
+		for i: int in pts.size() - 1:
+			if p.distance_to(Geometry2D.get_closest_point_to_segment(p, pts[i], pts[i + 1])) < reach:
+				return true
+	return false
 
 
 func _near_water(def: MapDef, x: float, z: float) -> bool:

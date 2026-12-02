@@ -63,6 +63,12 @@ static func load_map(db: ContentDb, path: String) -> void:
 			m.ground_patches.append({"rect": Rect2i(int(gp[0]), int(gp[1]), int(gp[2]), int(gp[3])), "color": str(gp[4])})
 		else:
 			db.errors.append("%s: ground patches must be [x_m, y_m, w_m, h_m, \"#rrggbb\"]" % path)
+	for rd: Variant in src.get("roads_m", []):
+		var road: Dictionary = road_of(rd)
+		if road.is_empty():
+			db.errors.append("%s: roads must be [width_m, x1, y1, x2, y2, ...] with at least two points" % path)
+		else:
+			m.roads.append(road)
 	m.biome = str(src.get("biome", "temperate"))
 	if not MapDef.BIOMES.has(m.biome):
 		db.errors.append("%s: unknown biome '%s' (temperate, desert or winter)" % [path, m.biome])
@@ -72,6 +78,18 @@ static func load_map(db: ContentDb, path: String) -> void:
 	if src.has("height"):
 		_load_heights(db, m, path.get_base_dir().path_join(str(src["height"])), int(src.get("height_scale_cm", 0)), path)
 	db.maps[m.id] = m
+
+
+## A road from [width_m, x1, y1, x2, y2, ...] (P4-17), or {} if malformed.
+static func road_of(src: Variant) -> Dictionary:
+	if not src is Array or (src as Array).size() < 5 or (src as Array).size() % 2 == 0:
+		return {}
+	var a: Array = src
+	var points := PackedVector2Array()
+	for i: int in range(1, a.size(), 2):
+		points.append(Vector2(float(a[i]), float(a[i + 1])))
+	var width: float = float(a[0])
+	return {"width": width, "points": points} if width > 0.0 else {}
 
 
 ## A list of whole-number rows of `size` values each (map rectangles).

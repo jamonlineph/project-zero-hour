@@ -2,7 +2,7 @@ class_name MapPreview
 extends Control
 ## A small top-down picture of a map for the skirmish menu (P4-09, a genre
 ## staple): ground shaded by height in the map's biome colors, water,
-## obstacles, bridges, houses, supply sites (gold), capturable buildings
+## roads (P4-17), obstacles, bridges, houses, supply sites (gold), capturable buildings
 ## (white) and the numbered start positions in their players' colors.
 ## Drawn from the MapDef alone; no match is built. UI only.
 
@@ -78,6 +78,11 @@ func _draw() -> void:
 	if _ground != null:
 		draw_texture_rect(_ground, area, false)
 	var pal: Dictionary = Biomes.palette(map.biome)
+	for road: Dictionary in map.roads:   # P4-17
+		var pts := PackedVector2Array()
+		for q: Vector2 in road["points"]:
+			pts.append(origin + q * s)
+		draw_polyline(pts, Color(0.62, 0.57, 0.48, 0.85), maxf(1.5, float(road["width"]) * s * 0.6))
 	for o: PackedInt32Array in map.obstacles_m:
 		draw_rect(Rect2(origin + Vector2(o[0], o[1]) * s, Vector2(o[2], o[3]) * s), pal["obstacle_color"])
 	for b: PackedInt32Array in map.bridges_m:

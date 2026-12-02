@@ -62,6 +62,16 @@ Captured on a machine without a GPU, through a virtual display and software Open
 | `hud_skin_kp.png` | The HUD in North Korea's skin (brown plates, red accents), the HQ selected with its portrait (`--watch=salt_flats --side=kp --enemy=us --select=kp_command_hq`) |
 | `hud_skin_us.png` | The HUD in America's skin (slate plates, pale blue accents) and the top bar's icons |
 
+## Terrain pass 2 (`terrain/`, P4-17, 2026-12-02)
+
+| File | What |
+|---|---|
+| `riverside_road.png` | Grass, the base's worn pad and the gravel road with its ruts to the bridge (`--watch=riverside --camera=90,165,80 --reveal`) |
+| `riverside_water.png` | The rippling river under the north bridge (`--camera=128,72,50`) |
+| `desert_crossroads_roads.png` | Rippled sand, reddish worn ground and roads between the mesas (`--watch=desert_crossroads --camera=96,180,90`) |
+| `canyon_maze_rock.png` | Rock at the foot of the canyon walls and the road through the middle (`--watch=canyon_maze --camera=128,128,110`) |
+| `frostwood_roads.png` | Snow with plowed roads through the village (`--watch=frostwood --camera=128,80,90`) |
+
 ## Gameplay phases (`gameplay_phases/`, 2026-11-27)
 
 One computer-vs-computer match on Riverside, seen from North Korea's side (`--watch=riverside --side=kp --director --reveal --seed=1020 --speed=3`, recorded with Godot's movie writer; see `docs/08-testing-and-qa.md`). The video itself is not in the repo (27 MB); rebuild it with that command.

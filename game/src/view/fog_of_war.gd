@@ -30,9 +30,9 @@ func setup(sim_world: SimWorld, player_id: int) -> void:
 
 
 ## A terrain material of this color that darkens under the fog.
-func make_material(color: Color) -> ShaderMaterial:
+func make_material(color: Color, shader: Shader = SHADER) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
-	m.shader = SHADER
+	m.shader = shader
 	m.set_shader_parameter("albedo", color)
 	m.set_shader_parameter("fog_texture", texture)
 	var v: SimVision = world.vision

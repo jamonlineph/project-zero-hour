@@ -31,6 +31,7 @@ var supply: Array[Vector3i] = []            ## x, y, credits
 var neutrals: Array[Dictionary] = []        ## {"def", "x", "y"}
 var houses: Array[Rect2i] = []
 var terrain := MapTerrain.new()   ## hills, water and bridges
+var roads: Array = []   ## [[width_m, x1, y1, ...]] as map.json holds them (P4-17); kept as they are
 
 
 ## A rock or forest (impassable) over the rectangle between two corners.
@@ -143,6 +144,8 @@ func to_json() -> Dictionary:
 		"start_positions_m": starts.map(func(s: Vector2i) -> Array: return [s.x, s.y]),
 		"supply_sites_m": supply.map(func(s: Vector3i) -> Array: return [s.x, s.y, s.z]),
 	}
+	if not roads.is_empty():
+		d["roads_m"] = roads.duplicate(true)
 	terrain.write_json(d, size_m)
 	return d
 
@@ -165,6 +168,7 @@ static func from_json(d: Dictionary) -> MapDoc:
 	for s: Variant in d.get("supply_sites_m", []):
 		doc.supply.append(Vector3i(int(s[0]), int(s[1]), int(s[2])))
 	doc.terrain = MapTerrain.from_json(d)
+	doc.roads = (d.get("roads_m", []) as Array).duplicate(true)
 	return doc
 
 
@@ -188,6 +192,10 @@ func to_map_def() -> MapDef:
 		m.supply_sites.append(PackedInt32Array([s.x, s.y, s.z]))
 	for r: Rect2i in terrain.bridges:
 		m.bridges_m.append(PackedInt32Array([r.position.x, r.position.y, r.size.x, r.size.y]))
+	for r: Variant in roads:
+		var road: Dictionary = MapLoader.road_of(r)
+		if not road.is_empty():
+			m.roads.append(road)
 	if not terrain.is_flat():
 		m.heights_cm = terrain.heights_cm(size_m)
 		m.max_step_cm = MapTerrain.MAX_STEP_CM

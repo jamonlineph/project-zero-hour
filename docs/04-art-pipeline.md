@@ -177,3 +177,11 @@ Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_asset
 - **Icons:** credits (bullion bars), power (a bolt), rank (a star) and time (a stopwatch), white with a dark outline so the accent color tints them.
 - **Portraits:** the selection panel reuses the Blender-rendered build icons (`assets/icons/`) when one type is selected.
 - **Menus:** the main menu sits on a plate over a live battle (`MenuBattle`: its own 3D world in a SubViewport at 60% resolution, muted, off in battery-saver mode); `LoadingScreen` shows the map, the sides and a tip while the match builds.
+
+## Terrain pass 2 (2026-12-02, P4-17)
+
+- **Layers** (`tools/gen_terrain_textures.py`, `game/assets/textures/terrain/`): grass, dirt with dried cracks, layered rock with joints and lichen, rippled sand, snow with drifts, and a gravel road with two wheel ruts. Each is tileable (noise made in frequency space; cracks from a wrapping cell pattern).
+- **Mixing** (`terrain_layers.gdshader`, `TerrainLayers`): the biome's base layer (grass, sand or snow) with dirt, rock, road and wet earth weighted per 2 m vertex. Every layer is sampled at two scales mixed by slow noise so the repeat doesn't show; rock is projected from three sides so cliff faces don't smear. Biomes tint the shared layers (reddish dirt and sandstone in the desert, cold in winter).
+- **Roads** follow the map's `roads_m`: the across coordinate keeps the ruts in the middle of the road, the along coordinate runs them along it. The edge is sharpened in the shader, but diagonal roads still soften over a cell or two; a finer road mask is a possible later step.
+- **Water** (`water.gdshader`): two drifting ripple layers bend the normal for sun glints, slightly see-through over the wet banks; frozen water in winter is still and glossy.
+- **Cost:** building the ground takes about 0.4 s on a 384 m map on a desktop CPU, once at load; the shader takes nine texture samples per pixel.

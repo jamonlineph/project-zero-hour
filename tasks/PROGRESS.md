@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-02: P4-17 terrain pass 2 (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Ground layers**: `tools/gen_terrain_textures.py` draws six tileable layers (grass, dirt with dried cracks, jointed rock with lichen, rippled sand, snow, a gravel road with ruts). `terrain_layers.gdshader` mixes them per vertex over the biome's base (grass, sand or snow), at two scales against tiling, with rock projected from three sides so cliffs don't smear. `TerrainLayers` decides the mix: rock on slopes, dirt in hollows, in worn patches, on base pads and round supply fields, wet earth on banks, roads, and ground patches (up to four colors). `TerrainView` uses it; the old vertex-color code is gone.
+  - **Roads**: a new optional map field `roads_m` (view only; the sim never reads it). `RoadPlanner` lays them along vehicle paths between opposing bases (and allies on four-start maps) and from each town to its nearest base, over the bridges; `tools/gen_roads.sh` wrote them into all 13 skirmish maps. The map preview draws them, props keep off them and the editor keeps them when saving.
+  - **Water**: `water.gdshader` ripples with sun glints and is slightly see-through; winter water is still ice.
+- Tests: new `test_terrain_layers.gd` (9: textures; layers follow slope, base, road and water; patches; base layer per biome; road rows load and bad ones are refused; every skirmish map has a road between its bases; the planner uses a bridge; props off roads and the editor keeps roads; water ripples but ice doesn't). `test_maps.gd`'s salt flat test now checks the patch through `TerrainLayers` (same intent: in the middle, not at the bases, lighter than the sand). Full run below. Screenshots: `docs/screenshots/terrain/`.
+- Not verified: the shader's cost on a phone GPU (nine texture samples per ground pixel); diagonal roads soften over a cell or two (vertex weights on a 2 m grid).
+- Next: P4-19 map dressing, P4-17b editor brush, P4-21b faction cards.
+- For the owner: none.
+
 ## 2026-12-02: P4-21 interface and menu art (Claude Code, branch claude/phase-0-wrapup)
 - Done (direction chosen by the agent at the owner's word, Q-11):
   - **Plates and buttons**: `tools/gen_ui_art.py` draws riveted, chamfered steel plates and beveled buttons (normal, hover, pressed, disabled) in five skins, plus icons for credits, power, rank and time. `UiTheme` slices them with `StyleBoxTexture`; `for_faction()` gives each faction its own paint and accent (America slate and pale blue, the UAE sand and gold, North Korea olive-brown and red, the EU green-grey and teal; menus olive and amber). The HUD wears the local player's skin; `apply_to_layer` can now re-skin a layer.

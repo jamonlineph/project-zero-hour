@@ -403,6 +403,12 @@ game/assets/textures/ground.png,Project Zero Hour contributors,tools/gen_texture
 game/assets/textures/metal.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/textures/roof.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
 game/assets/textures/rubber.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/terrain/dirt.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/textures/terrain/grass.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/textures/terrain/road.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/textures/terrain/rock.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/textures/terrain/sand.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/textures/terrain/snow.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
 game/assets/ui/ae/button.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
 game/assets/ui/ae/button_disabled.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
 game/assets/ui/ae/button_hover.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
