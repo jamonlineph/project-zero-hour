@@ -12,6 +12,8 @@ const WATER_SHADER: Shader = preload("res://src/view/water.gdshader")
 var _fog: FogOfWar
 var _ground: Callable
 var _pal: Dictionary = Biomes.TEMPERATE
+var rock_count: int = 0   ## boulders and mesa tiers drawn (tests)
+var rock_spots: Array[Transform3D] = []   ## where they stand (tests; headless MultiMeshes keep no transforms)
 
 
 ## `ground` is the terrain height function (TerrainView.height_at).
@@ -53,26 +55,55 @@ func _add_water(def: MapDef) -> void:
 
 
 ## Draws what blocks movement, in the biome's style (P3-23), so what you see is
-## what blocks: rocks and hedges, sandstone mesas, or stands of pine trees.
-## Sizes and tree spots are view-only decoration, from a fixed-seed generator.
+## what blocks: boulder clusters, stepped sandstone mesas (RockMeshes, P4-19),
+## or stands of pine trees. Sizes and spots are view-only decoration, from a
+## fixed-seed generator.
 func _add_obstacles(def: MapDef) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(def.id)
 	var style: String = _pal["obstacle"]
 	var trees: Array[Transform3D] = []
+	var boulders: Array[Transform3D] = []
+	var tiers: Array[Transform3D] = []
 	for o: PackedInt32Array in def.obstacles_m:
-		if style == "trees":
-			_place_trees(o, rng, trees)
-			continue
-		var cx: float = o[0] + o[2] * 0.5
-		var cz: float = o[1] + o[3] * 0.5
-		var box := BoxMesh.new()
-		var h: float = rng.randf_range(1.5, 4.0) if style == "rock" else rng.randf_range(5.0, 9.0)
-		box.size = Vector3(o[2], h, o[3])
-		var block := _mesh(box, _pal["obstacle_color"], "Rock" if style == "rock" else "Mesa")
-		block.position = Vector3(cx, _ground.call(cx, cz) + h * 0.5 - 0.3, cz)
+		match style:
+			"trees":
+				_place_trees(o, rng, trees)
+			"mesa":
+				var mesa: Dictionary = RockMeshes.mesa_for(o, _ground, rng)
+				tiers.append_array(mesa["tiers"])
+				boulders.append_array(mesa["scree"])
+			_:
+				boulders.append_array(RockMeshes.boulders_for(o, _ground, rng))
 	if not trees.is_empty():
 		_add_forest(trees)
+	var rock: ShaderMaterial = RockMeshes.material(_pal["obstacle_color"], _fog)
+	for v: int in RockMeshes.VARIANTS:   # a few boulder shapes, each one MultiMesh
+		var mine: Array[Transform3D] = []
+		for i: int in range(v, boulders.size(), RockMeshes.VARIANTS):
+			mine.append(boulders[i])
+		_add_rocks("Boulders%d" % v, RockMeshes.boulder(v), mine, rock)
+	var box := BoxMesh.new()
+	_add_rocks("Mesas", box, tiers, rock)
+
+
+func _add_rocks(node_name: String, mesh: Mesh, spots: Array[Transform3D], mat: ShaderMaterial) -> void:
+	if spots.is_empty():
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = spots.size()
+	for i: int in spots.size():
+		mm.set_instance_transform(i, spots[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = node_name
+	mmi.multimesh = mm
+	mmi.material_override = mat
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	add_child(mmi)
+	rock_count += spots.size()
+	rock_spots.append_array(spots)
 
 
 ## Pine spots filling an obstacle rectangle (about one per 9 m²): each is a

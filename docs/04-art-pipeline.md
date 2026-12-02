@@ -185,3 +185,9 @@ Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_asset
 - **Roads** follow the map's `roads_m`: the across coordinate keeps the ruts in the middle of the road, the along coordinate runs them along it. The edge is sharpened in the shader, but diagonal roads still soften over a cell or two; a finer road mask is a possible later step.
 - **Water** (`water.gdshader`): two drifting ripple layers bend the normal for sun glints, slightly see-through over the wet banks; frozen water in winter is still and glossy.
 - **Cost:** building the ground takes about 0.4 s on a 384 m map on a desktop CPU, once at load; the shader takes nine texture samples per pixel.
+
+## Map dressing (2026-12-02, P4-19)
+
+- **Rocks** (`RockMeshes`): three boulder shapes, each a low-poly sphere bent by noise and flattened underneath, scattered over an obstacle on a loose grid with small stones between, on bare rock ground (`TerrainLayers`). **Mesas**: three stepped tiers of sandstone with scree. Both use `rock.gdshader`, the terrain's rock layer projected from three sides and tinted with the biome's obstacle color.
+- **Towns** (`DressingView`): wooden poles with crossarms and wires along roads 8 m wide or more, cars (body, cabin, dark skirt; each its own color through MultiMesh instance colors, wrecks charred and askew) by the houses, and yard fences (wood, or mud brick in the desert).
+- Everything is one MultiMesh per kind, seeded by the map id, and darkened by the fog like the ground.

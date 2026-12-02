@@ -45,6 +45,7 @@ Every item below is built from our own designs, generated or commissioned, under
 | Deaths and wrecks | Dark wrecks that sink away; bridges collapse; buildings don't crumble | ◐ |
 | Construction | Buildings rise out of the ground; no scaffolding or work effects | ◐ |
 | **Terrain** | ✅ 2026-12-02 (P4-17): textured layers (grass, sand or snow; dirt, rock on cliffs, wet banks), gravel roads between the bases on every skirmish map, rippling water; the editor's layer brush is still to do (P4-17b) | ✅ |
+| Map dressing | ✅ 2026-12-02 (P4-19): boulder clusters and stepped mesas instead of boxes; power poles, parked and wrecked cars and yard fences in towns | ✅ |
 | Lighting | ✅ 2026-12-01 (P4-18): sun, sky and exposure per biome | ✅ |
 | **Interface** | ✅ 2026-12-02 (P4-21): riveted metal plates and beveled buttons skinned per faction, a resource bar with icons, portraits in the selection panel | ✅ |
 | Menus and loading | 2026-12-02 (P4-21): the main menu on a plate over a live battle; a loading screen with the map, the sides and a tip; the faction picker with art is still to do (P4-21b) | ◐ |

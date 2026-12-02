@@ -39,6 +39,7 @@ static func compute(def: MapDef, xs: PackedFloat32Array, zs: PackedFloat32Array)
 		low = minf(low, v / 100.0)
 		high = maxf(high, v / 100.0)
 	var worn_max: float = float(Biomes.palette(def.biome).get("worn", 0.5))   # how much bare ground shows
+	var rocky: bool = Biomes.palette(def.biome)["obstacle"] != "trees"
 	var worn := FastNoiseLite.new()
 	worn.seed = hash(def.id)
 	worn.frequency = 0.025
@@ -61,12 +62,25 @@ static func compute(def: MapDef, xs: PackedFloat32Array, zs: PackedFloat32Array)
 			var wet: float = 0.0
 			if def.has_water():
 				wet = 1.0 - smoothstep(0.0, WET_ABOVE_M, y - def.water_level_cm / 100.0)
+			if rocky:   # bare rock under boulders and mesas (P4-19)
+				rock = maxf(rock, _inside(def.obstacles_m, x, z, 2.0))
 			var k: int = j * cols + i
 			weights[k] = Color(dirt, rock, 0.0, wet)
 			patch[k] = _patch(def, x, z)
 	for road: Dictionary in def.roads:
 		_paint_road(road, xs, zs, weights, road_uv)
 	return {"weights": weights, "road": road_uv, "patch": patch}
+
+
+## 1 inside any of `rects` [x, y, w, h], fading to 0 `edge` meters outside.
+static func _inside(rects: Array[PackedInt32Array], x: float, z: float, edge: float) -> float:
+	var best: float = 0.0
+	for r: PackedInt32Array in rects:
+		var out_x: float = maxf(maxf(r[0] - x, x - (r[0] + r[2])), 0.0)
+		var out_z: float = maxf(maxf(r[1] - z, z - (r[1] + r[3])), 0.0)
+		if out_x <= edge and out_z <= edge:
+			best = maxf(best, 1.0 - smoothstep(0.0, edge, Vector2(out_x, out_z).length()))
+	return best
 
 
 ## The strongest ground patch at (x, z): (weight, its color's index).

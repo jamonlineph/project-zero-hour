@@ -374,4 +374,7 @@ func _build_environment() -> void:
 	var props := PropsView.new()   # scattered scenery (P3-23d)
 	props.build(map_def, fog)
 	add_child(props)
+	var dressing := DressingView.new()   # poles, cars and fences in towns (P4-19)
+	dressing.build(map_def, fog, terrain.height_at)
+	add_child(dressing)
 

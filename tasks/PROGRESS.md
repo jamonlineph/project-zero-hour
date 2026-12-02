@@ -4,6 +4,15 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-02: P4-19 map dressing (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Rocks and mesas**: obstacles are no longer plain boxes. Temperate rocks are clusters of faceted boulders (three shapes from noise-bent spheres, mixed sizes, small stones between) on bare rock ground; desert mesas are three stepped sandstone tiers with scree at the foot (`RockMeshes`). Both use `rock.gdshader` (the terrain's rock layer from three sides, tinted by the biome) and are one MultiMesh per kind. What blocks is still drawn over exactly the blocked rectangles. Winter forests are unchanged.
+  - **Towns** (`DressingView`): power poles with wires every 26 m along the main roads, up to six cars parked by each town's houses (a third burnt-out wrecks), and yard fences round most houses (mud-brick walls in the desert). Kept off roads, houses, obstacles, bases, supply fields and water; seeded by the map id.
+- Tests: new `test_map_dressing.gd` (4: every obstacle has rock or mesa over it; boulders are lumpy and sit on the ground; towns get poles, wires, cars and fences, none in a base or a house and no pole on a road; the same every time). Views keep their placements for tests (headless MultiMeshes keep no transforms). Full run below. Screenshots: `docs/screenshots/dressing/`.
+- Not verified: draw-call and triangle cost on a phone (boulders are 8x5-segment meshes in three MultiMeshes).
+- Next: P4-20 models pass 3 (faction architecture, animations), P4-23 pace tuning, P4-24 bigger matches.
+- For the owner: none.
+
 ## 2026-12-02: P4-17 terrain pass 2 (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Ground layers**: `tools/gen_terrain_textures.py` draws six tileable layers (grass, dirt with dried cracks, jointed rock with lichen, rippled sand, snow, a gravel road with ruts). `terrain_layers.gdshader` mixes them per vertex over the biome's base (grass, sand or snow), at two scales against tiling, with rock projected from three sides so cliffs don't smear. `TerrainLayers` decides the mix: rock on slopes, dirt in hollows, in worn patches, on base pads and round supply fields, wet earth on banks, roads, and ground patches (up to four colors). `TerrainView` uses it; the old vertex-color code is gone.
