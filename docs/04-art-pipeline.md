@@ -169,3 +169,11 @@ Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_asset
 - **Loops** (`tools/gen_sounds_world.py`) are seamless by construction: noise is filtered in the frequency domain, pulses wrap around the end, and every tone and swell makes a whole number of cycles over the loop. Engines: a diesel with track clatter, rotor slap, a jet's roar and a drone's four motors. `EngineSounds` gives them to the 4 nearest moving vehicles the player can see.
 - **Ambience** per biome, about 17 dB under the battle: wind and birds (temperate), gusting wind and blowing sand (desert), a whistling cold wind (winter).
 - **Interface and buildings:** a swish when the placement ghost appears, a buzz for a refused spot, a thud and clanks when a building is placed, a falling whir when one is sold, and a long rolling blast for superweapons.
+
+## Interface art (2026-12-02, P4-21)
+
+- **Plates and buttons** (`tools/gen_ui_art.py`): painted steel plates with chamfered corners, a beveled rim, an engraved inner line and corner rivets; buttons are raised plates lit from the top left, with a lighter face and an accent rim on hover and a sunk face when pressed. Drawn at four times the size from shapes and seeded noise, then scaled down. `UiTheme` slices them with `StyleBoxTexture` (14 px margins for plates, 7 px for buttons) and falls back to flat boxes if they're missing.
+- **Skins:** menus use olive and amber. In a match the HUD wears the local player's faction: slate and pale blue (America), sand and gold (the UAE), olive-brown and red (North Korea), green-grey and teal (the EU). The palettes live in the generator and `UiTheme.ACCENTS`; keep them in step.
+- **Icons:** credits (bullion bars), power (a bolt), rank (a star) and time (a stopwatch), white with a dark outline so the accent color tints them.
+- **Portraits:** the selection panel reuses the Blender-rendered build icons (`assets/icons/`) when one type is selected.
+- **Menus:** the main menu sits on a plate over a live battle (`MenuBattle`: its own 3D world in a SubViewport at 60% resolution, muted, off in battery-saver mode); `LoadingScreen` shows the map, the sides and a tip while the match builds.

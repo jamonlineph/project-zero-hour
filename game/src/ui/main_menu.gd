@@ -51,6 +51,7 @@ func _ready() -> void:
 	bg.color = Color(0.10, 0.13, 0.11)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	MenuBattle.add_behind(self, bg, content)   # a live battle behind the menu (P4-21)
 	# The menu scrolls when the window is too short for it (the 2v2 row).
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -60,9 +61,11 @@ func _ready() -> void:
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
+	var plate := PanelContainer.new()   # a riveted plate over the backdrop battle (P4-21)
+	center.add_child(plate)
 	var row := HBoxContainer.new()   # the menu, and the chosen map's preview beside it (P4-09)
 	row.add_theme_constant_override("separation", 16)
-	center.add_child(row)
+	plate.add_child(row)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)   # fits 720p with the map and LAN rows
 	row.add_child(box)
@@ -274,7 +277,7 @@ func _open(screen: Control, screen_name: String, with_menu: bool = false) -> Con
 
 func _start(scenario: Dictionary) -> void:
 	MatchConfig.pending = scenario
-	get_tree().change_scene_to_file(GAME_SCENE)
+	LoadingScreen.open(get_tree(), content, scenario, GAME_SCENE)   # map, sides and a tip (P4-21)
 
 
 ## Each faction, then each of its Commands (P5-02), then the next faction.

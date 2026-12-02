@@ -44,6 +44,7 @@ var _next: int = 0
 var _ui: AudioStreamPlayer
 var _last_ms: Dictionary[String, int] = {}
 var played: int = 0          ## sounds started (for tests)
+var muted: bool = false      ## plays nothing (the menu's backdrop battle, P4-21)
 
 
 ## Creates the game's audio buses once (safe to call again).
@@ -63,6 +64,7 @@ static func ensure_buses() -> void:
 
 
 func _init() -> void:
+	ensure_buses()   # before any player is put on one
 	voice = VoicePlayer.new()
 	add_child(voice)
 	engines = EngineSounds.new()
@@ -102,6 +104,8 @@ func _build() -> void:
 ## Plays a named battle sound at a world position. Returns false if it was
 ## skipped (unknown sound, or the same sound played a moment ago).
 func play_at(sound: String, at: Vector3, now_ms: int = -1) -> bool:
+	if muted:
+		return false
 	var stream: AudioStream = _varied_stream(sound)
 	if stream == null or not _ready_to_play(sound, now_ms):
 		return false
@@ -129,6 +133,8 @@ func start_ambience(biome: String) -> bool:
 
 ## Plays an interface sound (not positioned).
 func play_ui(sound: String, now_ms: int = -1) -> bool:
+	if muted:
+		return false
 	var stream: AudioStream = _stream(sound)
 	if stream == null or not _ready_to_play(sound, now_ms):
 		return false
@@ -152,6 +158,8 @@ func play_ack() -> bool:
 ## Interface alerts for sim events (P2-18). `local_player_id` is whose
 ## alerts these are.
 func play_alert(ev: Dictionary, world: SimWorld, local_player_id: int) -> void:
+	if muted:
+		return
 	var mine: bool = int(ev.get("player", -1)) == local_player_id
 	match ev["type"]:
 		"power_used":

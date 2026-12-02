@@ -4,6 +4,19 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-02: P4-21 interface and menu art (Claude Code, branch claude/phase-0-wrapup)
+- Done (direction chosen by the agent at the owner's word, Q-11):
+  - **Plates and buttons**: `tools/gen_ui_art.py` draws riveted, chamfered steel plates and beveled buttons (normal, hover, pressed, disabled) in five skins, plus icons for credits, power, rank and time. `UiTheme` slices them with `StyleBoxTexture`; `for_faction()` gives each faction its own paint and accent (America slate and pale blue, the UAE sand and gold, North Korea olive-brown and red, the EU green-grey and teal; menus olive and amber). The HUD wears the local player's skin; `apply_to_layer` can now re-skin a layer.
+  - **Top bar**: `ResourceBar` with icons (credits, power with red low power, rank, time).
+  - **Portraits**: the selection panel shows the selected type's Blender-rendered icon when one type is selected (`SelectionText.portrait`); the panel is capped at 460 px wide.
+  - **Main menu**: on a riveted plate over a live battle (`MenuBattle`): two random factions on Salt Flats, Old Frontier or Frostwood, waves every 12 s, a slowly circling camera, its own 3D world in a SubViewport at 60% resolution, muted (`GameSounds.muted`), skipped in battery-saver mode.
+  - **Loading screen**: `LoadingScreen` shows the map from above, the sides in their colors and one of 12 tips while the match builds, then fades out; a second click doesn't start a second load. `--open=loading` holds it for screenshots.
+  - Fix: `GameSounds` creates the audio buses before putting players on them (the ambience fell back to Master when no bus existed yet).
+- Tests: new `test_interface_art.gd` (6: every skin's plates and icons; skins per faction and re-skinning; the top bar; portraits only for one type; the loading screen's map and sides; the menu battle fights, gets reinforcements and stays silent). Full run below. Screenshots: `ui/main_menu_battle.png`, `ui/loading_screen.png`, `ui/hud_skin_kp.png`, `ui/hud_skin_us.png`.
+- Not verified: the menu battle's cost on a real phone (it renders at 60% and steps at most 3 ticks a frame; battery saver turns it off).
+- Next: P4-21b faction picker cards, P4-17 terrain pass 2.
+- For the owner: please look at the four screenshots in `docs/screenshots/ui/` and say if the metal style or a faction's colors should change.
+
 ## 2026-12-01: P4-14 sound pass 2 (Claude Code, branch claude/phase-0-wrapup)
 - Done (sounds made by the agent at the owner's word, Q-11):
   - **Weapons and explosions** rebuilt in layers in `tools/gen_sounds.py`: a sharp crack, a body and a tail that echoes off the terrain; big blasts end with debris rattling down. Each sound now has its own random stream, so adding a sound no longer changes the others (all files were regenerated once).

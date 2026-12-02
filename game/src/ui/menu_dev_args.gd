@@ -3,7 +3,7 @@ extends RefCounted
 ## The main menu's developer options (screenshots, test games), after `--`
 ## on the command line (docs/08-testing-and-qa.md):
 ##   --scenario=<id>   start that scenario
-##   --open=load|lan|online|credits|gauntlet|operations|replays|options|editor|editor-saved
+##   --open=load|lan|online|credits|gauntlet|operations|replays|options|editor|editor-saved|loading
 ##   --mode=2v2        the menu in 2v2 mode; --mode=ffa in free-for-all (P4-09)
 ##   --command=<id>    your side plays that faction Command (P5-02)
 ##   --replay=<file>   watch that replay (P4-09)
@@ -48,6 +48,11 @@ static func _open(menu: Control, what: String) -> void:
 			menu.call_deferred("open_skirmish_options")
 		"editor":
 			menu.call_deferred("open_map_editor")
+		"loading":   # the loading screen for the current choices, held (P4-21)
+			(func() -> void:
+				var screen := LoadingScreen.new()
+				screen.build(menu.get("content"), menu.call("_scenario", false))
+				menu.get_tree().root.add_child(screen)).call_deferred()
 		"editor-saved":   # with the first saved map open
 			(func() -> void: (menu.call("open_map_editor") as MapEditor).open_next()).call_deferred()
 

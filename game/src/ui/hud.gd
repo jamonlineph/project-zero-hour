@@ -25,7 +25,8 @@ var _selection: SelectionController
 var _menus: CommandMenus
 var _camera: RtsCamera
 var _placement: PlacementController
-var _top: Label
+var _top: ResourceBar   ## credits, power, rank and time with icons (P4-21)
+var _portrait: TextureRect   ## the selected type's picture (P4-21)
 var _debug: Label
 var _superweapons: SuperweaponTimers
 var _help: Label
@@ -48,14 +49,9 @@ func _ready() -> void:
 	selection_box.name = "SelectionBox"
 	add_child(selection_box)
 
-	var top_panel := PanelContainer.new()
-	top_panel.name = "TopBar"
-	top_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(top_panel)
-	_top = Label.new()
-	_top.add_theme_font_size_override("font_size", 18)
-	top_panel.add_child(_top)
+	_top = ResourceBar.new()
+	_top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	add_child(_top)
 
 	_debug = Label.new()
 	_debug.name = "Debug"
@@ -92,6 +88,14 @@ func _ready() -> void:
 	_selection_frame.name = "SelectionFrame"
 	_selection_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_selection_frame)
+	_portrait = TextureRect.new()
+	_portrait.name = "Portrait"
+	_portrait.custom_minimum_size = Vector2(84, 84)
+	_portrait.size = Vector2(84, 84)
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_portrait)
 	_selection_panel = Label.new()
 	_selection_panel.name = "SelectionPanel"
 	_selection_panel.add_theme_font_size_override("font_size", 16)
@@ -168,6 +172,11 @@ func show_notice(text: String, seconds: float = 6.0) -> void:
 func setup(runner: SimRunner) -> void:
 	_runner = runner
 	_runner.ticked.connect(_on_ticked)
+	var me: SimPlayer = runner.world.get_player(runner.local_player_id) if runner.world != null else null
+	if me != null:   # the player's faction skin (P4-21)
+		UiTheme.apply_to_layer(self, me.faction)
+		_top.set_accent(UiTheme.accent(me.faction))
+		_banner.add_theme_color_override("font_color", UiTheme.accent(me.faction))
 
 
 ## Call once the selection controller, camera and placement exist.
@@ -240,10 +249,7 @@ func _process(delta: float) -> void:
 	var p: SimPlayer = world.get_player(_runner.local_player_id)
 	var secs: int = world.tick / SimWorld.TICK_RATE
 	_fund_shown = maxf(0.0, _fund_shown - delta)
-	_top.text = Loc.t("  Credits %d%s     Power %d / %d%s     Rank %s     %d:%02d") % [
-		p.credits, Loc.t("  (+%d fund)") % _fund_gain if _fund_shown > 0.0 else "",
-		p.power_used, p.power_produced, "  LOW POWER" if p.low_power() else "",
-		"*".repeat(p.rank) + ".".repeat(5 - p.rank), secs / 60, secs % 60]
+	_top.refresh(p, secs, _fund_gain if _fund_shown > 0.0 else 0)
 	_debug.text = Loc.t("tick %d | %d fps | state %08x  ") % [world.tick, Engine.get_frames_per_second(), _last_hash]
 	_superweapons.refresh(world)
 	_refresh -= delta
@@ -251,6 +257,7 @@ func _process(delta: float) -> void:
 		_refresh = REFRESH_SEC
 		refresh_commands()
 		_selection_panel.text = SelectionText.describe(world, _selection.selected) if _selection != null else ""
+		_portrait.texture = SelectionText.portrait(world, _selection.selected) if _selection != null else null
 	_layout()
 	if world.game_over and not _banner.visible:
 		var my_team: int = world.team_of(_runner.local_player_id)
@@ -271,13 +278,17 @@ func _layout() -> void:
 	var grid_size: Vector2 = command_grid.get_combined_minimum_size()
 	command_grid.position = Vector2(view.x - grid_size.x - margin, view.y - grid_size.y - margin)
 	_place_buttons.position = Vector2(view.x - grid_size.x - margin, command_grid.position.y - 60.0)
-	_selection_panel.position = Vector2(minimap.position.x + minimap.size.x + 16.0, view.y - 110.0)
-	_selection_panel.size.x = maxf(160.0, command_grid.position.x - _selection_panel.position.x - 16.0)
+	var left: float = minimap.position.x + minimap.size.x + 16.0
+	_portrait.visible = _portrait.texture != null and _selection_panel.text != ""
+	_portrait.position = Vector2(left, view.y - 110.0)
+	_selection_panel.position = Vector2(left + (96.0 if _portrait.visible else 0.0), view.y - 110.0)
+	_selection_panel.size.x = clampf(command_grid.position.x - _selection_panel.position.x - 16.0, 160.0, 460.0)
 	_minimap_frame.position = minimap.position - Vector2(4, 4)
 	_minimap_frame.size = minimap.size + Vector2(8, 8)
 	_selection_frame.visible = _selection_panel.text != ""
-	_selection_frame.position = _selection_panel.position - Vector2(10, 8)
-	_selection_frame.size = Vector2(_selection_panel.size.x + 20, _selection_panel.get_combined_minimum_size().y + 16)
+	_selection_frame.position = Vector2(left, _selection_panel.position.y) - Vector2(10, 8)
+	_selection_frame.size = Vector2(_selection_panel.position.x - left + _selection_panel.size.x + 20,
+		maxf(_selection_panel.get_combined_minimum_size().y, 84.0 if _portrait.visible else 0.0) + 16)
 	_debug.position.x = view.x - _debug.size.x - margin
 	if _banner.visible:
 		_banner.position = (view - _banner.size) * 0.5

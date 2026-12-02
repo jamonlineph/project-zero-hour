@@ -4,6 +4,24 @@ extends RefCounted
 ## health, rank, queue and garrison, or a count per type for a group.
 
 
+## The selection's picture (its build icon, rendered in Blender) when every
+## selected entity is of one type, else null (P4-21).
+static func portrait(world: SimWorld, selected: Array[int]) -> Texture2D:
+	if selected.is_empty() or world.content == null:
+		return null
+	var first: SimEntity = world.get_entity(selected[0])
+	if first == null:
+		return null
+	for id: int in selected:
+		var e: SimEntity = world.get_entity(id)
+		if e == null or e.def_id != first.def_id:
+			return null
+	var unit: UnitDef = world.content.get_unit(first.def_id)
+	var building: BuildingDef = world.content.get_building(first.def_id) if unit == null else null
+	var path: String = unit.icon_path if unit != null else (building.icon_path if building != null else "")
+	return load(path) as Texture2D if path != "" and ResourceLoader.exists(path) else null
+
+
 static func describe(world: SimWorld, selected: Array[int]) -> String:
 	if selected.is_empty():
 		return ""

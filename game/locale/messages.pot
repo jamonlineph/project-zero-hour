@@ -20,12 +20,12 @@ msgstr ""
 msgid "   ·   mods: %s"
 msgstr ""
 
-#: game/src/ui/hud.gd
+#: game/src/ui/resource_bar.gd
 msgid "  (+%d fund)"
 msgstr ""
 
-#: game/src/ui/hud.gd
-msgid "  Credits %d%s     Power %d / %d%s     Rank %s     %d:%02d"
+#: game/src/ui/resource_bar.gd
+msgid "  LOW POWER"
 msgstr ""
 
 #: game/src/ui/mission_ui.gd
@@ -34,6 +34,10 @@ msgstr ""
 
 #: game/src/ui/selection_text.gd
 msgid " + %d more"
+msgstr ""
+
+#: game/src/ui/resource_bar.gd
+msgid "%d / %d%s"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -1388,6 +1392,10 @@ msgstr ""
 msgid "Loading saved game… %d%%"
 msgstr ""
 
+#: game/src/ui/loading_screen.gd
+msgid "Loading the battlefield..."
+msgstr ""
+
 #: game/src/ui/gauntlet_menu.gd game/src/ui/operations_menu.gd
 msgid "Locked"
 msgstr ""
@@ -1820,7 +1828,7 @@ msgstr ""
 msgid "Random"
 msgstr ""
 
-#: game/src/ui/commander_panel.gd
+#: game/src/ui/commander_panel.gd game/src/ui/resource_bar.gd
 msgid "Rank %d"
 msgstr ""
 
@@ -2094,6 +2102,10 @@ msgstr ""
 
 #: game/src/editor/map_editor.gd
 msgid "Size: %d m"
+msgstr ""
+
+#: game/src/ui/loading_screen.gd
+msgid "Skirmish"
 msgstr ""
 
 #: game/src/ui/skirmish_options_menu.gd
@@ -2428,6 +2440,10 @@ msgstr ""
 msgid "Tiltrotor Transport"
 msgstr ""
 
+#: game/src/ui/loading_screen.gd
+msgid "Tip: %s"
+msgstr ""
+
 #: game/data/units/us_at_team.json
 msgid "Top-Attack Missile Team"
 msgstr ""
@@ -2716,6 +2732,10 @@ msgstr ""
 msgid "buildings"
 msgstr ""
 
+#: game/src/ui/loading_screen.gd
+msgid "computer"
+msgstr ""
+
 #: game/src/ui/unit_hints.gd
 msgid "counter-drone weapons"
 msgstr ""
@@ -2770,4 +2790,8 @@ msgstr ""
 
 #: game/src/ui/hud.gd
 msgid "tick %d | %d fps | state %08x  "
+msgstr ""
+
+#: game/src/ui/loading_screen.gd
+msgid "you"
 msgstr ""

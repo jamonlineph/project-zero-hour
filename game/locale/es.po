@@ -21,13 +21,9 @@ msgstr "   carga %d"
 msgid "   ·   mods: %s"
 msgstr "   ·   mods: %s"
 
-#: game/src/ui/hud.gd
+#: game/src/ui/resource_bar.gd
 msgid "  (+%d fund)"
 msgstr "  (+%d fondo)"
-
-#: game/src/ui/hud.gd
-msgid "  Credits %d%s     Power %d / %d%s     Rank %s     %d:%02d"
-msgstr "  Créditos %d%s     Energía %d / %d%s     Rango %s     %d:%02d"
 
 #: game/src/ui/mission_ui.gd
 msgid " (optional)"
@@ -1013,7 +1009,7 @@ msgstr "Arengar a las tropas"
 msgid "Random"
 msgstr "Aleatorio"
 
-#: game/src/ui/commander_panel.gd
+#: game/src/ui/commander_panel.gd game/src/ui/resource_bar.gd
 msgid "Rank %d"
 msgstr "Rango %d"
 

@@ -78,7 +78,8 @@ func sync(alpha: float) -> void:
 				v.set_decoy_look(not world.are_enemies(local_player_id, e.player_id)
 						or DecoySystem.is_known_decoy(world, local_player_id, e))
 	damage.update(world, _views, effects)   # smoke, fire, dust (P4-12)
-	sounds.engines.update(world, _views, screen_middle())   # engine loops (P4-14)
+	if not sounds.muted:
+		sounds.engines.update(world, _views, screen_middle())   # engine loops (P4-14)
 
 
 ## The ground point in the middle of the screen, where the camera looks.

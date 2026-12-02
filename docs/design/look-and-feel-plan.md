@@ -46,8 +46,8 @@ Every item below is built from our own designs, generated or commissioned, under
 | Construction | Buildings rise out of the ground; no scaffolding or work effects | ◐ |
 | **Terrain** | Biome colors and one ground texture; no roads, rock, cliffs or painted detail | ◐ |
 | Lighting | ✅ 2026-12-01 (P4-18): sun, sky and exposure per biome | ✅ |
-| **Interface** | Clear, but plain dark buttons; no themed frames, portraits or faction skins | ◐ |
-| Menus and loading | Plain lists of buttons | ◐ |
+| **Interface** | ✅ 2026-12-02 (P4-21): riveted metal plates and beveled buttons skinned per faction, a resource bar with icons, portraits in the selection panel | ✅ |
+| Menus and loading | 2026-12-02 (P4-21): the main menu on a plate over a live battle; a loading screen with the map, the sides and a tip; the faction picker with art is still to do (P4-21b) | ◐ |
 
 The game already **plays** like the genre. What's missing is mostly **sound and spectacle**: voices, music, fire and smoke, a richer battlefield and a themed interface. That's where the plan starts.
 

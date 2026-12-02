@@ -53,6 +53,15 @@ Captured on a machine without a GPU, through a virtual display and software Open
 | `pause_menu.png`, `settings.png`, `commander_panel.png` | Overlays (`--open=pause`, `--open=settings`, `--open=commander`) |
 | `load_game.png` | The load screen with two saves (P3-22, `--open=load`) |
 
+## Interface and menu art (`ui/`, P4-21, 2026-12-02)
+
+| File | What |
+|---|---|
+| `main_menu_battle.png` | The main menu on a riveted plate over a live computer battle (`MenuBattle`) |
+| `loading_screen.png` | The loading screen: the map from above, the sides and a tip (`--open=loading`) |
+| `hud_skin_kp.png` | The HUD in North Korea's skin (brown plates, red accents), the HQ selected with its portrait (`--watch=salt_flats --side=kp --enemy=us --select=kp_command_hq`) |
+| `hud_skin_us.png` | The HUD in America's skin (slate plates, pale blue accents) and the top bar's icons |
+
 ## Gameplay phases (`gameplay_phases/`, 2026-11-27)
 
 One computer-vs-computer match on Riverside, seen from North Korea's side (`--watch=riverside --side=kp --director --reveal --seed=1020 --speed=3`, recorded with Godot's movie writer; see `docs/08-testing-and-qa.md`). The video itself is not in the repo (27 MB); rebuild it with that command.
