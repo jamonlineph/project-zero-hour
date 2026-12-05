@@ -73,6 +73,9 @@ func sync(alpha: float) -> void:
 			v.update_status(e)
 			v.show_stunned(e.stunned_until > world.tick)
 			_aim(e, v, delta)
+			if v.building_motion != null and v.building_motion.building and (Engine.get_process_frames() + id * 7) % 45 == 0:
+				effects.play(CombatEffects.Kind.SPARKS, v.position + Vector3(randf_range(-2.0, 2.0), 1.5 + randf() * 2.0,
+					randf_range(-2.0, 2.0)), 0.5)   # work on a building going up (P4-20)
 			_show_upgrades(e, v)
 			if e.decoy_of != "":
 				v.set_decoy_look(not world.are_enemies(local_player_id, e.player_id)
@@ -184,6 +187,7 @@ func play_events(events: Array[Dictionary]) -> void:
 					continue
 				if shooter.animator != null:
 					shooter.animator.fired()
+				shooter.recoil()   # P4-20
 				var from: Vector3 = shooter.muzzle_position()
 				effects.play(CombatEffects.Kind.MUZZLE, from)
 				var weapon: WeaponDef = content.weapons.get(str(ev["weapon"]), null) if content != null else null

@@ -13,6 +13,7 @@ negative X rotation raises the front (-Y) of a part.
 import sf_rig  # noqa: E402
 import sf_aircraft  # noqa: E402  (helicopters and jets, art pass 2026-11-30)
 import sf_structures  # noqa: E402  (special building styles, art pass 2026-11-30)
+import sf_buildings  # noqa: E402  (faction architecture, models pass 3, P4-20)
 import sf_vehicles  # noqa: E402  (tracked vehicles, art pass 2026-11-30)
 from sf_common import TEAM_MATERIAL, box, chamfer_box, cylinder, empty, get_material, loft, prism_x, set_origin, sphere
 
@@ -225,8 +226,12 @@ def building(spec, palette):
         STYLES[style](spec, m, w, d, h)
         return
     base = chamfer_box("base", (w, d, 0.3), (0, 0, 0.15), m["metal"], 0.12)
-    main = chamfer_box("main", (w * 0.8, d * 0.7, h), (0, d * 0.05, 0.3 + h / 2), m["body"], 0.15, base)
-    _block_details(m, main, w, d, h)
+    arch = sf_buildings.STYLES.get(spec["faction"])   # each faction's own shapes (P4-20)
+    if arch is not None:
+        main = arch(m, base, w, d, h)
+    else:
+        main = chamfer_box("main", (w * 0.8, d * 0.7, h), (0, d * 0.05, 0.3 + h / 2), m["body"], 0.15, base)
+        _block_details(m, main, w, d, h)
     details = spec.get("details", [])
     if "mast" in details:
         cylinder("mast", 0.12, h * 0.9, (w * 0.25, d * 0.2, 0.3 + h + h * 0.45), m["metal"], parent=main)

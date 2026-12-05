@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-05: P4-20 models pass 3 (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Faction architecture**: `blender/sf_buildings.py` gives each faction its own main block, and `sf_generators.building()` puts the shared details on it. America: glass curtain wall, parapet, sensor dome, antennas. North Korea: leaning concrete, firing slits, blast door under a lintel, sandbags, camouflage net. The UAE: stepped desert blocks, tall windows, an entrance canopy, a dome. The EU: stacked modules with ribs, a pitched team-colored roof, solar panels on an annex. All 37 faction buildings and their icons were rebuilt (`tools/build_assets.sh --only ...`, 450 to 1,250 triangles each).
+  - **Motion** (view only): `VehicleMotion` makes guns recoil and ease home on each shot, and makes helicopters, jets and drones bank into turns. `BuildingMotion` puts a scaffold around a building under construction (`GameView` throws the odd spark), and once it is built, turns its radar dishes and puffs smoke from its stacks (no smoke in battery saver).
+  - Fixed on the way: `GroundMarks` called `get_meta("tween", null)` on marks without the key, which logged 69 errors in `test_effects_pass2` (from P4-11); it checks `has_meta` first now.
+- Tests: new `test_models_pass3.gd` (4: each faction's headquarters has its own signature part and none of the others'; a tank's gun kicks back and returns; a helicopter banks into a turn and levels out while a tank doesn't; scaffold while building, stacks found, the dish turns once built). `tools/run_tests.sh` -> 631 unit tests passed, smoke main, menu and lan ok; `check_repo` ok. Screenshots: `art/building_silhouettes.png`, `art/kp_base_scaffold.png`, `art/eu_base.png`.
+- Not verified: how the new buildings look on a phone screen; the recoil and banking in motion (screenshots only).
+- Next: P4-20b (a shape per building role inside each faction, a unit silhouette audit, insignia and decals, tread motion, normal maps), or P4-24b (online watchers, six-person network games).
+- For the owner: the silhouette sheet shows the four factions apart, but inside a faction the barracks, factory and power plant still share one block with different details; that is P4-20b. `unit_view.gd` is now about 540 lines (it was already over 400); splitting it is a possible clean-up.
+
 ## 2026-12-05: P4-24 bigger matches and multiplayer staples (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Six players**: a new map, Long Valley (3v3), 384 m with three bases a side, roads planned. The menu's Mode button now goes 1v1, 2v2, free-for-all, 3v3, six-player free-for-all (`MenuSides.MODES`, `maps_for`); `MatchConfig.skirmish_2v2` and `skirmish_ffa` fill six seats on a six-start map. The road planner links all six bases. The editor allows six starts, and the map rules test accepts 2, 4 or 6 starts.

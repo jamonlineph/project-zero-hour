@@ -36,6 +36,9 @@ var _upgrade_parts: Dictionary[String, Node3D] = {}   ## upg_* node name -> node
 var _upgrade_sig: int = -1
 var _decoy_look: bool = false
 var animator: InfantryAnimator   ## infantry with the shared rig (P2-16)
+var vehicle_motion: VehicleMotion   ## recoil and banking (P4-20)
+var building_motion: BuildingMotion ## scaffolding, dishes, smoke (P4-20)
+var _def: UnitDef
 static var _decoy_material: StandardMaterial3D
 
 
@@ -124,6 +127,10 @@ func setup_entity(entity: SimEntity, content: ContentDb, team_color: Color) -> v
 	_find_parts()
 	if kind == Kind.BUILDING:
 		_add_status(clampf(radius_m * 1.2, 3.0, 8.0))
+		if entity.building != null and not entity.building.bridge and entity.garrison == null:
+			building_motion = BuildingMotion.new()
+			building_motion.setup(_model, Vector3(entity.building.w * 1.8, maxf(3.0, _height), entity.building.h * 1.8))
+			add_child(building_motion)
 	position = Vector3(Fx.to_float(entity.x), 0.0, Fx.to_float(entity.y))
 
 
@@ -132,6 +139,7 @@ func setup(entity: SimEntity, def: UnitDef, team_color: Color) -> void:
 	name = "Unit_%d" % entity.id
 	var radius_m: float = Fx.to_float(entity.radius)
 	_model = _make_model(def, radius_m, team_color)
+	_def = def
 	if def != null and def.armor_class == "drone":
 		kind = Kind.DRONE
 		_model.position.y = DRONE_HOVER_M
@@ -325,6 +333,8 @@ func _find_parts() -> void:
 		_turret_rest = _turret.rotation.y
 	if _barrel != null:
 		_barrel_rest = _barrel.rotation.x
+	if not _static and VehicleMotion.wanted(_barrel, _def):
+		vehicle_motion = VehicleMotion.new(_model, _barrel, _def)
 	var rotors: Array[Node3D] = RotorSpinner.rotors_in(_model)   # helicopters (art pass)
 	if not rotors.is_empty():
 		_model.add_child(RotorSpinner.new(rotors))
@@ -370,6 +380,9 @@ func update_from_sim(e: SimEntity, alpha: float) -> void:
 		if e.building != null:
 			var done: float = 1.0 if e.building.built else float(e.building.progress) / float(maxi(1, e.building.total))
 			_model.scale = Vector3(1.0, 0.15 + 0.85 * done, 1.0)
+			if building_motion != null:
+				building_motion.building = not e.building.built
+				building_motion.active = e.building.built
 		return
 	if kind == Kind.STRIKE and e.strike != null and not e.strike.aircraft:
 		# Missiles dive over their last 40 m.
@@ -386,6 +399,14 @@ func update_from_sim(e: SimEntity, alpha: float) -> void:
 	rotation.y = yaw_from_sim_angle(facing)
 	if animator != null:
 		animator.update(e, get_process_delta_time())
+	if vehicle_motion != null:
+		vehicle_motion.step(e, get_process_delta_time())
+
+
+## The gun kicks back (P4-20); GameView calls it when this unit fires.
+func recoil() -> void:
+	if vehicle_motion != null:
+		vehicle_motion.recoil()
 
 
 ## Sim angle a points along (cos a, sin a) in sim X/Y, which is Godot X/Z.

@@ -191,3 +191,19 @@ Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_asset
 - **Rocks** (`RockMeshes`): three boulder shapes, each a low-poly sphere bent by noise and flattened underneath, scattered over an obstacle on a loose grid with small stones between, on bare rock ground (`TerrainLayers`). **Mesas**: three stepped tiers of sandstone with scree. Both use `rock.gdshader`, the terrain's rock layer projected from three sides and tinted with the biome's obstacle color.
 - **Towns** (`DressingView`): wooden poles with crossarms and wires along roads 8 m wide or more, cars (body, cabin, dark skirt; each its own color through MultiMesh instance colors, wrecks charred and askew) by the houses, and yard fences (wood, or mud brick in the desert).
 - Everything is one MultiMesh per kind, seeded by the map id, and darkened by the fog like the ground.
+
+## Models pass 3 (2026-12-05, P4-20)
+
+- **Faction architecture** (`blender/sf_buildings.py`): the block-style buildings of each faction start from that faction's own main block, and the shared details (mast, dish, stacks, garage doors) sit on top of it. Our own designs from generic building anatomy:
+  - America: an angular block with a dark glass curtain wall, a parapet roof, a sensor dome and an antenna cluster.
+  - North Korea: heavy concrete with leaning walls, firing slits, a blast door under a thick lintel, sandbags at the corners and a camouflage net on the roof.
+  - The UAE: stepped desert blocks, tall narrow windows, a shade canopy on slim posts over the entrance and a dome on the upper tier.
+  - The EU: stacked modules with ribbed sides, a pitched team-colored roof and solar panels on a low annex.
+  - Every style keeps a team-colored band and roof panel where the camera sees them. The bands stop just inside the roof, or the roof renders black where they overlap.
+  - A faction without a style falls back to the shared chamfered block, so mods still work.
+- **Silhouette check**: `docs/screenshots/art/building_silhouettes.png` is eight buildings per faction in black on white, one row per faction. The four rows read differently; inside a row several buildings still look alike, which is P4-20b.
+- **Motion** (view only, `game/src/view/`):
+  - `VehicleMotion`: a gun's barrel kicks back 0.35 m (0.25 m for small guns) on each shot and eases home; helicopters, jets and drones bank into turns from the change in facing and level out after. Tanks and trucks don't bank.
+  - `BuildingMotion`: a scaffold of poles and rails around a building under construction (with sparks from `GameView` now and then); once built, nodes named `dish*` turn and nodes named `stack_*` puff smoke. Battery saver drops the smoke.
+  - Name new parts the same way (`dish`, `stack_0`, `barrel`) and they move by themselves.
+

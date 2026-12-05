@@ -38,12 +38,12 @@ Every item below is built from our own designs, generated or commissioned, under
 |---|---|---|
 | Camera angle and zoom | 55° pitch, zoom, rotate | ✅ |
 | Unit models | Generated in Blender, art pass 2: textures, baked shading, team colors | ◐ |
-| Buildings | One shared generator; factions differ by color more than by shape | ◐ |
-| Animations | Infantry rig, turrets, rotors; no tread motion, recoil or aircraft banking | ◐ |
+| **Buildings** | ✅ 2026-12-05 (P4-20): each faction has its own architecture (glass and parapets; leaning concrete and camouflage nets; stepped desert blocks and domes; pitched roofs and solar panels); buildings of one faction still share a shape (P4-20b) | ◐ |
+| **Animations** | ✅ 2026-12-05 (P4-20): gun recoil, aircraft banking, turning dishes, smoking stacks; tread motion is still to do (P4-20b) | ◐ |
 | **Battle effects** | ✅ 2026-12-01 (P4-11): textured fireballs, smoke, fire, sparks, debris, dust, scorch marks, shockwave rings; shells and missiles visible in flight with trails | ✅ |
 | **Damage states** | ✅ 2026-12-01 (P4-12): smoke below half health, fire below a quarter; burning wrecks; buildings go up in stages | ✅ |
 | Deaths and wrecks | Dark wrecks that sink away; bridges collapse; buildings don't crumble | ◐ |
-| Construction | Buildings rise out of the ground; no scaffolding or work effects | ◐ |
+| **Construction** | ✅ 2026-12-05 (P4-20): buildings go up inside a scaffold with sparks flying | ✅ |
 | **Terrain** | ✅ 2026-12-02 (P4-17): textured layers (grass, sand or snow; dirt, rock on cliffs, wet banks), gravel roads between the bases on every skirmish map, rippling water; the editor's layer brush is still to do (P4-17b) | ✅ |
 | Map dressing | ✅ 2026-12-02 (P4-19): boulder clusters and stepped mesas instead of boxes; power poles, parked and wrecked cars and yard fences in towns | ✅ |
 | Lighting | ✅ 2026-12-01 (P4-18): sun, sky and exposure per biome | ✅ |

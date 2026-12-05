@@ -165,3 +165,6 @@ All placeholder art: Blender grey-box models from `blender/build_assets.py`.
 | `art/base_art_pass_2.png`, `art/close_art_pass_2.png` | Art pass 2 in a computer-vs-computer match on Riverside: camouflaged vehicles, textured buildings, the new infantry (`--watch=riverside`) |
 | `art/infantry_drones_structures_before_after.png` | Before (top) and after (bottom): rifle squad, missile team, two recon drones, bunker, air-defense site, trench line, tank obstacles |
 | `art/textures.png` | The generated textures: four faction camouflages, metal, rubber, concrete, roof gravel |
+| `art/building_silhouettes.png` | Models pass 3 (P4-20): eight buildings per faction in black on white, one row each for America, North Korea, the UAE and the EU |
+| `art/kp_base_scaffold.png` | A North Korean base on Old Frontier at 0:19: leaning concrete, the power plant's stacks, and a building going up inside its scaffold (`--watch=old_frontier --side=kp --enemy=eu --camera=44,128,60 --reveal`) |
+| `art/eu_base.png` | The EU base in the same match at 0:17: pitched red roofs on stacked modules (`--camera=212,128,60`) |

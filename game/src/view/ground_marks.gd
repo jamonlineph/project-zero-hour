@@ -121,7 +121,7 @@ func column(at: Vector3, size: float, seconds: float) -> void:
 
 ## Replaces the mark's running fade (a reused mark starts over).
 func _retween(m: MeshInstance3D, build: Callable) -> void:
-	var old: Variant = m.get_meta("tween", null)
+	var old: Variant = m.get_meta("tween") if m.has_meta("tween") else null   # a null default still logs an error
 	if old is Tween and (old as Tween).is_valid():
 		(old as Tween).kill()
 	if not m.is_inside_tree():
