@@ -69,6 +69,11 @@ static func load_map(db: ContentDb, path: String) -> void:
 			db.errors.append("%s: roads must be [width_m, x1, y1, x2, y2, ...] with at least two points" % path)
 		else:
 			m.roads.append(road)
+	for gp: Variant in src.get("ground_paint_m", []):
+		if gp is Array and (gp as Array).size() == 5 and ["dirt", "rock", "mud"].has(str(gp[4])) and int(gp[2]) > 0 and int(gp[3]) > 0:
+			m.ground_paint.append({"rect": Rect2i(int(gp[0]), int(gp[1]), int(gp[2]), int(gp[3])), "layer": str(gp[4])})
+		else:
+			db.errors.append("%s: painted ground must be [x_m, y_m, w_m, h_m, \"dirt\"|\"rock\"|\"mud\"]" % path)
 	m.biome = str(src.get("biome", "temperate"))
 	if not MapDef.BIOMES.has(m.biome):
 		db.errors.append("%s: unknown biome '%s' (temperate, desert or winter)" % [path, m.biome])

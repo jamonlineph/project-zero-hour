@@ -83,6 +83,16 @@ func _draw() -> void:
 	for r: Rect2i in doc.terrain.bridges:
 		draw_rect(Rect2(o + Vector2(r.position) * s, Vector2(r.size) * s), Color(0.55, 0.45, 0.32))
 		draw_rect(Rect2(o + Vector2(r.position) * s, Vector2(r.size) * s), Color(0.25, 0.2, 0.15), false, 2.0)
+	for p: Dictionary in doc.ground.paints:   # painted ground (P4-17b)
+		var pr: Rect2i = p["rect"]
+		var tint: Color = {"dirt": pal["earth"], "rock": pal["rock"], "mud": pal["mud"]}.get(str(p["layer"]), pal["earth"])
+		draw_rect(Rect2(o + Vector2(pr.position) * s, Vector2(pr.size) * s), Color(tint, 0.75))
+	for road: Variant in doc.ground.roads:
+		var pts := PackedVector2Array()
+		for i: int in range(1, (road as Array).size() - 1, 2):
+			pts.append(o + Vector2(float(road[i]), float(road[i + 1])) * s)
+		if pts.size() >= 2:
+			draw_polyline(pts, Color(0.62, 0.57, 0.48), maxf(2.0, float(road[0]) * s))
 	for r: Rect2i in doc.obstacles:
 		draw_rect(Rect2(o + Vector2(r.position) * s, Vector2(r.size) * s), pal["rock"])
 	for r: Rect2i in doc.houses:
@@ -98,7 +108,9 @@ func _draw() -> void:
 		var c: Vector2 = o + Vector2(doc.starts[i]) * s
 		draw_circle(c, maxf(8.0 * s, 9.0), TeamColors.for_player(i + 1))
 		draw_string(font, c + Vector2(-5, 6), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
-	if _drag_from.x >= 0:
+	if _drag_from.x >= 0 and editor.tool == "Road":
+		draw_line(o + Vector2(_drag_from) * s, o + Vector2(_drag_to) * s, Color(1, 1, 1, 0.6), maxf(2.0, MapGround.ROAD_WIDTH_M * s))
+	elif _drag_from.x >= 0:
 		var r := Rect2(Vector2(mini(_drag_from.x, _drag_to.x), mini(_drag_from.y, _drag_to.y)),
 			(Vector2(_drag_to - _drag_from)).abs())
 		draw_rect(Rect2(o + r.position * s, r.size * s), Color(1, 1, 1, 0.4), false, 2.0)

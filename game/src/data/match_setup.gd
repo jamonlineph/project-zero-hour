@@ -29,6 +29,11 @@ static func build_from(content: ContentDb, sc: Dictionary, seed_value: int) -> S
 	if map_def == null:
 		push_error("MatchSetup: scenario '%s' has an unknown map" % str(sc.get("id", "?")))
 		return null
+	return build_on(content, map_def, sc, seed_value)
+
+
+## build_from on a map that isn't in the content (the map editor's, P4-17b).
+static func build_on(content: ContentDb, map_def: MapDef, sc: Dictionary, seed_value: int) -> SimWorld:
 	var world := SimWorld.from_map(seed_value, map_def)
 	world.content = content
 	world.damage_matrix = content.damage_matrix

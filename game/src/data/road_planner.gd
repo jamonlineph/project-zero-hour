@@ -14,9 +14,12 @@ const TOWN_GAP_M: float = 30.0   ## houses closer than this are one town
 
 ## [[width_m, x1, y1, x2, y2, ...], ...] in whole meters, as map.json holds them.
 static func plan(content: ContentDb, def: MapDef) -> Array:
-	var world: SimWorld = MatchSetup.build_from(content, {"id": "roads", "map": def.id, "victory": "none"}, 1)
-	if world == null:
-		return []
+	return plan_map(content, def)
+
+
+## The same for any map, in the content or not (the map editor's, P4-17b).
+static func plan_map(content: ContentDb, def: MapDef) -> Array:
+	var world: SimWorld = MatchSetup.build_on(content, def, {"id": "roads", "map": def.id, "victory": "none"}, 1)
 	var finder := Pathfinder.new(world.map)
 	var starts: Array[Vector2i] = []
 	for p: Vector2i in def.start_positions:

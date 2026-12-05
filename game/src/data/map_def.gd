@@ -40,6 +40,9 @@ var ground_patches: Array[Dictionary] = []
 ## in meters}]. TerrainView paints them as gravel tracks; the sim never reads
 ## them. Planned along vehicle paths by RoadPlanner (tools/gen_roads.sh).
 var roads: Array[Dictionary] = []
+## Painted ground (view only, P4-17b): [{"rect": Rect2i in meters, "layer":
+## "dirt", "rock" or "mud"}]; TerrainLayers mixes each in over a soft edge.
+var ground_paint: Array[Dictionary] = []
 ## The looks a map can pick (the view styles each one: Biomes, P3-23).
 const BIOMES: PackedStringArray = ["temperate", "desert", "winter"]
 

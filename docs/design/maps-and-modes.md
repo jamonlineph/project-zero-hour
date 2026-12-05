@@ -15,6 +15,7 @@
   - `neutral_buildings` (optional): capturable buildings `[building_id, x, y]` in meters, placed neutral and centered on the point (P3-08a). The same list places map barriers (`concrete_barrier`, P3-23c), which aren't capturable. On a mirrored map, give each one its mirror, or put it on the middle line with an even footprint width so it mirrors onto itself
   - `biome` (optional, default `temperate`): `temperate`, `desert` or `winter` (`MapDef.BIOMES`). View only (P3-23): `Biomes` holds each one's ground, water and house colors and how obstacles are drawn (temperate rocks and hedges, desert sandstone mesas, winter pine forests). Obstacles are drawn at exactly their rectangles, so what you see still blocks
   - `ground_patches_m` (optional): ground colored differently, `[x, y, w, h, "#rrggbb"]` in meters, such as Salt Flats' white salt. View only (P3-23c): `TerrainView` blends each one in over a 14 m soft edge (up to four colors per map since P4-17).
+  - `ground_paint_m` (optional, P4-17b): painted ground, `[x, y, w, h, "dirt"|"rock"|"mud"]` in meters, from the map editor's Paint tool. View only: `TerrainLayers` mixes each in over a 3 m soft edge.
   - `roads_m` (optional, P4-17): gravel roads, `[width, x1, y1, x2, y2, ...]` in meters. View only: the terrain paints them with ruts along the road and props keep off them; the sim never reads them. `tools/gen_roads.sh` plans them on every skirmish map (`RoadPlanner`: between opposing bases, between allies on four-start maps, and from each town to its nearest base, along vehicle paths over the bridges); re-run it after moving starts, rocks, houses or bridges. The map editor keeps a map's roads when it saves.
 - `height.r16`: raw 16-bit little-endian heights, one sample per 2 m cell, row by row from the map's (0, 0) corner. Raw bytes rather than a PNG, because Godot re-encodes imported images (to 8-bit textures); raw data is read exactly the same on every platform, which the deterministic sim needs.
 - The sim gets integer heights (`SimMap.height_at`) and the passability grid; `TerrainView` builds the ground mesh from the same heights, so what you see is what the sim uses.
@@ -52,7 +53,11 @@ Main menu, "Map editor" (desktop first; taps work too). A top-down view of the m
 - **Hill:** a gentle rise of 2 m, 14 m across (`MapTerrain`). Units see and drive over it.
 - **Water:** drag a rectangle of deep water: a river or a lake. Nothing crosses it on the ground, and its banks slope down over 6 m.
 - **Bridge:** drag a deck across water. The water under it isn't carved, so the deck is a way across, until someone blows the bridge (P3-11; builders repair it for free).
-- **Erase:** removes what you tap; a right-click also erases.
+- **Paint** (P4-17b): drag a rectangle of dirt, rock or mud on the ground; tap the button again for the next one. Scenery only: units drive over it as before.
+- **Road** (P4-17b): drag a straight gravel road. Scenery only.
+- **Erase:** removes what you tap (painted ground and roads too); a right-click also erases.
+
+**Plan roads** (P4-17b) lays roads between the starts and from each town to its nearest start along the paths a vehicle would drive, in place of the map's roads, like `tools/gen_roads.sh` does for the game's own maps.
 
 While **Mirror** is on, everything is copied across the middle line, so the map is fair for 1v1 and 2v2. **Size** (128 to 384 m) and **Look** (temperate, desert, winter) cycle through their choices.
 
@@ -60,7 +65,7 @@ While **Mirror** is on, everything is copied across the middle line, so the map 
 
 **Check** lists what would spoil a match: not 2 or 4 starts, a start, supply site, building or house that can't be reached, or no room for a base at a start. **Save** writes the map as a mod in `user://mods/map_<id>/` (docs/modding.md), so it appears in the skirmish map list at once and on every later start; copy that folder to share the map. **Play** checks, saves and starts a skirmish on it, or a 2v2 with four starts. **Open a saved map** cycles through the maps saved so far.
 
-A map with hills or water is saved with a height file (`height.r16`) built from its `terrain_gen` block, the same way `tools/make_heightmap.py` builds the game's own maps, and the check above uses those heights, so a river with no bridge shows up as starts that can't reach each other. The model is `MapDoc` (`game/src/editor/map_doc.gd`), the undo history `MapHistory` (snapshots of the map's JSON), the screen `MapEditor` and its drawing `MapCanvas`; tested by `test_map_editor.gd` and `smoke_menu.gd`.
+A map with hills or water is saved with a height file (`height.r16`) built from its `terrain_gen` block, the same way `tools/make_heightmap.py` builds the game's own maps, and the check above uses those heights, so a river with no bridge shows up as starts that can't reach each other. The model is `MapDoc` (`game/src/editor/map_doc.gd`) with `MapTerrain` (hills, water, bridges) and `MapGround` (painted ground and roads), the undo history `MapHistory` (snapshots of the map's JSON), the screen `MapEditor` and its drawing `MapCanvas`; tested by `test_map_editor.gd` and `smoke_menu.gd`.
 
 ## Map design rules
 

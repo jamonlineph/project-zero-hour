@@ -7,18 +7,22 @@ extends Control
 ## 2v2. "Check" lists problems, "Save" writes the map as a mod
 ## (user://mods/map_<id>), "Play" saves and starts a skirmish on it. Undo and
 ## Redo (also Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z) step through the edits
-## (MapHistory). Works with a mouse and with touch.
+## (MapHistory). Paint lays dirt, rock or mud on the ground (tap the tool
+## again for the next one), Road drags a road, and "Plan roads" lays roads
+## between the starts and the towns along vehicle paths (P4-17b). Works with a
+## mouse and with touch.
 
 ## The tools, by the name on their buttons (translated in _refresh).
-const TOOLS: Array[String] = ["Rock", "Start", "Supply", "Building", "House", "Hill", "Water", "Bridge", "Erase"]
-## Tools placed by dragging a rectangle (a tap makes a small one).
-const DRAG_TOOLS: Array[String] = ["Rock", "Water", "Bridge"]
+const TOOLS: Array[String] = ["Rock", "Start", "Supply", "Building", "House", "Hill", "Water", "Bridge", "Paint", "Road", "Erase"]
+## Tools placed by dragging a rectangle (a tap makes a small one); Road drags a line.
+const DRAG_TOOLS: Array[String] = ["Rock", "Water", "Bridge", "Paint", "Road"]
 
 var menu: Control   ## the main menu (content, and starting a skirmish)
 var doc := MapDoc.new()
 var history := MapHistory.new()
 var tool: String = "Rock"
 var neutral_index: int = 0
+var paint_index: int = 0   ## which ground Paint lays: MapGround.LAYERS (P4-17b)
 var saved: bool = false
 var _canvas: MapCanvas
 var _status: Label
@@ -90,6 +94,7 @@ func _ready() -> void:
 	_size_button.name = "Size"
 	_biome_button = _button(panel, "", _cycle_biome)
 	_biome_button.name = "Look"
+	_button(panel, "Plan roads", plan_roads).name = "PlanRoads"
 	_button(panel, "Open a saved map", open_next).name = "Open"
 	_button(panel, "Check", check).name = "Check"
 	_button(panel, "Save", save).name = "Save"
@@ -112,6 +117,8 @@ func _ready() -> void:
 func select_tool(t: String) -> void:
 	if t == "Building" and tool == "Building":
 		neutral_index = (neutral_index + 1) % MapDoc.NEUTRALS.size()   # tap again: the next kind
+	if t == "Paint" and tool == "Paint":
+		paint_index = (paint_index + 1) % MapGround.LAYERS.size()
 	tool = t
 	_refresh()
 
@@ -138,6 +145,11 @@ func apply_tool(at: Vector2i, to: Vector2i = Vector2i(-1, -1)) -> void:
 			doc.add_neutral(MapDoc.NEUTRALS[neutral_index], at)
 		"House":
 			doc.add_house(at)
+		"Paint":
+			doc.add_paint(at, to if to.x >= 0 else at + Vector2i(8, 8), MapGround.LAYERS[paint_index])
+		"Road":
+			if to.x >= 0 and to != at:
+				doc.add_road(at, to)
 		"Erase":
 			doc.erase_at(at)
 	_edited(before)
@@ -194,6 +206,20 @@ func _replace(new_doc: MapDoc) -> void:
 	_name.text = doc.name
 	saved = false
 	_refresh()
+
+
+## Lays roads between the starts and from the towns, along the paths a
+## vehicle would drive (RoadPlanner), in place of the map's roads (P4-17b).
+func plan_roads() -> bool:
+	var content: ContentDb = menu.get("content") if menu != null else null
+	if content == null or doc.starts.size() < 2:
+		_status.text = Loc.t("Place at least two starts first.")
+		return false
+	var before: String = MapHistory.snapshot(doc)
+	doc.ground.roads = RoadPlanner.plan_map(content, doc.to_map_def())
+	_edited(before)
+	_status.text = Loc.t("Planned %d roads.") % doc.ground.roads.size()
+	return true
 
 
 ## Lists what would spoil a match on this map, or says it's ready.
@@ -274,9 +300,10 @@ func _cycle_biome() -> void:
 func _refresh() -> void:
 	for t: String in _tool_buttons:
 		_tool_buttons[t].button_pressed = t == tool
-		if t != "Building":
+		if t != "Building" and t != "Paint":
 			_tool_buttons[t].text = _tool_label(t)
 	_tool_buttons["Building"].text = Loc.t("Building: %s") % _neutral_name()
+	_tool_buttons["Paint"].text = Loc.t("Paint: %s") % _paint_name()
 	_mirror_button.text = Loc.t("Mirror: %s") % (Loc.t("On") if doc.mirror else Loc.t("Off"))
 	_size_button.text = Loc.t("Size: %d m") % doc.size_m
 	_biome_button.text = Loc.t("Look: %s") % Loc.t(doc.biome.capitalize())
@@ -290,6 +317,15 @@ func _neutral_name() -> String:
 	var content: ContentDb = menu.get("content") if menu != null else null
 	var def: BuildingDef = content.get_building(MapDoc.NEUTRALS[neutral_index]) if content != null else null
 	return Loc.t(def.name) if def != null else MapDoc.NEUTRALS[neutral_index]
+
+
+func _paint_name() -> String:
+	match MapGround.LAYERS[paint_index]:
+		"dirt":
+			return Loc.t("dirt")
+		"rock":
+			return Loc.t("rock")
+	return Loc.t("mud")
 
 
 ## A tool's button label in the player's language (written out so
@@ -310,6 +346,8 @@ func _tool_label(t: String) -> String:
 			return Loc.t("Water")
 		"Bridge":
 			return Loc.t("Bridge")
+		"Road":
+			return Loc.t("Road")
 		"Erase":
 			return Loc.t("Erase")
 	return t

@@ -1732,6 +1732,10 @@ msgstr ""
 msgid "PROJECT ZERO HOUR"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "Paint: %s"
+msgstr ""
+
 #: game/src/ui/settings_menu.gd
 msgid "Pan at the screen edge (mouse)"
 msgstr ""
@@ -1773,7 +1777,19 @@ msgid "Place 2 or 4 start positions (now %d)."
 msgstr ""
 
 #: game/src/editor/map_editor.gd
+msgid "Place at least two starts first."
+msgstr ""
+
+#: game/src/editor/map_editor.gd
 msgid "Place two or four starts, then rocks, supply sites and buildings; hills, water and bridges shape the ground. Right-click (or the Erase tool) removes."
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Plan roads"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Planned %d roads."
 msgstr ""
 
 #: game/src/editor/map_editor.gd game/src/ui/operations_menu.gd
@@ -1998,6 +2014,10 @@ msgstr ""
 
 #: game/data/maps/riverside/map.json
 msgid "Riverside"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "Road"
 msgstr ""
 
 #: game/src/editor/map_editor.gd
@@ -2832,6 +2852,10 @@ msgstr ""
 msgid "counter-drone weapons"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "dirt"
+msgstr ""
+
 #: game/src/ui/unit_hints.gd
 msgid "drones"
 msgstr ""
@@ -2848,6 +2872,10 @@ msgstr ""
 msgid "light vehicles"
 msgstr ""
 
+#: game/src/editor/map_editor.gd
+msgid "mud"
+msgstr ""
+
 #: game/src/ui/command_menus.gd
 msgid "needs %s"
 msgstr ""
@@ -2862,6 +2890,10 @@ msgstr ""
 
 #: game/src/ui/unit_hints.gd
 msgid "rifles and machine guns"
+msgstr ""
+
+#: game/src/editor/map_editor.gd
+msgid "rock"
 msgstr ""
 
 #: game/src/ui/unit_hints.gd

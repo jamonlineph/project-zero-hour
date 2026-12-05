@@ -8,7 +8,8 @@ extends RefCounted
 ## - wet earth on banks just above the water;
 ## - gravel roads along the map's roads (MapDef.roads), with their ruts
 ##   running along the road;
-## - the map's ground patches (a salt flat) in their own colors.
+## - the map's ground patches (a salt flat) in their own colors;
+## - ground painted in the map editor: dirt, rock or mud (P4-17b).
 ## Computed once when the terrain is built; view only.
 
 const SHADER: Shader = preload("res://src/view/terrain_layers.gdshader")
@@ -18,6 +19,7 @@ const SUPPLY_WORN_M := Vector2(6.0, 16.0)
 const WET_ABOVE_M: float = 0.6               ## banks are wet up to this far above the water
 const PATCH_EDGE_M: float = 14.0
 const ROAD_EDGE_M: float = 1.4               ## a road's edge fades over this
+const PAINT_EDGE_M: float = 3.0              ## painted ground (P4-17b) fades out over this
 const MAX_PATCH_COLORS: int = 4
 
 
@@ -40,6 +42,11 @@ static func compute(def: MapDef, xs: PackedFloat32Array, zs: PackedFloat32Array)
 		high = maxf(high, v / 100.0)
 	var worn_max: float = float(Biomes.palette(def.biome).get("worn", 0.5))   # how much bare ground shows
 	var rocky: bool = Biomes.palette(def.biome)["obstacle"] != "trees"
+	var painted: Dictionary = {"dirt": [] as Array[PackedInt32Array], "rock": [] as Array[PackedInt32Array],
+		"mud": [] as Array[PackedInt32Array]}
+	for paint: Dictionary in def.ground_paint:
+		var r: Rect2i = paint["rect"]
+		(painted[str(paint["layer"])] as Array[PackedInt32Array]).append(PackedInt32Array([r.position.x, r.position.y, r.size.x, r.size.y]))
 	var worn := FastNoiseLite.new()
 	worn.seed = hash(def.id)
 	worn.frequency = 0.025
@@ -64,6 +71,10 @@ static func compute(def: MapDef, xs: PackedFloat32Array, zs: PackedFloat32Array)
 				wet = 1.0 - smoothstep(0.0, WET_ABOVE_M, y - def.water_level_cm / 100.0)
 			if rocky:   # bare rock under boulders and mesas (P4-19)
 				rock = maxf(rock, _inside(def.obstacles_m, x, z, 2.0))
+			if not def.ground_paint.is_empty():   # painted in the map editor (P4-17b)
+				dirt = maxf(dirt, _inside(painted["dirt"], x, z, PAINT_EDGE_M))
+				rock = maxf(rock, _inside(painted["rock"], x, z, PAINT_EDGE_M))
+				wet = maxf(wet, _inside(painted["mud"], x, z, PAINT_EDGE_M))
 			var k: int = j * cols + i
 			weights[k] = Color(dirt, rock, 0.0, wet)
 			patch[k] = _patch(def, x, z)

@@ -31,7 +31,7 @@ var supply: Array[Vector3i] = []            ## x, y, credits
 var neutrals: Array[Dictionary] = []        ## {"def", "x", "y"}
 var houses: Array[Rect2i] = []
 var terrain := MapTerrain.new()   ## hills, water and bridges
-var roads: Array = []   ## [[width_m, x1, y1, ...]] as map.json holds them (P4-17); kept as they are
+var ground := MapGround.new()   ## painted ground and roads (P4-17b)
 
 
 ## A rock or forest (impassable) over the rectangle between two corners.
@@ -42,6 +42,17 @@ func add_obstacle(a: Vector2i, b: Vector2i) -> void:
 	obstacles.append(r)
 	if mirror and _mirror_rect(r) != r:
 		obstacles.append(_mirror_rect(r))
+
+
+## Ground painted dirt, rock or mud over the rectangle between two corners (P4-17b).
+func add_paint(a: Vector2i, b: Vector2i, layer: String) -> void:
+	var r: Rect2i = _snap_rect(a, b)
+	ground.add_paint(r, layer, _mirror_rect(r) if mirror else Rect2i())
+
+
+## A straight road from a to b (P4-17b).
+func add_road(a: Vector2i, b: Vector2i) -> void:
+	ground.add_road(_clamp(a), _clamp(b), size_m if mirror else 0)
 
 
 ## A start position; while mirroring, its mirror comes right after it, so
@@ -129,6 +140,7 @@ func resize(new_size: int) -> void:
 	supply.assign(supply.filter(func(s: Vector3i) -> bool: return bounds.has_point(Vector2i(s.x, s.y))))
 	neutrals.assign(neutrals.filter(func(n: Dictionary) -> bool: return bounds.has_point(Vector2i(n["x"], n["y"]))))
 	terrain.resize(size_m)
+	ground.resize(size_m)
 
 
 ## The map.json for this map.
@@ -144,8 +156,7 @@ func to_json() -> Dictionary:
 		"start_positions_m": starts.map(func(s: Vector2i) -> Array: return [s.x, s.y]),
 		"supply_sites_m": supply.map(func(s: Vector3i) -> Array: return [s.x, s.y, s.z]),
 	}
-	if not roads.is_empty():
-		d["roads_m"] = roads.duplicate(true)
+	ground.write_json(d)
 	terrain.write_json(d, size_m)
 	return d
 
@@ -168,7 +179,7 @@ static func from_json(d: Dictionary) -> MapDoc:
 	for s: Variant in d.get("supply_sites_m", []):
 		doc.supply.append(Vector3i(int(s[0]), int(s[1]), int(s[2])))
 	doc.terrain = MapTerrain.from_json(d)
-	doc.roads = (d.get("roads_m", []) as Array).duplicate(true)
+	doc.ground = MapGround.from_json(d)
 	return doc
 
 
@@ -192,10 +203,7 @@ func to_map_def() -> MapDef:
 		m.supply_sites.append(PackedInt32Array([s.x, s.y, s.z]))
 	for r: Rect2i in terrain.bridges:
 		m.bridges_m.append(PackedInt32Array([r.position.x, r.position.y, r.size.x, r.size.y]))
-	for r: Variant in roads:
-		var road: Dictionary = MapLoader.road_of(r)
-		if not road.is_empty():
-			m.roads.append(road)
+	ground.apply(m)
 	if not terrain.is_flat():
 		m.heights_cm = terrain.heights_cm(size_m)
 		m.max_step_cm = MapTerrain.MAX_STEP_CM
@@ -324,7 +332,7 @@ func _erase_one(p: Vector2i) -> bool:
 			if list[i].has_point(p):
 				list.remove_at(i)
 				return true
-	return terrain.erase_at(p)
+	return terrain.erase_at(p) or ground.erase_at(p)
 
 
 func _snap(v: int) -> int:
