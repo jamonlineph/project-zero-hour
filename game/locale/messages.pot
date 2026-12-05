@@ -172,6 +172,10 @@ msgstr ""
 msgid "8x8 Infantry Fighting Vehicle"
 msgstr ""
 
+#: game/src/ui/faction_picker.gd
+msgid "A coalition: well-rounded, tough, adapts its doctrine."
+msgstr ""
+
 #: game/data/powers/kp_drone_sweep.json
 msgid "A drone flies across the map through the chosen point, revealing the ground below."
 msgstr ""
@@ -202,6 +206,10 @@ msgstr ""
 
 #: game/data/scenarios/op_sandglass_2.json
 msgid "A rogue command post has dug in on the far ridge, close enough to shell the airfield where the coalition's supplies land.\n\nYou have a procurement office: off-map orders arrive by air in thirty seconds, for a premium. Keep it standing, and destroy the command post. Their commander rushes: be ready early."
+msgstr ""
+
+#: game/src/ui/loading_screen.gd
+msgid "A superweapon's target shows for everyone as soon as it launches. Move out."
 msgstr ""
 
 #: game/data/upgrades/ae_ifv_aps_kit.json game/data/upgrades/eu_ifv_aps_kit.json game/data/upgrades/us_ifv_aps_kit.json
@@ -480,7 +488,7 @@ msgstr ""
 msgid "Camera shake"
 msgstr ""
 
-#: game/src/ui/hud.gd
+#: game/src/ui/faction_picker.gd game/src/ui/hud.gd
 msgid "Cancel"
 msgstr ""
 
@@ -490,6 +498,10 @@ msgstr ""
 
 #: game/data/buildings/cell_tower.json
 msgid "Cell Tower"
+msgstr ""
+
+#: game/src/ui/faction_picker.gd
+msgid "Cheap infantry, massed rockets, jamming. Slow vehicles, a weak air force."
 msgstr ""
 
 #: game/data/buildings/kp_aa_guns.json
@@ -502,6 +514,14 @@ msgstr ""
 
 #: game/src/ui/commander_panel.gd
 msgid "Choose"
+msgstr ""
+
+#: game/src/ui/main_menu.gd
+msgid "Choose the enemy"
+msgstr ""
+
+#: game/src/ui/main_menu.gd
+msgid "Choose your side"
 msgstr ""
 
 #: game/src/ui/commander_panel.gd
@@ -586,6 +606,10 @@ msgstr ""
 
 #: game/src/ui/power_bar.gd
 msgid "Commander"
+msgstr ""
+
+#: game/src/ui/loading_screen.gd
+msgid "Commander points come with rank. Spend them in the Commander panel."
 msgstr ""
 
 #: game/src/ui/commander_panel.gd
@@ -694,6 +718,10 @@ msgstr ""
 
 #: game/data/buildings/eu_cruise_battery.json
 msgid "Cruise Missile Salvo"
+msgstr ""
+
+#: game/src/ui/loading_screen.gd
+msgid "Ctrl and a number saves a group; press the number twice to jump to it."
 msgstr ""
 
 #: game/data/powers/eu_cyber_defense.json
@@ -968,6 +996,10 @@ msgstr ""
 msgid "Exit all"
 msgstr ""
 
+#: game/src/ui/faction_picker.gd
+msgid "Expensive and precise: see first, strike from far away."
+msgstr ""
+
 #: game/data/upgrades/ae_export_armor.json
 msgid "Export Armor Package"
 msgstr ""
@@ -1092,6 +1124,10 @@ msgstr ""
 msgid "Game speed: %d%%"
 msgstr ""
 
+#: game/src/ui/loading_screen.gd
+msgid "Garrisoned houses turn infantry into a fortress. Flush them out with fire."
+msgstr ""
+
 #: game/src/ui/main_menu.gd
 msgid "Gauntlet"
 msgstr ""
@@ -1208,6 +1244,10 @@ msgstr ""
 msgid "Hold"
 msgstr ""
 
+#: game/src/ui/loading_screen.gd
+msgid "Hold ground keeps a unit in place; hold fire keeps it hidden."
+msgstr ""
+
 #: game/data/scenarios/op_long_watch_1.json
 msgid "Hold the depot for eight minutes"
 msgstr ""
@@ -1256,6 +1296,10 @@ msgstr ""
 msgid "Infantry Squad"
 msgstr ""
 
+#: game/src/ui/loading_screen.gd
+msgid "Infantry can capture neutral buildings for their bonuses."
+msgstr ""
+
 #: game/data/units/kp_infiltrators.json
 msgid "Infiltration Team"
 msgstr ""
@@ -1274,6 +1318,10 @@ msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "Interface size"
+msgstr ""
+
+#: game/src/ui/loading_screen.gd
+msgid "Jammers blind drones nearby; fiber-optic drones ignore them."
 msgstr ""
 
 #: game/data/buildings/kp_ew_station.json
@@ -1440,6 +1488,10 @@ msgstr ""
 msgid "Lost the connection to the relay. The match can't go on."
 msgstr ""
 
+#: game/src/ui/loading_screen.gd
+msgid "Low power slows production and switches off defenses. Build power before you expand."
+msgstr ""
+
 #: game/data/units/eu_recon_drone.json
 msgid "MALE Recon Drone"
 msgstr ""
@@ -1458,6 +1510,10 @@ msgstr ""
 
 #: game/src/ui/main_menu.gd
 msgid "Map: %s   (tap to change)"
+msgstr ""
+
+#: game/src/ui/faction_picker.gd
+msgid "Mass and firepower: artillery, jamming and fortifications."
 msgstr ""
 
 #: game/data/upgrades/kp_massed_fires.json
@@ -1932,6 +1988,10 @@ msgstr ""
 msgid "Reveals an area for 20 s; it also counts as a spotter."
 msgstr ""
 
+#: game/src/ui/faction_picker.gd
+msgid "Rich and fast: buys the best, strikes with drones and special forces."
+msgstr ""
+
 #: game/data/units/ae_rifle_squad.json game/data/units/eu_rifle_squad.json game/data/units/us_rifle_squad.json
 msgid "Rifle Squad"
 msgstr ""
@@ -2068,12 +2128,20 @@ msgstr ""
 msgid "Sell\n+%d"
 msgstr ""
 
+#: game/src/ui/faction_picker.gd
+msgid "Sensors, precision fire, stealth aircraft. Costly units and a slow start."
+msgstr ""
+
 #: game/src/ui/main_menu.gd game/src/ui/pause_menu.gd game/src/ui/settings_menu.gd
 msgid "Settings"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
 msgid "Shadows"
+msgstr ""
+
+#: game/src/ui/loading_screen.gd
+msgid "Shift queues orders: set waypoints for a flanking route."
 msgstr ""
 
 #: game/data/commands/kp_shock_armor.json
@@ -2176,6 +2244,10 @@ msgstr ""
 msgid "Stand-off Missile Strike"
 msgstr ""
 
+#: game/src/ui/faction_picker.gd
+msgid "Standard forces"
+msgstr ""
+
 #: game/src/editor/map_editor.gd
 msgid "Start"
 msgstr ""
@@ -2250,6 +2322,10 @@ msgstr ""
 
 #: game/src/ui/selection_text.gd
 msgid "Supply site   %d credits left"
+msgstr ""
+
+#: game/src/ui/loading_screen.gd
+msgid "Supply trucks are your income: guard them, and build more as the fields spread out."
 msgstr ""
 
 #: game/data/commands/ae_swarm_command.json
@@ -2392,6 +2468,10 @@ msgstr ""
 msgid "The sovereign fund pays up to twice as much interest each minute."
 msgstr ""
 
+#: game/src/ui/faction_picker.gd
+msgid "The strongest economy, drone swarms, air defense. Few units, costly losses."
+msgstr ""
+
 #: game/data/scenarios/op_long_watch_1.json
 msgid "The supply depot must stand"
 msgstr ""
@@ -2446,6 +2526,10 @@ msgstr ""
 
 #: game/data/units/us_at_team.json
 msgid "Top-Attack Missile Team"
+msgstr ""
+
+#: game/src/ui/faction_picker.gd
+msgid "Tough tanks, the best repair, strong air defense. Slow to mass up."
 msgstr ""
 
 #: game/data/scenarios/op_training_1.json
@@ -2588,6 +2672,10 @@ msgstr ""
 msgid "Vehicle Works"
 msgstr ""
 
+#: game/src/ui/loading_screen.gd
+msgid "Veteran units fire faster and take less damage. Keep them alive."
+msgstr ""
+
 #: game/src/main/main.gd
 msgid "Victory"
 msgstr ""
@@ -2650,6 +2738,10 @@ msgstr ""
 
 #: game/src/ui/operations_menu.gd
 msgid "Won"
+msgstr ""
+
+#: game/src/ui/loading_screen.gd
+msgid "Wrecks can drop salvage crates: drive over them for credits or upgrades."
 msgstr ""
 
 #: game/src/ui/match_stats.gd

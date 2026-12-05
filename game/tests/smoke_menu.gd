@@ -127,16 +127,42 @@ func _run() -> void:
 			failures.append("the Gauntlet screen has no fight button for the next commander")
 		gauntlet.queue_free()
 		await process_frame
-		# Commands (P5-02): the faction button steps through each faction's
-		# Commands; twelve presses (four factions, three each) come back round.
+		# Commands (P5-02) through the faction cards (P4-21b): the faction
+		# button opens them, every faction's standard forces and each of its
+		# Commands can be picked, and Cancel changes nothing.
 		var faction_button: Button = menu.find_child("Faction", true, false)
 		faction_button.pressed.emit()
-		if str(menu.get("command")) == "" or not faction_button.text.contains("·"):
-			failures.append("the faction button didn't step into a Command (%s)" % faction_button.text)
-		for i: int in 11:
-			faction_button.pressed.emit()
+		var picker: FactionPicker = menu.find_child("FactionPicker", true, false)
+		if picker == null:
+			failures.append("the faction button didn't open the faction cards")
+		else:
+			var expected: int = MatchConfig.FACTIONS.size() + (menu.get("content") as ContentDb).commands.size()
+			if picker.choices.size() != expected:
+				failures.append("the cards offer %d choices, not %d" % [picker.choices.size(), expected])
+			var kp_command: String = (menu.get("content") as ContentDb).commands_of("kp")[0]
+			var pick: Button = picker.find_child("Pick_kp_" + kp_command, true, false)
+			if pick == null:
+				failures.append("North Korea's card has no button for %s" % kp_command)
+			else:
+				pick.pressed.emit()
+				if str(menu.get("faction")) != "kp" or str(menu.get("command")) != kp_command or not faction_button.text.contains("·"):
+					failures.append("picking a Command didn't set it (%s)" % faction_button.text)
+			await process_frame
+		faction_button.pressed.emit()
+		var again: FactionPicker = menu.find_child("FactionPicker", true, false)
+		if again != null:
+			(again.find_child("Pick_us_standard", true, false) as Button).pressed.emit()
 		if str(menu.get("faction")) != "us" or str(menu.get("command")) != "":
-			failures.append("twelve presses didn't come back to America's standard Command")
+			failures.append("picking America's standard forces didn't come back to them")
+		await process_frame
+		var enemy_before: String = str(menu.get("enemy"))
+		(menu.find_child("Enemy", true, false) as Button).pressed.emit()
+		var enemy_picker: FactionPicker = menu.find_child("FactionPicker", true, false)
+		if enemy_picker != null:
+			(enemy_picker.find_child("Cancel", true, false) as Button).pressed.emit()
+		await process_frame
+		if str(menu.get("enemy")) != enemy_before or menu.find_child("FactionPicker", true, false) != null:
+			failures.append("cancelling the enemy's cards changed something or left them open")
 		# 2v2 (P3-23b): the mode button switches to a four-start map and back.
 		var mode_button: Button = menu.find_child("Mode", true, false)
 		mode_button.pressed.emit()

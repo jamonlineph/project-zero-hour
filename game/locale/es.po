@@ -269,7 +269,7 @@ msgstr "Pide 8 cohetes pesados sobre un punto que el equipo vea a menos de 150 m
 msgid "Camera shake"
 msgstr "Temblor de cámara"
 
-#: game/src/ui/hud.gd
+#: game/src/ui/faction_picker.gd game/src/ui/hud.gd
 msgid "Cancel"
 msgstr "Cancelar"
 

@@ -91,9 +91,9 @@ func _ready() -> void:
 	var sides := HBoxContainer.new()
 	sides.add_theme_constant_override("separation", 8)
 	box.add_child(sides)
-	_faction_button = _button(sides, "", _cycle_faction)
+	_faction_button = _button(sides, "", func() -> void: open_faction_picker(false))   # cards (P4-21b)
 	_faction_button.name = "Faction"
-	_enemy_button = _button(sides, "", _cycle_enemy)
+	_enemy_button = _button(sides, "", func() -> void: open_faction_picker(true))
 	_enemy_button.name = "Enemy"
 	_share_row([_faction_button, _enemy_button], 206)
 	# In 2v2, the ally's and the second enemy's factions (P3-23b).
@@ -280,19 +280,22 @@ func _start(scenario: Dictionary) -> void:
 	LoadingScreen.open(get_tree(), content, scenario, GAME_SCENE)   # map, sides and a tip (P4-21)
 
 
-## Each faction, then each of its Commands (P5-02), then the next faction.
-func _cycle_faction() -> void:
-	var next: Array = MenuSides.next(content, faction, command)
-	faction = next[0]
-	command = next[1]
-	_refresh_labels()
-
-
-func _cycle_enemy() -> void:
-	var next: Array = MenuSides.next(content, enemy, enemy_command)
-	enemy = next[0]
-	enemy_command = next[1]
-	_refresh_labels()
+## The faction cards (P4-21b) for your side or the enemy's: a faction and
+## its standard forces or one of its Commands (P5-02).
+func open_faction_picker(for_enemy: bool) -> FactionPicker:
+	var picker := FactionPicker.new()
+	picker.setup(content, Loc.t("Choose the enemy") if for_enemy else Loc.t("Choose your side"),
+		[enemy, enemy_command] if for_enemy else [faction, command])
+	picker.picked.connect(func(f: String, c: String) -> void:
+		if for_enemy:
+			enemy = f
+			enemy_command = c
+		else:
+			faction = f
+			command = c
+		_refresh_labels())
+	add_child(picker)
+	return picker
 
 
 func _cycle_ally() -> void:

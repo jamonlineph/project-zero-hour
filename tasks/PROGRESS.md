@@ -4,6 +4,13 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-05: P4-21b faction cards (Claude Code, branch claude/phase-0-wrapup)
+- Done: the skirmish menu's You and Enemy buttons open `FactionPicker`: four cards, each in its faction's interface skin, with three of its units' pictures, two lines on how it plays, and a button for its standard forces and each of its Commands (the current choice is marked). Picking sets the side; Cancel or Esc changes nothing. The cycling helper `MenuSides.next` is gone. `--open=factions` shows the cards for screenshots.
+- Tests: new `test_faction_picker.gd` (2); `smoke_menu` now picks a Command and America's standard forces through the cards and checks that Cancel changes nothing (it used to press the cycling button twelve times). Full run below. Screenshot: `ui/faction_cards.png`.
+- Not verified: the cards on a narrow phone screen (four 290 px cards fit the 1280x720 canvas the game scales from).
+- Next: P4-23 pace tuning.
+- For the owner: none.
+
 ## 2026-12-02: P4-19 map dressing (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Rocks and mesas**: obstacles are no longer plain boxes. Temperate rocks are clusters of faceted boulders (three shapes from noise-bent spheres, mixed sizes, small stones between) on bare rock ground; desert mesas are three stepped sandstone tiers with scree at the foot (`RockMeshes`). Both use `rock.gdshader` (the terrain's rock layer from three sides, tinted by the biome) and are one MultiMesh per kind. What blocks is still drawn over exactly the blocked rectangles. Winter forests are unchanged.

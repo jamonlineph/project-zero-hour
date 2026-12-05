@@ -126,6 +126,15 @@ def _from_data(found):
     if os.path.exists(voice):
         for m in re.finditer(r'"announcer_[a-z_]+": "((?:[^"\\]|\\.)*)"', open(voice, encoding="utf-8").read()):
             _add(found, m.group(1), "game/src/view/voice_lines.gd")
+    # Shown lists kept as constants: loading-screen tips (P4-21), faction cards (P4-21b).
+    for rel, const in (("game/src/ui/loading_screen.gd", "TIPS"), ("game/src/ui/faction_picker.gd", "STYLE")):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        block = re.search(r"const %s[^=]*=\s*(.*?)\n\n" % const, open(path, encoding="utf-8").read(), re.S)
+        for m in LITERAL.finditer(block.group(1) if block else ""):
+            if not re.fullmatch(r"[a-z_]+", m.group(1)):
+                _add(found, m.group(1), rel)
     for level in ("Easy", "Normal", "Hard", "Random"):
         _add(found, level, "game/src/ui/main_menu.gd")
 

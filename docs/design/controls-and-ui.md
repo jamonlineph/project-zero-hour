@@ -94,7 +94,7 @@ The keys for camera movement and unit orders can be rebound in Settings (control
 - Classic 2000s military RTS style, all original: dark olive panels and buttons with steel-olive frames, amber for hover, focus, titles and hotkeys.
 - Font: **Inter** (OFL-1.1, `game/assets/fonts/`, license in `OFL.txt`): Regular for text, SemiBold for buttons, Bold for titles.
 - Sizes for the 1280×720 canvas, which phones scale down: body text 18 px (16 px in dense panels, 13 px on grid buttons), buttons at least 44 px tall.
-- Since P4-21 the plates and buttons are textured (riveted steel, beveled), and the HUD wears the local player's faction skin: its paint and accent color (`UiTheme.for_faction`). Menus keep the olive and amber skin. The main menu sits on a plate over a live, silent battle (`MenuBattle`, off in battery-saver mode), and a loading screen (`LoadingScreen`) shows the map, the sides and a tip while a match builds.
+- Since P4-21 the plates and buttons are textured (riveted steel, beveled), and the HUD wears the local player's faction skin: its paint and accent color (`UiTheme.for_faction`). Menus keep the olive and amber skin. The You and Enemy buttons open the faction cards (P4-21b, `FactionPicker`): one card per faction in its skin, with its units' pictures, how it plays, and its standard forces and Commands to pick from. The main menu sits on a plate over a live, silent battle (`MenuBattle`, off in battery-saver mode), and a loading screen (`LoadingScreen`) shows the map, the sides and a tip while a match builds.
 - Screenshots: `docs/screenshots/ui/`.
 
 ## Accessibility (P3-20)

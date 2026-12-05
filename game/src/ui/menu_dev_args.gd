@@ -3,7 +3,7 @@ extends RefCounted
 ## The main menu's developer options (screenshots, test games), after `--`
 ## on the command line (docs/08-testing-and-qa.md):
 ##   --scenario=<id>   start that scenario
-##   --open=load|lan|online|credits|gauntlet|operations|replays|options|editor|editor-saved|loading
+##   --open=load|lan|online|credits|gauntlet|operations|replays|options|editor|editor-saved|loading|factions
 ##   --mode=2v2        the menu in 2v2 mode; --mode=ffa in free-for-all (P4-09)
 ##   --command=<id>    your side plays that faction Command (P5-02)
 ##   --replay=<file>   watch that replay (P4-09)
@@ -44,6 +44,8 @@ static func _open(menu: Control, what: String) -> void:
 	match what:
 		"load", "lan", "online", "credits", "gauntlet", "operations", "replays":
 			menu.call_deferred("open_" + what)
+		"factions":   # the faction cards (P4-21b)
+			menu.call_deferred("open_faction_picker", false)
 		"options":   # skirmish options (P4-10)
 			menu.call_deferred("open_skirmish_options")
 		"editor":

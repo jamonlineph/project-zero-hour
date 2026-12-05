@@ -48,7 +48,7 @@ Every item below is built from our own designs, generated or commissioned, under
 | Map dressing | ✅ 2026-12-02 (P4-19): boulder clusters and stepped mesas instead of boxes; power poles, parked and wrecked cars and yard fences in towns | ✅ |
 | Lighting | ✅ 2026-12-01 (P4-18): sun, sky and exposure per biome | ✅ |
 | **Interface** | ✅ 2026-12-02 (P4-21): riveted metal plates and beveled buttons skinned per faction, a resource bar with icons, portraits in the selection panel | ✅ |
-| Menus and loading | 2026-12-02 (P4-21): the main menu on a plate over a live battle; a loading screen with the map, the sides and a tip; the faction picker with art is still to do (P4-21b) | ◐ |
+| Menus and loading | ✅ 2026-12-05 (P4-21, P4-21b): the main menu on a plate over a live battle; a loading screen with the map, the sides and a tip; faction cards with pictures to pick a side | ✅ |
 
 The game already **plays** like the genre. What's missing is mostly **sound and spectacle**: voices, music, fire and smoke, a richer battlefield and a themed interface. That's where the plan starts.
 

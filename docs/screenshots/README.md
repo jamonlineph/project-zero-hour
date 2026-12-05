@@ -60,6 +60,7 @@ Captured on a machine without a GPU, through a virtual display and software Open
 | `main_menu_battle.png` | The main menu on a riveted plate over a live computer battle (`MenuBattle`) |
 | `loading_screen.png` | The loading screen: the map from above, the sides and a tip (`--open=loading`) |
 | `hud_skin_kp.png` | The HUD in North Korea's skin (brown plates, red accents), the HQ selected with its portrait (`--watch=salt_flats --side=kp --enemy=us --select=kp_command_hq`) |
+| `faction_cards.png` | The faction cards (P4-21b, `--open=factions`) |
 | `hud_skin_us.png` | The HUD in America's skin (slate plates, pale blue accents) and the top bar's icons |
 
 ## Terrain pass 2 (`terrain/`, P4-17, 2026-12-02)
