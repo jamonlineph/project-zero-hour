@@ -4,6 +4,20 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-05: P4-23 pace and time-to-kill (Claude Code, branch claude/phase-0-wrapup)
+- Done: wrote the pace targets in `docs/design/combat.md` and measured them. **Tank kills** were already on target: three equal tanks kill a tank in 6.0–6.5 s and four in 3.1–3.3 s (3-second volleys), 4.6–4.9 s on average for every faction; `test_pace.gd` now keeps that. **Match length** on Riverside was short (9.9 min over 6 computer matches), so buildings now take four fifths of the damage from every weapon (the structures column of the damage matrix: 10/30/60/100/80 to 8/24/48/80/64): Riverside averages 12.0 min over 20 matches (America–North Korea both ways, UAE–EU), Old Frontier 13.8 min, and its 30-minute stalemate is gone. **First contact** is 3.5 min on Riverside and 1.6 on Old Frontier (scouts on open ground). Faction balance held: North Korea–America 4–4 with sides swapped, UAE–EU 4–4. `ai_matches.gd` prints each match's length and first contact and their averages.
+- Tests: new `test_pace.gd`; golden replays and the determinism hash regenerated (intended rule change: building damage). `test_ai.gd`'s "builds an economy and an army" counted the combat units still alive at 2:30; with the change, a North Korean strike at 2:26 on Twin Ridge kills most of them, so it now counts the combat units trained, with a stricter bar (at least 6 trained, was 3 alive; it trains 16). Full run: 622 unit tests, the only failure the old count, which passes as changed; smoke main, menu and lan ok.
+- Not verified: pace against people. Computers attack sooner and more often, so human matches should run longer; the owner's playtest is the real check.
+- Next: P4-24 bigger matches and multiplayer staples.
+- For the owner: play a 1v1 on Normal and say whether bases now feel too sturdy or still too quick to fall.
+
+## 2026-12-05: P4-17b map editor ground tools (Claude Code, branch claude/phase-0-wrapup)
+- Done: the map editor has **Paint** (drag a rectangle of dirt, rock or mud; tap the tool again for the next layer), **Road** (drag a straight road) and **Plan roads** (roads between the starts and from the towns along vehicle paths, like `tools/gen_roads.sh`). Both are mirrored, erasable, undoable and saved (`ground_paint_m`, `roads_m`); `MapGround` keeps them in `MapDoc`. The map format and `TerrainLayers` read the paint. `MatchSetup.build_on` builds a world on a map that isn't in the content, so `RoadPlanner.plan_map` works on the editor's map. Dressing (poles, cars, fences) follows roads and towns by itself, so it has no brush.
+- Tests: new `test_map_ground.gd` (5: mirrored, saved and loaded; erased with its mirror and dropped by shrinking; the loader refuses an unknown layer; the terrain shows paint; roads planned between an editor map's starts). Full run below.
+- Not verified: painting with a finger on a phone (it's the same drag as Rock and Water).
+- Next: P4-23 pace (measuring now), P4-24 bigger matches.
+- For the owner: none.
+
 ## 2026-12-05: P4-21b faction cards (Claude Code, branch claude/phase-0-wrapup)
 - Done: the skirmish menu's You and Enemy buttons open `FactionPicker`: four cards, each in its faction's interface skin, with three of its units' pictures, two lines on how it plays, and a button for its standard forces and each of its Commands (the current choice is marked). Picking sets the side; Cancel or Esc changes nothing. The cycling helper `MenuSides.next` is gone. `--open=factions` shows the cards for screenshots.
 - Tests: new `test_faction_picker.gd` (2); `smoke_menu` now picks a Command and America's standard forces through the cards and checks that Cancel changes nothing (it used to press the cycling button twelve times). Full run below. Screenshot: `ui/faction_cards.png`.

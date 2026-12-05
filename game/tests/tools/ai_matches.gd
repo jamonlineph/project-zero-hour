@@ -11,7 +11,9 @@ extends SceneTree
 ## "vs=ae,kp" (with map=) sets player 1's and player 2's factions.
 ## "cmd=us_air_cavalry,kp_shock_armor" (with vs= and map=) gives them those Commands (P5-02b).
 ## Writes build/ai/results.json and prints a summary. Used for balance and
-## map fairness checks (P2-12 needs neither side above 55% over 40 runs).
+## map fairness checks (P2-12 needs neither side above 55% over 40 runs), and
+## for pace (P4-23): each run's length and first contact (the first shot
+## either side fires), with their averages.
 
 func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
@@ -76,10 +78,14 @@ func _initialize() -> void:
 		runner.start()
 		var limit: int = SimWorld.TICK_RATE * 60 * 30
 		var powers: int = 0
+		var first_shot: int = -1
 		while not runner.world.game_over and runner.world.tick < limit:
 			runner.try_step()
 			for ev: Dictionary in runner.world.events:
 				match ev["type"]:
+					"fired":
+						if first_shot < 0:
+							first_shot = runner.world.tick
 					"power_used":
 						powers += 1
 						_count(power_uses, int(ev["player"]), str(ev["power"]))
@@ -90,8 +96,10 @@ func _initialize() -> void:
 		var winner: int = runner.world.winner_team if runner.world.game_over else 0
 		wins[winner] = int(wins[winner]) + 1
 		var minutes: float = runner.world.tick / float(SimWorld.TICK_RATE * 60)
-		results.append({"seed": first_seed + r, "winner_team": winner, "minutes": snappedf(minutes, 0.1), "powers_used": powers})
-		print("run %d: winner team %d after %.1f min, %d powers used" % [r + 1, winner, minutes, powers])
+		var contact: float = first_shot / float(SimWorld.TICK_RATE * 60) if first_shot >= 0 else -1.0
+		results.append({"seed": first_seed + r, "winner_team": winner, "minutes": snappedf(minutes, 0.1), "powers_used": powers,
+			"first_contact_minutes": snappedf(contact, 0.1)})
+		print("run %d: winner team %d after %.1f min, first contact %.1f min, %d powers used" % [r + 1, winner, minutes, contact, powers])
 		runner.free()
 	var out: String = ProjectSettings.globalize_path("res://").path_join("../build/ai/results.json").simplify_path()
 	DirAccess.make_dir_recursive_absolute(out.get_base_dir())
@@ -114,6 +122,12 @@ func _initialize() -> void:
 		f1 = vs[0]
 		f2 = vs[1]
 	var flipped: bool = args.has("flip")
+	var total_min: float = 0.0
+	var total_contact: float = 0.0
+	for res: Dictionary in results:
+		total_min += float(res["minutes"])
+		total_contact += maxf(0.0, float(res["first_contact_minutes"]))
+	print("ai_matches: average %.1f min, first contact at %.1f min" % [total_min / maxi(1, results.size()), total_contact / maxi(1, results.size())])
 	print("ai_matches: team 1 (%s, %s, %s) %d, team 2 (%s, %s, %s) %d, no result %d; wrote %s" % [
 		f1, levels[0], "east" if flipped else "west", wins[1], f2, levels[1], "west" if flipped else "east",
 		wins[2], wins[0], out])

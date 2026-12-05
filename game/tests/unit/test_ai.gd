@@ -32,23 +32,27 @@ func test_presets_load() -> void:
 	assert_eq(ai.first_attack_tick, 200 * SimWorld.TICK_RATE)
 
 
+## Counts the combat units it trained (P4-23): how many are still alive at
+## 2.5 min depends on the fighting (on Twin Ridge the first clashes and a
+## commander strike come before then), not on whether it built an army.
 func test_ai_builds_an_economy_and_an_army() -> void:
 	var runner := _duel(1)
+	var trained: int = 0
 	for i: int in SimWorld.TICK_RATE * 150:
 		runner.try_step()
+		for ev: Dictionary in runner.world.events:
+			if ev["type"] == "produced" and int(ev["player"]) == 1:
+				var def: UnitDef = _content().get_unit(str(ev["def_id"]))
+				if def != null and not def.weapons.is_empty() and not def.gatherer:
+					trained += 1
 	var world: SimWorld = runner.world
 	var buildings: int = 0
-	var army: int = 0
 	for id: int in world.entity_ids:
 		var e: SimEntity = world.entities[id]
-		if e.player_id != 1:
-			continue
-		if e.building != null and e.building.built:
+		if e.player_id == 1 and e.building != null and e.building.built:
 			buildings += 1
-		elif e.mover != null and not e.weapons.is_empty():
-			army += 1
 	assert_true(buildings >= 4, "AI has only %d finished buildings after 2.5 min" % buildings)
-	assert_true(army >= 3, "AI has only %d combat units after 2.5 min" % army)
+	assert_true(trained >= 6, "AI trained only %d combat units in 2.5 min" % trained)
 	runner.free()
 
 
