@@ -72,6 +72,7 @@ static func _watch(menu: Control, content: ContentDb, map: String) -> void:
 	menu.set("map_id", map)
 	menu.set("team_mode", content.maps[map].start_positions.size() >= 4 and DevCapture.arg("mode") != "ffa")
 	menu.set("ffa_mode", content.maps[map].start_positions.size() >= 4 and DevCapture.arg("mode") == "ffa")
+	menu.set("seats", content.maps[map].start_positions.size())
 	menu.call_deferred("start_watch")
 
 

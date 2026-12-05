@@ -40,6 +40,7 @@ static func open(tree: SceneTree, content: ContentDb, scenario: Dictionary, scen
 
 func build(content: ContentDb, scenario: Dictionary) -> void:
 	name = "LoadingScreen"
+	TeamColors.assign(scenario.get("players", []))   # the sides in their match colors (P4-24)
 	layer = 100
 	_root = Control.new()
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

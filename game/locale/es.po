@@ -113,7 +113,7 @@ msgstr "(avanzando…)"
 msgid ". Needs commander rank %d."
 msgstr ". Requiere rango de comandante %d."
 
-#: game/src/ui/main_menu.gd
+#: game/src/ui/menu_sides.gd
 msgid "2v2 with ally"
 msgstr "2c2 con aliado"
 
@@ -557,7 +557,7 @@ msgstr "Cuatro aviones de ataque llegan desde fuera del mapa y bombardean la zon
 msgid "Frame rate limit"
 msgstr "Límite de fotogramas"
 
-#: game/src/ui/main_menu.gd
+#: game/src/ui/menu_sides.gd
 msgid "Free-for-all"
 msgstr "Todos contra todos"
 
@@ -930,8 +930,8 @@ msgid "Place"
 msgstr "Colocar"
 
 #: game/src/editor/map_doc.gd
-msgid "Place 2 or 4 start positions (now %d)."
-msgstr "Coloca 2 o 4 posiciones de inicio (ahora %d)."
+msgid "Place 2, 4 or 6 start positions (now %d)."
+msgstr "Coloca 2, 4 o 6 posiciones de inicio (ahora %d)."
 
 #: game/src/editor/map_editor.gd
 msgid "Place two or four starts, then rocks, supply sites and buildings; hills, water and bridges shape the ground. Right-click (or the Erase tool) removes."
@@ -941,7 +941,7 @@ msgstr "Coloca dos o cuatro inicios, luego rocas, suministros y edificios; las c
 msgid "Play"
 msgstr "Jugar"
 
-#: game/src/ui/match_stats.gd game/src/ui/superweapon_timers.gd
+#: game/src/ui/chat_box.gd game/src/ui/match_stats.gd game/src/ui/superweapon_timers.gd
 msgid "Player %d"
 msgstr "Jugador %d"
 

@@ -57,6 +57,7 @@ static func labels() -> Array[Array]:
 			else Loc.t("Base only"))],
 		["salvage", Loc.t("Salvage crates: %s") % (on if bool(SkirmishOptions.get_value("salvage")) else off)],
 		["speed", Loc.t("Game speed: %d%%") % int(SkirmishOptions.get_value("speed"))],
+		["color", Loc.t("Your color: %s") % Loc.t(TeamColors.NAMES[int(SkirmishOptions.get_value("color")) - 1])],
 	]
 
 

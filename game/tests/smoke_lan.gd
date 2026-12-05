@@ -7,7 +7,9 @@ extends SceneTree
 ## runs; all three must agree. Then one client drops out and a computer
 ## takes its seat on the other two, which must stay in step. Last (P3-15),
 ## two clients meet through a relay server by room code, play in step, and
-## a computer takes over when one leaves. Run by tools/run_tests.sh.
+## a computer takes over when one leaves. Chat lines (P4-24) cross the LAN
+## and the relay, and a forged one is refused; a watcher (P4-24) joins the
+## first match without a seat and stays in step. Run by tools/run_tests.sh.
 
 const TEST_PORT: int = 7351
 const TEST_PORT_2V2: int = 7352
@@ -66,27 +68,66 @@ func _run() -> void:
 	_check(await _pump(host, client, func() -> bool: return host.connected() and client.connected(), 5000), "no connection")
 	var received: Array[Dictionary] = []
 	client.match_received.connect(func(cfg: Dictionary) -> void: received.append(cfg))
+	# Watching (P4-24): a third device joins, gives up its seat to watch, and
+	# gets the match like the players.
+	var watcher := NetSession.new()
+	watcher.name = "WatcherSession"
+	root.add_child(watcher)
+	await process_frame
+	var three: Array[NetSession] = [host, client, watcher]
+	_check(watcher.join("127.0.0.1", TEST_PORT) == OK, "the watcher could not join")
+	_check(await _pump_all(three, func() -> bool: return watcher.local_player_id == 3, 5000), "the watcher got no seat first")
+	watcher.watch.watch()
+	_check(await _pump_all(three, func() -> bool: return watcher.watching and host.human_players() == [1, 2], 5000),
+		"the watcher still has a seat (%s)" % str(host.human_players()))
+	var watched: Array[Dictionary] = []
+	watcher.match_received.connect(func(cfg: Dictionary) -> void: watched.append(cfg))
 	var sc: Dictionary = MatchConfig.skirmish(_db, "twin_ridge", "us", 10000, false, "normal", "kp")
 	(sc["players"] as Array)[1].erase("ai")
 	host.start_match({"scenario": sc, "seed": 4242})
+	_check(await _pump_all(three, func() -> bool: return not watched.is_empty(), 5000), "the watcher never got the match")
 	_check(await _pump(host, client, func() -> bool: return not received.is_empty(), 5000), "the client never got the match")
 	if not _failures.is_empty():
 		_finish()
 		return
+	# Chat (P4-24): each side hears the other, in the right name, and not a forged one.
+	var heard: Array[String] = []
+	client.chat.received.connect(func(pid: int, text: String) -> void: heard.append("c%d:%s" % [pid, text]))
+	host.chat.received.connect(func(pid: int, text: String) -> void: heard.append("h%d:%s" % [pid, text]))
+	_check(host.chat.send("hello\nthere"), "the host couldn't send a chat line")
+	_check(client.chat.send("gg"), "the client couldn't send a chat line")
+	client.chat._line.rpc(1, "forged")   # the client pretending to be player 1
+	_check(await _pump(host, client, func() -> bool: return heard.has("c1:hellothere") and heard.has("h2:gg"), 5000),
+		"chat lines didn't arrive: %s" % str(heard))
+	await _pump(host, client, func() -> bool: return false, 300)
+	_check(not heard.has("h1:forged"), "the host accepted a line in another player's name")
 	var desyncs: Array[int] = []
 	host.desynced.connect(func(t: int, _m: int, _o: int) -> void: desyncs.append(t))
 	client.desynced.connect(func(t: int, _m: int, _o: int) -> void: desyncs.append(t))
 	var ra: SimRunner = _side(host, sc, 1)
 	var rb: SimRunner = _side(client, received[0]["scenario"], 2)
+	var rw := SimRunner.new()   # the watcher: every batch comes in, none goes out
+	rw.world = MatchSetup.build_from(_db, watched[0]["scenario"] if not watched.is_empty() else sc, 4242)
+	rw.players = [1, 2]
+	rw.local_players = []
+	rw.local_player_id = 1
+	watcher.attach(rw)
+	rw.start()
 	var target: int = 40 * SimWorld.TICK_RATE
-	var done: bool = await _pump(host, client, func() -> bool:
+	var done: bool = await _pump_all(three, func() -> bool:
 		while ra.world.tick < target and ra.try_step():
 			pass
 		while rb.world.tick < target and rb.try_step():
 			pass
-		return ra.world.tick >= target and rb.world.tick >= target, 120000)
-	_check(done, "stuck at ticks %d and %d" % [ra.world.tick, rb.world.tick])
+		while rw.world.tick < target and rw.try_step():
+			pass
+		return ra.world.tick >= target and rb.world.tick >= target and rw.world.tick >= target, 120000)
+	_check(done, "stuck at ticks %d, %d and %d (watcher)" % [ra.world.tick, rb.world.tick, rw.world.tick])
 	_check(ra.world.state_hash() == rb.world.state_hash(), "the two machines disagree")
+	_check(rw.world.state_hash() == ra.world.state_hash(), "the watcher sees a different match")
+	_check(rw.command_log.size() == ra.command_log.size(), "the watcher's command log differs")
+	watcher.close()
+	watcher.queue_free()
 	_check(desyncs.is_empty(), "desync reported at %s" % str(desyncs))
 	_check(ra.command_log.size() > 5, "the AIs gave almost no orders")
 	# P3-14/15: the host measures round trips (once a second) and both sides
@@ -151,6 +192,10 @@ func _run_relay() -> void:
 	_check(await _pump_all(all, func() -> bool: return not received.is_empty(), 5000), "relay: the match never arrived")
 	if not _failures.is_empty():
 		return
+	var heard: Array[String] = []   # chat through the relay (P4-24)
+	b.chat.received.connect(func(pid: int, text: String) -> void: heard.append("%d:%s" % [pid, text]))
+	a.chat.send("over the relay")
+	_check(await _pump_all(all, func() -> bool: return heard.has("1:over the relay"), 5000), "relay: chat didn't arrive (%s)" % str(heard))
 	var desyncs: Array[int] = []
 	var replaced: Array[int] = []
 	a.desynced.connect(func(t: int, _m: int, _o: int) -> void: desyncs.append(t))

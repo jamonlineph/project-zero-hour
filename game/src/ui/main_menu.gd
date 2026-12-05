@@ -17,6 +17,7 @@ var difficulty: String = "normal"   ## the computer opponent (P2-11)
 var personality: String = "random"   ## its style (P3-13b, AiPersonality)
 var team_mode: bool = false   ## 2v2 with a computer ally (P3-23b)
 var ffa_mode: bool = false    ## free-for-all on a four-start map (P4-09)
+var seats: int = 2            ## the mode's player count: 2, 4 or 6 (P4-24)
 var ally: String = ""     ## 2v2: the computer ally's faction; "" = the same as yours
 var enemy2: String = ""   ## 2v2: the second enemy's faction; "" = the same as the first
 var map_id: String = DEFAULT_MAP
@@ -313,25 +314,22 @@ func _cycle_enemy2() -> void:
 ## Maps offered for skirmish (MapDef.skirmish) in the current mode, in id
 ## order: 1v1 maps have two start positions, 2v2 maps four (P3-23b).
 func skirmish_maps() -> Array[String]:
-	var ids: Array[String] = []
-	for id: String in content.maps:
-		var m: MapDef = content.maps[id]
-		if m.skirmish and m.start_positions.size() == (4 if team_mode or ffa_mode else 2):
-			ids.append(id)
-	ids.sort()
-	return ids
+	return MenuSides.maps_for(content, seats)
 
 
-## 1v1, then 2v2 with an ally, then free-for-all (P4-09), then 1v1 again.
+## 1v1, 2v2 with an ally, free-for-all (P4-09), 3v3 and six-player
+## free-for-all (P4-24), then 1v1 again; modes with no map are skipped.
 func _cycle_mode() -> void:
-	var was: Array[bool] = [team_mode, ffa_mode]
-	ffa_mode = team_mode
-	team_mode = not was[0] and not was[1]
+	var modes: Array[Array] = MenuSides.MODES
+	var at: int = modes.find([seats, team_mode, ffa_mode])
+	for step: int in range(1, modes.size() + 1):
+		var next: Array = modes[(at + step) % modes.size()]
+		seats = next[0]
+		team_mode = next[1]
+		ffa_mode = next[2]
+		if not skirmish_maps().is_empty():
+			break
 	var ids: Array[String] = skirmish_maps()
-	if ids.is_empty():
-		team_mode = was[0]
-		ffa_mode = was[1]
-		return
 	map_id = DEFAULT_MAP if not team_mode and not ffa_mode and ids.has(DEFAULT_MAP) else ids[0]
 	_refresh_labels()
 
@@ -372,7 +370,7 @@ func _refresh_labels() -> void:
 	var theirs: CommandDef = content.get_command(enemy_command)
 	_enemy_button.tooltip_text = Loc.t(theirs.description) if theirs != null else ""
 	_credits_button.text = Loc.t("Credits: %d") % content.skirmish_credits[credits_index]
-	_mode_button.text = Loc.t("Mode: %s") % (Loc.t("Free-for-all") if ffa_mode else Loc.t("2v2 with ally") if team_mode else "1v1")
+	_mode_button.text = Loc.t("Mode: %s") % MenuSides.mode_label(seats, team_mode, ffa_mode)
 	_team_row.visible = team_mode or ffa_mode
 	var team: Array[String] = MenuSides.team_row(ffa_mode, faction, enemy, ally, enemy2)
 	_ally_button.text = team[0]

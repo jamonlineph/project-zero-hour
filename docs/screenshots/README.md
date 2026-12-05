@@ -81,6 +81,13 @@ Captured on a machine without a GPU, through a virtual display and software Open
 | `old_frontier_boulders.png` | Old Frontier: the middle ridge as faceted boulders on bare rock (`--watch=old_frontier --camera=128,70,80`) |
 | `desert_crossroads_mesas.png` | Desert Crossroads: stepped sandstone mesas (`--watch=desert_crossroads --camera=96,180,90`) |
 
+## Bigger matches (`multiplayer/`, P4-24, 2026-12-05)
+
+| File | What |
+|---|---|
+| `long_valley_3v3.png` | A 3v3 of computers on Long Valley at 0:17: six bases in six colors on the minimap (`--watch=long_valley --reveal`) |
+| `options_your_color.png` | Skirmish options with "Your color" (`--open=options`) |
+
 ## Gameplay phases (`gameplay_phases/`, 2026-11-27)
 
 One computer-vs-computer match on Riverside, seen from North Korea's side (`--watch=riverside --side=kp --director --reveal --seed=1020 --speed=3`, recorded with Godot's movie writer; see `docs/08-testing-and-qa.md`). The video itself is not in the repo (27 MB); rebuild it with that command.

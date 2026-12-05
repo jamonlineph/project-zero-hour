@@ -16,7 +16,7 @@ const SUPPLY_AMOUNT: int = 20000
 const HOUSE_W: int = 10
 const HOUSE_H: int = 8
 const HOUSE_ROOF: int = 6
-const MAX_STARTS: int = 4
+const MAX_STARTS: int = 6   ## six since P4-24 (3v3, six-player free-for-all)
 ## How close (meters) a tap must be to a point feature to erase it.
 const ERASE_REACH: int = 8
 
@@ -148,7 +148,7 @@ func to_json() -> Dictionary:
 	var d: Dictionary = {
 		"id": id, "name": name,
 		"_doc": "Made with the map editor (P3-16).",
-		"skirmish": starts.size() == 2 or starts.size() == 4,
+		"skirmish": starts.size() in [2, 4, 6],
 		"biome": biome, "width_m": size_m, "height_m": size_m,
 		"obstacles_m": obstacles.map(func(r: Rect2i) -> Array: return [r.position.x, r.position.y, r.size.x, r.size.y]),
 		"civilian_buildings_m": houses.map(func(r: Rect2i) -> Array: return [r.position.x, r.position.y, r.size.x, r.size.y, HOUSE_ROOF]),
@@ -191,7 +191,7 @@ func to_map_def() -> MapDef:
 	m.biome = biome
 	m.width_m = size_m
 	m.height_m = size_m
-	m.skirmish = starts.size() == 2 or starts.size() == 4
+	m.skirmish = starts.size() in [2, 4, 6]
 	for r: Rect2i in obstacles:
 		m.obstacles_m.append(PackedInt32Array([r.position.x, r.position.y, r.size.x, r.size.y]))
 	for r: Rect2i in houses:
@@ -217,8 +217,8 @@ func to_map_def() -> MapDef:
 ## skirmish can be set up on it (every start's base fits).
 func problems(content: ContentDb) -> PackedStringArray:
 	var out := PackedStringArray()
-	if not (starts.size() == 2 or starts.size() == 4):
-		out.append(Loc.t("Place 2 or 4 start positions (now %d).") % starts.size())
+	if not starts.size() in [2, 4, 6]:
+		out.append(Loc.t("Place 2, 4 or 6 start positions (now %d).") % starts.size())
 		return out
 	var map: SimMap = to_map_def().make_sim_map()
 	var first: Vector2i = map.cell_of(Fx.from_int(starts[0].x), Fx.from_int(starts[0].y))

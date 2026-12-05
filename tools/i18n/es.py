@@ -247,7 +247,7 @@ T = {
  'That match is over, or someone has the seat.': 'Esa partida ha terminado o alguien ocupa el puesto.',
  'Rejoin my last game (host %s, player %d)': 'Volver a mi última partida (anfitrión %s, jugador %d)',
  'That game is over, or someone has the seat.': 'Esa partida ha terminado o alguien ocupa el puesto.',
- 'Place 2 or 4 start positions (now %d).': 'Coloca 2 o 4 posiciones de inicio (ahora %d).',
+ 'Place 2, 4 or 6 start positions (now %d).': 'Coloca 2, 4 o 6 posiciones de inicio (ahora %d).',
  'Start 1 is on blocked ground.': 'El inicio 1 está en terreno bloqueado.',
  "Start %d can't be reached from start 1.": 'No se puede llegar al inicio %d desde el inicio 1.',
  "The supply site at (%d, %d) can't be reached.": 'No se puede llegar al punto de suministro en (%d, %d).',

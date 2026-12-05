@@ -15,6 +15,9 @@ static var net: NetSession = null
 static var net_seed: int = 0
 ## A snapshot of a running online match to rejoin (P3-15, MatchRejoin); {} = none.
 static var rejoin: Dictionary = {}
+## The scenario of the match being played on this machine alone (P4-24), so the
+## end screen can offer a rematch; {} for network matches and replays.
+static var last_match: Dictionary = {}
 ## Faction ids that are playable in skirmish, with display names
 ## (docs/design/factions.md).
 const FACTIONS: Dictionary = {"us": "America", "ae": "UAE", "kp": "North Korea", "eu": "EU"}
@@ -98,7 +101,9 @@ static func skirmish(content: ContentDb, map_id: String, faction: String, credit
 ## A 2v2 skirmish (P3-23b) on a map with four start positions: you (player
 ## 1) and a computer ally of your faction (player 3) against two computers
 ## of `enemy`'s faction (players 2 and 4). Player n starts at start n, so on
-## a mirrored 2v2 map the odd players are west and the even ones east.
+## a mirrored 2v2 map the odd players are west and the even ones east. On a
+## map with six starts it's a 3v3 (P4-24): a second ally (player 5, `ally`'s
+## faction) and a third enemy (player 6, `enemy`'s).
 static func skirmish_2v2(content: ContentDb, map_id: String, faction: String, credits: int, watch_only: bool = false,
 		difficulty: String = "normal", enemy: String = "", personality: String = "balanced",
 		ally: String = "", enemy2: String = "", command: String = "", enemy_command: String = "") -> Dictionary:
@@ -106,13 +111,14 @@ static func skirmish_2v2(content: ContentDb, map_id: String, faction: String, cr
 	if enemy == "":
 		enemy = default_enemy(faction)
 	# Each seat's faction: you, the enemy, your ally, the second enemy (P3-23b).
-	var factions: Array[String] = [faction, enemy, ally if ally != "" else faction, enemy2 if enemy2 != "" else enemy]
+	var factions: Array[String] = [faction, enemy, ally if ally != "" else faction, enemy2 if enemy2 != "" else enemy,
+		ally if ally != "" else faction, enemy]
 	var players: Array = []
-	for pid: int in [1, 2, 3, 4]:
+	for pid: int in range(1, (6 if map.start_positions.size() >= 6 else 4) + 1):
 		var mine: bool = pid % 2 == 1
 		var f: String = factions[pid - 1]
 		var p: Dictionary = {"id": pid, "team": 1 if mine else 2, "faction": f, "credits": credits}
-		if pid == 3 or (pid == 1 and watch_only):
+		if (mine and pid > 1) or (pid == 1 and watch_only):
 			p["ai"] = f + "_default"
 			p["difficulty"] = "normal"
 		elif not mine:
@@ -123,24 +129,27 @@ static func skirmish_2v2(content: ContentDb, map_id: String, faction: String, cr
 	_set_command(players[0], command)
 	_set_command(players[1], enemy_command)
 	return {
-		"id": "skirmish", "name": "Skirmish 2v2", "map": map_id, "victory": "buildings",
+		"id": "skirmish", "name": "Skirmish 3v3" if players.size() == 6 else "Skirmish 2v2", "map": map_id, "victory": "buildings",
 		"players": players, "spawns": _start_kits(content, map, players),
 	}
 
 
-## A free-for-all skirmish (P4-09) on a map with four start positions:
-## every player is their own team. You are player 1 (a computer when
-## watching); players 2–4 are computers of `enemy`, `rival3` and `rival4`
-## (empty: the same as `enemy`). The last one with buildings wins.
+## A free-for-all skirmish (P4-09) on a map with four or six start
+## positions (six since P4-24): every player is their own team. You are
+## player 1 (a computer when watching); players 2–4 are computers of `enemy`,
+## `rival3` and `rival4` (empty: the same as `enemy`), players 5 and 6 the
+## factions after `enemy`'s in turn. The last one with buildings wins.
 static func skirmish_ffa(content: ContentDb, map_id: String, faction: String, credits: int, watch_only: bool = false,
 		difficulty: String = "normal", enemy: String = "", personality: String = "balanced",
 		rival3: String = "", rival4: String = "", command: String = "", enemy_command: String = "") -> Dictionary:
 	var map: MapDef = content.get_map(map_id)
 	if enemy == "":
 		enemy = default_enemy(faction)
-	var factions: Array[String] = [faction, enemy, rival3 if rival3 != "" else enemy, rival4 if rival4 != "" else enemy]
+	var ids: Array = FACTIONS.keys()
+	var factions: Array[String] = [faction, enemy, rival3 if rival3 != "" else enemy, rival4 if rival4 != "" else enemy,
+		ids[(ids.find(enemy) + 1) % ids.size()], ids[(ids.find(enemy) + 2) % ids.size()]]
 	var players: Array = []
-	for pid: int in range(1, mini(4, map.start_positions.size()) + 1):
+	for pid: int in range(1, mini(6, map.start_positions.size()) + 1):
 		var f: String = factions[pid - 1]
 		var p: Dictionary = {"id": pid, "team": pid, "faction": f, "credits": credits}
 		if pid > 1 or watch_only:

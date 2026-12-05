@@ -17,6 +17,7 @@ var _address: LineEdit
 var _start: Button
 var _rejoin_button: Button
 var _joined_address: String = ""
+var _wants_to_watch: bool = false   ## joined with Watch (P4-24)
 var _rejoin_step: int = 0   ## 1: joining to take the last game's seat back; 2: waiting for the match
 
 
@@ -50,6 +51,9 @@ func _ready() -> void:
 	var join_button := _button(join_row, "Join", func() -> void: join(_address.text.strip_edges()))
 	join_button.name = "Join"
 	join_button.custom_minimum_size = Vector2(170, 50)
+	var watch_button := _button(join_row, "Watch", func() -> void: join(_address.text.strip_edges(), true))   # P4-24
+	watch_button.name = "Watch"
+	watch_button.custom_minimum_size = Vector2(130, 50)
 	_add_rejoin_button(box, "Rejoin my last game (host %s, player %d)")
 	_status = Label.new()
 	_status.name = "Status"
@@ -83,7 +87,11 @@ func _session() -> NetSession:
 		session.peer_joined.connect(_show_players)
 		session.peer_left.connect(_show_players)
 		session.seat_assigned.connect(func(pid: int) -> void:
-			if _rejoin_step == 1:
+			if pid == 0:
+				_status.text = Loc.t("Watching. The match starts when the host starts it.")
+			elif _wants_to_watch:
+				session.watch.watch()
+			elif _rejoin_step == 1:
 				_rejoin_step = 2
 				_status.text = "Getting the match so far..."
 				session.rejoin.rejoin("", int(_last_match()[1]))
@@ -110,7 +118,7 @@ func host() -> void:
 	_status.text = Loc.t("Hosting. Other players join with: %s") % (", ".join(addresses) if not addresses.is_empty() else "this device's address")
 
 
-func join(address: String) -> void:
+func join(address: String, to_watch: bool = false) -> void:
 	if address == "":
 		_status.text = "Type the host's address first."
 		return
@@ -118,6 +126,7 @@ func join(address: String) -> void:
 		_status.text = Loc.t("Could not connect to %s.") % address
 		return
 	_joined_address = address
+	_wants_to_watch = to_watch
 	_status.text = Loc.t("Connecting to %s...") % address
 
 

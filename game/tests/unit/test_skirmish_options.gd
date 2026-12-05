@@ -144,8 +144,9 @@ func test_the_options_menu_cycles_its_buttons() -> void:
 	var saved: Dictionary = SkirmishOptions.current.duplicate()
 	SkirmishOptions.current = SkirmishOptions.DEFAULTS.duplicate()
 	var labels: Array[Array] = SkirmishOptionsMenu.labels()
-	assert_eq(labels.size(), 4)
+	assert_eq(labels.size(), 5)
 	assert_true(str(labels[0][1]).contains("On"))
+	assert_eq(labels[4][0], "color", "your color isn't an option (P4-24)")
 	SkirmishOptions.cycle("superweapons")
 	assert_true(str(SkirmishOptionsMenu.labels()[0][1]).contains("Off"))
 	SkirmishOptions.current = saved

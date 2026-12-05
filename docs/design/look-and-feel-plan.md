@@ -30,7 +30,7 @@ Every item below is built from our own designs, generated or commissioned, under
 | **Music** | ✅ 2026-12-01 (P4-16): the main theme plus a battle theme that comes in with the fighting, and victory and defeat stings | ✅ |
 | **Sound effects** | ✅ 2026-12-01 (P4-14): layered weapons and explosions with terrain echoes, pitch and level variety, distance muffling, engine and rotor loops on the nearest moving vehicles, ambience per biome, building and interface sounds | ✅ |
 | Feedback moments | Rank-up and unit-ready cues exist, but they're small | ◐ |
-| Multiplayer staples | LAN and online play; no chat, no observers; at most 4 players | ◐ |
+| Multiplayer staples | ✅ 2026-12-05 (P4-24): 3v3 and six-player free-for-all against computers on Long Valley, eight player colors with a choice, chat in LAN and online matches, watching LAN matches, rematch; online watchers and six-person network games still to do (P4-24b) | ✅ |
 
 ### Look: how it looks
 

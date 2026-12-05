@@ -140,7 +140,7 @@ msgstr ""
 msgid "24 unguided heavy rockets scatter over an area."
 msgstr ""
 
-#: game/src/ui/main_menu.gd
+#: game/src/ui/menu_sides.gd
 msgid "2v2 with ally"
 msgstr ""
 
@@ -150,6 +150,10 @@ msgstr ""
 
 #: game/data/powers/us_precision_rockets.json
 msgid "3 guided rockets on a spotted point. Air defense can shoot them down."
+msgstr ""
+
+#: game/src/ui/menu_sides.gd
+msgid "3v3 with allies"
 msgstr ""
 
 #: game/data/powers/ae_standoff_strike.json
@@ -498,6 +502,10 @@ msgstr ""
 
 #: game/data/buildings/cell_tower.json
 msgid "Cell Tower"
+msgstr ""
+
+#: game/src/ui/chat_box.gd
+msgid "Chat"
 msgstr ""
 
 #: game/src/ui/faction_picker.gd
@@ -1092,8 +1100,12 @@ msgstr ""
 msgid "Frame rate limit"
 msgstr ""
 
-#: game/src/ui/main_menu.gd
+#: game/src/ui/menu_sides.gd
 msgid "Free-for-all"
+msgstr ""
+
+#: game/src/ui/menu_sides.gd
+msgid "Free-for-all (6)"
 msgstr ""
 
 #: game/data/maps/frostwood/map.json
@@ -1464,6 +1476,10 @@ msgstr ""
 msgid "Loitering Munition Team"
 msgstr ""
 
+#: game/data/maps/long_valley/map.json
+msgid "Long Valley (3v3)"
+msgstr ""
+
 #: game/data/buildings/kp_sam_site.json game/data/buildings/us_sam_site.json
 msgid "Long-Range Air Defense"
 msgstr ""
@@ -1773,7 +1789,7 @@ msgid "Place"
 msgstr ""
 
 #: game/src/editor/map_doc.gd
-msgid "Place 2 or 4 start positions (now %d)."
+msgid "Place 2, 4 or 6 start positions (now %d)."
 msgstr ""
 
 #: game/src/editor/map_editor.gd
@@ -1796,7 +1812,7 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: game/src/ui/match_stats.gd game/src/ui/superweapon_timers.gd
+#: game/src/ui/chat_box.gd game/src/ui/match_stats.gd game/src/ui/superweapon_timers.gd
 msgid "Player %d"
 msgstr ""
 
@@ -1950,6 +1966,10 @@ msgstr ""
 
 #: game/src/ui/online_menu.gd
 msgid "Relay server address"
+msgstr ""
+
+#: game/src/ui/pause_menu.gd
+msgid "Rematch"
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -2106,6 +2126,10 @@ msgstr ""
 
 #: game/src/editor/map_editor.gd
 msgid "Saved as %s. It's in the skirmish map list."
+msgstr ""
+
+#: game/src/ui/chat_box.gd
+msgid "Say something; Enter sends"
 msgstr ""
 
 #: game/data/scenarios/op_sandglass_1.json
@@ -2712,8 +2736,20 @@ msgstr ""
 msgid "Warning. Hostile fire on our base."
 msgstr ""
 
+#: game/src/ui/lan_menu.gd
+msgid "Watch"
+msgstr ""
+
 #: game/src/ui/main_menu.gd
 msgid "Watch computers"
+msgstr ""
+
+#: game/src/ui/lan_menu.gd
+msgid "Watching. The match starts when the host starts it."
+msgstr ""
+
+#: game/src/main/main.gd
+msgid "Watching: the whole map is shown; the players can't see you."
 msgstr ""
 
 #: game/src/editor/map_editor.gd
@@ -2778,6 +2814,10 @@ msgstr ""
 
 #: game/src/main/main.gd
 msgid "Your ally is on the way."
+msgstr ""
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Your color: %s"
 msgstr ""
 
 #: game/data/powers/eu_field_repair.json

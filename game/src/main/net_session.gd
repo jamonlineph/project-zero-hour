@@ -59,6 +59,9 @@ var replay_dir: String = "user://replays"
 var last_desync_replay: String = ""   ## where the replay of the first desync went, or ""
 var ping: NetPing   ## round trips and this player's adaptive input delay (P3-14/15)
 var rejoin: NetRejoin   ## getting a seat back in a running online match (P3-15)
+var chat: NetChat       ## chat lines between the players (P4-24)
+var watch: NetWatch     ## watching a LAN match without a seat (P4-24)
+var watching: bool = false   ## this client watches: no seat, sends nothing
 
 
 
@@ -70,6 +73,8 @@ func _enter_tree() -> void:
 	if ping == null:   # helpers with the same path on every machine, for their remote calls
 		ping = _helper(NetPing.new(), "Ping")
 		rejoin = _helper(NetRejoin.new(), "Rejoin")
+		chat = _helper(NetChat.new(), "Chat")
+		watch = _helper(NetWatch.new(), "Watch")
 
 
 func _helper(n: Node, helper_name: String) -> Node:
@@ -91,7 +96,7 @@ func poll() -> void:
 
 func host(port: int = PORT) -> Error:
 	var peer := ENetMultiplayerPeer.new()
-	var err: Error = peer.create_server(port, MAX_CLIENTS)
+	var err: Error = peer.create_server(port, MAX_CLIENTS + NetWatch.MAX)
 	if err == OK:
 		_api.multiplayer_peer = peer
 		is_host = true
@@ -180,7 +185,8 @@ func _take_over(player_id: int, from_tick: int) -> void:
 	player_replaced.emit(player_id)
 
 
-## Host: a client joined; give it the lowest free player number.
+## Host: a client joined; give it the lowest free player number, or, with
+## every seat taken, let it watch (P4-24).
 func _on_peer_connected(peer_id: int) -> void:
 	if is_host:
 		var taken: Array[int] = human_players()
@@ -189,11 +195,28 @@ func _on_peer_connected(peer_id: int) -> void:
 				_seats[peer_id] = pid
 				_assign_seat.rpc_id(peer_id, pid)
 				break
+		if not _seats.has(peer_id):
+			_assign_seat.rpc_id(peer_id, 0)
 	peer_joined.emit()
+
+
+## Host: a client gave up its seat to watch.
+func release_seat(peer_id: int) -> void:
+	_seats.erase(peer_id)
+	peer_joined.emit()   # the menu lists the players again
+
+
+func become_watcher() -> void:
+	watching = true
+	local_player_id = 0
+	seat_assigned.emit(0)
 
 
 @rpc("authority", "call_remote", "reliable")
 func _assign_seat(player_id: int) -> void:
+	if player_id == 0:
+		become_watcher()
+		return
 	local_player_id = player_id
 	seat_assigned.emit(player_id)
 
@@ -250,6 +273,9 @@ func _on_batch_sealed(player_id: int, tick: int, cmds: Array[SimCommand]) -> voi
 
 
 func _on_hash_logged(tick: int, hash_value: int) -> void:
+	if watching:
+		_check_hash(tick)   # a watcher checks the players' hashes but sends none
+		return
 	if via_relay:
 		_relay_hash.rpc_id(1, local_player_id, tick, hash_value)
 	else:
@@ -307,6 +333,19 @@ func _report_desync(tick: int, mine: int, theirs: int) -> void:
 
 
 # --- Relay server (P3-15): runs only where serve_relay() was called. ---------
+
+## The player number a peer plays as: the LAN host's seat table, or the
+## relay's room; 0 if none (P4-24, NetChat).
+func seat_of(peer: int) -> int:
+	if relay_server:
+		return _rooms.player_of(peer)
+	return _seats.get(peer, 0)
+
+
+## Relay: the other peers in a peer's room.
+func room_others(peer: int) -> Array:
+	return _rooms.others(peer) if relay_server else []
+
 
 @rpc("any_peer", "call_remote", "reliable")
 func _relay_create() -> void:

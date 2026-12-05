@@ -9,6 +9,7 @@ var runner: SimRunner
 var _title: Label
 var _resume: Button
 var _save_button: Button
+var _rematch: Button   ## the same match again, at the end (P4-24)
 var _box: VBoxContainer
 var _score: Control   ## the score table at the end of a match (MatchStats)
 
@@ -41,6 +42,9 @@ func _ready() -> void:
 	_resume = _button(box, "Resume", close)
 	_save_button = _button(box, "Save game", save_game)
 	_save_button.name = "SaveGame"
+	_rematch = _button(box, "Rematch", rematch)
+	_rematch.name = "Rematch"
+	_rematch.visible = false
 	_button(box, "Save replay", save_replay)
 	_button(box, "Settings", open_settings)
 	_button(box, "Quit to menu", quit_to_menu)
@@ -66,6 +70,7 @@ func open_game_over(text: String, score: Control = null) -> void:
 		_box.move_child(score, _title.get_index() + 1)
 	_resume.visible = false
 	_save_button.visible = false
+	_rematch.visible = can_rematch()
 	visible = true
 
 
@@ -108,6 +113,28 @@ func open_settings() -> SettingsMenu:
 	menu.name = "SettingsMenu"
 	add_child(menu)
 	return menu
+
+
+## A rematch is offered for a match played on this machine alone.
+func can_rematch() -> bool:
+	return not MatchConfig.last_match.is_empty() and runner != null and _all_local()
+
+
+## The same match (sides, map, options, colors), with the next seed.
+static func rematch_of(last: Dictionary) -> Dictionary:
+	var sc: Dictionary = last.duplicate(true)
+	sc["seed"] = int(sc.get("seed", 0)) + 1
+	return sc
+
+
+## Starts the same match again.
+func rematch() -> void:
+	if not can_rematch():
+		return
+	var sc: Dictionary = rematch_of(MatchConfig.last_match)
+	MatchConfig.pending = sc
+	get_tree().paused = false
+	LoadingScreen.open(get_tree(), runner.world.content, sc, "res://scenes/main.tscn")
 
 
 func quit_to_menu() -> void:

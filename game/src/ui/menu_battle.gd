@@ -66,6 +66,7 @@ func build(content: ContentDb, seed_value: int = 0) -> bool:
 		"players": [{"id": 1, "faction": first, "team": 1}, {"id": 2, "faction": second, "team": 2}]}, rng.randi())
 	if world == null:
 		return false
+	TeamColors.assign([{"id": 1}, {"id": 2}])
 	_middle = _open_spot(Vector2i(Fx.from_int(map_def.width_m / 2), Fx.from_int(map_def.height_m / 2)))
 	_angle = rng.randf() * TAU
 	_build_scene(content)

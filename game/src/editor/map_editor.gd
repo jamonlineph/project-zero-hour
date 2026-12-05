@@ -250,7 +250,8 @@ func save() -> bool:
 func play() -> void:
 	if not check() or not save() or menu == null:
 		return
-	menu.set("team_mode", doc.starts.size() == 4)
+	menu.set("team_mode", doc.starts.size() >= 4)   # 2v2, or 3v3 with six starts (P4-24)
+	menu.set("seats", doc.starts.size())
 	menu.set("map_id", doc.id)
 	menu.call("start_skirmish")
 

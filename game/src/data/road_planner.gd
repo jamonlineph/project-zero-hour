@@ -1,7 +1,7 @@
 class_name RoadPlanner
 extends RefCounted
 ## Plans a map's roads (P4-17): a main road between opposing start
-## positions (and, with four, between allies), and a lane from each town to the
+## positions (and between allies on four- and six-start maps), and a lane from each town to the
 ## nearest start, along the paths a vehicle would drive (the sim's pathfinder,
 ## read only), so roads go round rocks and houses and cross rivers on the
 ## bridges. Scenery only: the sim never reads roads. Used by
@@ -25,10 +25,13 @@ static func plan_map(content: ContentDb, def: MapDef) -> Array:
 	for p: Vector2i in def.start_positions:
 		starts.append(Vector2i(Fx.from_int(p.x), Fx.from_int(p.y)))
 	var out: Array = []
-	# Player n's opponent is n + 1 (the skirmish map rule); with four, allies are n and n + 2.
-	var pairs: Array[Vector2i] = [Vector2i(0, 1)]
-	if starts.size() >= 4:
-		pairs.append_array([Vector2i(2, 3), Vector2i(0, 2), Vector2i(1, 3)])
+	# Player n's opponent is n + 1 (the skirmish map rule); allies are n and
+	# n + 2 (one side of a 2v2 or 3v3 map, P4-24).
+	var pairs: Array[Vector2i] = []
+	for i: int in range(0, starts.size() - 1, 2):
+		pairs.append(Vector2i(i, i + 1))
+	for i: int in range(0, starts.size() - 2):
+		pairs.append(Vector2i(i, i + 2))
 	for pair: Vector2i in pairs:
 		if pair.y < starts.size():
 			out.append(_road(finder, starts[pair.x], starts[pair.y], MAIN_WIDTH_M))

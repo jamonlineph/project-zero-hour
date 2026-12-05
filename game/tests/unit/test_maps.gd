@@ -63,9 +63,10 @@ func test_skirmish_maps_are_exact_mirrors() -> void:
 			for x: int in map.width_cells / 2:
 				assert_eq(map.is_passable(x, y), map.is_passable(map.width_cells - 1 - x, y),
 					"%s: passability differs at cell (%d, %d) and its mirror" % [m.id, x, y])
-		# 1v1 maps have two starts, 2v2 maps four (P3-23b); each odd start
-		# mirrors the one before it, so player n's opposite is player n+1.
-		assert_true(m.start_positions.size() in [2, 4], "%s: %d start positions" % [m.id, m.start_positions.size()])
+		# 1v1 maps have two starts, 2v2 maps four (P3-23b), 3v3 maps six
+		# (P4-24); each odd start mirrors the one before it, so player n's
+		# opposite is player n+1.
+		assert_true(m.start_positions.size() in [2, 4, 6], "%s: %d start positions" % [m.id, m.start_positions.size()])
 		for i: int in range(0, m.start_positions.size(), 2):
 			assert_eq(m.start_positions[i + 1], Vector2i(m.width_m - m.start_positions[i].x, m.start_positions[i].y),
 				"%s: start %d doesn't mirror start %d" % [m.id, i + 1, i])

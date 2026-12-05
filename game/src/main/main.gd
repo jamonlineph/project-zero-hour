@@ -8,6 +8,7 @@ const DEFAULT_SCENARIO: String = "sandbox"
 ## The player on this machine: 1, or 2 when this machine joined a LAN game
 ## (P3-14a).
 var local_player: int = 1
+var watching: bool = false   ## a LAN watcher: player 1's side, no fog, no orders (P4-24)
 const ENEMY_PLAYER: int = 2
 const SEED: int = 20261125   ## match seed; developer videos can pass --seed=<n>
 
@@ -67,10 +68,17 @@ func _ready() -> void:
 		scenario = ReplayViewer.scenario_of(content, from_file)
 	scenario_id = str(scenario.get("id", scenario_id))
 	_gauntlet_step = -1 if viewer != null else int(scenario.get("gauntlet_step", -1))
-	var seed_value: int = int(DevCapture.arg("seed", str(SEED)))
+	var seed_value: int = int(scenario.get("seed", DevCapture.arg("seed", str(SEED))))   # a rematch's (P4-24)
 	var net: NetSession = MatchConfig.net
+	MatchConfig.last_match = scenario.duplicate(true) if net == null and viewer == null and from_file.is_empty() else {}
+	if not MatchConfig.last_match.is_empty():
+		MatchConfig.last_match["seed"] = seed_value
+	TeamColors.assign(scenario.get("players", []))   # the players' chosen colors (P4-24)
 	if net != null:
 		local_player = net.local_player_id
+		watching = net.watching
+		if watching:
+			local_player = MatchConfig.human_ids(scenario)[0]
 		seed_value = MatchConfig.net_seed
 	if not from_file.is_empty():
 		seed_value = int(from_file.get("seed", seed_value))
@@ -97,7 +105,7 @@ func _ready() -> void:
 		# LAN (P3-14a/b): every human must deliver every tick's batch; the
 		# computer seats are added below and run on every machine.
 		runner.players = MatchConfig.human_ids(scenario)
-		runner.local_players = [local_player]
+		runner.local_players = [] if watching else [local_player]
 		net.attach(runner)
 		net.desynced.connect(func(t: int, _m: int, _o: int) -> void:
 			# NetSession kept the evidence (P3-14b): this machine's replay.
@@ -134,7 +142,7 @@ func _ready() -> void:
 	game_view.name = "GameView"
 	game_view.setup(world, content)
 	game_view.ground_height = terrain.height_at
-	game_view.reveal_all = DevCapture.reveal_requested() or viewer != null
+	game_view.reveal_all = DevCapture.reveal_requested() or viewer != null or watching
 	game_view.local_player_id = local_player
 	add_child(game_view)
 	game_view.sync(0.0)
@@ -168,11 +176,16 @@ func _ready() -> void:
 	hud.name = "Hud"
 	add_child(hud)
 	hud.setup(runner)
+	if MatchConfig.net != null:
+		ChatBox.wire(hud, MatchConfig.net)   # chat with the other players (P4-24)
 
 	selection = SelectionController.new()
 	selection.name = "SelectionController"
 	selection.setup(runner, game_view, rts_camera, hud.selection_box, local_player)
 	selection.selection_changed.connect(hud.on_selection_changed)
+	if watching:   # a watcher selects and orders nothing (P4-24)
+		selection.set_process_unhandled_input(false)
+		hud.show_notice(Loc.t("Watching: the whole map is shown; the players can't see you."), 8.0)
 	VoiceCues.wire(game_view.sounds, selection, hud, world.get_player(local_player).faction)   # P4-15
 	selection.selection_changed.connect(func(ids: Array[int]) -> void:
 		if not ids.is_empty():
@@ -360,7 +373,7 @@ func _build_environment() -> void:
 
 	# Terrain materials darken under the local player's fog of war (P1-27).
 	fog = FogOfWar.new()
-	fog.reveal_all = DevCapture.reveal_requested() or viewer != null   # replays show everything
+	fog.reveal_all = DevCapture.reveal_requested() or viewer != null or watching   # replays and watchers see everything
 	fog.setup(world, local_player)
 	add_child(fog)
 

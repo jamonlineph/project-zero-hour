@@ -7,10 +7,12 @@ extends RefCounted
 ##   start "army"            each player also starts with rules start_army
 ##   "game_speed": percent   single player only; the view runs the sim faster
 ##                           or slower (SimRunner.speed), the rules don't change
+##   player 1's "color"      your color slot, 1-8 (P4-24, TeamColors); view only
 ## The defaults change nothing, so a scenario without options plays as before.
 
 const SPEEDS: Array[int] = [75, 100, 125, 150]
-const DEFAULTS: Dictionary = {"superweapons": true, "salvage": false, "start": "base", "speed": 100}
+const DEFAULTS: Dictionary = {"superweapons": true, "salvage": false, "start": "base", "speed": 100, "color": 1}
+const COLORS: int = 8   ## TeamColors.NAMES.size()
 
 ## The choices for the next match (this session; the menu edits it).
 static var current: Dictionary = DEFAULTS.duplicate()
@@ -36,6 +38,8 @@ static func cycle(key: String) -> void:
 			current[key] = "army" if str(get_value(key)) == "base" else "base"
 		"speed":
 			current[key] = SPEEDS[(SPEEDS.find(int(get_value(key))) + 1) % SPEEDS.size()]
+		"color":
+			current[key] = int(get_value(key)) % COLORS + 1
 
 
 ## `sc` with the current options written in (a copy; `sc` is left alone).
@@ -47,6 +51,10 @@ static func apply(content: ContentDb, sc: Dictionary, options: Dictionary = curr
 		out["salvage"] = true
 	if int(options.get("speed", 100)) != 100:
 		out["game_speed"] = int(options.get("speed", 100))
+	if int(options.get("color", 1)) != 1:
+		for p: Variant in out.get("players", []):
+			if int((p as Dictionary).get("id", 0)) == 1:
+				(p as Dictionary)["color"] = int(options.get("color", 1))
 	if str(options.get("start", "base")) == "army":
 		var map: MapDef = content.get_map(str(out.get("map", "")))
 		if map != null:

@@ -184,8 +184,17 @@ func _run() -> void:
 			failures.append("the mode button didn't go on to free-for-all")
 		elif ally_button == null or not ally_button.text.begins_with("Enemy 2"):
 			failures.append("free-for-all doesn't let you pick the second enemy")
+		# P4-24: then 3v3 and six-player free-for-all on a six-start map, then 1v1.
 		mode_button.pressed.emit()
-		if menu.get("ffa_mode") or menu.get("team_mode"):
+		var map6: MapDef = menu.get("content").get_map(str(menu.get("map_id")))
+		if not menu.get("team_mode") or int(menu.get("seats")) != 6 or map6 == null or map6.start_positions.size() != 6 \
+				or not mode_button.text.contains("3v3"):
+			failures.append("the mode button didn't go on to 3v3 on a six-start map (%s)" % mode_button.text)
+		mode_button.pressed.emit()
+		if not menu.get("ffa_mode") or int(menu.get("seats")) != 6:
+			failures.append("the mode button didn't go on to the six-player free-for-all (%s)" % mode_button.text)
+		mode_button.pressed.emit()
+		if menu.get("ffa_mode") or menu.get("team_mode") or int(menu.get("seats")) != 2:
 			failures.append("the mode button didn't come back to 1v1")
 		if ally_button != null and ally_button.is_visible_in_tree():
 			failures.append("1v1 still shows the Ally button")

@@ -42,8 +42,9 @@ func test_placing_mirrors_across_the_middle() -> void:
 	doc.add_neutral("data_center", Vector2i(128, 40))
 	assert_eq(doc.neutrals.size(), 3, "a building on the middle line has no mirror")
 	assert_true(doc.add_start(Vector2i(40, 60)))
-	assert_false(doc.add_start(Vector2i(40, 200)), "a fifth and sixth start were accepted")
-	assert_eq(doc.starts.size(), 4)
+	assert_true(doc.add_start(Vector2i(40, 200)), "a fifth and sixth start were refused (six since P4-24)")
+	assert_false(doc.add_start(Vector2i(40, 230)), "a seventh and eighth start were accepted")
+	assert_eq(doc.starts.size(), 6)
 	doc.mirror = false
 	doc.add_supply(Vector2i(10, 10))
 	assert_eq(doc.supply.size(), 3, "mirroring off still mirrored")
@@ -166,8 +167,8 @@ func test_problems_come_in_the_players_language() -> void:
 	var spanish: PackedStringArray = doc.problems(_content())
 	TranslationServer.set_locale("en")
 	var english: PackedStringArray = doc.problems(_content())
-	assert_eq(english[0], "Place 2 or 4 start positions (now 1).")
-	assert_eq(spanish[0], "Coloca 2 o 4 posiciones de inicio (ahora 1).", "the problem stayed in English")
+	assert_eq(english[0], "Place 2, 4 or 6 start positions (now 1).")
+	assert_eq(spanish[0], "Coloca 2, 4 o 6 posiciones de inicio (ahora 1).", "the problem stayed in English")
 
 
 ## A river down the middle with one bridge across it, and a hill a side.
