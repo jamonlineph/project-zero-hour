@@ -25,4 +25,7 @@ echo "== Smoke test (menus)"
 echo "== Smoke test (LAN lockstep)"
 "$GODOT" --headless --path game --script res://tests/smoke_lan.gd
 
+echo "== Smoke test (six-person games and watchers)"
+"$GODOT" --headless --path game --script res://tests/smoke_watch.gd
+
 echo "== All tests passed"

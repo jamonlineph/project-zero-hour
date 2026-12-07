@@ -6,7 +6,7 @@ extends Node
 ## sends the batches it seals and feeds the others' into its runner.
 ##
 ## - LAN: the host (player 1) listens; up to MAX_CLIENTS clients join and get
-##   players 2, 3, 4 (players 1 and 3 are a team). The host sends the match
+##   players 2 to 6 (odd players are a team, P4-24b). The host sends the match
 ##   (scenario and seed) with start_match(). Empty seats are computer players
 ##   that every machine runs for itself. Clients' messages go through the host.
 ## - A client leaving mid-match (P3-14b): the host picks the tick after the
@@ -17,7 +17,8 @@ extends Node
 ## - Online (P3-15), everyone connects to a relay (a session in relay mode,
 ##   `serve_relay`, run by src/main/relay_main.gd; docs/relay-server.md). It
 ##   seats players in rooms by code, forwards within a room only, and
-##   announces takeovers as the LAN host does. Clients and relay share this
+##   announces takeovers as the LAN host does. Watchers (NetWatch, P4-24b)
+##   sit in a room without a seat and get what its players send. Clients and relay share this
 ##   script: Godot checks that both ends of a remote call have the same calls.
 ## - The host or relay measures round trips (the `ping` child, NetPing), and
 ##   each player's input delay follows them (DelayTuner). Online, a player
@@ -40,7 +41,7 @@ const PORT: int = 7340
 const RELAY_PORT: int = 7341
 const RELAY_MAX_PEERS: int = 64
 const INPUT_DELAY: int = 3   ## ticks (200 ms): room for the batch to cross a LAN
-const MAX_CLIENTS: int = 3   ## a 2v2 (P3-14b)
+const MAX_CLIENTS: int = 5   ## a 3v3 or six-player free-for-all (P3-14b, P4-24b)
 
 var is_host: bool = false
 var local_player_id: int = 1
@@ -115,7 +116,7 @@ func join(address: String, port: int = PORT) -> Error:
 	return err
 
 
-## Runs a relay server: rooms of up to 4 players, nobody playing here.
+## Runs a relay server: rooms of up to six players and four watchers, nobody playing here.
 func serve_relay(port: int = RELAY_PORT) -> Error:
 	var peer := ENetMultiplayerPeer.new()
 	var err: Error = peer.create_server(port, RELAY_MAX_PEERS)
@@ -197,6 +198,8 @@ func _on_peer_connected(peer_id: int) -> void:
 				break
 		if not _seats.has(peer_id):
 			_assign_seat.rpc_id(peer_id, 0)
+			if runner != null:   # watching a match that's on: it needs the match so far (P4-24b)
+				rejoin._recv_snapshot.rpc_id(peer_id, MatchRejoin.snapshot_of(runner))
 	peer_joined.emit()
 
 
@@ -410,14 +413,16 @@ func _relay_left(peer: int) -> void:
 		return
 	var code: String = left[0]
 	if int(left[2]) >= 0:
-		for p: int in _rooms.peers(code):
+		for p: int in _rooms.everyone(code):   # watchers run the computer too
 			_take_over.rpc_id(p, int(left[1]), int(left[2]))
+	for w: Variant in left[3]:
+		watch.room_closed_for(int(w))   # the last player left: nothing more to watch
 	_send_players(code)
 
 
 func _send_players(code: String) -> void:
 	var players: Array[int] = _rooms.players(code)
-	for p: int in _rooms.peers(code):
+	for p: int in _rooms.everyone(code):
 		_players_in_room.rpc_id(p, players)
 
 

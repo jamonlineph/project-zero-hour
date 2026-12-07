@@ -81,11 +81,15 @@ func matches() -> bool:
 
 
 func label_text() -> String:
+	if session != null and session.watching:
+		return Loc.t("Catching up with the match… %d%%") % int(progress() * 100.0)
 	return Loc.t("Rejoining the match… %d%%") % int(progress() * 100.0)
 
 
+## Caught up: a returning player asks for the seat back; a watcher (P4-24b)
+## just carries on watching.
 func finish() -> void:
-	if session != null and session.rejoin != null:
+	if session != null and session.rejoin != null and not session.watching:
 		session.rejoin.ready_to_play()
 
 

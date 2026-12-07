@@ -77,10 +77,10 @@ func _relay_ready() -> void:
 		return
 	var rooms: RelayRooms = session.relay_rooms()
 	var code: String = rooms.room_of(peer)
-	if code == "":
-		return
+	if code == "" or rooms.player_of(peer) == 0:
+		return   # a watcher that caught up has no seat to take back (P4-24b)
 	var tick: int = rooms.latest_tick(code) + DelayTuner.MAX_DELAY + NetSession.INPUT_DELAY + HANDBACK_MARGIN
-	for p: int in rooms.peers(code):
+	for p: int in rooms.everyone(code):
 		_hand_back.rpc_id(p, rooms.player_of(peer), tick)
 
 

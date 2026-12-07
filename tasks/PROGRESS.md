@@ -4,6 +4,18 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-07: P4-24b online watchers and six-person network games (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Six people**: a LAN host now takes five clients (`NetSession.MAX_CLIENTS` 5) and relay rooms seat six (`RelayRooms.MAX_SEATS` 6). The LAN and Online screens count a map's seats from its starts (2, 4 or 6, `LanMenu.seats_on`), and on Long Valley the host or player 1 starts a 3v3 of people (`MatchConfig.lan_2v2`: odd players against even, each team's Command on all its players, computers in the empty seats).
+  - **Online watchers**: "Watch" next to "Join" in the Online screen takes one of a room's four watch seats (`RelayRooms.watch`, `NetWatch.watch_room`). The relay sends watchers the match, every batch and hash, takeovers and handbacks, and chat; they send nothing, so nobody waits for them. When the last player leaves, the relay closes the room and tells its watchers (a notice in the match).
+  - **Joining a running match to watch**, online or on a LAN: the watcher gets a snapshot from a player (online, the relay asks one) or the host, and catches up like a returning player (`MatchRejoin`, "Catching up with the match… n%") without asking for a seat at the end; the relay ignores a "ready" from a watcher.
+  - Watchers can't chat any more, on a LAN either (they see every side, so a line could give one away); before, a LAN watcher could send lines as player 0.
+  - Spanish for the new lines.
+- Tests: new `test_watch_and_six_seats.gd` (5: a room seats six and refuses a seventh; watchers get no seat but hear everything, before and during the match; four watch seats; the room closes when its last player leaves and names the watchers left behind; a LAN 3v3 of people on Long Valley). New smoke test `smoke_watch.gd` (in `tools/run_tests.sh` and `.ps1`): six LAN players and a watcher play 10 s in step; online, an early and a late watcher stay in step with two players, the watcher can't chat, and both hear the room close. `tools/run_tests.sh` -> 650 tests, 0 failed, smoke_main/menu/lan/watch ok; `check_repo` ok.
+- Not verified: six real devices on a real network, and watchers over the internet (loopback only); a late watcher on a long match (the snapshot grows with the match's commands).
+- Next: P4-20c (insignia and decals, normal maps, the unit silhouette audit).
+- For the owner: `net_session.gd` is about 445 lines (it was 440); splitting the relay half out is a possible clean-up.
+
 ## 2026-12-07: P4-20b building roles and running gear (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **A shape per building role** (`blender/sf_roles.py`, from the building id): barracks get a watchtower and a training yard; vehicle factories a gantry crane over the apron; power plants a cooling tower (`stack_cooling`, so it steams) and a lattice pylon, the US microreactor a transformer yard; airfields a control tower with a glass cab, runway stripes and a windsock; logistics hubs a tower crane over shipping containers; drone sites a catapult rail with a drone on it; intel, network, EW and satellite stations a radome; the EU field hospital tents. Each one rises above the roof, so the outline changes in all four factions. All 37 faction buildings and their icons were rebuilt. The North Korean EW station lost its chimneys (they made it read as a power plant).

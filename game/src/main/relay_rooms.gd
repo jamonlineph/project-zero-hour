@@ -8,12 +8,18 @@ extends RefCounted
 ## the lowest free seat up to MAX_SEATS. A room closes when its last player
 ## leaves. A seat left during a match stays free for its player to come back
 ## to (rejoin, P3-15) while anyone is still in the room.
+##
+## Watchers (P4-24b): up to MAX_WATCHERS a room, before or during its match.
+## They have no seat (player 0), get everything the players send, and send
+## nothing; when the last player leaves, the room closes and `leave` names
+## the watchers left behind so the relay can tell them.
 
-const MAX_SEATS: int = 4
+const MAX_SEATS: int = 6        ## a 3v3 or a six-player free-for-all (P4-24b)
+const MAX_WATCHERS: int = 4
 const CODE_LETTERS: String = "ABCDEFGHJKLMNPQRSTUVWXYZ"   ## no I or O (they look like 1 and 0)
 const CODE_LENGTH: int = 4
 
-var _rooms: Dictionary[String, Dictionary] = {}   ## code -> {"seats": {peer: player}, "last": {player: tick}, "started": bool, "gone": {player: true}}
+var _rooms: Dictionary[String, Dictionary] = {}   ## code -> {"seats": {peer: player}, "last": {player: tick}, "started": bool, "gone": {player: true}, "watchers": {peer: true}}
 var _room_of: Dictionary[int, String] = {}        ## peer -> code
 var _next: int = 0
 
@@ -22,7 +28,7 @@ var _next: int = 0
 func create(peer: int) -> String:
 	leave(peer)
 	var code: String = _new_code()
-	_rooms[code] = {"seats": {peer: 1}, "last": {}, "started": false, "gone": {}}
+	_rooms[code] = {"seats": {peer: 1}, "last": {}, "started": false, "gone": {}, "watchers": {}}
 	_room_of[peer] = code
 	return code
 
@@ -46,23 +52,49 @@ func join(code: String, peer: int) -> int:
 	return 0
 
 
-## Takes `peer` out of its room. Returns [code, player, from_tick]: from_tick
-## is the tick a computer takes over from (the one after the player's last
-## batch), or -1 when the match hadn't started. [] if the peer had no room.
+## Lets `peer` watch the room (P4-24b). False if the room is missing or
+## already has MAX_WATCHERS.
+func watch(code: String, peer: int) -> bool:
+	code = code.strip_edges().to_upper()
+	if not _rooms.has(code) or (_rooms[code]["watchers"] as Dictionary).size() >= MAX_WATCHERS:
+		return false
+	leave(peer)
+	_rooms[code]["watchers"][peer] = true
+	_room_of[peer] = code
+	return true
+
+
+func is_watcher(peer: int) -> bool:
+	var code: String = room_of(peer)
+	return code != "" and (_rooms[code]["watchers"] as Dictionary).has(peer)
+
+
+## Takes `peer` out of its room. Returns [code, player, from_tick, watchers]:
+## from_tick is the tick a computer takes over from (the one after the
+## player's last batch), or -1 when the match hadn't started or the peer was
+## a watcher (player 0); watchers are the ones left behind if the room
+## closed, else empty. [] if the peer had no room.
 func leave(peer: int) -> Array:
 	if not _room_of.has(peer):
 		return []
 	var code: String = _room_of[peer]
 	_room_of.erase(peer)
 	var room: Dictionary = _rooms[code]
+	if (room["watchers"] as Dictionary).has(peer):
+		room["watchers"].erase(peer)
+		return [code, 0, -1, []]
 	var pid: int = room["seats"][peer]
 	room["seats"].erase(peer)
 	var from_tick: int = int(room["last"].get(pid, -1)) + 1 if room["started"] else -1
 	if room["started"]:
 		room["gone"][pid] = true
+	var orphans: Array[int] = []
 	if (room["seats"] as Dictionary).is_empty():
+		for w: int in room["watchers"]:
+			orphans.append(w)
+			_room_of.erase(w)
 		_rooms.erase(code)
-	return [code, pid, from_tick]
+	return [code, pid, from_tick, orphans]
 
 
 ## Seats `peer` again as `player`, who left this room's match. False if the
@@ -108,6 +140,10 @@ func latest_tick(code: String) -> int:
 	return latest
 
 
+func started(code: String) -> bool:
+	return _rooms.has(code) and bool(_rooms[code]["started"])
+
+
 func mark_started(code: String) -> void:
 	if _rooms.has(code):
 		_rooms[code]["started"] = true
@@ -129,19 +165,23 @@ func player_of(peer: int) -> int:
 	return int(_rooms[code]["seats"].get(peer, 0)) if code != "" else 0
 
 
-## Everyone else in `peer`'s room.
+## Everyone else in `peer`'s room, watchers too: they get what the players send.
 func others(peer: int) -> Array[int]:
-	var out: Array[int] = []
-	var code: String = room_of(peer)
-	if code == "":
-		return out
-	for p: int in _rooms[code]["seats"]:
-		if p != peer:
-			out.append(p)
+	var out: Array[int] = everyone(room_of(peer))
+	out.erase(peer)
 	return out
 
 
-## The peers in a room, and the player numbers taken there (sorted).
+## Every peer in a room: the players, then the watchers.
+func everyone(code: String) -> Array[int]:
+	var out: Array[int] = peers(code)
+	if _rooms.has(code):
+		for w: int in _rooms[code]["watchers"]:
+			out.append(w)
+	return out
+
+
+## The seated peers in a room, and the player numbers taken there (sorted).
 func peers(code: String) -> Array[int]:
 	var out: Array[int] = []
 	if _rooms.has(code):

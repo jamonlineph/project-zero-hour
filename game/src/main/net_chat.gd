@@ -6,7 +6,8 @@ extends Node
 ## screen too; it's cut to MAX characters with control characters dropped.
 ## On a LAN a client sends its line to the host, which checks the seat and
 ## passes it to the others; online the relay forwards a line within its room.
-## Nobody can speak for another seat.
+## Nobody can speak for another seat, and watchers (P4-24b) only read: they
+## see the whole map, so a line from them could give a side away.
 ## Chat never touches the sim, so it can't desync anything.
 
 signal received(player_id: int, text: String)
@@ -19,7 +20,7 @@ var session: NetSession
 ## Sends a line; false if it was empty or there's no connection.
 func send(text: String) -> bool:
 	var line: String = clean(text)
-	if line == "" or session == null or not session.connected():
+	if line == "" or session == null or not session.connected() or session.watching:
 		return false
 	if session.via_relay:
 		_relay_line.rpc_id(1, session.local_player_id, line)
@@ -46,8 +47,8 @@ func _line(player_id: int, text: String) -> void:
 	if line == "":
 		return
 	if session.is_host:
-		if session.seat_of(sender) != player_id:
-			return   # a client speaks only for its own seat
+		if player_id == 0 or session.seat_of(sender) != player_id:
+			return   # a client speaks only for its own seat; a watcher not at all
 		for peer: int in multiplayer.get_peers():
 			if peer != sender:
 				_line.rpc_id(peer, player_id, line)
@@ -60,7 +61,7 @@ func _line(player_id: int, text: String) -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func _relay_line(player_id: int, text: String) -> void:
 	var peer: int = multiplayer.get_remote_sender_id()
-	if not session.relay_server or session.seat_of(peer) != player_id:
+	if not session.relay_server or player_id == 0 or session.seat_of(peer) != player_id:
 		return
 	for p: Variant in session.room_others(peer):
 		_line.rpc_id(int(p), player_id, clean(text))

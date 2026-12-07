@@ -116,6 +116,8 @@ func _ready() -> void:
 		net.rejoin.player_returned.connect(func(pid: int) -> void:
 			if pid != local_player:
 				hud.show_notice(Loc.t("Player %d is back.") % pid, 8.0))
+		net.watch.room_closed.connect(func() -> void:   # online watchers (P4-24b)
+			hud.show_notice(Loc.t("The players have left. There's nothing more to watch."), 15.0))
 		net.peer_left.connect(func() -> void:
 			if not net.is_host and not net.connected():
 				hud.show_notice(Loc.t("Lost the connection to the relay. The match can't go on.") if net.via_relay \

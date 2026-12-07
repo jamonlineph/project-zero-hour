@@ -3,8 +3,9 @@ extends Control
 ## LAN game setup (P3-14a/b): host a game or join one by address. The host
 ## uses the main menu's map, credits and sides ("You" plays the host's team,
 ## "Enemy" the other) and starts the match for every machine. On a 1v1 map
-## one other player can join; on a 2v2 map (four starts) up to three, and
-## computer players take the seats nobody took. A client whose connection
+## one other player can join; on a 2v2 map (four starts) up to three, on a
+## 3v3 map (six starts, P4-24b) up to five, and computer players take the
+## seats nobody took. Anyone past that watches. A client whose connection
 ## dropped mid-match can "Rejoin my last game" to get its seat back from the
 ## computer that took it over (MatchRejoin; the host must still be playing).
 
@@ -150,20 +151,26 @@ func _show_players() -> void:
 		return
 	var seats: int = _seats()
 	if humans.size() > seats:
-		_status.text = Loc.t("%d players are here, but this map has room for %d. Pick a 2v2 map in the main menu.") % [humans.size(), seats]
+		_status.text = Loc.t("%d players are here, but this map has room for %d. Pick a map with more starts in the main menu.") % [humans.size(), seats]
 		return
 	_status.text = Loc.t("%d players are here (you are player 1).") % humans.size()
-	if seats == 4:
-		_status.text += " " + Loc.t("Computer players take the other %d seats. Press Start.") % (4 - humans.size())
+	if seats > humans.size():
+		_status.text += " " + Loc.t("Computer players take the other %d seats. Press Start.") % (seats - humans.size())
 	else:
 		_status.text += " Press Start."
 
 
-## How many players the main menu's map has room for.
+## How many players the main menu's map has room for: 2, 4 or 6.
 func _seats() -> int:
 	var content: ContentDb = menu.get("content") if menu != null else null
 	var map: MapDef = content.get_map(str(menu.get("map_id"))) if content != null else null
-	return 4 if map != null and map.start_positions.size() >= 4 else 2
+	return seats_on(map)
+
+
+static func seats_on(map: MapDef) -> int:
+	if map == null:
+		return 2
+	return 6 if map.start_positions.size() >= 6 else (4 if map.start_positions.size() >= 4 else 2)
 
 
 ## Host: sends the match to the other players and starts it here too.
@@ -177,7 +184,7 @@ func start_match() -> void:
 	var content: ContentDb = menu.get("content")
 	var credits: int = content.skirmish_credits[int(menu.get("credits_index"))]
 	var sc: Dictionary
-	if _seats() == 4:
+	if _seats() >= 4:
 		sc = MatchConfig.lan_2v2(content, str(menu.get("map_id")), str(menu.get("faction")), str(menu.get("enemy")),
 			credits, humans, str(menu.get("command")), str(menu.get("enemy_command")))
 	else:

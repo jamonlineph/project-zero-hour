@@ -42,8 +42,8 @@ msgid "%d players are here (you are player 1)."
 msgstr "Hay %d jugadores (tú eres el jugador 1)."
 
 #: game/src/ui/lan_menu.gd
-msgid "%d players are here, but this map has room for %d. Pick a 2v2 map in the main menu."
-msgstr "Hay %d jugadores, pero este mapa tiene sitio para %d. Elige un mapa 2c2 en el menú principal."
+msgid "%d players are here, but this map has room for %d. Pick a map with more starts in the main menu."
+msgstr "Hay %d jugadores, pero este mapa tiene sitio para %d. Elige un mapa con más inicios en el menú principal."
 
 #: game/src/ui/selection_text.gd
 msgid "%d selected: %s%s"
@@ -276,6 +276,10 @@ msgstr "Cancelar"
 #: game/data/maps/canyon_maze/map.json
 msgid "Canyon Maze"
 msgstr "Laberinto de Cañones"
+
+#: game/src/main/match_rejoin.gd
+msgid "Catching up with the match… %d%%"
+msgstr "Alcanzando la partida… %d%%"
 
 #: game/src/editor/map_editor.gd
 msgid "Check"
@@ -782,8 +786,8 @@ msgid "No replays yet. Save one from the pause menu (or F9) during a match."
 msgstr "Aún no hay repeticiones. Guarda una desde el menú de pausa (o F9) durante una partida."
 
 #: game/src/ui/online_menu.gd
-msgid "No room with that code, or it's full or already playing."
-msgstr "No hay ninguna sala con ese código, o está llena o ya está jugando."
+msgid "No room with that code, or it's full or already playing (watching needs a free watch seat)."
+msgstr "No hay ninguna sala con ese código, o está llena o ya está jugando (para mirar hace falta un puesto de espectador libre)."
 
 #: game/src/ui/load_menu.gd
 msgid "No saved games yet. Save from the pause menu during a match."
@@ -1321,6 +1325,10 @@ msgstr "El anfitrión ha abandonado la partida. No se puede continuar."
 msgid "The house at (%d, %d) can't be reached."
 msgstr "No se puede llegar a la casa en (%d, %d)."
 
+#: game/src/main/main.gd
+msgid "The players have left. There's nothing more to watch."
+msgstr "Los jugadores se han ido. No queda nada que mirar."
+
 #: game/src/editor/map_doc.gd
 msgid "The supply site at (%d, %d) can't be reached."
 msgstr "No se puede llegar al punto de suministro en (%d, %d)."
@@ -1437,9 +1445,17 @@ msgstr "Victoria. El campo es nuestro."
 msgid "Warning. Hostile fire on our base."
 msgstr "Atención. Fuego enemigo sobre nuestra base."
 
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
+msgid "Watch"
+msgstr "Mirar"
+
 #: game/src/ui/main_menu.gd
 msgid "Watch computers"
 msgstr "Ver a las computadoras"
+
+#: game/src/ui/online_menu.gd
+msgid "Watching room %s. The match starts when player 1 starts it."
+msgstr "Mirando la sala %s. La partida empieza cuando el jugador 1 la inicie."
 
 #: game/src/editor/map_editor.gd
 msgid "Water"

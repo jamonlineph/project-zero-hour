@@ -49,7 +49,7 @@ msgid "%d players are here (you are player 1)."
 msgstr ""
 
 #: game/src/ui/lan_menu.gd
-msgid "%d players are here, but this map has room for %d. Pick a 2v2 map in the main menu."
+msgid "%d players are here, but this map has room for %d. Pick a map with more starts in the main menu."
 msgstr ""
 
 #: game/src/ui/selection_text.gd
@@ -498,6 +498,10 @@ msgstr ""
 
 #: game/data/maps/canyon_maze/map.json
 msgid "Canyon Maze"
+msgstr ""
+
+#: game/src/main/match_rejoin.gd
+msgid "Catching up with the match… %d%%"
 msgstr ""
 
 #: game/data/buildings/cell_tower.json
@@ -1613,7 +1617,7 @@ msgid "No replays yet. Save one from the pause menu (or F9) during a match."
 msgstr ""
 
 #: game/src/ui/online_menu.gd
-msgid "No room with that code, or it's full or already playing."
+msgid "No room with that code, or it's full or already playing (watching needs a free watch seat)."
 msgstr ""
 
 #: game/src/ui/load_menu.gd
@@ -2488,6 +2492,10 @@ msgstr ""
 msgid "The oil is flowing. Now the launch site: it's well defended against aircraft, so go in on the ground."
 msgstr ""
 
+#: game/src/main/main.gd
+msgid "The players have left. There's nothing more to watch."
+msgstr ""
+
 #: game/data/scenarios/op_homecoming_2.json
 msgid "The renegade command is finished. Operation Homecoming is complete."
 msgstr ""
@@ -2736,12 +2744,16 @@ msgstr ""
 msgid "Warning. Hostile fire on our base."
 msgstr ""
 
-#: game/src/ui/lan_menu.gd
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Watch"
 msgstr ""
 
 #: game/src/ui/main_menu.gd
 msgid "Watch computers"
+msgstr ""
+
+#: game/src/ui/online_menu.gd
+msgid "Watching room %s. The match starts when player 1 starts it."
 msgstr ""
 
 #: game/src/ui/lan_menu.gd

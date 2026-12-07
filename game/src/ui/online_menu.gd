@@ -5,9 +5,11 @@ extends LanMenu
 ## "Create a room" to get a code for your friends, or type a friend's code
 ## and "Join". The room's creator is player 1: their main menu choices (map,
 ## credits, sides) set the match, and they press Start. On a 2v2 map up to
-## four join, and computer players take any empty seats. If the connection
-## drops mid-match, "Rejoin my last match" gets the seat back from the
-## computer that took it over (MatchRejoin).
+## four join, on a 3v3 map up to six (P4-24b), and computer players take any
+## empty seats. "Watch" with a code takes one of the room's four watch seats,
+## before or during the match (NetWatch). If the connection drops mid-match,
+## "Rejoin my last match" gets the seat back from the computer that took it
+## over (MatchRejoin).
 
 const SAVE_PATH: String = "user://online.cfg"
 
@@ -47,11 +49,14 @@ func _ready() -> void:
 	_code = LineEdit.new()
 	_code.name = "Code"
 	_code.placeholder_text = "Room code, e.g. KQXB"
-	_code.custom_minimum_size = Vector2(380, 50)
+	_code.custom_minimum_size = Vector2(250, 50)
 	join_row.add_child(_code)
 	var join_button := _button(join_row, "Join", func() -> void: join_room(_code.text))
 	join_button.name = "Join"
 	join_button.custom_minimum_size = Vector2(170, 50)
+	var watch_button := _button(join_row, "Watch", func() -> void: watch_room(_code.text))   # P4-24b
+	watch_button.name = "Watch"
+	watch_button.custom_minimum_size = Vector2(130, 50)
 	_add_rejoin_button(box, "Rejoin my last match (room %s, player %d)")
 	_status = Label.new()
 	_status.name = "Status"
@@ -76,6 +81,14 @@ func join_room(code: String) -> void:
 	_connect_then("join")
 
 
+## Takes a watch seat in a friend's room, before or during its match.
+func watch_room(code: String) -> void:
+	if code.strip_edges() == "":
+		_status.text = "Type the room code first."
+		return
+	_connect_then("watch")
+
+
 ## Gets this player's seat back in the match they dropped out of.
 func rejoin_last() -> void:
 	if _last_match().is_empty():
@@ -96,15 +109,20 @@ func _session() -> NetSession:
 		session.room_created.connect(func(code: String) -> void:
 			_code.text = code
 			_status.text = Loc.t("Room %s. Your friends join with this code.") % code)
+		session.seat_assigned.connect(func(pid: int) -> void:
+			if pid == 0:
+				_status.text = Loc.t("Watching room %s. The match starts when player 1 starts it.") % session.room_code)
 		session.room_players.connect(func(_players: Array) -> void:
 			if _leads():
 				_show_players()
+			elif session.watching:
+				pass   # seat_assigned said so
 			else:
 				_status.text = Loc.t("Joined room %s as player %d (team %d). Waiting for player 1 to start.") \
 					% [session.room_code, session.local_player_id, 2 - session.local_player_id % 2])
 		session.room_refused.connect(func() -> void:
 			_status.text = Loc.t("That match is over, or someone has the seat.") if _rejoin_button.disabled \
-				else Loc.t("No room with that code, or it's full or already playing.")
+				else Loc.t("No room with that code, or it's full or already playing (watching needs a free watch seat).")
 			_rejoin_button.disabled = false)   # free to try again
 		session.rejoin.snapshot_received.connect(_begin_rejoin)
 		session.peer_left.connect(func() -> void:
@@ -137,6 +155,8 @@ func _on_relay_connected() -> void:
 			session.create_room()
 		"join":
 			session.join_room(_code.text.strip_edges())
+		"watch":
+			session.watch.watch_room(_code.text)
 		"rejoin":
 			var last: Array = _last_match()
 			_rejoin_button.disabled = true
