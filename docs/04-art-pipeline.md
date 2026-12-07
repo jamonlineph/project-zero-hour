@@ -207,3 +207,13 @@ Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_asset
   - `BuildingMotion`: a scaffold of poles and rails around a building under construction (with sparks from `GameView` now and then); once built, nodes named `dish*` turn and nodes named `stack_*` puff smoke. Battery saver drops the smoke.
   - Name new parts the same way (`dish`, `stack_0`, `barrel`) and they move by themselves.
 
+## Flight and deaths (2026-12-07, P4-12b)
+
+- **Flying height** (`FlightLook`): the sim keeps every unit on the ground plane, and the models sit on z = 0, so the view lifts flyers. Helicopters fly at 8 m, jets at 12 m, drones at 6 m. Parked aircraft (rearming at their airbase) and docked drones settle onto the pad at 4 m/s and climb again when they leave. A soft round shadow on the ground marks where a flyer is. Picking, box selection, tracers, missiles and hit flashes use the flying height (`UnitView.pick_position`, `GameView.air_lift_at`).
+- **Deaths** (`Wreck`, one per dead unit, chosen from the entity id so a death always looks the same):
+  - heavy vehicles with a turret: half burn as hulks, half lose the turret, which is thrown up and lands beside the hull;
+  - light vehicles: half roll onto their side;
+  - aircraft and drones: a burst in the air, then they spin down (jets glide on forward) and crash with a fireball and a scorch mark;
+  - buildings: shake and sink into themselves over 1.6 s, then a heap of concrete and charred chunks on a dark slab stays for 45 s (`Wreck.make_rubble`, seeded by the id).
+- **Wreck material** (`GameView.charred_material`): soot-to-rust noise projected from three sides, so a wreck's shape reads instead of a flat black blob.
+

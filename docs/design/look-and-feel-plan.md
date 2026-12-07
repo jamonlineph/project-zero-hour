@@ -25,11 +25,11 @@ Every item below is built from our own designs, generated or commissioned, under
 | Commander ranks and powers, superweapons with countdowns | All there | ✅ |
 | Sub-factions (Commands), heroes, veterancy | Two Commands per faction, one hero each, three veteran ranks | ✅ |
 | Classic unit tricks | Garrison, transports, stealth, mines, crushing, salvage crates, stances, waypoints, control groups | ✅ |
-| Match pace | Computer matches end in about 8–13 minutes on Riverside; never measured against a target for human play | ◐ |
+| **Match pace** | ✅ 2026-12-05 (P4-23): targets in combat.md; computer 1v1s last 12–14 minutes, a tank dies to 3–4 equal tanks in 3–6.5 s; still to check against people | ✅ |
 | **Unit voices and an announcer** | ✅ 2026-12-01 (P4-15): generated radio voices, 13 announcements and replies per faction, subtitles | ✅ |
 | **Music** | ✅ 2026-12-01 (P4-16): the main theme plus a battle theme that comes in with the fighting, and victory and defeat stings | ✅ |
 | **Sound effects** | ✅ 2026-12-01 (P4-14): layered weapons and explosions with terrain echoes, pitch and level variety, distance muffling, engine and rotor loops on the nearest moving vehicles, ambience per biome, building and interface sounds | ✅ |
-| Feedback moments | Rank-up and unit-ready cues exist, but they're small | ◐ |
+| **Feedback moments** | ✅ 2026-12-01 (P4-22): a promotion banner and announcement, brighter top-rank marks, unit-ready cues | ✅ |
 | Multiplayer staples | ✅ 2026-12-05 (P4-24): 3v3 and six-player free-for-all against computers on Long Valley, eight player colors with a choice, chat in LAN and online matches, watching LAN matches, rematch; online watchers and six-person network games still to do (P4-24b) | ✅ |
 
 ### Look: how it looks
@@ -42,7 +42,7 @@ Every item below is built from our own designs, generated or commissioned, under
 | **Animations** | ✅ 2026-12-05 (P4-20): gun recoil, aircraft banking, turning dishes, smoking stacks; tread motion is still to do (P4-20b) | ◐ |
 | **Battle effects** | ✅ 2026-12-01 (P4-11): textured fireballs, smoke, fire, sparks, debris, dust, scorch marks, shockwave rings; shells and missiles visible in flight with trails | ✅ |
 | **Damage states** | ✅ 2026-12-01 (P4-12): smoke below half health, fire below a quarter; burning wrecks; buildings go up in stages | ✅ |
-| Deaths and wrecks | Dark wrecks that sink away; bridges collapse; buildings don't crumble | ◐ |
+| **Deaths and wrecks** | ✅ 2026-12-07 (P4-12b): charred hulks, turrets blown off, light vehicles rolled over, aircraft crashing out of the sky, buildings collapsing into rubble; bridges collapse | ✅ |
 | **Construction** | ✅ 2026-12-05 (P4-20): buildings go up inside a scaffold with sparks flying | ✅ |
 | **Terrain** | ✅ 2026-12-02 (P4-17): textured layers (grass, sand or snow; dirt, rock on cliffs, wet banks), gravel roads between the bases on every skirmish map, rippling water; the editor's layer brush is still to do (P4-17b) | ✅ |
 | Map dressing | ✅ 2026-12-02 (P4-19): boulder clusters and stepped mesas instead of boxes; power poles, parked and wrecked cars and yard fences in towns | ✅ |

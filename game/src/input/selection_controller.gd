@@ -305,9 +305,9 @@ func _own_ids() -> Array[int]:
 
 func _screen_pos(entity_id: int) -> Variant:
 	var v: UnitView = game_view.get_view(entity_id)
-	if v == null or rts_camera.camera.is_position_behind(v.global_position):
+	if v == null or rts_camera.camera.is_position_behind(v.pick_position()):
 		return null
-	return rts_camera.camera.unproject_position(v.global_position)
+	return rts_camera.camera.unproject_position(v.pick_position())
 
 
 func _pick_radius_px() -> float:

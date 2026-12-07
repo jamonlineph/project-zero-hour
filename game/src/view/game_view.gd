@@ -8,6 +8,7 @@ var content: ContentDb
 ## Units of other teams are only drawn where this player can see (fog of war).
 var local_player_id: int = 1
 var _views: Dictionary[int, UnitView] = {}
+var _flyers: Dictionary[int, UnitView] = {}   ## views up in the air (P4-12b)
 var _wreck_material: StandardMaterial3D
 var effects: CombatEffects
 ## Terrain height at (x, z) in meters (TerrainView.height_at); flat if unset.
@@ -43,6 +44,7 @@ func setup(sim_world: SimWorld, content_db: ContentDb) -> void:
 	marks = GroundMarks.new()
 	add_child(marks)
 	projectiles = ProjectileView.new()
+	projectiles.lift_at = air_lift_at   # missiles meet aircraft in the air (P4-12b)
 	add_child(projectiles)
 	damage = DamageFx.new()
 	add_child(damage)
@@ -146,14 +148,20 @@ func _aim(e: SimEntity, v: UnitView, delta: float) -> void:
 func _remove_view(id: int) -> void:
 	var v: UnitView = _views[id]
 	_views.erase(id)
+	_flyers.erase(id)
 	if v.visible:
 		if _wreck_material == null:
-			_wreck_material = StandardMaterial3D.new()
-			_wreck_material.albedo_color = Color(0.12, 0.11, 0.1)
-			_wreck_material.roughness = 1.0
+			_wreck_material = charred_material()
 		var burns: bool = v.kind == UnitView.Kind.VEHICLE or v.kind == UnitView.Kind.BUILDING
 		var already: bool = damage.burning(id)   # already on fire: its flames stay on the wreck
 		v.become_wreck(_wreck_material)
+		if v.wreck != null and v.wreck.style == Wreck.Style.CRASH:   # P4-12b: a burst in the air, then the crash
+			var up: Vector3 = v.position + Vector3(0.0, v.lift() + v._height * 0.5, 0.0)
+			var drone: bool = v.kind == UnitView.Kind.DRONE
+			effects.play(CombatEffects.Kind.DEATH, up, 0.45 if drone else 0.9)
+			effects.play(CombatEffects.Kind.DEBRIS, up, 0.5 if drone else 1.0)
+			sounds.play_at("explosion_small", up)
+			v.wreck.crashed.connect(_crash)
 		if burns and not already:
 			damage.burn_wreck(v, v.kind == UnitView.Kind.BUILDING)   # P4-12
 		wrecks_made += 1
@@ -195,7 +203,8 @@ func play_events(events: Array[Dictionary]) -> void:
 					var tx: float = Fx.to_float(ev["tx"])
 					var tz: float = Fx.to_float(ev["ty"])
 					var beam: bool = weapon != null and weapon.damage_type == "counter_drone"
-					var aim_y: float = UnitView.DRONE_HOVER_M if beam else 1.0
+					var air: float = air_lift_at(tx, tz)   # an aircraft up there (P4-12b)
+					var aim_y: float = air + 1.0 if air > 0.0 else (UnitView.DRONE_HOVER_M if beam else 1.0)
 					effects.tracer(from, Vector3(tx, _ground(tx, tz) + aim_y, tz),
 							CombatEffects.LASER_COLOR if beam else CombatEffects.TRACER_COLOR)
 				sounds.play_at(GameSounds.weapon_sound(weapon), from)
@@ -246,6 +255,50 @@ func _ground(x: float, z: float) -> float:
 	return ground_height.call(x, z) if ground_height.is_valid() else 0.0
 
 
+## Burnt metal for wrecks (P4-12b): mottled soot and rust, not flat black,
+## so a wreck's shape still reads.
+static func charred_material() -> StandardMaterial3D:
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(0.09, 0.08, 0.075))
+	ramp.set_color(1, Color(0.38, 0.31, 0.25))
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.06
+	var tex := NoiseTexture2D.new()
+	tex.noise = noise
+	tex.color_ramp = ramp
+	tex.seamless = true
+	tex.width = 128
+	tex.height = 128
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = tex
+	mat.uv1_triplanar = true
+	mat.uv1_scale = Vector3(0.5, 0.5, 0.5)
+	mat.roughness = 0.95
+	return mat
+
+
+## How high a flyer at ground point (x, z) is flying, or 0 if none is
+## there (P4-12b): shots and hits at an aircraft show up in the air.
+func air_lift_at(x: float, z: float) -> float:
+	for v: UnitView in _flyers.values():
+		if absf(v.position.x - x) < 1.5 and absf(v.position.z - z) < 1.5:
+			return v.lift()
+	return 0.0
+
+
+## A falling aircraft or drone hits the ground (Wreck.crashed).
+func _crash(at: Vector3, size: float) -> void:
+	var ground: float = _ground(at.x, at.z)
+	var low := Vector3(at.x, ground + 0.8, at.z)
+	effects.play(CombatEffects.Kind.DEATH, low, size)
+	effects.play(CombatEffects.Kind.DEBRIS, low, size)
+	effects.play(CombatEffects.Kind.SMOKE, low, size * 1.2)
+	marks.scorch(Vector3(at.x, ground, at.z), 1.8 * size)
+	if size >= 1.0:
+		marks.ring(Vector3(at.x, ground, at.z), 3.0)
+	sounds.play_at("explosion_large" if size >= 1.0 else "explosion_small", low)
+
+
 func get_view(entity_id: int) -> UnitView:
 	return _views.get(entity_id, null)
 
@@ -284,3 +337,5 @@ func _create_view(e: SimEntity) -> void:
 	v.setup_entity(e, content, TeamColors.for_player(e.player_id))
 	add_child(v)
 	_views[e.id] = v
+	if v.flight != null:
+		_flyers[e.id] = v

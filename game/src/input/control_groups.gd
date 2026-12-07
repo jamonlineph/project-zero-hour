@@ -127,9 +127,9 @@ static func on_screen(selection: SelectionController, ids: Array[int]) -> Array[
 	var rect: Rect2 = selection.get_viewport().get_visible_rect() if selection.is_inside_tree() else Rect2()
 	for id: int in ids:
 		var v: UnitView = selection.game_view.get_view(id)
-		if v == null or not v.visible or cam == null or cam.is_position_behind(v.global_position):
+		if v == null or not v.visible or cam == null or cam.is_position_behind(v.pick_position()):
 			continue
-		if rect.has_point(cam.unproject_position(v.global_position)):
+		if rect.has_point(cam.unproject_position(v.pick_position())):
 			out.append(id)
 	return out
 

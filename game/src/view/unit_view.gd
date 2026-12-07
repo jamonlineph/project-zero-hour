@@ -38,6 +38,9 @@ var _decoy_look: bool = false
 var animator: InfantryAnimator   ## infantry with the shared rig (P2-16)
 var vehicle_motion: VehicleMotion   ## recoil and banking (P4-20)
 var building_motion: BuildingMotion ## scaffolding, dishes, smoke (P4-20)
+var flight: FlightLook             ## flying height and shadow (P4-12b)
+var wreck: Wreck                   ## how it goes when destroyed (P4-12b)
+var _footprint := Vector2.ZERO     ## buildings: footprint in meters
 var _def: UnitDef
 static var _decoy_material: StandardMaterial3D
 
@@ -127,6 +130,8 @@ func setup_entity(entity: SimEntity, content: ContentDb, team_color: Color) -> v
 	_find_parts()
 	if kind == Kind.BUILDING:
 		_add_status(clampf(radius_m * 1.2, 3.0, 8.0))
+		if entity.building != null:
+			_footprint = Vector2(entity.building.w, entity.building.h) * float(SimMap.CELL_CM) / 100.0
 		if entity.building != null and not entity.building.bridge and entity.garrison == null:
 			building_motion = BuildingMotion.new()
 			building_motion.setup(_model, Vector3(entity.building.w * 1.8, maxf(3.0, _height), entity.building.h * 1.8))
@@ -142,7 +147,6 @@ func setup(entity: SimEntity, def: UnitDef, team_color: Color) -> void:
 	_def = def
 	if def != null and def.armor_class == "drone":
 		kind = Kind.DRONE
-		_model.position.y = DRONE_HOVER_M
 	elif def != null and def.is_infantry():
 		kind = Kind.INFANTRY
 	add_child(_model)
@@ -152,7 +156,12 @@ func setup(entity: SimEntity, def: UnitDef, team_color: Color) -> void:
 	_ring.visible = false
 	add_child(_ring)
 	_find_parts()
+	if FlightLook.wanted(def):   # lifted after measuring, so _height is the model's own
+		flight = FlightLook.new(_model, def, entity, radius_m * 2.4)
+		add_child(flight.shadow)
 	_add_status(clampf(radius_m * 2.0, 1.6, 5.0))
+	if flight != null:
+		status.position.y += flight.lift
 	if entity.jammer != null:
 		add_child(_make_field_ring(Fx.to_float(entity.jammer.radius)))
 	position = Vector3(Fx.to_float(entity.x), 0.0, Fx.to_float(entity.y))
@@ -277,16 +286,38 @@ func has_turret() -> bool:
 func muzzle_position() -> Vector3:
 	if _muzzle != null and _muzzle.is_inside_tree():
 		return _muzzle.global_position
-	return global_position + Vector3(0.0, _height * 0.6, 0.0)
+	return global_position + Vector3(0.0, _height * 0.6 + lift(), 0.0)
 
 
-## Turns a destroyed vehicle or building into a dark wreck that sinks away;
-## infantry, drones and supply crates simply vanish. The view frees itself.
+## How high the model flies above this view's ground point (0 on the ground).
+func lift() -> float:
+	return flight.lift if flight != null else 0.0
+
+
+## The point to click or box-select: the model, wherever it flies.
+func pick_position() -> Vector3:
+	return global_position + Vector3(0.0, lift() + _height * 0.4, 0.0) if flight != null else global_position
+
+
+## Where smoke and fire ride: the flying model, or the view on the ground.
+func fx_parent() -> Node3D:
+	return _model if flight != null else self
+
+
+## Turns a destroyed unit into its wreck (P4-12b, Wreck): tanks burn or lose
+## their turret, light vehicles roll over, aircraft and drones crash,
+## buildings collapse into rubble. Infantry fall; supply crates vanish. The
+## view frees itself.
 func become_wreck(darken: Material) -> void:
 	is_wreck = true
 	_ring.visible = false
 	if status != null:
 		status.visible = false
+	if building_motion != null:
+		building_motion.building = false
+		building_motion.active = false
+	if flight != null:
+		flight.shadow.visible = false
 	if kind == Kind.INFANTRY and animator != null:
 		# Play the fall, lie still a moment, then sink away.
 		animator.play("death_1" if entity_id % 2 == 0 else "death_2")
@@ -295,7 +326,7 @@ func become_wreck(darken: Material) -> void:
 		fall.tween_property(self, "position:y", -1.0, 1.5)
 		fall.tween_callback(queue_free)
 		return
-	if kind == Kind.INFANTRY or kind == Kind.DRONE or kind == Kind.SUPPLY:
+	if kind == Kind.INFANTRY or kind == Kind.SUPPLY or (kind == Kind.DRONE and flight == null):
 		var t := create_tween()
 		t.tween_property(self, "scale", Vector3(1.0, 0.05, 1.0), 0.4)
 		t.tween_callback(queue_free)
@@ -309,16 +340,12 @@ func become_wreck(darken: Material) -> void:
 			continue
 		for i: int in mi.mesh.get_surface_count():
 			mi.set_surface_override_material(i, darken)
-	# A fixed, id-based tilt so every wreck looks a little different.
-	var tilt: float = float(entity_id % 7 - 3) * 0.04
-	if kind == Kind.VEHICLE:
-		rotation.z = tilt
-		if _turret != null:
-			_turret.rotation.y += tilt * 4.0
-	var tween := create_tween()
-	tween.tween_interval(WRECK_SECONDS)
-	tween.tween_property(self, "position:y", -_height - 0.5, 3.0)
-	tween.tween_callback(queue_free)
+	var light: bool = _def != null and _def.armor_class == "light_vehicle"
+	var style: Wreck.Style = Wreck.style_for(kind == Kind.BUILDING, flight != null, _turret != null, light, entity_id)
+	wreck = Wreck.new()
+	wreck.setup(self, _model, _turret, style, entity_id, _height, _footprint, lift(),
+			_def != null and _def.pass_distance > 0, kind == Kind.DRONE)
+	add_child(wreck)
 
 
 func _find_parts() -> void:
@@ -388,10 +415,10 @@ func update_from_sim(e: SimEntity, alpha: float) -> void:
 		# Missiles dive over their last 40 m.
 		var left: float = Fx.to_float(Fx.length(e.strike.dest_x - e.x, e.strike.dest_y - e.y))
 		_model.position.y = STRIKE_ALTITUDE_M * clampf(left / 40.0, 0.05, 1.0)
-	if kind == Kind.DRONE and e.drone != null:
-		# Docked drones settle onto their launcher; airborne ones hover.
-		var want: float = 1.0 if e.drone.docked else DRONE_HOVER_M
-		_model.position.y = move_toward(_model.position.y, want, 4.0 * get_process_delta_time())
+	if flight != null:
+		# Parked flyers settle onto their pad; airborne ones fly at their height.
+		flight.step(e, get_process_delta_time())
+		status.position.y = flight.lift + _height + 0.8
 	var px: float = lerpf(Fx.to_float(e.prev_x), Fx.to_float(e.x), alpha)
 	var pz: float = lerpf(Fx.to_float(e.prev_y), Fx.to_float(e.y), alpha)
 	position = Vector3(px, 0.0, pz)

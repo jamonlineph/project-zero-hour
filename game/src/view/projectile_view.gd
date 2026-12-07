@@ -13,6 +13,7 @@ const START_HEIGHT: float = 1.6
 const TRAIL_POOL: int = 32
 
 var ground_height: Callable
+var lift_at: Callable   ## GameView.air_lift_at: aim at aircraft up in the air (P4-12b)
 var shown: int = 0   ## projectiles drawn in the last refresh (tests)
 var _flying: Dictionary[int, Dictionary] = {}   ## projectile id -> {node, origin, total, arc, trail}
 var _trails: Array[GPUParticles3D] = []         ## free trail emitters
@@ -63,7 +64,10 @@ func refresh(world: SimWorld, local_player_id: int, reveal_all: bool, alpha: flo
 		var origin: Vector3 = f["origin"]
 		var total: float = f["total"]
 		var t: float = clampf(Vector2(x - origin.x, z - origin.z).length() / maxf(total, 0.01), 0.0, 1.0)
-		var base: float = lerpf(origin.y, _ground(Fx.to_float(p.dest_x), Fx.to_float(p.dest_y)) + 0.5, t)
+		var dx: float = Fx.to_float(p.dest_x)
+		var dz: float = Fx.to_float(p.dest_y)
+		var air: float = lift_at.call(dx, dz) if lift_at.is_valid() else 0.0
+		var base: float = lerpf(origin.y, _ground(dx, dz) + 0.5 + air, t)
 		var pos := Vector3(x, base + float(f["arc"]) * 4.0 * t * (1.0 - t), z)
 		var visible: bool = reveal_all or world.can_see(local_player_id, p.x, p.y)
 		var heading: Vector3 = pos - node.position

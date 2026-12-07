@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-07: P4-12b deaths, wrecks and flight (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Aircraft fly.** Helicopters and jets were drawn on the ground: their models sit on z = 0 and nothing lifted them (only drones were). `FlightLook` now lifts every flyer (helicopters 8 m, jets 12 m, drones 6 m), sets it down on its pad while it is parked at its airbase or launcher, and draws a soft shadow under it. Clicking and box selection (`UnitView.pick_position`), tracers, missiles (`ProjectileView.lift_at`) and hit flashes (`GameView.air_lift_at`) find flyers in the air; smoke and fire on a hurt flyer ride on its model.
+  - **Deaths** (`Wreck`, chosen from the entity id): half the tanks lose their turret, half the light vehicles roll onto their side, the others burn as hulks; aircraft and drones burst in the air, spin down (jets glide on) and crash with a fireball and a scorch mark; buildings shake, sink into themselves and leave a heap of rubble for 45 s (`Wreck.make_rubble`). Wrecks are mottled charred metal (`GameView.charred_material`) instead of flat black.
+  - The look-and-feel plan's "Match pace" and "Feedback moments" rows were still marked partial after P4-23 and P4-22; updated.
+- Tests: new `test_deaths_and_flight.gd` (7: the style for each kind; a helicopter flies, parks and takes off, and shots find it; a turret is blown off and lands away; a light vehicle rolls; a helicopter is shot down and crashes with a scorch; a building collapses into rubble that clears later; rubble is the same every time). `tools/run_tests.sh` -> 638 unit tests passed, smoke main, menu and lan ok; `check_repo` ok. Screenshots: `art/helicopters_in_flight.png`, `art/wrecks_and_crash.png`, `art/building_rubble.png` (a staged battle on the sandbox; the staging file is not committed).
+- Not verified: the falling and rolling in motion (screenshots only); the cost of a large air battle on a phone (one shadow quad per flyer).
+- Next: P4-20b (a shape per building role, tread and wheel motion), then P4-24b.
+- For the owner: none.
+
 ## 2026-12-05: P4-20 models pass 3 (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Faction architecture**: `blender/sf_buildings.py` gives each faction its own main block, and `sf_generators.building()` puts the shared details on it. America: glass curtain wall, parapet, sensor dome, antennas. North Korea: leaning concrete, firing slits, blast door under a lintel, sandbags, camouflage net. The UAE: stepped desert blocks, tall windows, an entrance canopy, a dome. The EU: stacked modules with ribs, a pitched team-colored roof, solar panels on an annex. All 37 faction buildings and their icons were rebuilt (`tools/build_assets.sh --only ...`, 450 to 1,250 triangles each).

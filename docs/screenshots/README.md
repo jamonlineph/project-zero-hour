@@ -168,3 +168,6 @@ All placeholder art: Blender grey-box models from `blender/build_assets.py`.
 | `art/building_silhouettes.png` | Models pass 3 (P4-20): eight buildings per faction in black on white, one row each for America, North Korea, the UAE and the EU |
 | `art/kp_base_scaffold.png` | A North Korean base on Old Frontier at 0:19: leaning concrete, the power plant's stacks, and a building going up inside its scaffold (`--watch=old_frontier --side=kp --enemy=eu --camera=44,128,60 --reveal`) |
 | `art/eu_base.png` | The EU base in the same match at 0:17: pitched red roofs on stacked modules (`--camera=212,128,60`) |
+| `art/helicopters_in_flight.png` | Flight and deaths (P4-12b): American attack helicopters flying over their tanks, health bars above them; on the right a North Korean vehicle explodes and loses its turret (a staged battle on the sandbox) |
+| `art/wrecks_and_crash.png` | The same battle at 0:11: charred hulks, a shot-down helicopter on the ground (left of middle), a turret lying beside its hull (bottom right) |
+| `art/building_rubble.png` | A barracks that has just collapsed into rubble, still burning, beside the wrecks |

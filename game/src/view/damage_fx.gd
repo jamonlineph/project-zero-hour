@@ -77,8 +77,8 @@ func burn_wreck(v: UnitView, building: bool) -> void:
 	var fire: GPUParticles3D = FxLook.loop(FxLook.Kind.FIRE, size, _saver)
 	var smoke: GPUParticles3D = FxLook.loop(FxLook.Kind.SMOKE, size * 1.3, _saver)
 	for p: GPUParticles3D in [fire, smoke]:
-		p.position = Vector3(0.0, v._height * 0.5, 0.0)
-		v.add_child(p)
+		p.position = Vector3(0.0, v._height * (0.25 if building else 0.5), 0.0)   # buildings collapse (P4-12b)
+		v.fx_parent().add_child(p)   # flyers: on the falling model
 	if v.is_inside_tree():
 		var t: Tween = v.create_tween()
 		t.tween_interval(UnitView.WRECK_SECONDS * 0.6)
@@ -113,6 +113,6 @@ func _ensure(table: Dictionary, id: int, v: UnitView, kind: int, size: float, he
 		return
 	var p: GPUParticles3D = FxLook.trail(_saver) if trail else FxLook.loop(kind, size, _saver)
 	p.position = Vector3(0.0, height, 0.0)
-	v.add_child(p)
+	v.fx_parent().add_child(p)   # flyers: on the model up in the air (P4-12b)
 	table[id] = p
 	emitters += 1

@@ -20,6 +20,11 @@ static func hit(gv: GameView, ev: Dictionary) -> void:
 	var at := Vector3(Fx.to_float(ev["x"]), 0.0, Fx.to_float(ev["y"]))
 	var ground: float = gv._ground(at.x, at.z)
 	var radius_m: float = Fx.to_float(ev["radius"])
+	var air: float = gv.air_lift_at(at.x, at.z)
+	if air > 0.0:   # an aircraft or drone up in the air (P4-12b): no scorch on the ground
+		gv.effects.play(CombatEffects.Kind.EXPLOSION, at + Vector3(0.0, ground + air + 0.8, 0.0), clampf(0.35 + radius_m * 0.2, 0.35, 1.2))
+		gv.effects.play(CombatEffects.Kind.SPARKS, at + Vector3(0.0, ground + air + 0.8, 0.0), 0.8)
+		return
 	if radius_m <= 0.0:
 		gv.effects.play(CombatEffects.Kind.EXPLOSION, at + Vector3(0.0, ground + 0.8, 0.0), 0.35)
 		gv.effects.play(CombatEffects.Kind.SPARKS, at + Vector3(0.0, ground + 0.8, 0.0), 0.8)
@@ -68,6 +73,8 @@ static func died(gv: GameView, ev: Dictionary) -> void:
 	if building != null:
 		_collapse(gv, at, ground, building)
 		return
+	if unit != null and unit.flying:
+		return   # it bursts in the air and crashes (GameView, Wreck: P4-12b)
 	var lift: Vector3 = Vector3(0.0, ground + 0.9, 0.0)
 	gv.effects.play(CombatEffects.Kind.DEATH, at + lift, 1.0)
 	gv.effects.play(CombatEffects.Kind.DEBRIS, at + lift, 1.0)
