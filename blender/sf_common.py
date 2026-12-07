@@ -1,4 +1,4 @@
-"""Shared helpers for Signal Front's Blender asset scripts.
+"""Shared helpers for Project Zero Hour's Blender asset scripts.
 
 Conventions (see docs/04-art-pipeline.md):
 - 1 Blender unit = 1 meter. Ground is z = 0, the origin is the footprint center.
@@ -26,15 +26,21 @@ def reset_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
+def srgb_to_linear(c):
+    """Palette colors are written as screen (sRGB) values, the way artists
+    pick them; Blender and glTF materials want linear values."""
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
 def get_material(name, color, roughness=0.75, metallic=0.0):
-    """Create (or reuse) a simple Principled BSDF material."""
+    """Create (or reuse) a simple Principled BSDF material. `color` is sRGB."""
     mat = bpy.data.materials.get(name)
     if mat is not None:
         return mat
     mat = bpy.data.materials.new(name)
     if hasattr(mat, "use_nodes") and not mat.use_nodes:
         mat.use_nodes = True
-    rgba = (color[0], color[1], color[2], 1.0)
+    rgba = (srgb_to_linear(color[0]), srgb_to_linear(color[1]), srgb_to_linear(color[2]), 1.0)
     mat.diffuse_color = rgba
     bsdf = mat.node_tree.nodes.get("Principled BSDF") if mat.node_tree else None
     if bsdf is not None:
@@ -61,6 +67,54 @@ def box(name, size, location, material, parent=None):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
     bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
+    bmesh.ops.translate(bm, vec=Vector(location), verts=bm.verts)
+    return _object_from_bmesh(name, bm, material, parent)
+
+
+def prism_x(name, profile, width, material, x=0.0, parent=None):
+    """A solid made by extruding a side profile across the width: `profile`
+    is a list of (y, z) points (any winding, convex or not), the solid spans
+    x - width/2 .. x + width/2. Sloped hulls and turret fronts (art pass)."""
+    bm = bmesh.new()
+    left = [bm.verts.new((x - width / 2, y, z)) for y, z in profile]
+    right = [bm.verts.new((x + width / 2, y, z)) for y, z in profile]
+    bm.faces.new(left)
+    bm.faces.new(list(reversed(right)))
+    n = len(profile)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((left[i], left[j], right[j], right[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    return _object_from_bmesh(name, bm, material, parent)
+
+
+def loft(name, bottom, z0, top, z1, material, parent=None):
+    """A solid between two plan outlines with the same number of (x, y)
+    points: `bottom` at height z0 and `top` at z1. Sloped sides, wedge
+    fronts and tapered turrets in one piece (art pass)."""
+    bm = bmesh.new()
+    low = [bm.verts.new((x, y, z0)) for x, y in bottom]
+    high = [bm.verts.new((x, y, z1)) for x, y in top]
+    bm.faces.new(low)
+    bm.faces.new(list(reversed(high)))
+    n = len(bottom)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((low[i], low[j], high[j], high[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    return _object_from_bmesh(name, bm, material, parent)
+
+
+def chamfer_box(name, size, location, material, chamfer=0.08, parent=None):
+    """A box with its edges cut at 45 degrees (`chamfer` meters), which
+    catches light on every edge and reads as armor plate from above."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
+    c = min(chamfer, min(size) * 0.45)
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=c, segments=1, affect="EDGES", profile=0.5)
     bmesh.ops.translate(bm, vec=Vector(location), verts=bm.verts)
     return _object_from_bmesh(name, bm, material, parent)
 
@@ -96,16 +150,37 @@ def empty(name, location, parent=None):
     return obj
 
 
+def set_origin(obj, world_point):
+    """Move an object's origin (its pivot in Godot) to world_point without
+    moving its mesh or its children. Turrets and barrels need this so the
+    game can rotate them about the right point."""
+    bpy.context.view_layer.update()
+    mw = obj.matrix_world.copy()
+    local = mw.inverted() @ Vector(world_point)
+    shift = Matrix.Translation(local)
+    if obj.data is not None:
+        obj.data.transform(Matrix.Translation(-local))
+    obj.matrix_world = mw @ shift
+    # Object.children can be a stale cache in background mode, so scan instead.
+    for child in [o for o in bpy.data.objects if o.parent == obj]:
+        child.matrix_parent_inverse = Matrix.Translation(-local) @ child.matrix_parent_inverse
+    return obj
+
+
 def asset_objects():
-    """Every object in the scene except cameras and lights."""
-    return [o for o in bpy.context.scene.objects if o.type not in {"CAMERA", "LIGHT"}]
+    """Every object in the scene except cameras, lights and the icons'
+    shadow catcher."""
+    return [o for o in bpy.context.scene.objects
+            if o.type not in {"CAMERA", "LIGHT"} and not o.name.startswith("shadow_catcher")]
 
 
 def triangle_count(objects):
+    """Triangles as exported: with modifiers (the finishing bevels) applied."""
     total = 0
+    depsgraph = bpy.context.evaluated_depsgraph_get()
     for obj in objects:
         if obj.type == "MESH":
-            for poly in obj.data.polygons:
+            for poly in obj.evaluated_get(depsgraph).data.polygons:
                 total += len(poly.vertices) - 2
     return total
 
@@ -115,15 +190,24 @@ def triangle_count(objects):
 def export_glb(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     for obj in bpy.context.scene.objects:
-        obj.select_set(obj.type not in {"CAMERA", "LIGHT"})
+        obj.select_set(obj in asset_objects())
+    rigged = any(o.type == "ARMATURE" for o in bpy.context.scene.objects)
+    extra = {}
+    if rigged:
+        # Each NLA track becomes one glTF animation (sf_rig, P2-16).
+        extra = {"export_animations": True, "export_animation_mode": "NLA_TRACKS",
+                 "export_force_sampling": True}
     bpy.ops.export_scene.gltf(
         filepath=path,
         export_format="GLB",
         use_selection=True,
-        export_apply=True,
+        export_apply=not rigged,   # applying modifiers drops the armature binding
         export_yup=True,
         export_cameras=False,
         export_lights=False,
+        export_vertex_color="NAME",   # the baked shading (sf_finish), as COLOR_0
+        export_vertex_color_name="shade",
+        **extra,
     )
 
 

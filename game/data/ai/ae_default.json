@@ -1,0 +1,72 @@
+{
+  "id": "ae_default",
+  "faction": "ae",
+  "_doc": "Skirmish AI preset (docs/design/ai-opponent.md). The UAE fields fewer, better units and raids with fast raiders.",
+  "build_order": [
+    "ae_power_plant",
+    "ae_logistics_hub",
+    "ae_barracks",
+    "ae_vehicle_depot",
+    "ae_power_plant",
+    "ae_logistics_hub",
+    "ae_drone_complex",
+    "ae_power_plant",
+    "ae_airbase",
+    "ae_sam_site",
+    "ae_procurement_office",
+    "ae_intel_center"
+  ],
+  "unit_mix": {
+    "ae_mbt": 3,
+    "ae_at_team": 2,
+    "ae_rifle_squad": 2,
+    "ae_raider": 1,
+    "ae_ifv": 1,
+    "ae_recon_drone": 1,
+    "ae_rocket_artillery": 1,
+    "ae_swarm_launcher": 1,
+    "ae_attack_heli": 1,
+    "ae_fighter": 1,
+    "ae_howitzer": 1,
+    "ae_transport_heli": 1
+  },
+  "max_gatherers": 4,
+  "max_spotters": 3,
+  "gatherer_unit": "ae_logistics_truck",
+  "attack_wave_size": 7,
+  "first_attack_after_s": 200,
+  "think_interval_ticks": 15,
+  "defend_radius_m": 45,
+  "counters": {
+    "heavy_armor": [
+      "ae_at_team",
+      "ae_mbt"
+    ],
+    "infantry": [
+      "ae_ifv",
+      "ae_rocket_artillery"
+    ],
+    "light_vehicle": [
+      "ae_mbt"
+    ],
+    "drone": [
+      "ae_laser_cuas"
+    ],
+    "aircraft": [
+      "ae_shorad"
+    ]
+  },
+  "power_priority": [
+    "ae_satellite_pass",
+    "ae_drone_swarm",
+    "ae_unlock_guard",
+    "ae_laser_shield",
+    "ae_standoff_strike",
+    "ae_unlock_fund",
+    "ae_emergency_procurement"
+  ],
+  "research": [
+    "ae_export_armor"
+  ],
+  "superweapon": "ae_strike_package"
+}

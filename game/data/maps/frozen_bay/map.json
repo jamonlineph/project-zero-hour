@@ -1,0 +1,299 @@
+{
+  "id": "frozen_bay",
+  "name": "Frozen Bay (2v2)",
+  "_doc": "A 2v2 winter map (P3-23c), 384x384 m: two allied bases on the west, two on the east, with a pine forest between each pair. Its feature is the bay in the middle: deep water under thin ice that holds no one, so armies meet on the north or the south shore, each with a harbor village of garrisonable houses. A data center on the north shore and a cell tower on the south shore sit on the middle line. Mirrored across x = 192.",
+  "skirmish": true,
+  "biome": "winter",
+  "width_m": 384,
+  "height_m": 384,
+  "_terrain_doc": "height.r16 is built from terrain_gen by tools/make_heightmap.py: snowy hills, pine stands raised a little, and the bay carved down (deep water, impassable).",
+  "height": "height.r16",
+  "height_scale_cm": 800,
+  "max_step_cm": 100,
+  "water_level_cm": 120,
+  "terrain_gen": {
+    "base_m": 2.0,
+    "hills": [
+      [
+        30,
+        30,
+        18,
+        1.1
+      ],
+      [
+        30,
+        354,
+        18,
+        1.1
+      ],
+      [
+        100,
+        192,
+        14,
+        0.6
+      ]
+    ],
+    "raise_obstacles_m": 0.8,
+    "channels": [
+      [
+        150,
+        142,
+        84,
+        100,
+        0.3
+      ]
+    ],
+    "bank_m": 8,
+    "mirror_x": true
+  },
+  "_obstacles_doc": "Pine forests [x_m, y_m, w_m, h_m], west side first, then their mirrors.",
+  "obstacles_m": [
+    [
+      96,
+      20,
+      22,
+      40
+    ],
+    [
+      96,
+      324,
+      22,
+      40
+    ],
+    [
+      20,
+      176,
+      30,
+      32
+    ],
+    [
+      118,
+      168,
+      16,
+      48
+    ],
+    [
+      266,
+      20,
+      22,
+      40
+    ],
+    [
+      266,
+      324,
+      22,
+      40
+    ],
+    [
+      334,
+      176,
+      30,
+      32
+    ],
+    [
+      250,
+      168,
+      16,
+      48
+    ]
+  ],
+  "_civilian_doc": "Harbor village houses [x_m, y_m, w_m, h_m, roof_height_m] (P3-05) on the north and south shores, west side first, then their mirrors.",
+  "civilian_buildings_m": [
+    [
+      166,
+      108,
+      10,
+      8,
+      5
+    ],
+    [
+      176,
+      94,
+      8,
+      8,
+      6
+    ],
+    [
+      166,
+      268,
+      10,
+      8,
+      5
+    ],
+    [
+      176,
+      284,
+      8,
+      8,
+      6
+    ],
+    [
+      208,
+      108,
+      10,
+      8,
+      5
+    ],
+    [
+      200,
+      94,
+      8,
+      8,
+      6
+    ],
+    [
+      208,
+      268,
+      10,
+      8,
+      5
+    ],
+    [
+      200,
+      284,
+      8,
+      8,
+      6
+    ]
+  ],
+  "_neutral_doc": "Capturable neutral buildings [building_id, x_m, y_m], west side first, then mirrors, then the data center and the cell tower on the middle line.",
+  "neutral_buildings": [
+    [
+      "oil_field",
+      24,
+      30
+    ],
+    [
+      "oil_field",
+      24,
+      354
+    ],
+    [
+      "field_hospital",
+      130,
+      100
+    ],
+    [
+      "rail_depot",
+      130,
+      290
+    ],
+    [
+      "solar_farm",
+      80,
+      192
+    ],
+    [
+      "oil_field",
+      360,
+      30
+    ],
+    [
+      "oil_field",
+      360,
+      354
+    ],
+    [
+      "field_hospital",
+      254,
+      100
+    ],
+    [
+      "rail_depot",
+      254,
+      290
+    ],
+    [
+      "solar_farm",
+      304,
+      192
+    ],
+    [
+      "data_center",
+      192,
+      112
+    ],
+    [
+      "cell_tower",
+      192,
+      272
+    ]
+  ],
+  "roads_m": [[8, 40, 96, 209, 93, 344, 96],
+    [8, 40, 288, 137, 285, 145, 293, 209, 293, 217, 285, 259, 285, 344, 288],
+    [8, 40, 96, 51, 107, 51, 209, 40, 288],
+    [8, 344, 96, 333, 109, 333, 209, 344, 288],
+    [6, 185, 102, 175, 103, 167, 95, 40, 96],
+    [6, 185, 282, 40, 288]],
+  "start_positions_m": [
+    [
+      40,
+      96
+    ],
+    [
+      344,
+      96
+    ],
+    [
+      40,
+      288
+    ],
+    [
+      344,
+      288
+    ]
+  ],
+  "_supply_doc": "Per base a safe site; per team one shared between the bases and two forward ones by the shores.",
+  "supply_sites_m": [
+    [
+      64,
+      88,
+      30000
+    ],
+    [
+      64,
+      296,
+      30000
+    ],
+    [
+      56,
+      192,
+      20000
+    ],
+    [
+      150,
+      70,
+      15000
+    ],
+    [
+      150,
+      316,
+      15000
+    ],
+    [
+      320,
+      88,
+      30000
+    ],
+    [
+      320,
+      296,
+      30000
+    ],
+    [
+      328,
+      192,
+      20000
+    ],
+    [
+      234,
+      70,
+      15000
+    ],
+    [
+      234,
+      316,
+      15000
+    ]
+  ]
+}

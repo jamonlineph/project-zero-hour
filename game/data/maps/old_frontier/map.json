@@ -1,0 +1,309 @@
+{
+  "id": "old_frontier",
+  "name": "Old Frontier",
+  "_doc": "A 1v1 temperate map (P3-23c), its feature an old fortified line: a rock ridge runs north-south through the middle. Vehicles cross only through a gate in the north or in the south; in the middle, a 24 m stretch of neutral concrete barriers (tank obstacles, P3-10b) lets infantry take the short way, past a customs village on each side. An attack order can blow the barriers open (1400 hp each). Mirrored across x = 128.",
+  "skirmish": true,
+  "biome": "temperate",
+  "width_m": 256,
+  "height_m": 256,
+  "_terrain_doc": "height.r16 is built from terrain_gen by tools/make_heightmap.py: rolling hills, the ridge raised as rock.",
+  "height": "height.r16",
+  "height_scale_cm": 800,
+  "max_step_cm": 100,
+  "terrain_gen": {
+    "base_m": 2.0,
+    "hills": [
+      [
+        30,
+        40,
+        16,
+        1.0
+      ],
+      [
+        30,
+        216,
+        16,
+        1.0
+      ],
+      [
+        80,
+        128,
+        14,
+        0.8
+      ],
+      [
+        96,
+        28,
+        10,
+        0.6
+      ],
+      [
+        96,
+        228,
+        10,
+        0.6
+      ]
+    ],
+    "raise_obstacles_m": 2.5,
+    "mirror_x": true
+  },
+  "_obstacles_doc": "Copses and hedgerows [x_m, y_m, w_m, h_m], west side first, then their mirrors; then the ridge (x 118-138, on the middle line), open at the north gate (y 36-54), the barrier stretch (y 116-140) and the south gate (y 202-220).",
+  "obstacles_m": [
+    [
+      60,
+      60,
+      6,
+      6
+    ],
+    [
+      60,
+      190,
+      6,
+      6
+    ],
+    [
+      92,
+      96,
+      2,
+      16
+    ],
+    [
+      92,
+      144,
+      2,
+      16
+    ],
+    [
+      190,
+      60,
+      6,
+      6
+    ],
+    [
+      190,
+      190,
+      6,
+      6
+    ],
+    [
+      162,
+      96,
+      2,
+      16
+    ],
+    [
+      162,
+      144,
+      2,
+      16
+    ],
+    [
+      118,
+      0,
+      20,
+      36
+    ],
+    [
+      118,
+      54,
+      20,
+      62
+    ],
+    [
+      118,
+      140,
+      20,
+      62
+    ],
+    [
+      118,
+      220,
+      20,
+      36
+    ]
+  ],
+  "_civilian_doc": "Customs houses [x_m, y_m, w_m, h_m, roof_height_m] by the barrier stretch, west side first, then their mirrors.",
+  "civilian_buildings_m": [
+    [
+      100,
+      110,
+      8,
+      6,
+      5
+    ],
+    [
+      100,
+      140,
+      8,
+      6,
+      6
+    ],
+    [
+      106,
+      125,
+      6,
+      6,
+      4
+    ],
+    [
+      148,
+      110,
+      8,
+      6,
+      5
+    ],
+    [
+      148,
+      140,
+      8,
+      6,
+      6
+    ],
+    [
+      144,
+      125,
+      6,
+      6,
+      4
+    ]
+  ],
+  "_neutral_doc": "Neutral buildings [building_id, x_m, y_m]: capturable ones west side first, then mirrors; then the six concrete barriers across the stretch on the middle line (even footprints mirror onto themselves).",
+  "neutral_buildings": [
+    [
+      "oil_field",
+      24,
+      232
+    ],
+    [
+      "cell_tower",
+      104,
+      66
+    ],
+    [
+      "field_hospital",
+      104,
+      190
+    ],
+    [
+      "solar_farm",
+      70,
+      30
+    ],
+    [
+      "oil_field",
+      232,
+      232
+    ],
+    [
+      "cell_tower",
+      152,
+      66
+    ],
+    [
+      "field_hospital",
+      152,
+      190
+    ],
+    [
+      "solar_farm",
+      186,
+      30
+    ],
+    [
+      "concrete_barrier",
+      128,
+      118
+    ],
+    [
+      "concrete_barrier",
+      128,
+      122
+    ],
+    [
+      "concrete_barrier",
+      128,
+      126
+    ],
+    [
+      "concrete_barrier",
+      128,
+      130
+    ],
+    [
+      "concrete_barrier",
+      128,
+      134
+    ],
+    [
+      "concrete_barrier",
+      128,
+      138
+    ]
+  ],
+  "roads_m": [[8, 36, 128, 151, 131, 220, 128],
+    [6, 106, 120, 36, 128],
+    [6, 149, 120, 220, 128]],
+  "start_positions_m": [
+    [
+      36,
+      128
+    ],
+    [
+      220,
+      128
+    ]
+  ],
+  "_supply_doc": "Per side: a safe site by the base, north-west and south-west expansions, and one by each gate.",
+  "supply_sites_m": [
+    [
+      58,
+      118,
+      30000
+    ],
+    [
+      36,
+      52,
+      15000
+    ],
+    [
+      36,
+      204,
+      15000
+    ],
+    [
+      106,
+      44,
+      15000
+    ],
+    [
+      106,
+      212,
+      15000
+    ],
+    [
+      198,
+      118,
+      30000
+    ],
+    [
+      220,
+      52,
+      15000
+    ],
+    [
+      220,
+      204,
+      15000
+    ],
+    [
+      150,
+      44,
+      15000
+    ],
+    [
+      150,
+      212,
+      15000
+    ]
+  ]
+}

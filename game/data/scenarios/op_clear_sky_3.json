@@ -1,0 +1,110 @@
+{
+  "id": "op_clear_sky_3",
+  "name": "Operation Clear Sky 3: Clear Sky",
+  "map": "old_town",
+  "victory": "mission",
+  "players": [
+    {
+      "id": 1,
+      "team": 1,
+      "faction": "us",
+      "credits": 10000
+    },
+    {
+      "id": 2,
+      "team": 2,
+      "faction": "kp",
+      "credits": 10000,
+      "ai": "kp_default",
+      "difficulty": "normal",
+      "personality": "turtle"
+    }
+  ],
+  "spawns": [
+    {
+      "def": "us_command_hq",
+      "player": 1,
+      "x_m": 36,
+      "y_m": 128,
+      "tag": "hq"
+    },
+    {
+      "def": "us_engineer",
+      "player": 1,
+      "x_m": 48,
+      "y_m": 122
+    },
+    {
+      "def": "us_logistics_truck",
+      "player": 1,
+      "x_m": 48,
+      "y_m": 128
+    },
+    {
+      "def": "kp_command_hq",
+      "player": 2,
+      "x_m": 220,
+      "y_m": 128
+    },
+    {
+      "def": "kp_engineer",
+      "player": 2,
+      "x_m": 208,
+      "y_m": 122
+    },
+    {
+      "def": "kp_logistics_truck",
+      "player": 2,
+      "x_m": 208,
+      "y_m": 128
+    }
+  ],
+  "mission": {
+    "title": "Clear Sky",
+    "briefing": "The rogue command has fallen back to the old town by the canal, where its jamming net is run from the data center on the square.\n\nTake the data center to see through their defenses, then destroy their base. Their commander fights like a turtle: bunkers, air defense and patience. Bring artillery, and don't let them strike your HQ.",
+    "objectives": [
+      {
+        "id": "dc",
+        "text": "Take the data center on the town square",
+        "kind": "capture",
+        "def": "data_center"
+      },
+      {
+        "id": "base",
+        "text": "Destroy the rogue command's base",
+        "kind": "eliminate",
+        "player": 2,
+        "after": "dc"
+      },
+      {
+        "id": "hq",
+        "text": "Keep your command HQ standing",
+        "kind": "protect",
+        "tag": "hq"
+      },
+      {
+        "id": "hospital",
+        "text": "Take the field hospital",
+        "kind": "capture",
+        "def": "field_hospital",
+        "optional": true
+      }
+    ],
+    "triggers": [
+      {
+        "at_s": 3,
+        "message": "Command: infantry can capture the data center. Garrisoned houses around the square will fight back: clear them or go round."
+      },
+      {
+        "after": "dc",
+        "message": "We can see their whole base now. Finish it.",
+        "credits": 2000,
+        "player": 1
+      },
+      {
+        "after": "base",
+        "message": "The corridor is clear and the sky is open. Operation Clear Sky is complete."
+      }
+    ]
+  }
+}

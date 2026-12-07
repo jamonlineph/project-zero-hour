@@ -1,0 +1,25 @@
+{
+  "id": "us_light_vehicle",
+  "faction": "us",
+  "role": "light_vehicle",
+  "name": "Light Tactical Vehicle",
+  "armor_class": "light_vehicle",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 380,
+  "cost": 450,
+  "speed_cm_per_s": 1050,
+  "radius_cm": 180,
+  "vision_cm": 3800,
+  "build_time_ms": 8000,
+  "requires": [],
+  "weapons": [
+    "vehicle_mg"
+  ],
+  "turn_rate_deg_per_s": 180,
+  "transport_capacity": 1,
+  "_doc": "P3-01: a fast, lightly armored scout with a roof machine gun; carries one infantry squad.",
+  "visual": {
+    "model": "res://assets/models/units/us_light_vehicle.glb",
+    "icon": "res://assets/icons/units/us_light_vehicle.png"
+  }
+}

@@ -16,6 +16,10 @@ const BINDINGS: Dictionary = {
 	"cam_zoom_in": [KEY_EQUAL],
 	"cam_zoom_out": [KEY_MINUS],
 	"cmd_stop": [KEY_S],
+	"cmd_attack_move": [KEY_A],
+	"cmd_hold": [KEY_H],
+	"cmd_guard": [KEY_G],
+	"toggle_help": [KEY_F1],
 }
 
 

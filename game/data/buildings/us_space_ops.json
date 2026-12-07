@@ -1,0 +1,25 @@
+{
+  "id": "us_space_ops",
+  "faction": "us",
+  "name": "Space Operations Center",
+  "description": "Satellite links: sees 120 m around it.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 1400,
+  "cost": 1800,
+  "footprint_cells": [
+    3,
+    3
+  ],
+  "build_time_ms": 22000,
+  "power": -4,
+  "vision_cm": 12000,
+  "requires": [
+    "us_network_center"
+  ],
+  "produces": [],
+  "visual": {
+    "model": "res://assets/models/buildings/us_space_ops.glb",
+    "icon": "res://assets/icons/buildings/us_space_ops.png"
+  }
+}

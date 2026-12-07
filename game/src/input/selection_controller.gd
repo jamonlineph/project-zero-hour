@@ -4,16 +4,24 @@ extends Node
 ## SimCommands. Selection is local UI state; only commands reach the sim.
 ##
 ## Mouse: left-click select, left-drag box select (Shift adds), right-click
-## move, S stop.
-## Touch: tap your unit to select it, tap ground to move the selection,
-## one-finger drag pans, hold still then drag for box select, double-tap a unit
-## to select all of that type on screen, two fingers zoom, rotate and pan.
+## move (or attack, on an enemy), A then left-click attack-move, H hold, S stop.
+## Ctrl+right-click: units with area weapons shell that point (P4-09).
+## Shift with a move, attack-move or attack queues it after the units' current
+## orders (waypoints, P4-09); so does the touch bar's Queue toggle.
+## Keys: Ctrl+1–9 store a control group, 1–9 recall it (twice quickly jumps
+## the camera), Shift+1–9 add it. Space + left-drag pans instead of selecting.
+## Touch: see TouchGestures (touch_gestures.gd). The HUD adds touch buttons
+## (TouchBar) and the long-press radial menu (RadialMenu).
 ## See docs/design/controls-and-ui.md.
 
 signal selection_changed(ids: Array[int])
+## An order went out to the selection (its SimCommand.Type), for the units'
+## spoken replies (P4-15).
+signal ordered(command_type: int)
+## A finger held still on the battlefield (the HUD opens the radial menu).
+signal long_pressed(screen_pos: Vector2)
 
 const DRAG_THRESHOLD_PX: float = 10.0
-const LONG_PRESS_SEC: float = 0.35
 const MIN_PICK_RADIUS_PX: float = 28.0
 
 var runner: SimRunner
@@ -23,18 +31,31 @@ var box_overlay: SelectionBox
 var local_player_id: int = 1
 var selected: Array[int] = []
 
+## True after pressing A: the next left-click is an attack-move target.
+var attack_move_armed: bool = false
+## After the Patrol button: the next click or tap is the patrol's far end.
+var patrol_armed: bool = false
+## After G or the Guard button: the next click or tap picks what to guard.
+var guard_armed: bool = false
+## After the Spoof button: the next click or tap is where to spoof drones (P2-03).
+var spoof_armed: bool = false
+## A targeted commander power waiting for its point (P2-09b), or "".
+var power_armed: String = ""
+## A unit ability waiting for its target click (P3-02f, ArmedClicks).
+var ability_armed: String = ""
+## The touch bar's Queue toggle: orders join the end of each unit's route (P4-09).
+var queue_toggle: bool = false
+## Building placement gets every pointer event first while it is active.
+var placement: PlacementController
+## Command-grid hotkeys (CommandGrid.handle_key): checked before our own keys.
+var hotkey_handler: Callable
+var groups := ControlGroups.new()
 var _mouse_down: bool = false
 var _mouse_dragging: bool = false
 var _mouse_start: Vector2 = Vector2.ZERO
 
-var _touches: Dictionary[int, Vector2] = {}   ## finger index -> position
-var _touch_start: Vector2 = Vector2.ZERO
-var _touch_start_ms: int = 0
-var _touch_moved: bool = false
-var _touch_box: bool = false
-var _pinch_dist: float = 0.0
-var _pinch_angle: float = 0.0
-var _pinch_mid: Vector2 = Vector2.ZERO
+## Touch gestures live in their own class; see touch_gestures.gd.
+var touch := TouchGestures.new(self)
 
 
 func setup(sim_runner: SimRunner, view: GameView, cam: RtsCamera, overlay: SelectionBox, player_id: int) -> void:
@@ -47,19 +68,36 @@ func setup(sim_runner: SimRunner, view: GameView, cam: RtsCamera, overlay: Selec
 
 func _process(_delta: float) -> void:
 	_prune_selection()
+	var held: Variant = touch.poll_long_press(Time.get_ticks_msec())
+	if held != null:
+		long_pressed.emit(held)
+	game_view.show_routes(selected)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if placement != null and placement.handle_input(event):
+		return
+	if hotkey_handler.is_valid() and hotkey_handler.call(event):
+		return
 	if event is InputEventMouseButton:
 		_on_mouse_button(event as InputEventMouseButton)
 	elif event is InputEventMouseMotion:
 		_on_mouse_motion(event as InputEventMouseMotion)
 	elif event is InputEventScreenTouch:
-		_on_touch(event as InputEventScreenTouch)
+		touch.on_touch(event as InputEventScreenTouch, Time.get_ticks_msec())
 	elif event is InputEventScreenDrag:
-		_on_drag(event as InputEventScreenDrag)
+		touch.on_drag(event as InputEventScreenDrag, Time.get_ticks_msec())
+	elif event is InputEventKey and groups.handle_key(event as InputEventKey, self):
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("cmd_stop"):
 		order_stop()
+	elif event.is_action_pressed("cmd_hold"):
+		order_hold()
+	elif event.is_action_pressed("cmd_attack_move") and not selected.is_empty():
+		attack_move_armed = true
+	elif event.is_action_pressed("cmd_guard") and not selected.is_empty():
+		guard_armed = true
+
 
 
 # --- Public actions (also used by tests and, later, HUD buttons) ---
@@ -92,8 +130,65 @@ func order_move(screen_pos: Vector2) -> void:
 	if ground == null:
 		return
 	var point: Vector3 = ground
-	runner.submit(SimCommand.make_move(selected, Fx.from_float(point.x), Fx.from_float(point.z)))
+	submit_order(SimCommand.make_move(selected, Fx.from_float(point.x), Fx.from_float(point.z)))
 	game_view.show_move_marker(point)
+
+
+## True while orders should be queued: Shift held or the Queue toggle on.
+func queueing() -> bool:
+	return queue_toggle or Input.is_key_pressed(KEY_SHIFT)
+
+
+## Sends a move, attack-move or attack, queued when queueing() (P4-09).
+func submit_order(c: SimCommand) -> void:
+	c.queued = queueing()
+	runner.submit(c)
+	ordered.emit(int(c.type))   # the units answer (P4-15, VoiceCues)
+
+
+## Runs a pending order (attack-move, patrol, power, ability, spoof, guard)
+## at a click or tap. Returns true if one was pending (ArmedClicks).
+func handle_armed_click(screen_pos: Vector2) -> bool:
+	return ArmedClicks.handle(self, screen_pos)
+
+
+func disarm() -> void:
+	attack_move_armed = false
+	patrol_armed = false
+	guard_armed = false
+	spoof_armed = false
+	power_armed = ""
+	ability_armed = ""
+
+
+## Patrol between where the units are and the ground point there.
+func order_patrol(screen_pos: Vector2) -> void:
+	patrol_armed = false
+	if selected.is_empty():
+		return
+	var ground: Variant = rts_camera.screen_to_ground(screen_pos)
+	if ground == null:
+		return
+	var point: Vector3 = ground
+	runner.submit(SimCommand.make_patrol(selected, Fx.from_float(point.x), Fx.from_float(point.z)))
+	game_view.show_move_marker(point)
+
+
+## Armed units in the selection guard an own unit or building.
+func order_guard(ward_id: int) -> void:
+	if not selected.is_empty():
+		runner.submit(SimCommand.make_guard(selected, ward_id))
+
+
+## Own unit or building nearest a screen position (within the pick radius), or 0.
+func pick_own_entity(screen_pos: Vector2) -> int:
+	return _pick(screen_pos, func(e: SimEntity) -> bool:
+		return e.player_id == local_player_id and (e.mover != null or e.building != null))
+
+
+## The entity under the pointer that passes `predicate`, or 0.
+func pick_entity(screen_pos: Vector2, predicate: Callable) -> int:
+	return _pick(screen_pos, predicate)
 
 
 func order_stop() -> void:
@@ -101,10 +196,65 @@ func order_stop() -> void:
 		runner.submit(SimCommand.make_stop(selected))
 
 
+func order_hold() -> void:
+	if not selected.is_empty():
+		runner.submit(SimCommand.make_hold(selected))
+
+
+func order_attack(target_id: int) -> void:
+	if not selected.is_empty():
+		submit_order(SimCommand.make_attack(selected, target_id))
+
+
+## Attack-move: drive to the ground point, fighting anything met on the way.
+func order_attack_move(screen_pos: Vector2) -> void:
+	attack_move_armed = false
+	if selected.is_empty():
+		return
+	var ground: Variant = rts_camera.screen_to_ground(screen_pos)
+	if ground == null:
+		return
+	var point: Vector3 = ground
+	submit_order(SimCommand.make_attack_move(selected, Fx.from_float(point.x), Fx.from_float(point.z)))
+	game_view.show_move_marker(point)
+
+
+## Right-click / tap on a point: attack, capture, garrison, gather, repair,
+## rally or move, whichever fits what is there (SmartOrder).
+func order_at(screen_pos: Vector2) -> void:
+	SmartOrder.at(self, screen_pos)
+
+
+## Sets the rally point of every selected building to the ground there.
+func order_rally(screen_pos: Vector2) -> void:
+	var world: SimWorld = runner.world
+	var ground: Variant = rts_camera.screen_to_ground(screen_pos)
+	if ground == null:
+		return
+	var point: Vector3 = ground
+	for id: int in selected:
+		if world.entities.has(id) and world.entities[id].building != null:
+			runner.submit(SimCommand.make_rally(id, Fx.from_float(point.x), Fx.from_float(point.z)))
+	game_view.show_move_marker(point)
+
+
+func _selected_any(predicate: Callable) -> bool:
+	for id: int in selected:
+		var e: SimEntity = runner.world.get_entity(id)
+		if e != null and predicate.call(e):
+			return true
+	return false
+
+
 # --- Mouse ---
 
 func _on_mouse_button(mb: InputEventMouseButton) -> void:
+	if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed and rts_camera.space_pan_held():
+		return  # Space + drag pans the camera (RtsCamera handles it)
 	if mb.button_index == MOUSE_BUTTON_LEFT:
+		if mb.pressed and handle_armed_click(mb.position):
+			_mouse_down = false
+			return
 		if mb.pressed:
 			_mouse_down = true
 			_mouse_dragging = false
@@ -117,13 +267,19 @@ func _on_mouse_button(mb: InputEventMouseButton) -> void:
 			else:
 				var hit: int = _pick_own_unit(mb.position)
 				if mb.double_click and hit != 0:
-					_select_same_type_on_screen(hit)
+					select_same_type_on_screen(hit)
 				elif hit != 0:
 					select_ids([hit], mb.shift_pressed)
 				elif not mb.shift_pressed:
 					select_ids([])
 	elif mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
-		order_move(mb.position)
+		if attack_move_armed or patrol_armed or guard_armed or spoof_armed or power_armed != "" or ability_armed != "":
+			disarm()   # right-click cancels a pending order
+			return
+		if mb.ctrl_pressed or mb.meta_pressed:
+			ArmedClicks.ground_fire(self, mb.position)   # force-fire on the ground (P4-09)
+			return
+		order_at(mb.position)
 
 
 func _on_mouse_motion(mm: InputEventMouseMotion) -> void:
@@ -135,116 +291,63 @@ func _on_mouse_motion(mm: InputEventMouseMotion) -> void:
 		box_overlay.show_box(Rect2(_mouse_start, mm.position - _mouse_start).abs())
 
 
-# --- Touch ---
-
-func _on_touch(st: InputEventScreenTouch) -> void:
-	if st.pressed:
-		_touches[st.index] = st.position
-		if _touches.size() == 1:
-			_touch_start = st.position
-			_touch_start_ms = Time.get_ticks_msec()
-			_touch_moved = false
-			_touch_box = false
-			if st.double_tap:
-				var hit: int = _pick_own_unit(st.position)
-				if hit != 0:
-					_select_same_type_on_screen(hit)
-					_touch_moved = true   # consumed; not a tap
-		elif _touches.size() == 2:
-			_touch_moved = true       # a second finger cancels the tap
-			_touch_box = false
-			box_overlay.hide_box()
-			_begin_pinch()
-		return
-	var was_single: bool = _touches.size() == 1
-	_touches.erase(st.index)
-	if was_single:
-		if _touch_box:
-			box_select(Rect2(_touch_start, st.position - _touch_start).abs())
-			box_overlay.hide_box()
-		elif not _touch_moved:
-			_tap(st.position)
-	elif _touches.size() == 1:
-		# Two fingers became one: continue as a pan, never as a tap.
-		_touch_start = _touches.values()[0]
-		_touch_moved = true
-		_touch_box = false
-
-
-func _on_drag(sd: InputEventScreenDrag) -> void:
-	_touches[sd.index] = sd.position
-	if _touches.size() == 1:
-		if not _touch_moved and sd.position.distance_to(_touch_start) > DRAG_THRESHOLD_PX:
-			_touch_moved = true
-			_touch_box = Time.get_ticks_msec() - _touch_start_ms >= int(LONG_PRESS_SEC * 1000.0)
-		if _touch_moved:
-			if _touch_box:
-				box_overlay.show_box(Rect2(_touch_start, sd.position - _touch_start).abs())
-			else:
-				rts_camera.pan_screen(sd.relative)
-	elif _touches.size() == 2:
-		_update_pinch()
-
-
-func _tap(pos: Vector2) -> void:
-	var hit: int = _pick_own_unit(pos)
-	if hit != 0:
-		select_ids([hit])
-	elif not selected.is_empty():
-		order_move(pos)
-
-
-func _begin_pinch() -> void:
-	var pts: Array = _touches.values()
-	var a: Vector2 = pts[0]
-	var b: Vector2 = pts[1]
-	_pinch_dist = a.distance_to(b)
-	_pinch_angle = (b - a).angle()
-	_pinch_mid = (a + b) * 0.5
-
-
-func _update_pinch() -> void:
-	var pts: Array = _touches.values()
-	var a: Vector2 = pts[0]
-	var b: Vector2 = pts[1]
-	var dist: float = a.distance_to(b)
-	var angle: float = (b - a).angle()
-	var mid: Vector2 = (a + b) * 0.5
-	if _pinch_dist > 1.0 and dist > 1.0:
-		rts_camera.zoom_by(_pinch_dist / dist)
-	rts_camera.rotate_by(angle_difference(_pinch_angle, angle))
-	rts_camera.pan_screen(mid - _pinch_mid)
-	_pinch_dist = dist
-	_pinch_angle = angle
-	_pinch_mid = mid
-
-
 # --- Helpers ---
 
 func _own_ids() -> Array[int]:
 	var ids: Array[int] = []
 	for id: int in runner.world.entity_ids:
-		if runner.world.entities[id].player_id == local_player_id:
+		var e: SimEntity = runner.world.entities[id]
+		if e.player_id == local_player_id and e.strike == null and not e.sensor and e.ttl == 0 \
+				and e.inside_id == 0:   # strikes, sensors, timed and garrisoned units can't be selected
 			ids.append(id)
 	return ids
 
 
 func _screen_pos(entity_id: int) -> Variant:
 	var v: UnitView = game_view.get_view(entity_id)
-	if v == null or rts_camera.camera.is_position_behind(v.global_position):
+	if v == null or rts_camera.camera.is_position_behind(v.pick_position()):
 		return null
-	return rts_camera.camera.unproject_position(v.global_position)
+	return rts_camera.camera.unproject_position(v.pick_position())
 
 
 func _pick_radius_px() -> float:
 	return maxf(MIN_PICK_RADIUS_PX, get_viewport().get_visible_rect().size.y * 0.045)
 
 
+## Public picking for hover feedback: own unit (own = true) or visible enemy.
+func pick_unit(screen_pos: Vector2, own: bool) -> int:
+	return _pick_unit(screen_pos, own)
+
+
+## True if any selected entity matches `predicate`.
+func selected_any(predicate: Callable) -> bool:
+	return _selected_any(predicate)
+
+
 ## Own unit nearest to a screen position, within the pick radius, or 0.
 func _pick_own_unit(screen_pos: Vector2) -> int:
+	return _pick_unit(screen_pos, true)
+
+
+## Nearest own (own = true) or visible enemy (own = false) entity within the
+## pick radius, or 0.
+func _pick_unit(screen_pos: Vector2, own: bool) -> int:
+	var world: SimWorld = runner.world
+	return _pick(screen_pos, func(e: SimEntity) -> bool:
+		if e.inside_id != 0:
+			return false   # inside a building: pick the building instead (P3-05)
+		if own:
+			return e.player_id == local_player_id and e.strike == null and not e.sensor and e.ttl == 0
+		return world.are_enemies(local_player_id, e.player_id) and world.can_see(local_player_id, e.x, e.y))
+
+
+## Nearest entity accepted by `predicate` within the pick radius, or 0.
+func _pick(screen_pos: Vector2, predicate: Callable) -> int:
 	var best_id: int = 0
 	var best_dist: float = _pick_radius_px()
-	for id: int in _own_ids():
+	for id: int in runner.world.entity_ids:
+		if not predicate.call(runner.world.entities[id]):
+			continue
 		var sp: Variant = _screen_pos(id)
 		if sp == null:
 			continue
@@ -255,7 +358,7 @@ func _pick_own_unit(screen_pos: Vector2) -> int:
 	return best_id
 
 
-func _select_same_type_on_screen(entity_id: int) -> void:
+func select_same_type_on_screen(entity_id: int) -> void:
 	var def_id: String = runner.world.entities[entity_id].def_id
 	var rect: Rect2 = get_viewport().get_visible_rect()
 	var ids: Array[int] = []

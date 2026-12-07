@@ -1,0 +1,33 @@
+{
+  "id": "us_vehicle_depot",
+  "faction": "us",
+  "name": "Vehicle Depot",
+  "armor_class": "structure",
+  "status": "first-pass numbers (docs/design/vertical-slice.md)",
+  "max_hp": 2500,
+  "cost": 2000,
+  "footprint_cells": [
+    7,
+    6
+  ],
+  "build_time_ms": 20000,
+  "power": -2,
+  "vision_cm": 5000,
+  "requires": [
+    "us_logistics_hub"
+  ],
+  "produces": [
+    "us_mbt",
+    "us_logistics_truck",
+    "us_ifv",
+    "us_rocket_artillery",
+    "us_laser_cuas",
+    "us_shorad",
+    "us_light_vehicle",
+    "us_strike_launcher"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/us_vehicle_depot.glb",
+    "icon": "res://assets/icons/buildings/us_vehicle_depot.png"
+  }
+}

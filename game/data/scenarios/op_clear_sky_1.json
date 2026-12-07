@@ -1,0 +1,140 @@
+{
+  "id": "op_clear_sky_1",
+  "name": "Operation Clear Sky 1: First Light",
+  "map": "riverside",
+  "victory": "mission",
+  "players": [
+    {
+      "id": 1,
+      "team": 1,
+      "faction": "us",
+      "credits": 0
+    },
+    {
+      "id": 2,
+      "team": 2,
+      "faction": "kp",
+      "credits": 0
+    }
+  ],
+  "spawns": [
+    {
+      "def": "us_mbt",
+      "player": 1,
+      "x_m": 44,
+      "y_m": 64,
+      "tag": "task_force"
+    },
+    {
+      "def": "us_ifv",
+      "player": 1,
+      "x_m": 36,
+      "y_m": 60,
+      "count": 2,
+      "step_y_m": 8,
+      "tag": "task_force"
+    },
+    {
+      "def": "us_rifle_squad",
+      "player": 1,
+      "x_m": 52,
+      "y_m": 58,
+      "count": 2,
+      "step_y_m": 8,
+      "tag": "task_force"
+    },
+    {
+      "def": "us_at_team",
+      "player": 1,
+      "x_m": 52,
+      "y_m": 72,
+      "tag": "task_force"
+    },
+    {
+      "def": "kp_sam_site",
+      "player": 2,
+      "x_m": 156,
+      "y_m": 56,
+      "tag": "aa_site"
+    },
+    {
+      "def": "kp_infantry_squad",
+      "player": 2,
+      "x_m": 150,
+      "y_m": 64,
+      "count": 3,
+      "step_y_m": 5
+    },
+    {
+      "def": "kp_ifv",
+      "player": 2,
+      "x_m": 162,
+      "y_m": 72
+    }
+  ],
+  "mission": {
+    "title": "First Light",
+    "briefing": "Spring 2026. A rogue border command has seized the canal country and switched on a web of jammers and air defenses that has closed the corridor to every aircraft, civilian or not.\n\nYour task force is the first in. Cross the north bridge, destroy the air-defense site on the far bank, and hold the bridge until the main force can follow. No base, no reinforcements until then: bring your people home.",
+    "objectives": [
+      {
+        "id": "site",
+        "text": "Destroy the air-defense site at the north bridge",
+        "kind": "destroy",
+        "tag": "aa_site"
+      },
+      {
+        "id": "hold",
+        "text": "Hold the north bridge for 90 seconds",
+        "kind": "survive",
+        "seconds": 90,
+        "after": "site"
+      },
+      {
+        "id": "alive",
+        "text": "Keep your task force in the fight",
+        "kind": "protect",
+        "tag": "task_force"
+      }
+    ],
+    "triggers": [
+      {
+        "at_s": 3,
+        "message": "Command: the site is on the east bank, just past the north bridge. Lead with the tank, keep the missile team close."
+      },
+      {
+        "after": "site",
+        "message": "The site is down. Enemy armor is coming for the bridge: hold it!",
+        "spawn": [
+          {
+            "def": "kp_mbt",
+            "player": 2,
+            "x_m": 236,
+            "y_m": 40,
+            "count": 2,
+            "step_y_m": 8,
+            "attack_m": [
+              128,
+              70
+            ]
+          },
+          {
+            "def": "kp_infantry_squad",
+            "player": 2,
+            "x_m": 236,
+            "y_m": 96,
+            "count": 3,
+            "step_y_m": 6,
+            "attack_m": [
+              128,
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "after": "hold",
+        "message": "The main force is on the bridge. Well done, commander: the sky is opening."
+      }
+    ]
+  }
+}

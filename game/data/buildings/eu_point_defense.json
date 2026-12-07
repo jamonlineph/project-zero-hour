@@ -1,0 +1,29 @@
+{
+  "id": "eu_point_defense",
+  "faction": "eu",
+  "name": "Gun-Missile Turret",
+  "description": "A gun and short-range missiles against drones and aircraft.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-02, P3-12)",
+  "max_hp": 1000,
+  "cost": 1000,
+  "footprint_cells": [
+    2,
+    2
+  ],
+  "build_time_ms": 10000,
+  "power": -2,
+  "vision_cm": 5000,
+  "requires": [
+    "eu_barracks"
+  ],
+  "produces": [],
+  "weapons": [
+    "point_defense_gun",
+    "shorad_missiles"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/eu_point_defense.glb",
+    "icon": "res://assets/icons/buildings/eu_point_defense.png"
+  }
+}

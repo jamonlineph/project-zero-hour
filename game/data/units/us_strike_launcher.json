@@ -1,0 +1,23 @@
+{
+  "id": "us_strike_launcher",
+  "faction": "us",
+  "role": "artillery",
+  "name": "Precision Missile Launcher",
+  "armor_class": "light_vehicle",
+  "max_hp": 480,
+  "cost": 1700,
+  "speed_cm_per_s": 700,
+  "turn_rate_deg_per_s": 90,
+  "radius_cm": 300,
+  "vision_cm": 4000,
+  "build_time_ms": 22000,
+  "requires": [],
+  "weapons": [
+    "us_precision_missile"
+  ],
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "visual": {
+    "model": "res://assets/models/units/us_strike_launcher.glb",
+    "icon": "res://assets/icons/units/us_strike_launcher.png"
+  }
+}

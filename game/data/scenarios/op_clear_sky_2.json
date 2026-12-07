@@ -1,0 +1,121 @@
+{
+  "id": "op_clear_sky_2",
+  "name": "Operation Clear Sky 2: Bridgehead",
+  "map": "three_bridges",
+  "victory": "mission",
+  "players": [
+    {
+      "id": 1,
+      "team": 1,
+      "faction": "us",
+      "credits": 6000
+    },
+    {
+      "id": 2,
+      "team": 2,
+      "faction": "kp",
+      "credits": 4000,
+      "ai": "kp_default",
+      "difficulty": "easy",
+      "personality": "balanced"
+    }
+  ],
+  "spawns": [
+    {
+      "def": "us_command_hq",
+      "player": 1,
+      "x_m": 36,
+      "y_m": 128,
+      "tag": "hq"
+    },
+    {
+      "def": "us_engineer",
+      "player": 1,
+      "x_m": 48,
+      "y_m": 122
+    },
+    {
+      "def": "us_logistics_truck",
+      "player": 1,
+      "x_m": 48,
+      "y_m": 128
+    },
+    {
+      "def": "us_rifle_squad",
+      "player": 1,
+      "x_m": 56,
+      "y_m": 136,
+      "count": 2,
+      "step_y_m": 6
+    },
+    {
+      "def": "us_mbt",
+      "player": 1,
+      "x_m": 60,
+      "y_m": 120
+    },
+    {
+      "def": "kp_command_hq",
+      "player": 2,
+      "x_m": 220,
+      "y_m": 128
+    },
+    {
+      "def": "kp_engineer",
+      "player": 2,
+      "x_m": 208,
+      "y_m": 122
+    },
+    {
+      "def": "kp_logistics_truck",
+      "player": 2,
+      "x_m": 208,
+      "y_m": 128
+    },
+    {
+      "def": "kp_power_plant",
+      "player": 2,
+      "x_m": 230,
+      "y_m": 84
+    },
+    {
+      "def": "kp_airstrip",
+      "player": 2,
+      "x_m": 206,
+      "y_m": 60,
+      "tag": "airstrip"
+    }
+  ],
+  "mission": {
+    "title": "Bridgehead",
+    "briefing": "The corridor is open, but strike jets are flying from a hardened airstrip across the canal, and they will close it again.\n\nLand on the west bank, build a base and destroy the airstrip. Three bridges cross the canal; the enemy will try to hold them. If a bridge is in your way, an attack order brings it down, and engineers can rebuild it.",
+    "objectives": [
+      {
+        "id": "airstrip",
+        "text": "Destroy the enemy airstrip on the east bank",
+        "kind": "destroy",
+        "tag": "airstrip"
+      },
+      {
+        "id": "hq",
+        "text": "Keep your command HQ standing",
+        "kind": "protect",
+        "tag": "hq"
+      }
+    ],
+    "triggers": [
+      {
+        "at_s": 3,
+        "message": "Command: build power, a barracks and a vehicle depot first. Air defense will matter once their jets are up."
+      },
+      {
+        "at_s": 300,
+        "message": "Intelligence: the enemy is preparing a strike from the airstrip. Get air defense up."
+      },
+      {
+        "after": "airstrip",
+        "message": "The airstrip is burning. Their air arm is finished."
+      }
+    ]
+  }
+}

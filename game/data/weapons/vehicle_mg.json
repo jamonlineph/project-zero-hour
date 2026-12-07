@@ -1,0 +1,14 @@
+{
+  "id": "vehicle_mg",
+  "status": "first-pass stats (P3-01): a light vehicle's roof machine gun",
+  "damage": 14,
+  "damage_type": "small_arms",
+  "range_cm": 3400,
+  "reload_ms": 500,
+  "projectile": "instant",
+  "targets": [
+    "ground",
+    "drone",
+    "air"
+  ]
+}

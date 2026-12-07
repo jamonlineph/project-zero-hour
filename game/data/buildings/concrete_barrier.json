@@ -1,0 +1,25 @@
+{
+  "id": "concrete_barrier",
+  "faction": "neutral",
+  "name": "Concrete Barrier",
+  "description": "Old concrete tank obstacles. Vehicles can't cross them; infantry walk between them. An attack order can blow them open.",
+  "armor_class": "structure",
+  "_doc": "Map tank obstacles (P3-23c, after P3-10b): placed from a map's neutral_buildings. Stop ground vehicles only. Neutral, so nothing shoots them on its own; like bridges, an attack order can target one.",
+  "status": "first-pass numbers (P3-23c)",
+  "max_hp": 1400,
+  "cost": 0,
+  "footprint_cells": [
+    2,
+    2
+  ],
+  "build_time_ms": 1000,
+  "power": 0,
+  "vision_cm": 0,
+  "requires": [],
+  "produces": [],
+  "blocks_vehicles": true,
+  "visual": {
+    "model": "res://assets/models/buildings/concrete_barrier.glb",
+    "icon": "res://assets/icons/buildings/concrete_barrier.png"
+  }
+}

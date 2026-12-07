@@ -1,0 +1,15 @@
+{
+  "id": "point_defense_gun",
+  "status": "first-pass stats (P3-01): America's close-in gun turret",
+  "damage": 20,
+  "damage_type": "autocannon",
+  "range_cm": 4500,
+  "reload_ms": 300,
+  "projectile": "instant",
+  "splash_radius_cm": 300,
+  "splash_edge_percent": 50,
+  "targets": [
+    "drone",
+    "air"
+  ]
+}

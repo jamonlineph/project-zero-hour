@@ -1,0 +1,51 @@
+{
+  "id": "kp_hero",
+  "faction": "kp",
+  "role": "hero",
+  "name": "Artillery Marshal",
+  "armor_class": "infantry",
+  "status": "first-pass numbers (P4-10 heroes, our own designs)",
+  "_doc": "North Korea's hero: an officer who calls down rocket barrages and drives the troops around him on.",
+  "hero": true,
+  "requires_rank": 3,
+  "max_hp": 650,
+  "cost": 1400,
+  "speed_cm_per_s": 480,
+  "radius_cm": 80,
+  "vision_cm": 8000,
+  "build_time_ms": 30000,
+  "requires": [
+    "kp_barracks"
+  ],
+  "spotter": true,
+  "weapons": [
+    "kp_assault_rifles"
+  ],
+  "abilities": [
+    {
+      "id": "rocket_barrage",
+      "kind": "strike",
+      "name": "Rocket Barrage",
+      "description": "Calls 8 heavy rockets on a point the team can see within 150 m. They scatter; air defense can shoot them down.",
+      "range_cm": 15000,
+      "strike": "heavy_rocket",
+      "count": 8,
+      "cooldown_s": 100
+    },
+    {
+      "id": "rally_troops",
+      "kind": "rally",
+      "name": "Rally the Troops",
+      "description": "Units within 30 m get a quarter of their health back and reload 25% faster for 15 s.",
+      "radius_cm": 3000,
+      "duration_s": 15,
+      "heal_percent": 25,
+      "reload_percent": 25,
+      "cooldown_s": 60
+    }
+  ],
+  "visual": {
+    "model": "res://assets/models/units/kp_hero.glb",
+    "icon": "res://assets/icons/units/kp_hero.png"
+  }
+}

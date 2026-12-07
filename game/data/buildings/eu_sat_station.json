@@ -1,0 +1,25 @@
+{
+  "id": "eu_sat_station",
+  "faction": "eu",
+  "name": "Satellite Ground Station",
+  "description": "Sees 120 m around it.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-02, P3-12)",
+  "max_hp": 1400,
+  "cost": 1800,
+  "footprint_cells": [
+    3,
+    3
+  ],
+  "build_time_ms": 22000,
+  "power": -4,
+  "vision_cm": 12000,
+  "requires": [
+    "eu_joint_command"
+  ],
+  "produces": [],
+  "visual": {
+    "model": "res://assets/models/buildings/eu_sat_station.glb",
+    "icon": "res://assets/icons/buildings/eu_sat_station.png"
+  }
+}

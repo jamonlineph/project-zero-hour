@@ -19,4 +19,13 @@ echo "== Unit tests"
 echo "== Smoke test (main scene)"
 "$GODOT" --headless --path game --script res://tests/smoke_main.gd
 
+echo "== Smoke test (menus)"
+"$GODOT" --headless --path game --script res://tests/smoke_menu.gd
+
+echo "== Smoke test (LAN lockstep)"
+"$GODOT" --headless --path game --script res://tests/smoke_lan.gd
+
+echo "== Smoke test (six-person games and watchers)"
+"$GODOT" --headless --path game --script res://tests/smoke_watch.gd
+
 echo "== All tests passed"

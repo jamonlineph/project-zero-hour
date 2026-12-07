@@ -1,0 +1,205 @@
+{
+  "id": "canyon_maze",
+  "name": "Canyon Maze",
+  "_doc": "A 1v1 desert map (P3-23c), its feature a sandstone massif cut by three canyons: north, middle and south. A narrow cleft through the middle of the massif links all three, so armies can switch canyons out of sight. Chokepoints narrow the middle canyon near both ends. Mirrored across x = 128.",
+  "skirmish": true,
+  "biome": "desert",
+  "width_m": 256,
+  "height_m": 256,
+  "_terrain_doc": "height.r16 is built from terrain_gen by tools/make_heightmap.py: low dunes, and the mesas raised well above the canyon floors.",
+  "height": "height.r16",
+  "height_scale_cm": 800,
+  "max_step_cm": 100,
+  "terrain_gen": {
+    "base_m": 2.0,
+    "hills": [
+      [
+        24,
+        40,
+        16,
+        1.0
+      ],
+      [
+        24,
+        216,
+        16,
+        1.0
+      ]
+    ],
+    "raise_obstacles_m": 2.5,
+    "mirror_x": true
+  },
+  "_obstacles_doc": "Sandstone mesas [x_m, y_m, w_m, h_m], west side first, then their mirrors.",
+  "obstacles_m": [
+    [
+      80,
+      62,
+      40,
+      44
+    ],
+    [
+      80,
+      150,
+      40,
+      44
+    ],
+    [
+      96,
+      0,
+      20,
+      26
+    ],
+    [
+      96,
+      230,
+      20,
+      26
+    ],
+    [
+      104,
+      110,
+      12,
+      10
+    ],
+    [
+      104,
+      136,
+      12,
+      10
+    ],
+    [
+      136,
+      62,
+      40,
+      44
+    ],
+    [
+      136,
+      150,
+      40,
+      44
+    ],
+    [
+      140,
+      0,
+      20,
+      26
+    ],
+    [
+      140,
+      230,
+      20,
+      26
+    ],
+    [
+      140,
+      110,
+      12,
+      10
+    ],
+    [
+      140,
+      136,
+      12,
+      10
+    ]
+  ],
+  "civilian_buildings_m": [],
+  "_neutral_doc": "Capturable neutral buildings [building_id, x_m, y_m], west side first, then mirrors, then the data center in the north canyon on the middle line.",
+  "neutral_buildings": [
+    [
+      "oil_field",
+      24,
+      30
+    ],
+    [
+      "oil_field",
+      24,
+      226
+    ],
+    [
+      "solar_farm",
+      60,
+      190
+    ],
+    [
+      "cell_tower",
+      70,
+      128
+    ],
+    [
+      "oil_field",
+      232,
+      30
+    ],
+    [
+      "oil_field",
+      232,
+      226
+    ],
+    [
+      "solar_farm",
+      196,
+      190
+    ],
+    [
+      "cell_tower",
+      186,
+      128
+    ],
+    [
+      "data_center",
+      128,
+      44
+    ]
+  ],
+  "roads_m": [[8, 36, 128, 73, 131, 189, 131, 220, 128]],
+  "start_positions_m": [
+    [
+      36,
+      128
+    ],
+    [
+      220,
+      128
+    ]
+  ],
+  "_supply_doc": "Per side: a safe site by the base, two by the canyon mouths; one in the middle of the cleft.",
+  "supply_sites_m": [
+    [
+      58,
+      118,
+      30000
+    ],
+    [
+      100,
+      44,
+      15000
+    ],
+    [
+      100,
+      212,
+      15000
+    ],
+    [
+      198,
+      118,
+      30000
+    ],
+    [
+      156,
+      44,
+      15000
+    ],
+    [
+      156,
+      212,
+      15000
+    ],
+    [
+      128,
+      128,
+      15000
+    ]
+  ]
+}

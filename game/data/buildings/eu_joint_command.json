@@ -1,0 +1,25 @@
+{
+  "id": "eu_joint_command",
+  "faction": "eu",
+  "name": "Joint Command Center",
+  "description": "Coordinates the coalition's fires. Researches Joint Fires: longer range for howitzers.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-02, P3-12)",
+  "max_hp": 1700,
+  "cost": 1500,
+  "footprint_cells": [
+    3,
+    3
+  ],
+  "build_time_ms": 20000,
+  "power": -3,
+  "vision_cm": 3000,
+  "requires": [
+    "eu_vehicle_works"
+  ],
+  "produces": [],
+  "visual": {
+    "model": "res://assets/models/buildings/eu_joint_command.glb",
+    "icon": "res://assets/icons/buildings/eu_joint_command.png"
+  }
+}

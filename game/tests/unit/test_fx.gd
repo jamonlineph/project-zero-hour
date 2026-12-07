@@ -39,3 +39,18 @@ func test_length_and_sqrt() -> void:
 func test_float_boundary_round_trip() -> void:
 	assert_eq(Fx.from_float(1.5), Fx.from_ratio(3, 2))
 	assert_true(absf(Fx.to_float(Fx.from_ratio(1, 4)) - 0.25) < 0.000001)
+
+
+## P4-02: Fx.length starts Newton's method at |dx| + |dy| instead of going
+## through isqrt; it must still equal isqrt(dx * dx + dy * dy) everywhere.
+func test_length_equals_isqrt_of_the_sum_of_squares() -> void:
+	var rng := SimRng.new(1717)
+	for i: int in 20000:
+		var scale: int = 1 << rng.range_int(26)
+		var dx: int = rng.range_int(2 * scale + 1) - scale
+		var dy: int = rng.range_int(2 * scale + 1) - scale
+		if Fx.length(dx, dy) != Fx.isqrt(dx * dx + dy * dy):
+			assert_eq(Fx.length(dx, dy), Fx.isqrt(dx * dx + dy * dy), "length differs for (%d, %d)" % [dx, dy])
+			return
+	for v: Array in [[0, 0], [1, 0], [0, -1], [1, 1], [3, 4], [-3, -4], [1 << 28, 0], [(1 << 28) - 1, 1]]:
+		assert_eq(Fx.length(v[0], v[1]), Fx.isqrt(int(v[0]) * int(v[0]) + int(v[1]) * int(v[1])))

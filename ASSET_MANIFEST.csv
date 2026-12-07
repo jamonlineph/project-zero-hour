@@ -1,17 +1,447 @@
 path,author,source,license,generated_by,notes
-game/assets/icons/buildings/us_command_hq.png,Signal Front contributors,"blender/build_assets.py (procedural, spec: us_command_hq)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/ru_mbt.png,Signal Front contributors,"blender/build_assets.py (procedural, spec: ru_mbt)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/ru_motor_rifle_squad.png,Signal Front contributors,"blender/build_assets.py (procedural, spec: ru_motor_rifle_squad)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/ru_recon_drone.png,Signal Front contributors,"blender/build_assets.py (procedural, spec: ru_recon_drone)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/us_logistics_truck.png,Signal Front contributors,"blender/build_assets.py (procedural, spec: us_logistics_truck)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/us_mbt.png,Signal Front contributors,"blender/build_assets.py (procedural, spec: us_mbt)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/us_rifle_squad.png,Signal Front contributors,"blender/build_assets.py (procedural, spec: us_rifle_squad)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/buildings/us_command_hq.glb,Signal Front contributors,"blender/build_assets.py (procedural, spec: us_command_hq)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/ru_mbt.glb,Signal Front contributors,"blender/build_assets.py (procedural, spec: ru_mbt)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/ru_motor_rifle_squad.glb,Signal Front contributors,"blender/build_assets.py (procedural, spec: ru_motor_rifle_squad)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/ru_recon_drone.glb,Signal Front contributors,"blender/build_assets.py (procedural, spec: ru_recon_drone)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/us_logistics_truck.glb,Signal Front contributors,"blender/build_assets.py (procedural, spec: us_logistics_truck)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/us_mbt.glb,Signal Front contributors,"blender/build_assets.py (procedural, spec: us_mbt)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/us_rifle_squad.glb,Signal Front contributors,"blender/build_assets.py (procedural, spec: us_rifle_squad)",CC-BY-SA-4.0,script,placeholder
-game/assets/sprites/units/ru_mbt_8dir.png,Signal Front contributors,"blender/build_assets.py (procedural, spec: ru_mbt)",CC-BY-SA-4.0,script,placeholder
-game/assets/sprites/units/us_mbt_8dir.png,Signal Front contributors,"blender/build_assets.py (procedural, spec: us_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/audio/music/battle_theme.ogg,Project Zero Hour contributors,tools/gen_music_battle.py (procedural),CC-BY-SA-4.0,script,music: battle theme (P4-16)
+game/assets/audio/music/defeat.ogg,Project Zero Hour contributors,tools/gen_music_battle.py (procedural),CC-BY-SA-4.0,script,music: defeat sting (P4-16)
+game/assets/audio/music/main_theme.ogg,Project Zero Hour contributors,tools/gen_music.py (procedural),CC-BY-SA-4.0,script,music: main theme (P2-18)
+game/assets/audio/music/victory.ogg,Project Zero Hour contributors,tools/gen_music_battle.py (procedural),CC-BY-SA-4.0,script,music: victory sting (P4-16)
+game/assets/audio/sfx/ack.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/ack_2.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/ack_3.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/ambience_desert.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/ambience_temperate.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/ambience_winter.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/aps_intercept.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/artillery.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/autocannon.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/build_complete.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/building_placed.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,placeholder (P4-14)
+game/assets/audio/sfx/building_sold.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,placeholder (P4-14)
+game/assets/audio/sfx/cannon.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/drone_loop.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/engine_loop.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/explosion_huge.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,placeholder (P4-14)
+game/assets/audio/sfx/explosion_large.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/explosion_small.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/jam_static.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/jet_loop.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/laser.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/missile.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/power_alert.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/rank_up.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/rifle.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/rotor_loop.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,seamless loop (P4-14)
+game/assets/audio/sfx/strike_incoming.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/ui_click.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/ui_error.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,placeholder (P4-14)
+game/assets/audio/sfx/ui_open.wav,Project Zero Hour contributors,tools/gen_sounds_world.py (procedural),CC-BY-SA-4.0,script,placeholder (P4-14)
+game/assets/audio/sfx/under_attack.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/unit_ready.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/sfx/upgrade_complete.wav,Project Zero Hour contributors,tools/gen_sounds.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/audio/voice/ae_attack_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_attack_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_attack_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_move_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_move_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_move_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_select_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_select_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/ae_select_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_base_attack.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_build_complete.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_defeat.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_hero_ready.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_low_power.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_rank_up.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_research_done.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_strike_incoming.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_structure_lost.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_superweapon_detected.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_unit_ready.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_units_attack.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/announcer_victory.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_attack_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_attack_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_attack_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_move_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_move_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_move_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_select_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_select_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/eu_select_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_attack_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_attack_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_attack_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_move_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_move_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_move_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_select_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_select_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/kp_select_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_attack_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_attack_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_attack_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_move_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_move_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_move_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_select_1.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_select_2.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/audio/voice/us_select_3.ogg,Project Zero Hour contributors,"tools/gen_voices.py (espeak-ng formant synthesis, radio filter)",CC-BY-SA-4.0,script,voice line (placeholder quality)
+game/assets/fonts/Inter-Bold.otf,The Inter Project Authors,"https://github.com/rsms/inter (Inter 4.0, Debian fonts-inter package)",OFL-1.1,third-party,UI font (P2-17); OFL.txt is its license
+game/assets/fonts/Inter-Regular.otf,The Inter Project Authors,"https://github.com/rsms/inter (Inter 4.0, Debian fonts-inter package)",OFL-1.1,third-party,UI font (P2-17); OFL.txt is its license
+game/assets/fonts/Inter-SemiBold.otf,The Inter Project Authors,"https://github.com/rsms/inter (Inter 4.0, Debian fonts-inter package)",OFL-1.1,third-party,UI font (P2-17); OFL.txt is its license
+game/assets/fonts/OFL.txt,The Inter Project Authors,"https://github.com/rsms/inter (Inter 4.0, Debian fonts-inter package)",OFL-1.1,third-party,license text for the Inter font files
+game/assets/icons/buildings/ae_airbase.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_airbase)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_barracks.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_barracks)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_command_hq.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_command_hq)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_drone_complex.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_drone_complex)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_fortified_post.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_fortified_post)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_intel_center.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_intel_center)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_logistics_hub.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_logistics_hub)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_point_defense.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_point_defense)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_power_plant.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_power_plant)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_procurement_office.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_procurement_office)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_sam_site.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_sam_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_strike_package.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_strike_package)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/ae_vehicle_depot.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_vehicle_depot)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/cell_tower.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cell_tower)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/concrete_barrier.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: concrete_barrier)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/data_center.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: data_center)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_airbase.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_airbase)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_barracks.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_barracks)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_bunker.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_bunker)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_command_hq.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_command_hq)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_cruise_battery.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_cruise_battery)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_drone_center.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_drone_center)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_field_hospital.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_field_hospital)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_joint_command.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_joint_command)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_logistics_hub.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_logistics_hub)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_point_defense.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_point_defense)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_power_station.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_power_station)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_sam_site.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_sam_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_sat_station.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_sat_station)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/eu_vehicle_works.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_vehicle_works)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/field_hospital.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: field_hospital)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_aa_guns.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_aa_guns)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_airstrip.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_airstrip)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_artillery_post.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_artillery_post)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_barracks.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_barracks)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_command_hq.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_command_hq)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_drone_launch_site.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_drone_launch_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_ew_station.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_ew_station)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_gun_position.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_gun_position)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_heavy_missile_site.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_heavy_missile_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_logistics_hub.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_logistics_hub)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_minefield.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_minefield)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_power_plant.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_power_plant)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_sam_site.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_sam_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_tank_obstacles.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_tank_obstacles)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_trench_line.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_trench_line)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/kp_vehicle_plant.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_vehicle_plant)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/oil_field.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: oil_field)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/rail_depot.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: rail_depot)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/solar_farm.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: solar_farm)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_airbase.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_airbase)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_barracks.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_barracks)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_bunker.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_bunker)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_command_hq.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_command_hq)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_drone_center.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_drone_center)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_hypersonic_battery.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_hypersonic_battery)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_logistics_hub.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_logistics_hub)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_microreactor.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_microreactor)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_network_center.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_network_center)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_point_defense.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_point_defense)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_sam_site.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_sam_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_space_ops.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_space_ops)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/us_vehicle_depot.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_vehicle_depot)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_at_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_at_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_attack_heli.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_attack_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_dune_hunter.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_dune_hunter)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_engineer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_engineer)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_fighter.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_fighter)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_guard_unit.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_guard_unit)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_hero.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_hero)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_howitzer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_howitzer)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_ifv.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_ifv)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_laser_cuas.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_laser_cuas)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_logistics_truck.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_logistics_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_mbt.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_raider.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_raider)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_recon_drone.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_recon_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_rifle_squad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_rifle_squad)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_rocket_artillery.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_rocket_artillery)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_sf_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_sf_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_shorad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_shorad)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_swarm_drone.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_swarm_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_swarm_hunters.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_swarm_hunters)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_swarm_launcher.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_swarm_launcher)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/ae_transport_heli.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_transport_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_air_assault.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_air_assault)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_apc.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_apc)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_at_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_at_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_attack_heli.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_attack_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_cuas_truck.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_cuas_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_engineer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_engineer)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_fighter.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_fighter)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_heavy_mbt.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_heavy_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_hero.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_hero)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_howitzer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_howitzer)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_ifv.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_ifv)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_logistics_truck.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_logistics_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_loitering_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_loitering_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_lr_sam.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_lr_sam)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_mbt.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_medics.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_medics)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_mortar_carrier.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_mortar_carrier)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_patrol_fighter.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_patrol_fighter)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_recon_drone.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_recon_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_rifle_squad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_rifle_squad)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_shorad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_shorad)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_transport_heli.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_transport_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/eu_wheeled_gun.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_wheeled_gun)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_assault_tank.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_assault_tank)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_at_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_at_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_engineer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_engineer)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_ew_vehicle.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_ew_vehicle)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_hero.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_hero)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_howitzer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_howitzer)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_ifv.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_ifv)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_infantry_squad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_infantry_squad)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_infiltrators.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_infiltrators)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_light_truck.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_light_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_logistics_truck.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_logistics_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_loitering_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_loitering_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_long_range_gun.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_long_range_gun)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_mbt.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_recon_drone.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_recon_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_rocket_artillery.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_rocket_artillery)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_shorad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_shorad)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_spotter_officer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_spotter_officer)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_strike_jet.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_strike_jet)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/kp_transport_heli.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_transport_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_at_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_at_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_attack_heli.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_attack_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_engineer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_engineer)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_heavy_gunship.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_heavy_gunship)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_hero.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_hero)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_ifv.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_ifv)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_laser_cuas.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_laser_cuas)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_light_vehicle.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_light_vehicle)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_logistics_truck.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_logistics_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_loitering_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_loitering_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_mbt.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_recon_drone.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_recon_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_recon_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_recon_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_rifle_squad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_rifle_squad)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_rocket_artillery.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_rocket_artillery)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_shorad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_shorad)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_sniper_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_sniper_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_stealth_fighter.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_stealth_fighter)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_strike_launcher.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_strike_launcher)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_tiltrotor.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_tiltrotor)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/us_wingman_drone.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_wingman_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_airbase.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_airbase)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_barracks.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_barracks)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_command_hq.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_command_hq)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_drone_complex.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_drone_complex)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_fortified_post.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_fortified_post)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_intel_center.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_intel_center)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_logistics_hub.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_logistics_hub)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_point_defense.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_point_defense)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_power_plant.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_power_plant)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_procurement_office.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_procurement_office)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_sam_site.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_sam_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_strike_package.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_strike_package)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/ae_vehicle_depot.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_vehicle_depot)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/cell_tower.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cell_tower)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/concrete_barrier.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: concrete_barrier)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/data_center.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: data_center)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_airbase.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_airbase)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_barracks.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_barracks)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_bunker.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_bunker)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_command_hq.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_command_hq)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_cruise_battery.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_cruise_battery)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_drone_center.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_drone_center)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_field_hospital.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_field_hospital)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_joint_command.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_joint_command)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_logistics_hub.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_logistics_hub)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_point_defense.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_point_defense)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_power_station.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_power_station)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_sam_site.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_sam_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_sat_station.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_sat_station)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/eu_vehicle_works.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_vehicle_works)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/field_hospital.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: field_hospital)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_aa_guns.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_aa_guns)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_airstrip.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_airstrip)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_artillery_post.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_artillery_post)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_barracks.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_barracks)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_command_hq.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_command_hq)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_drone_launch_site.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_drone_launch_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_ew_station.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_ew_station)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_gun_position.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_gun_position)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_heavy_missile_site.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_heavy_missile_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_logistics_hub.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_logistics_hub)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_minefield.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_minefield)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_power_plant.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_power_plant)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_sam_site.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_sam_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_tank_obstacles.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_tank_obstacles)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_trench_line.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_trench_line)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/kp_vehicle_plant.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_vehicle_plant)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/oil_field.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: oil_field)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/rail_depot.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: rail_depot)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/solar_farm.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: solar_farm)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_airbase.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_airbase)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_barracks.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_barracks)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_bunker.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_bunker)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_command_hq.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_command_hq)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_drone_center.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_drone_center)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_hypersonic_battery.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_hypersonic_battery)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_logistics_hub.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_logistics_hub)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_microreactor.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_microreactor)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_network_center.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_network_center)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_point_defense.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_point_defense)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_sam_site.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_sam_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_space_ops.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_space_ops)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/us_vehicle_depot.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_vehicle_depot)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_at_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_at_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_attack_heli.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_attack_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_dune_hunter.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_dune_hunter)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_engineer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_engineer)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_fighter.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_fighter)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_guard_unit.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_guard_unit)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_hero.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_hero)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_howitzer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_howitzer)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_ifv.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_ifv)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_laser_cuas.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_laser_cuas)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_logistics_truck.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_logistics_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_mbt.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_raider.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_raider)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_recon_drone.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_recon_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_rifle_squad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_rifle_squad)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_rocket_artillery.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_rocket_artillery)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_sf_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_sf_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_shorad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_shorad)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_swarm_drone.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_swarm_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_swarm_hunters.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_swarm_hunters)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_swarm_launcher.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_swarm_launcher)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/ae_transport_heli.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ae_transport_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_air_assault.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_air_assault)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_apc.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_apc)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_at_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_at_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_attack_heli.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_attack_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_cuas_truck.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_cuas_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_engineer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_engineer)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_fighter.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_fighter)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_heavy_mbt.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_heavy_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_hero.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_hero)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_howitzer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_howitzer)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_ifv.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_ifv)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_logistics_truck.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_logistics_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_loitering_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_loitering_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_lr_sam.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_lr_sam)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_mbt.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_medics.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_medics)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_mortar_carrier.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_mortar_carrier)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_patrol_fighter.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_patrol_fighter)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_recon_drone.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_recon_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_rifle_squad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_rifle_squad)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_shorad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_shorad)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_transport_heli.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_transport_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/eu_wheeled_gun.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_wheeled_gun)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_assault_tank.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_assault_tank)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_at_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_at_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_engineer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_engineer)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_ew_vehicle.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_ew_vehicle)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_hero.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_hero)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_howitzer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_howitzer)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_ifv.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_ifv)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_infantry_squad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_infantry_squad)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_infiltrators.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_infiltrators)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_light_truck.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_light_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_logistics_truck.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_logistics_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_loitering_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_loitering_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_long_range_gun.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_long_range_gun)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_mbt.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_recon_drone.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_recon_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_rocket_artillery.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_rocket_artillery)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_shorad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_shorad)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_spotter_officer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_spotter_officer)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_strike_jet.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_strike_jet)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/kp_transport_heli.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_transport_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_at_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_at_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_attack_heli.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_attack_heli)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_engineer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_engineer)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_heavy_gunship.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_heavy_gunship)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_hero.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_hero)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_ifv.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_ifv)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_laser_cuas.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_laser_cuas)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_light_vehicle.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_light_vehicle)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_logistics_truck.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_logistics_truck)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_loitering_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_loitering_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_mbt.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_recon_drone.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_recon_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_recon_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_recon_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_rifle_squad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_rifle_squad)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_rocket_artillery.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_rocket_artillery)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_shorad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_shorad)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_sniper_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_sniper_team)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_stealth_fighter.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_stealth_fighter)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_strike_launcher.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_strike_launcher)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_tiltrotor.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_tiltrotor)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/us_wingman_drone.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_wingman_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/sprites/units/kp_mbt_8dir.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: kp_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/sprites/units/us_mbt_8dir.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: us_mbt)",CC-BY-SA-4.0,script,placeholder
+game/assets/textures/blocks_n.png,Project Zero Hour contributors,tools/gen_markings.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/camo_ae.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/camo_eu.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/camo_kp.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/camo_us.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/concrete.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/fx/fx_flame.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/fx/fx_glow.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/fx/fx_puff.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/fx/fx_ring.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/fx/fx_scorch.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/ground.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/markings/insignia_ae.png,Project Zero Hour contributors,tools/gen_markings.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/markings/insignia_eu.png,Project Zero Hour contributors,tools/gen_markings.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/markings/insignia_kp.png,Project Zero Hour contributors,tools/gen_markings.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/markings/insignia_us.png,Project Zero Hour contributors,tools/gen_markings.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/markings/unit_numbers.png,Project Zero Hour contributors,tools/gen_markings.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/metal.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/panels_n.png,Project Zero Hour contributors,tools/gen_markings.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/roof.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/rubber.png,Project Zero Hour contributors,tools/gen_textures.py (procedural),CC-BY-SA-4.0,script,placeholder
+game/assets/textures/terrain/dirt.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/textures/terrain/grass.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/textures/terrain/road.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/textures/terrain/rock.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/textures/terrain/sand.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/textures/terrain/snow.png,Project Zero Hour contributors,tools/gen_terrain_textures.py (procedural),CC-BY-SA-4.0,script,terrain layer (P4-17)
+game/assets/ui/ae/button.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/ae/button_disabled.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/ae/button_hover.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/ae/button_pressed.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/ae/panel.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface plate (P4-21)
+game/assets/ui/eu/button.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/eu/button_disabled.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/eu/button_hover.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/eu/button_pressed.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/eu/panel.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface plate (P4-21)
+game/assets/ui/icons/clock.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface icon (P4-21)
+game/assets/ui/icons/credits.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface icon (P4-21)
+game/assets/ui/icons/power.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface icon (P4-21)
+game/assets/ui/icons/rank.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface icon (P4-21)
+game/assets/ui/kp/button.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/kp/button_disabled.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/kp/button_hover.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/kp/button_pressed.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/kp/panel.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface plate (P4-21)
+game/assets/ui/neutral/button.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/neutral/button_disabled.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/neutral/button_hover.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/neutral/button_pressed.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/neutral/panel.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface plate (P4-21)
+game/assets/ui/us/button.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/us/button_disabled.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/us/button_hover.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/us/button_pressed.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface button (P4-21)
+game/assets/ui/us/panel.png,Project Zero Hour contributors,tools/gen_ui_art.py (procedural),CC-BY-SA-4.0,script,interface plate (P4-21)

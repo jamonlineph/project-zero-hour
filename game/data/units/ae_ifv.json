@@ -1,0 +1,24 @@
+{
+  "id": "ae_ifv",
+  "faction": "ae",
+  "role": "armored_transport",
+  "name": "8x8 Infantry Fighting Vehicle",
+  "armor_class": "light_vehicle",
+  "status": "first-pass numbers (P3-02g: cost-efficiency matched to North Korea's, class by class)",
+  "max_hp": 680,
+  "cost": 780,
+  "speed_cm_per_s": 900,
+  "turn_rate_deg_per_s": 120,
+  "radius_cm": 280,
+  "vision_cm": 5000,
+  "build_time_ms": 12000,
+  "requires": [],
+  "weapons": [
+    "ae_ifv_autocannon"
+  ],
+  "transport_capacity": 2,
+  "visual": {
+    "model": "res://assets/models/units/ae_ifv.glb",
+    "icon": "res://assets/icons/units/ae_ifv.png"
+  }
+}

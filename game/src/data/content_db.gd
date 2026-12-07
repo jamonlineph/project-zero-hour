@@ -10,58 +10,346 @@ extends RefCounted
 
 const INDEX_PATH: String = "res://data/index.json"
 
+var _hasher: SimHash = null
+
 var units: Dictionary[String, UnitDef] = {}
+var buildings: Dictionary[String, BuildingDef] = {}
+var weapons: Dictionary[String, WeaponDef] = {}
+var maps: Dictionary[String, MapDef] = {}
+var scenarios: Dictionary[String, Dictionary] = {}   ## raw scenario data, see MatchSetup
+var ai_presets: Dictionary[String, Dictionary] = {}  ## raw AI presets, see AiPlayer
+var ai_personalities: Dictionary = {}  ## raw AI personalities, see AiPersonality (P3-13b)
+## The cross-device determinism check (P1-37); see data/determinism_check.json.
+var determinism_check: Dictionary = {}
+var upgrades: Dictionary[String, UpgradeDef] = {}
+var commands: Dictionary[String, CommandDef] = {}   ## faction Commands (P5-02)
+var command_units: Dictionary[String, String] = {}  ## a Command's own unit -> that Command (P5-02b)
+var strikes: Dictionary[String, StrikeDef] = {}
+var powers: Dictionary[String, PowerDef] = {}
+## Skirmish setup data from rules.json (see MatchConfig).
+var start_kit: Array = []
+var start_army: Dictionary = {}   ## faction -> [[unit id, dx_m, dy_m]] (skirmish option, P4-10)
+var skirmish_credits: PackedInt32Array = [10000]
+var damage_matrix: DamageMatrix = DamageMatrix.new()
+var rules: SimRules = SimRules.new()
+## Hash of every content file's text, in load order. Replays and multiplayer
+## refuse to mix different content (P1-20).
+var content_hash: int = 0
 var errors: PackedStringArray = []
+## Mod folders loaded on top of the game, in load order (P3-17).
+var mods: PackedStringArray = []
+## True while a mod loads: its files may replace ones with the same id.
+var overriding: bool = false
 
 
-## Loads everything listed in the index. Returns false if any error occurred;
-## the messages are in `errors`.
-func load_all(index_path: String = INDEX_PATH) -> bool:
+## Loads everything listed in the index, then each mod folder's index.json
+## in order (P3-17, ModLoader): a mod file with an existing id replaces it,
+## a new id adds to the game. Returns false if any error occurred; the
+## messages are in `errors`.
+func load_all(index_path: String = INDEX_PATH, mod_dirs: PackedStringArray = []) -> bool:
 	units.clear()
+	buildings.clear()
+	weapons.clear()
+	maps.clear()
+	scenarios.clear()
+	ai_presets.clear()
+	ai_personalities = {}
+	determinism_check = {}
+	upgrades.clear()
+	commands.clear()
+	strikes.clear()
+	powers.clear()
+	damage_matrix = DamageMatrix.new()
+	rules = SimRules.new()
 	errors.clear()
-	var index: Variant = _read_json(index_path)
+	mods.clear()
+	_hasher = SimHash.new()
+	var index: Variant = read_json(index_path)
 	if not index is Dictionary:
 		errors.append("%s: expected a JSON object" % index_path)
 		return false
-	for path: Variant in (index as Dictionary).get("units", []):
-		_load_unit(str(path))
+	_load_index(index, "")
+	var check_path: String = str((index as Dictionary).get("determinism_check", ""))
+	if check_path != "":
+		var check: Variant = read_json(check_path)
+		if check is Dictionary:
+			determinism_check = check
+		else:
+			errors.append("%s: expected a JSON object" % check_path)
+	for dir: String in mod_dirs:
+		var mod_index: Variant = read_json(dir.path_join("index.json"))
+		if mod_index is Dictionary:
+			overriding = true
+			_load_index(mod_index, dir)
+			overriding = false
+			mods.append(dir.get_file())
+	_check_references()
+	content_hash = _hasher.value
 	return errors.is_empty()
+
+
+## Loads one index's files. Paths in a mod's index are relative to its
+## folder (`base`); the game's are res:// paths.
+func _load_index(index: Dictionary, base: String) -> void:
+	var at := func(p: Variant) -> String:
+		var s: String = str(p)
+		return s if base == "" or s.begins_with("res://") or s.begins_with("user://") else base.path_join(s)
+	if index.has("rules"):
+		RulesLoader.load_rules(self, at.call(index["rules"]))
+	if index.has("ai_personalities"):
+		var pers: Variant = read_json(at.call(index["ai_personalities"]))
+		ai_personalities = pers if pers is Dictionary else {}
+	# Order matters: units refer to weapons; weapons refer to damage types.
+	if index.has("damage_matrix"):
+		_load_damage_matrix(at.call(index["damage_matrix"]))
+	for path: Variant in index.get("weapons", []):
+		_load_weapon(at.call(path))
+	for path: Variant in index.get("units", []):
+		_load_unit(at.call(path))
+	for path: Variant in index.get("buildings", []):
+		BuildingLoader.load_building(self, at.call(path))
+	for path: Variant in index.get("maps", []):
+		_load_map(at.call(path))
+	for path: Variant in index.get("upgrades", []):
+		_load_upgrade(at.call(path))
+	for path: Variant in index.get("commands", []):
+		CommandLoader.load_command(self, at.call(path))
+	for path: Variant in index.get("strikes", []):
+		_load_strike(at.call(path))
+	for path: Variant in index.get("powers", []):
+		_load_power(at.call(path))
+	for path: Variant in index.get("scenarios", []):
+		_load_scenario(at.call(path))
+	for path: Variant in index.get("ai", []):
+		_load_ai_preset(at.call(path))
 
 
 func get_unit(id: String) -> UnitDef:
 	return units.get(id, null)
 
 
-func _load_unit(path: String) -> void:
-	var parsed: Variant = _read_json(path)
+func get_map(id: String) -> MapDef:
+	return maps.get(id, null)
+
+
+func get_weapon(id: String) -> WeaponDef:
+	return weapons.get(id, null)
+
+
+func get_building(id: String) -> BuildingDef:
+	return buildings.get(id, null)
+
+
+## Cost of a unit or building id (0 if unknown).
+func cost_of(id: String) -> int:
+	if units.has(id):
+		return units[id].cost
+	if buildings.has(id):
+		return buildings[id].cost
+	return 0
+
+
+func _load_scenario(path: String) -> void:
+	var parsed: Variant = read_json(path)
 	if not parsed is Dictionary:
 		errors.append("%s: expected a JSON object" % path)
 		return
 	var src: Dictionary = parsed
-	var u := UnitDef.new()
-	u.id = _req_string(src, "id", path)
-	u.faction = _req_string(src, "faction", path)
-	u.role = _req_string(src, "role", path)
-	u.name = _req_string(src, "name", path)
-	u.armor_class = _req_string(src, "armor_class", path)
-	u.max_hp = _req_int(src, "max_hp", path, 1)
-	u.cost = _req_int(src, "cost", path, 0)
-	u.speed = Fx.from_ratio(_req_int(src, "speed_cm_per_s", path, 0), 100 * SimWorld.TICK_RATE)
-	u.radius = Fx.from_ratio(_req_int(src, "radius_cm", path, 1), 100)
-	var visual: Variant = src.get("visual", {})
-	if visual is Dictionary:
-		u.model_path = str((visual as Dictionary).get("model", ""))
-		u.icon_path = str((visual as Dictionary).get("icon", ""))
-	else:
-		errors.append("%s: 'visual' must be an object" % path)
-	if path.get_file().get_basename() != u.id:
-		errors.append("%s: file name must match id '%s'" % [path, u.id])
-	if units.has(u.id):
-		errors.append("%s: duplicate unit id '%s'" % [path, u.id])
-	units[u.id] = u
+	var id: String = req_string(src, "id", path)
+	if path.get_file().get_basename() != id:
+		errors.append("%s: file name must match id '%s'" % [path, id])
+	scenarios[id] = src
 
 
-func _req_string(d: Dictionary, key: String, path: String) -> String:
+func _load_ai_preset(path: String) -> void:
+	var parsed: Variant = read_json(path)
+	if not parsed is Dictionary:
+		errors.append("%s: expected a JSON object" % path)
+		return
+	var src: Dictionary = parsed
+	var id: String = req_string(src, "id", path)
+	for b: Variant in src.get("build_order", []):
+		if not buildings.has(str(b)):
+			errors.append("%s: build_order has unknown building '%s'" % [path, str(b)])
+	for u: Variant in (src.get("unit_mix", {}) as Dictionary):
+		if not units.has(str(u)):
+			errors.append("%s: unit_mix has unknown unit '%s'" % [path, str(u)])
+	if path.get_file().get_basename() != id:
+		errors.append("%s: file name must match id '%s'" % [path, id])
+	ai_presets[id] = src
+
+
+## Every id one file mentions must exist in another.
+func _check_references() -> void:
+	for u: UnitDef in units.values():
+		for r: String in u.requires:
+			if not buildings.has(r):
+				errors.append("unit %s requires unknown building '%s'" % [u.id, r])
+	for b: BuildingDef in buildings.values():
+		if b.delivery_strike != "" and not strikes.has(b.delivery_strike):
+			errors.append("building %s delivers by unknown strike '%s'" % [b.id, b.delivery_strike])
+		for r: String in b.requires:
+			if not buildings.has(r):
+				errors.append("building %s requires unknown building '%s'" % [b.id, r])
+		for p: String in b.produces:
+			if not units.has(p):
+				errors.append("building %s produces unknown unit '%s'" % [b.id, p])
+		if b.free_unit != "" and not units.has(b.free_unit):
+			errors.append("building %s gives unknown unit '%s'" % [b.id, b.free_unit])
+	for u: UnitDef in units.values():
+		if u.decoy_of != "" and not units.has(u.decoy_of):
+			errors.append("unit %s imitates unknown unit '%s'" % [u.id, u.decoy_of])
+	for p: PowerDef in powers.values():
+		if p.strike_id != "" and not strikes.has(p.strike_id):
+			errors.append("power %s launches unknown strike '%s'" % [p.id, p.strike_id])
+		if p.unit_id != "" and not units.has(p.unit_id):
+			errors.append("power %s uses unknown unit '%s'" % [p.id, p.unit_id])
+	for p: PowerDef in powers.values():
+		if p.grants_upgrade != "" and not upgrades.has(p.grants_upgrade):
+			errors.append("power %s grants unknown upgrade '%s'" % [p.id, p.grants_upgrade])
+	for u: UnitDef in units.values():
+		if u.requires_unlock != "" and not powers.has(u.requires_unlock):
+			errors.append("unit %s requires unknown power '%s'" % [u.id, u.requires_unlock])
+	CommandLoader.validate(self)
+	for up: UpgradeDef in upgrades.values():
+		if up.scope == "global" and not up.granted and not buildings.has(up.researched_at):
+			errors.append("upgrade %s is researched at unknown building '%s'" % [up.id, up.researched_at])
+		for r: String in up.requires:
+			if not buildings.has(r):
+				errors.append("upgrade %s requires unknown building '%s'" % [up.id, r])
+		for a: String in up.applies_to:
+			if not units.has(a):
+				errors.append("upgrade %s applies to unknown unit '%s'" % [up.id, a])
+	for id: String in scenarios:
+		var sc: Dictionary = scenarios[id]
+		if not maps.has(str(sc.get("map", ""))):
+			errors.append("scenario %s uses unknown map '%s'" % [id, str(sc.get("map", ""))])
+		for spawn: Variant in sc.get("spawns", []):
+			var def_id: String = str((spawn as Dictionary).get("def", ""))
+			if not units.has(def_id) and not buildings.has(def_id):
+				errors.append("scenario %s spawns unknown '%s'" % [id, def_id])
+
+
+func string_list(d: Dictionary, key: String, path: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	var v: Variant = d.get(key, [])
+	if not v is Array:
+		errors.append("%s: '%s' must be a list" % [path, key])
+		return out
+	for item: Variant in v:
+		out.append(str(item))
+	return out
+
+
+static func ms_to_ticks(ms: int) -> int:
+	return maxi(1, (ms * SimWorld.TICK_RATE + 999) / 1000)
+
+
+func _load_damage_matrix(path: String) -> void:
+	var parsed: Variant = read_json(path)
+	if not parsed is Dictionary:
+		errors.append("%s: expected a JSON object" % path)
+		return
+	var src: Dictionary = parsed
+	var classes: Variant = src.get("armor_classes", [])
+	var types: Variant = src.get("damage_types", {})
+	if not classes is Array or (classes as Array).is_empty() or not types is Dictionary:
+		errors.append("%s: needs 'armor_classes' (list) and 'damage_types' (object)" % path)
+		return
+	for c: Variant in classes:
+		damage_matrix.armor_classes.append(str(c))
+	for damage_type: Variant in types:
+		var row: Variant = types[damage_type]
+		if not row is Array or (row as Array).size() != damage_matrix.armor_classes.size():
+			errors.append("%s: '%s' needs one percent per armor class" % [path, damage_type])
+			continue
+		for i: int in damage_matrix.armor_classes.size():
+			var v: Variant = row[i]
+			if not (v is float or v is int) or float(v) != floorf(float(v)) or float(v) < 0.0:
+				errors.append("%s: '%s' has an invalid percent" % [path, damage_type])
+				break
+			damage_matrix.set_percent(str(damage_type), damage_matrix.armor_classes[i], int(v))
+
+
+func get_power(id: String) -> PowerDef:
+	return powers.get(id, null)
+
+
+## A faction's power tree, by tier then id.
+func powers_for(faction: String) -> Array[PowerDef]:
+	var out: Array[PowerDef] = []
+	for p: PowerDef in powers.values():
+		if p.faction == faction:
+			out.append(p)
+	out.sort_custom(func(a: PowerDef, b: PowerDef) -> bool:
+		return a.tier < b.tier or (a.tier == b.tier and a.id < b.id))
+	return out
+
+
+func get_strike(id: String) -> StrikeDef:
+	return strikes.get(id, null)
+
+
+func get_command(id: String) -> CommandDef:
+	return commands.get(id, null)
+
+
+## The Commands a faction offers besides its standard one, in id order.
+func commands_of(faction: String) -> Array[String]:
+	var out: Array[String] = []
+	for id: String in commands:
+		if commands[id].faction == faction:
+			out.append(id)
+	out.sort()
+	return out
+
+
+func get_upgrade(id: String) -> UpgradeDef:
+	return upgrades.get(id, null)
+
+
+## Upgrades researched at `building_id`, in id order.
+func upgrades_at(building_id: String) -> Array[UpgradeDef]:
+	var out: Array[UpgradeDef] = []
+	var ids: Array = upgrades.keys()
+	ids.sort()
+	for id: String in ids:
+		if upgrades[id].researched_at == building_id:
+			out.append(upgrades[id])
+	return out
+
+
+func _load_weapon(path: String) -> void:
+	UnitLoader.load_weapon(self, path)
+
+
+func _load_unit(path: String) -> void:
+	UnitLoader.load_unit(self, path)
+
+
+func _load_map(path: String) -> void:
+	MapLoader.load_map(self, path)
+
+
+func _load_power(path: String) -> void:
+	PowerLoader.load_power(self, path)
+
+
+func _load_strike(path: String) -> void:
+	PowerLoader.load_strike(self, path)
+
+
+func _load_upgrade(path: String) -> void:
+	PowerLoader.load_upgrade(self, path)
+
+
+## Adds raw data to the content hash (height files).
+func hash_int(v: int) -> void:
+	if _hasher != null:
+		_hasher.add_int(v)
+
+
+func req_string(d: Dictionary, key: String, path: String) -> String:
 	var v: Variant = d.get(key)
 	if not v is String or (v as String).is_empty():
 		errors.append("%s: '%s' must be a non-empty string" % [path, key])
@@ -69,7 +357,7 @@ func _req_string(d: Dictionary, key: String, path: String) -> String:
 	return v
 
 
-func _req_int(d: Dictionary, key: String, path: String, min_value: int) -> int:
+func req_int(d: Dictionary, key: String, path: String, min_value: int) -> int:
 	if not d.has(key):
 		errors.append("%s: missing '%s'" % [path, key])
 		return min_value
@@ -88,12 +376,16 @@ func _req_int(d: Dictionary, key: String, path: String, min_value: int) -> int:
 	return i
 
 
-func _read_json(path: String) -> Variant:
+func read_json(path: String) -> Variant:
 	if not FileAccess.file_exists(path):
 		errors.append("%s: file not found" % path)
 		return null
 	var json := JSON.new()
-	var err: Error = json.parse(FileAccess.get_file_as_string(path))
+	var text: String = FileAccess.get_file_as_string(path)
+	if _hasher != null:
+		_hasher.add_string(path)
+		_hasher.add_string(text)
+	var err: Error = json.parse(text)
 	if err != OK:
 		errors.append("%s:%d: %s" % [path, json.get_error_line(), json.get_error_message()])
 		return null

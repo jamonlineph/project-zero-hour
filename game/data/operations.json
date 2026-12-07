@@ -1,0 +1,55 @@
+{
+  "_doc": "Operations (P4-04): short campaigns of scripted missions, played in order. Each mission is a scenario in game/data/scenarios with a mission block (MissionLoader).",
+  "operations": [
+    {
+      "id": "training",
+      "name": "Training",
+      "faction": "us",
+      "summary": "Learn the basics in one short mission: move, build, train troops and attack.",
+      "missions": [
+        "op_training_1"
+      ]
+    },
+    {
+      "id": "clear_sky",
+      "name": "Operation Clear Sky",
+      "faction": "us",
+      "summary": "Spring 2026: a coalition task force reopens a canal corridor that a rogue border command has closed to every aircraft.",
+      "missions": [
+        "op_clear_sky_1",
+        "op_clear_sky_2",
+        "op_clear_sky_3"
+      ]
+    },
+    {
+      "id": "long_watch",
+      "name": "Operation Long Watch",
+      "faction": "eu",
+      "summary": "Winter 2026: the coalition's supply depot at the frozen harbor must hold, and the base behind the attacks must fall.",
+      "missions": [
+        "op_long_watch_1",
+        "op_long_watch_2"
+      ]
+    },
+    {
+      "id": "sandglass",
+      "name": "Operation Sandglass",
+      "faction": "ae",
+      "summary": "Spring 2026: drones from the desert are hitting the coast's water plants. Find their source, and protect the supply line.",
+      "missions": [
+        "op_sandglass_1",
+        "op_sandglass_2"
+      ]
+    },
+    {
+      "id": "homecoming",
+      "name": "Operation Homecoming",
+      "faction": "kp",
+      "summary": "Spring 2026: loyal forces are sent to bring a renegade border command home, or bring it down.",
+      "missions": [
+        "op_homecoming_1",
+        "op_homecoming_2"
+      ]
+    }
+  ]
+}

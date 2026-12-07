@@ -1,0 +1,19 @@
+{
+  "id": "us_precision_targeting",
+  "_doc": "Granted by a faction Command (P5-02) at the start of a match, never researched.",
+  "faction": "us",
+  "name": "Precision Targeting",
+  "scope": "global",
+  "cost": 0,
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "us_rocket_artillery",
+    "us_loitering_team"
+  ],
+  "effects": {
+    "range_percent": 20,
+    "damage_percent": 15
+  },
+  "granted": true
+}

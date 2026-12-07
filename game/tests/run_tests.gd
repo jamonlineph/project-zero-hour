@@ -6,6 +6,8 @@ extends SceneTree
 ##   godot --headless --path game --script res://tests/run_tests.gd
 ##
 ## Runs every method named test_* in every res://tests/unit/test_*.gd file.
+## While working on one file: ... run_tests.gd -- only=test_missions (several
+## names separated by commas).
 ## Exit code 0 means everything passed. Script errors (a crash inside a test,
 ## such as calling a method on null) also count as failures. push_error() calls
 ## do not, because tests deliberately trigger them to check error handling.
@@ -24,17 +26,28 @@ class ErrorCounter extends Logger:
 
 
 func _initialize() -> void:
+	# Never read or write the player's real settings from a test.
+	GameSettings.file_path = "user://test_settings_unit.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(GameSettings.file_path))
+	GameSettings.reset_current()
 	var errors := ErrorCounter.new()
 	OS.add_logger(errors)
 	var total: int = 0
 	var failed: int = 0
+	var only: PackedStringArray = []
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("only="):
+			only = arg.trim_prefix("only=").split(",")
 	var files: PackedStringArray = DirAccess.get_files_at(TEST_DIR)
 	files.sort()
 	for file: String in files:
 		if not (file.begins_with("test_") and file.ends_with(".gd")):
 			continue
+		if not only.is_empty() and not only.has(file.get_basename()):
+			continue
 		var script: GDScript = load(TEST_DIR + file)
-		if script == null:
+		# A script with a parse error still loads, but can't be instantiated.
+		if script == null or not script.can_instantiate():
 			printerr("FAIL could not load ", file)
 			failed += 1
 			continue

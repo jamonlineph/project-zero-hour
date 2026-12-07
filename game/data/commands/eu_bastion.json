@@ -1,0 +1,20 @@
+{
+  "id": "eu_bastion",
+  "faction": "eu",
+  "name": "Bastion Command",
+  "description": "Hold the line: bunkers, point defenses and SAM sites cost 25% less, and air-defense vehicles reach 20% farther. No fighters. Its own unit: the Mortar Carrier, a tracked heavy mortar that fires quick shells on attackers in front of the line.",
+  "upgrades": [
+    "eu_bastion_radars"
+  ],
+  "cost_percent": {
+    "eu_bunker": -25,
+    "eu_point_defense": -25,
+    "eu_sam_site": -25
+  },
+  "banned": [
+    "eu_fighter"
+  ],
+  "units": {
+    "eu_mortar_carrier": 2
+  }
+}

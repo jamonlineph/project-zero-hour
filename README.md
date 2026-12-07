@@ -1,16 +1,28 @@
-# Signal Front (codename)
+# Project Zero Hour
+
+[![CI](https://github.com/jamonlineph/project-zero-hour/actions/workflows/ci.yml/badge.svg)](https://github.com/jamonlineph/project-zero-hour/actions/workflows/ci.yml)
 
 An open-source, modern-warfare **real-time strategy** game for **Android phones and tablets, Googlebook, Chromebooks and PC**, built with **Godot 4** and **Blender**.
 
 It uses the classic 2000s base-building formula (builders, supply trucks, power, tech trees, veterancy, commander powers, superweapons) with original content built around what defines warfare in 2026: drones, electronic warfare and sensor networks.
 
-> **Status: Phase 0 (foundations).** The development sandbox runs: you can select and move units with mouse or touch, on a deterministic simulation covered by tests. The Blender pipeline makes placeholder models, icons and sprite sheets. See [tasks/PROGRESS.md](tasks/PROGRESS.md) for the latest state.
+**Factions:** America, the United Arab Emirates, North Korea and the European Union, all four playable, each with three Commands to choose from (sub-faction variants with their own bonuses, limits and a unit of their own).
+
+> **Status: the game is playable end to end with placeholder art (Phases 1–3 done in code, Phase 4 polish under way); waiting on device checks, the final art and the owner's launch items.** See [tasks/PROGRESS.md](tasks/PROGRESS.md) for the latest state and [docs/screenshots/](docs/screenshots/) for how it looks.
+
+**In the game today:**
+
+- Skirmish against the computer on 13 maps (9 for 1v1, 4 for 2v2), three difficulties and five commander styles; or watch two computer players.
+- A training mission, Operations (a short story campaign per faction) and the Gauntlet (seven computer commanders in a row).
+- LAN games for up to four players, and online games through a small relay server; computer players fill empty seats, and a player whose connection drops can rejoin.
+- A map editor with hills, rivers and bridges, and mods made of plain data files.
+- Touch and mouse/keyboard controls with control groups, select-army, queued waypoints (Shift), fire at the ground (Ctrl+right-click) and radar alerts; a map preview before and a score screen after each match; colorblind-safe team colors, English and Spanish.
 
 ## Quick start
 
 1. Install **Godot 4.7.x** (the standard build, not .NET) from <https://godotengine.org/download> and **Blender 5.x** from <https://www.blender.org/download/> (tested with 5.3).
 2. Clone this repository.
-3. Open `game/project.godot` in Godot and press **F5** to run the sandbox.
+3. Open `game/project.godot` in Godot and press **F5**. The main menu has skirmish, Operations, the Gauntlet, LAN and online games, the map editor and the developer sandbox.
 4. Run the tests: `tools/run_tests.sh` (Windows: `tools\run_tests.ps1`). If Godot isn't on your PATH, set `GODOT` to its full path first.
 5. Rebuild the placeholder art: `tools/build_assets.sh` (Windows: `tools\build_assets.ps1`). Set `BLENDER` to Blender's full path if needed.
 
@@ -43,4 +55,4 @@ An owner directs this project, and AI coding agents (Claude Code, Codex, Gemini 
 - Code: **GPL-3.0-or-later** ([LICENSE](LICENSE)).
 - Art, audio, data and other assets: **CC BY-SA 4.0** ([ASSETS_LICENSE.md](ASSETS_LICENSE.md)).
 
-This is an independent project. It is not affiliated with or endorsed by any game publisher, and it contains no content from other games.
+This is an independent fan-made project. It is not affiliated with or endorsed by Electronic Arts, the *Command & Conquer* series or any other game publisher, and it contains no content from other games.

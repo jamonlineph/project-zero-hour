@@ -1,0 +1,18 @@
+{
+  "id": "eu_rapid_reaction_drills",
+  "_doc": "Granted by a faction Command (P5-02) at the start of a match, never researched.",
+  "faction": "eu",
+  "name": "Rapid Reaction Drills",
+  "scope": "global",
+  "cost": 0,
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "eu_transport_heli",
+    "eu_attack_heli"
+  ],
+  "effects": {
+    "speed_percent": 15
+  },
+  "granted": true
+}

@@ -4,11 +4,20 @@
   "role": "main_battle_tank",
   "name": "Main Battle Tank",
   "armor_class": "heavy_armor",
-  "status": "placeholder stats",
+  "crusher": true,
+  "status": "first-pass numbers (docs/design/vertical-slice.md)",
   "max_hp": 1200,
   "cost": 1000,
   "speed_cm_per_s": 750,
+  "turn_rate_deg_per_s": 90,
   "radius_cm": 320,
+  "vision_cm": 5000,
+  "build_time_ms": 15000,
+  "requires": [],
+  "weapons": [
+    "tank_cannon_120"
+  ],
+  "aps_charges": 2,
   "visual": {
     "model": "res://assets/models/units/us_mbt.glb",
     "icon": "res://assets/icons/units/us_mbt.png"

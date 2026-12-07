@@ -1,0 +1,236 @@
+{
+  "id": "op_long_watch_1",
+  "name": "Operation Long Watch 1: Harbor Lights",
+  "map": "frostwood",
+  "victory": "mission",
+  "players": [
+    {
+      "id": 1,
+      "team": 1,
+      "faction": "eu",
+      "credits": 8000
+    },
+    {
+      "id": 2,
+      "team": 2,
+      "faction": "kp",
+      "credits": 0
+    }
+  ],
+  "spawns": [
+    {
+      "def": "eu_command_hq",
+      "player": 1,
+      "x_m": 36,
+      "y_m": 56,
+      "tag": "hq"
+    },
+    {
+      "def": "eu_engineer",
+      "player": 1,
+      "x_m": 48,
+      "y_m": 50
+    },
+    {
+      "def": "eu_logistics_truck",
+      "player": 1,
+      "x_m": 48,
+      "y_m": 56
+    },
+    {
+      "def": "eu_logistics_hub",
+      "player": 1,
+      "x_m": 70,
+      "y_m": 64,
+      "tag": "depot"
+    },
+    {
+      "def": "eu_bunker",
+      "player": 1,
+      "x_m": 88,
+      "y_m": 64
+    },
+    {
+      "def": "eu_mbt",
+      "player": 1,
+      "x_m": 62,
+      "y_m": 48,
+      "count": 2,
+      "step_y_m": 8
+    },
+    {
+      "def": "eu_rifle_squad",
+      "player": 1,
+      "x_m": 56,
+      "y_m": 74,
+      "count": 2,
+      "step_x_m": 6
+    }
+  ],
+  "mission": {
+    "title": "Harbor Lights",
+    "briefing": "Every shell and every litre of fuel for the coalition comes through the depot at the frozen harbor. The rogue command knows it, and its columns are already moving through the forest.\n\nHold the depot until the convoy season ends: eight minutes. Build defenses, keep your armor close, and don't let them reach the depot.",
+    "objectives": [
+      {
+        "id": "hold",
+        "text": "Hold the depot for eight minutes",
+        "kind": "survive",
+        "seconds": 480
+      },
+      {
+        "id": "depot",
+        "text": "The supply depot must stand",
+        "kind": "protect",
+        "tag": "depot"
+      },
+      {
+        "id": "hq",
+        "text": "Keep your command HQ standing",
+        "kind": "protect",
+        "tag": "hq"
+      }
+    ],
+    "triggers": [
+      {
+        "at_s": 3,
+        "message": "Command: the first column is a minute out. One bunker covers the depot's east side; build more, and keep tanks close."
+      },
+      {
+        "at_s": 60,
+        "message": "Contact east: infantry and carriers.",
+        "spawn": [
+          {
+            "def": "kp_infantry_squad",
+            "player": 2,
+            "x_m": 222,
+            "y_m": 40,
+            "count": 4,
+            "step_y_m": 6,
+            "attack_m": [
+              70,
+              64
+            ]
+          },
+          {
+            "def": "kp_ifv",
+            "player": 2,
+            "x_m": 222,
+            "y_m": 68,
+            "count": 2,
+            "step_y_m": 6,
+            "attack_m": [
+              70,
+              64
+            ]
+          }
+        ]
+      },
+      {
+        "at_s": 180,
+        "message": "Tanks in the forest, coming down the north road.",
+        "spawn": [
+          {
+            "def": "kp_mbt",
+            "player": 2,
+            "x_m": 222,
+            "y_m": 110,
+            "count": 2,
+            "step_y_m": 6,
+            "attack_m": [
+              70,
+              64
+            ]
+          },
+          {
+            "def": "kp_at_team",
+            "player": 2,
+            "x_m": 222,
+            "y_m": 126,
+            "count": 2,
+            "step_y_m": 6,
+            "attack_m": [
+              70,
+              64
+            ]
+          }
+        ]
+      },
+      {
+        "at_s": 300,
+        "message": "Their main force: armor, infantry and a gun battery.",
+        "spawn": [
+          {
+            "def": "kp_mbt",
+            "player": 2,
+            "x_m": 222,
+            "y_m": 40,
+            "count": 3,
+            "step_y_m": 6,
+            "attack_m": [
+              70,
+              64
+            ]
+          },
+          {
+            "def": "kp_infantry_squad",
+            "player": 2,
+            "x_m": 222,
+            "y_m": 62,
+            "count": 3,
+            "step_y_m": 6,
+            "attack_m": [
+              70,
+              64
+            ]
+          },
+          {
+            "def": "kp_howitzer",
+            "player": 2,
+            "x_m": 222,
+            "y_m": 84,
+            "count": 1,
+            "step_y_m": 6,
+            "attack_m": [
+              70,
+              64
+            ]
+          }
+        ]
+      },
+      {
+        "at_s": 420,
+        "message": "One last push. Hold on.",
+        "spawn": [
+          {
+            "def": "kp_mbt",
+            "player": 2,
+            "x_m": 222,
+            "y_m": 110,
+            "count": 4,
+            "step_y_m": 6,
+            "attack_m": [
+              70,
+              64
+            ]
+          },
+          {
+            "def": "kp_ifv",
+            "player": 2,
+            "x_m": 222,
+            "y_m": 138,
+            "count": 2,
+            "step_y_m": 6,
+            "attack_m": [
+              70,
+              64
+            ]
+          }
+        ]
+      },
+      {
+        "after": "hold",
+        "message": "The convoys are through. The harbor held."
+      }
+    ]
+  }
+}

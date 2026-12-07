@@ -1,6 +1,6 @@
 # Roadmap
 
-Each phase ends with an **exit check**: a playable, testable state. Don't start a phase's features until the previous exit check passes. Art, audio and design work may run ahead.
+Each phase ends with an **exit check**: a playable, testable state. Don't start a phase's features until the previous exit check passes. Art, audio and design work may run ahead. Simulation tasks that need no device may also start while the previous phase only waits on the owner's device checks.
 
 Durations assume one owner plus AI agents working most days, with volunteer or commissioned help for art and audio. They will move, but the order matters more than the dates. Task IDs (P0-01 and so on) point into [tasks/BACKLOG.md](../tasks/BACKLOG.md).
 
@@ -8,7 +8,7 @@ Durations assume one owner plus AI agents working most days, with volunteer or c
 |---|---|---|---|
 | 0: Foundations | Repo, plan, skeleton, pipelines, first Android build | 2–4 weeks | Sandbox runs on an Android phone, a Googlebook and desktop; CI green |
 | 1: Core RTS systems | Every core mechanic working with placeholder art | 4–6 months | A full 1v1 skirmish against a basic AI, start to victory, on a phone |
-| 2: Vertical slice | One polished matchup: US vs Russia | 4–6 months | A fun 15-minute match on phone and Googlebook; closed test on Google Play |
+| 2: Vertical slice | One polished matchup: America vs North Korea | 4–6 months | A fun 15-minute match on phone and Googlebook; closed test on Google Play |
 | 3: Production | All four factions, maps, multiplayer, map editor | 9–12 months | Open beta on Play, F-Droid and GitHub |
 | 4: Polish | Balance, performance, accessibility, campaign | 3–6 months | Release candidate passes the launch checklist |
 | 5: Launch and live | 1.0 release, patches, community content | ongoing | — |
@@ -67,7 +67,7 @@ Build every system the game needs, using Blender placeholder models.
 - 30 fps or better with 300 units.
 - No desyncs in replay tests.
 
-## Phase 2: Vertical slice (US vs Russia)
+## Phase 2: Vertical slice (America vs North Korea)
 
 Make one matchup feel like the real game.
 
@@ -95,7 +95,7 @@ Make one matchup feel like the real game.
 ## Phase 3: Production
 
 **Factions and content:**
-- Complete rosters for the United States and Russia, then China, then the Irregulars.
+- Complete rosters for America and North Korea, then the UAE, then the EU.
 - Air units and airbases, garrisons and transports, stealth.
 - Superweapons, ranks 4–5, neutral buildings.
 - 8–12 maps.
@@ -115,6 +115,7 @@ Open beta.
 ## Phase 4: Polish
 
 - Balance passes using AI-vs-AI simulations and beta replays.
+- The look-and-feel plan ([design/look-and-feel-plan.md](design/look-and-feel-plan.md), P4-11 to P4-24): battle effects, damage states, voices and music, terrain, models, interface art, pace.
 - Performance on low-end devices.
 - Gauntlet mode and the operations campaign.
 - Store listings, rating questionnaire, privacy policy.
@@ -133,6 +134,6 @@ Open beta.
 
 These come from least to most painful:
 1. Ship the campaign after 1.0.
-2. Ship 1.0 with three factions and release the Irregulars as the first update.
+2. Ship 1.0 with three factions and release the EU as the first update.
 3. Cut sub-faction variants until after 1.0.
 4. Cut 4-player maps; keep 1v1 and 2v2.

@@ -1,0 +1,139 @@
+{
+  "id": "op_homecoming_1",
+  "name": "Operation Homecoming 1: Ferry Crossing",
+  "map": "three_bridges",
+  "victory": "mission",
+  "players": [
+    {
+      "id": 1,
+      "team": 1,
+      "faction": "kp",
+      "credits": 0
+    },
+    {
+      "id": 2,
+      "team": 2,
+      "faction": "kp",
+      "credits": 0
+    }
+  ],
+  "spawns": [
+    {
+      "def": "kp_mbt",
+      "player": 1,
+      "x_m": 50,
+      "y_m": 112,
+      "count": 2,
+      "step_y_m": 8,
+      "tag": "task_force"
+    },
+    {
+      "def": "kp_ifv",
+      "player": 1,
+      "x_m": 44,
+      "y_m": 130,
+      "tag": "task_force"
+    },
+    {
+      "def": "kp_infantry_squad",
+      "player": 1,
+      "x_m": 58,
+      "y_m": 128,
+      "count": 3,
+      "step_y_m": 6,
+      "tag": "task_force"
+    },
+    {
+      "def": "kp_at_team",
+      "player": 1,
+      "x_m": 64,
+      "y_m": 118,
+      "count": 2,
+      "step_y_m": 6,
+      "tag": "task_force"
+    },
+    {
+      "def": "kp_howitzer",
+      "player": 2,
+      "x_m": 205,
+      "y_m": 60,
+      "count": 3,
+      "step_x_m": 7,
+      "tag": "guns"
+    },
+    {
+      "def": "kp_infantry_squad",
+      "player": 2,
+      "x_m": 170,
+      "y_m": 40,
+      "count": 3,
+      "step_x_m": 6
+    },
+    {
+      "def": "kp_infantry_squad",
+      "player": 2,
+      "x_m": 176,
+      "y_m": 128,
+      "count": 2,
+      "step_y_m": 6
+    }
+  ],
+  "mission": {
+    "title": "Ferry Crossing",
+    "briefing": "A renegade border command has turned its guns on the canal towns it was meant to protect. Loyal forces are ordered to bring it home, or bring it down.\n\nCross the canal to the east village, then silence the renegade artillery dug in to the north-east. No base: what you have is what you bring back.",
+    "objectives": [
+      {
+        "id": "cross",
+        "text": "Get across the canal to the east village",
+        "kind": "reach",
+        "rect_m": [
+          146,
+          96,
+          30,
+          62
+        ]
+      },
+      {
+        "id": "guns",
+        "text": "Silence the renegade artillery",
+        "kind": "destroy",
+        "tag": "guns",
+        "after": "cross"
+      },
+      {
+        "id": "alive",
+        "text": "Keep your force in the fight",
+        "kind": "protect",
+        "tag": "task_force"
+      }
+    ],
+    "triggers": [
+      {
+        "at_s": 3,
+        "message": "Command: the middle bridge is the short way. Their guns can reach it: move fast."
+      },
+      {
+        "after": "cross",
+        "message": "You're across. The guns are north-east of the village. Their tanks are coming down from the south.",
+        "spawn": [
+          {
+            "def": "kp_mbt",
+            "player": 2,
+            "x_m": 232,
+            "y_m": 190,
+            "count": 2,
+            "step_y_m": 6,
+            "attack_m": [
+              160,
+              128
+            ]
+          }
+        ]
+      },
+      {
+        "after": "guns",
+        "message": "The guns are silent. The towns are safe tonight."
+      }
+    ]
+  }
+}

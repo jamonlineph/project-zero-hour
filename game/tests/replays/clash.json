@@ -1,0 +1,58 @@
+{
+  "checkpoints": {
+    "1050": 1315753988,
+    "1200": 1503114647,
+    "1350": 2458593229,
+    "150": 851456039,
+    "300": 727087340,
+    "450": 3144998427,
+    "600": 3904719661,
+    "750": 656956672,
+    "900": 3878178850
+  },
+  "commands": [
+    {
+      "def_id": "",
+      "entity_ids": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "index": 0,
+      "player_id": 1,
+      "seq": 1,
+      "target_entity": 0,
+      "target_x": 6553600,
+      "target_y": 3932160,
+      "tick": 15,
+      "type": 4
+    },
+    {
+      "def_id": "",
+      "entity_ids": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "index": 0,
+      "player_id": 2,
+      "seq": 1,
+      "target_entity": 0,
+      "target_x": 1835008,
+      "target_y": 3932160,
+      "tick": 15,
+      "type": 4
+    }
+  ],
+  "content_hash": 1448567727,
+  "end_tick": 1350,
+  "format": 1,
+  "game_version": "0.0.1",
+  "scenario": "sandbox",
+  "scenario_data": {},
+  "seed": 4242
+}

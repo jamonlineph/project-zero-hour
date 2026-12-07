@@ -1,0 +1,349 @@
+{
+  "id": "mill_river",
+  "name": "Mill River (2v2)",
+  "_doc": "A 2v2 temperate map (P3-23b), 384x384 m: two allied bases on the west, two on the east, a pine forest between each pair. Its feature is the river down the middle line: deep water crossed only by three bridges, north, center and south, each of which can be blown (P3-11) and repaired; a mill village of garrisonable houses guards each end of the center bridge. Mirrored across x = 192.",
+  "skirmish": true,
+  "biome": "temperate",
+  "width_m": 384,
+  "height_m": 384,
+  "_terrain_doc": "height.r16 is built from terrain_gen by tools/make_heightmap.py: low hills by the bases, forests raised a little, and the river carved as four channels; the gaps between them carry the bridges.",
+  "height": "height.r16",
+  "height_scale_cm": 800,
+  "max_step_cm": 100,
+  "water_level_cm": 120,
+  "terrain_gen": {
+    "base_m": 2.0,
+    "hills": [
+      [
+        30,
+        30,
+        18,
+        1.1
+      ],
+      [
+        30,
+        354,
+        18,
+        1.1
+      ],
+      [
+        100,
+        110,
+        14,
+        0.6
+      ],
+      [
+        100,
+        274,
+        14,
+        0.6
+      ]
+    ],
+    "raise_obstacles_m": 1.0,
+    "channels": [
+      [
+        182,
+        -10,
+        20,
+        70,
+        0.3
+      ],
+      [
+        182,
+        84,
+        20,
+        96,
+        0.3
+      ],
+      [
+        182,
+        204,
+        20,
+        96,
+        0.3
+      ],
+      [
+        182,
+        324,
+        20,
+        70,
+        0.3
+      ]
+    ],
+    "bank_m": 6,
+    "mirror_x": true
+  },
+  "_obstacles_doc": "Pine forests [x_m, y_m, w_m, h_m], west side first, then their mirrors.",
+  "obstacles_m": [
+    [
+      96,
+      20,
+      22,
+      40
+    ],
+    [
+      96,
+      324,
+      22,
+      40
+    ],
+    [
+      20,
+      176,
+      30,
+      32
+    ],
+    [
+      118,
+      168,
+      16,
+      48
+    ],
+    [
+      266,
+      20,
+      22,
+      40
+    ],
+    [
+      266,
+      324,
+      22,
+      40
+    ],
+    [
+      334,
+      176,
+      30,
+      32
+    ],
+    [
+      250,
+      168,
+      16,
+      48
+    ]
+  ],
+  "_civilian_doc": "Mill village houses [x_m, y_m, w_m, h_m, roof_height_m] (P3-05) at both ends of the center bridge, west side first, then their mirrors.",
+  "civilian_buildings_m": [
+    [
+      152,
+      170,
+      10,
+      8,
+      5
+    ],
+    [
+      164,
+      166,
+      8,
+      8,
+      6
+    ],
+    [
+      152,
+      206,
+      10,
+      8,
+      6
+    ],
+    [
+      164,
+      210,
+      8,
+      8,
+      5
+    ],
+    [
+      222,
+      170,
+      10,
+      8,
+      5
+    ],
+    [
+      212,
+      166,
+      8,
+      8,
+      6
+    ],
+    [
+      222,
+      206,
+      10,
+      8,
+      6
+    ],
+    [
+      212,
+      210,
+      8,
+      8,
+      5
+    ]
+  ],
+  "_bridges_doc": "Bridge decks [x_m, y_m, w_m, h_m] over the three gaps in the river (P3-11).",
+  "bridges_m": [
+    [
+      176,
+      64,
+      32,
+      16
+    ],
+    [
+      176,
+      184,
+      32,
+      16
+    ],
+    [
+      176,
+      304,
+      32,
+      16
+    ]
+  ],
+  "_neutral_doc": "Capturable neutral buildings [building_id, x_m, y_m], west side first, then mirrors.",
+  "neutral_buildings": [
+    [
+      "oil_field",
+      24,
+      30
+    ],
+    [
+      "oil_field",
+      24,
+      354
+    ],
+    [
+      "field_hospital",
+      130,
+      140
+    ],
+    [
+      "rail_depot",
+      130,
+      244
+    ],
+    [
+      "solar_farm",
+      96,
+      192
+    ],
+    [
+      "cell_tower",
+      146,
+      192
+    ],
+    [
+      "oil_field",
+      360,
+      30
+    ],
+    [
+      "oil_field",
+      360,
+      354
+    ],
+    [
+      "field_hospital",
+      254,
+      140
+    ],
+    [
+      "rail_depot",
+      254,
+      244
+    ],
+    [
+      "solar_farm",
+      288,
+      192
+    ],
+    [
+      "cell_tower",
+      238,
+      192
+    ]
+  ],
+  "roads_m": [[8, 40, 96, 67, 91, 79, 79, 205, 79, 344, 96],
+    [8, 40, 288, 67, 293, 79, 305, 205, 305, 344, 288],
+    [8, 40, 96, 51, 107, 51, 209, 40, 288],
+    [8, 344, 96, 333, 109, 333, 209, 344, 288],
+    [6, 162, 172, 163, 169, 40, 96],
+    [6, 162, 212, 163, 215, 40, 288],
+    [6, 221, 172, 221, 169, 344, 96],
+    [6, 221, 212, 221, 215, 344, 288]],
+  "start_positions_m": [
+    [
+      40,
+      96
+    ],
+    [
+      344,
+      96
+    ],
+    [
+      40,
+      288
+    ],
+    [
+      344,
+      288
+    ]
+  ],
+  "_supply_doc": "Per base a safe site; per team one shared between the bases and two forward ones toward the north and south bridges.",
+  "supply_sites_m": [
+    [
+      64,
+      88,
+      30000
+    ],
+    [
+      64,
+      296,
+      30000
+    ],
+    [
+      56,
+      192,
+      20000
+    ],
+    [
+      150,
+      60,
+      15000
+    ],
+    [
+      150,
+      324,
+      15000
+    ],
+    [
+      320,
+      88,
+      30000
+    ],
+    [
+      320,
+      296,
+      30000
+    ],
+    [
+      328,
+      192,
+      20000
+    ],
+    [
+      234,
+      60,
+      15000
+    ],
+    [
+      234,
+      324,
+      15000
+    ]
+  ]
+}

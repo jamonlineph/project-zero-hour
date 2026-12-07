@@ -1,0 +1,1598 @@
+# Project Zero Hour, language: es. Built by tools/i18n/build_po.py from
+# tools/i18n/es.py and the template; edit the table, not this file.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+#: game/src/ui/selection_text.gd
+msgid "   building %d%%"
+msgstr "   construyendo %d%%"
+
+#: game/src/ui/selection_text.gd
+msgid "   capturing %d%%"
+msgstr "   capturando %d%%"
+
+#: game/src/ui/selection_text.gd
+msgid "   carrying %d"
+msgstr "   carga %d"
+
+#: game/src/ui/main_menu.gd
+msgid "   ·   mods: %s"
+msgstr "   ·   mods: %s"
+
+#: game/src/ui/resource_bar.gd
+msgid "  (+%d fund)"
+msgstr "  (+%d fondo)"
+
+#: game/src/ui/mission_ui.gd
+msgid " (optional)"
+msgstr " (opcional)"
+
+#: game/src/ui/selection_text.gd
+msgid " + %d more"
+msgstr " + %d más"
+
+#: game/src/ui/settings_menu.gd
+msgid "%d fps"
+msgstr "%d fps"
+
+#: game/src/ui/lan_menu.gd
+msgid "%d players are here (you are player 1)."
+msgstr "Hay %d jugadores (tú eres el jugador 1)."
+
+#: game/src/ui/lan_menu.gd
+msgid "%d players are here, but this map has room for %d. Pick a map with more starts in the main menu."
+msgstr "Hay %d jugadores, pero este mapa tiene sitio para %d. Elige un mapa con más inicios en el menú principal."
+
+#: game/src/ui/selection_text.gd
+msgid "%d selected: %s%s"
+msgstr "%d seleccionados: %s%s"
+
+#: game/src/ui/gauntlet_menu.gd
+msgid "%d. %s: %s, %s, %s, on %s\n%s"
+msgstr "%d. %s: %s, %s, %s, en %s\n%s"
+
+#: game/src/ui/selection_text.gd
+msgid "%s   %d / %d hp"
+msgstr "%s   %d / %d PV"
+
+#: game/src/ui/load_menu.gd
+msgid "%s   ·   %s   ·   %d:%02d into the match"
+msgstr "%s   ·   %s   ·   %d:%02d de partida"
+
+#: game/src/ui/replay_menu.gd
+msgid "%s   ·   %s   ·   %d:%02d long"
+msgstr "%s   ·   %s   ·   dura %d:%02d"
+
+#: game/src/ui/command_grid.gd
+msgid "%s  (hotkey %s)"
+msgstr "%s  (atajo %s)"
+
+#: game/src/ui/command_menus.gd
+msgid "%s (%d credits)%s"
+msgstr "%s (%d créditos)%s"
+
+#: game/src/ui/command_menus.gd
+msgid "%s (%d credits). Right-click or Shift+key cancels one.%s"
+msgstr "%s (%d créditos). Clic derecho o Mayús+tecla cancela uno.%s"
+
+#: game/src/ui/command_menus.gd
+msgid "%s Then tap or click the %s."
+msgstr "%s Luego toca o haz clic en %s."
+
+#: game/src/ui/settings_menu.gd
+msgid "%s volume"
+msgstr "Volumen: %s"
+
+#: game/src/ui/credits_menu.gd
+msgid "%s: %s (%s). License: %s\n"
+msgstr "%s: %s (%s). Licencia: %s\n"
+
+#: game/src/ui/upgrade_menu.gd
+msgid "%s\n%d each"
+msgstr "%s\n%d cada uno"
+
+#: game/src/ui/upgrade_menu.gd
+msgid "%s\nDone"
+msgstr "%s\nHecho"
+
+#: game/src/ui/replay_bar.gd
+msgid "(no longer matches: recorded with another version)"
+msgstr "(ya no coincide: grabada con otra versión)"
+
+#: game/src/ui/replay_bar.gd
+msgid "(recorded with other game data)"
+msgstr "(grabada con otros datos del juego)"
+
+#: game/src/ui/replay_bar.gd
+msgid "(skipping ahead…)"
+msgstr "(avanzando…)"
+
+#: game/src/ui/upgrade_menu.gd
+msgid ". Needs commander rank %d."
+msgstr ". Requiere rango de comandante %d."
+
+#: game/src/ui/menu_sides.gd
+msgid "2v2 with ally"
+msgstr "2c2 con aliado"
+
+#: game/data/buildings/kp_heavy_missile_site.json
+msgid "A heavy ballistic missile that splits into 6 warheads over the target. Shoot it down before it arrives."
+msgstr "Un misil balístico pesado que se divide en 6 cabezas sobre el objetivo. Derríbalo antes de que llegue."
+
+#: game/src/editor/map_editor.gd
+msgid "A map has at most 4 starts. Erase one first."
+msgstr "Un mapa tiene como mucho 4 inicios. Borra uno primero."
+
+#: game/data/commands/us_air_cavalry.json
+msgid "Air Cavalry Command"
+msgstr "Mando de Caballería Aérea"
+
+#: game/data/upgrades/us_air_cavalry_training.json
+msgid "Air Cavalry Training"
+msgstr "Instrucción de caballería aérea"
+
+#: game/data/commands/eu_rapid_reaction.json
+msgid "Air-mobile: air-assault squads and transport and attack helicopters cost 20% less, and the helicopters fly 15% faster. No heavy breakthrough tanks. Its own unit: the Wheeled Gun Carrier, an eight-wheeled vehicle with a tank gun: fast, hard-hitting and lightly armored."
+msgstr "Aeromóvil: los pelotones de asalto aéreo y los helicópteros de transporte y de ataque cuestan un 20% menos, y los helicópteros vuelan un 15% más rápido. Sin carros pesados de ruptura. Su unidad propia: el Portacañón de Ruedas, un vehículo de ocho ruedas con cañón de tanque: rápido, contundente y de blindaje ligero."
+
+#: game/data/maps/airfield/map.json
+msgid "Airfield"
+msgstr "Aeródromo"
+
+#: game/src/ui/touch_bar.gd
+msgid "Alert"
+msgstr "Alerta"
+
+#: game/src/view/voice_lines.gd
+msgid "Alert. Enemy strike weapon detected."
+msgstr "Alerta. Arma de ataque enemiga detectada."
+
+#: game/src/ui/gauntlet_menu.gd
+msgid "All seven commanders beaten. Well done, commander."
+msgstr "Los siete comandantes, derrotados. Bien hecho, comandante."
+
+#: game/src/ui/menu_sides.gd
+msgid "Ally: %s"
+msgstr "Aliado: %s"
+
+#: game/src/data/match_config.gd
+msgid "America"
+msgstr "Estados Unidos"
+
+#: game/data/commands/kp_shock_armor.json
+msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators. Its own unit: the Assault Tank, a slow, very heavy tank whose machine gun also shoots down drones."
+msgstr "Puños blindados: los carros de combate y los VCI aguantan un 15% más de daño, y los carros de combate cuestan un 10% menos. Los pelotones de infantería cuestan un 25% más y no hay infiltrados. Su unidad propia: el Tanque de Asalto, un tanque lento y muy pesado cuya ametralladora también derriba drones."
+
+#: game/src/ui/touch_bar.gd
+msgid "Army"
+msgstr "Ejército"
+
+#: game/data/commands/kp_artillery_corps.json
+msgid "Artillery Corps"
+msgstr "Cuerpo de Artillería"
+
+#: game/data/units/kp_hero.json
+msgid "Artillery Marshal"
+msgstr "Mariscal de Artillería"
+
+#: game/src/ui/command_menus.gd
+msgid "Attack-move"
+msgstr "Avanzar atacando"
+
+#: game/src/ui/radial_menu.gd
+msgid "Attack-move here"
+msgstr "Avanzar atacando aquí"
+
+#: game/src/editor/map_editor.gd game/src/ui/credits_menu.gd game/src/ui/gauntlet_menu.gd game/src/ui/lan_menu.gd game/src/ui/load_menu.gd game/src/ui/online_menu.gd game/src/ui/operations_menu.gd game/src/ui/replay_menu.gd game/src/ui/settings_menu.gd game/src/ui/skirmish_options_menu.gd
+msgid "Back"
+msgstr "Volver"
+
+#: game/data/ai/personalities.json
+msgid "Balanced"
+msgstr "Equilibrado"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Base only"
+msgstr "Solo la base"
+
+#: game/data/commands/eu_bastion.json
+msgid "Bastion Command"
+msgstr "Mando Bastión"
+
+#: game/data/upgrades/eu_bastion_radars.json
+msgid "Bastion Radars"
+msgstr "Radares de bastión"
+
+#: game/src/ui/settings_menu.gd
+msgid "Battery saver (30 fps, lower resolution, no shadows or surface detail)"
+msgstr "Ahorro de batería (30 fps, menos resolución, sin sombras ni detalle de superficie)"
+
+#: game/src/ui/gauntlet_menu.gd
+msgid "Beaten"
+msgstr "Derrotado"
+
+#: game/src/ui/mission_ui.gd
+msgid "Begin"
+msgstr "Empezar"
+
+#: game/data/units/eu_hero.json
+msgid "Blackout"
+msgstr "Apagón"
+
+#: game/src/ui/touch_bar.gd
+msgid "Box"
+msgstr "Recuadro"
+
+#: game/data/buildings/bridge.json game/src/editor/map_editor.gd
+msgid "Bridge"
+msgstr "Puente"
+
+#: game/src/ui/main_menu.gd
+msgid "Brutal (cheats: +20% income)"
+msgstr "Brutal (hace trampa: +20 % de ingresos)"
+
+#: game/src/editor/map_editor.gd
+msgid "Building: %s"
+msgstr "Edificio: %s"
+
+#: game/src/ui/match_stats.gd
+msgid "Buildings built"
+msgstr "Edificios construidos"
+
+#: game/src/ui/match_stats.gd
+msgid "Buildings lost"
+msgstr "Edificios perdidos"
+
+#: game/src/ui/upgrade_menu.gd
+msgid "Buy %s for %d selected unit(s)"
+msgstr "Comprar %s para %d unidad(es) seleccionada(s)"
+
+#: game/data/units/ae_sf_team.json
+msgid "Call Strike"
+msgstr "Pedir ataque"
+
+#: game/data/units/ae_sf_team.json
+msgid "Calls 2 guided rockets on a point the team can see within 70 m. Air defense can shoot them down."
+msgstr "Pide 2 cohetes guiados sobre un punto que el equipo vea a menos de 70 m. La defensa antiaérea puede derribarlos."
+
+#: game/data/units/us_hero.json
+msgid "Calls 3 guided rockets on a point the team can see within 90 m. Air defense can shoot them down."
+msgstr "Pide 3 cohetes guiados sobre un punto que el equipo vea a menos de 90 m. La defensa antiaérea puede derribarlos."
+
+#: game/data/units/kp_hero.json
+msgid "Calls 8 heavy rockets on a point the team can see within 150 m. They scatter; air defense can shoot them down."
+msgstr "Pide 8 cohetes pesados sobre un punto que el equipo vea a menos de 150 m. Se dispersan; la defensa antiaérea puede derribarlos."
+
+#: game/src/ui/settings_menu.gd
+msgid "Camera shake"
+msgstr "Temblor de cámara"
+
+#: game/src/ui/faction_picker.gd game/src/ui/hud.gd
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: game/data/maps/canyon_maze/map.json
+msgid "Canyon Maze"
+msgstr "Laberinto de Cañones"
+
+#: game/src/main/match_rejoin.gd
+msgid "Catching up with the match… %d%%"
+msgstr "Alcanzando la partida… %d%%"
+
+#: game/src/editor/map_editor.gd
+msgid "Check"
+msgstr "Comprobar"
+
+#: game/src/ui/commander_panel.gd
+msgid "Choose"
+msgstr "Elegir"
+
+#: game/src/ui/commander_panel.gd
+msgid "Chosen"
+msgstr "Elegido"
+
+#: game/src/ui/touch_bar.gd
+msgid "Clear"
+msgstr "Borrar"
+
+#: game/src/ui/commander_panel.gd
+msgid "Close"
+msgstr "Cerrar"
+
+#: game/src/ui/settings_menu.gd
+msgid "Colorblind-safe team colors"
+msgstr "Colores de equipo para daltónicos"
+
+#: game/src/ui/power_bar.gd
+msgid "Commander"
+msgstr "Comandante"
+
+#: game/src/ui/commander_panel.gd
+msgid "Commander: rank %d, %d point%s to spend"
+msgstr "Comandante: rango %d, %d punto%s por gastar"
+
+#: game/src/ui/power_bar.gd
+msgid "Commander\n%d point%s"
+msgstr "Comandante\n%d punto%s"
+
+#: game/src/ui/lan_menu.gd
+msgid "Computer players take the other %d seats. Press Start."
+msgstr "La computadora ocupa los otros %d puestos. Pulsa Empezar."
+
+#: game/src/ui/main_menu.gd
+msgid "Computer: %s"
+msgstr "Ordenador: %s"
+
+#: game/src/ui/settings_menu.gd
+msgid "Confirm before selling a building"
+msgstr "Confirmar antes de vender un edificio"
+
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
+msgid "Connecting to %s..."
+msgstr "Conectando con %s..."
+
+#: game/src/view/voice_lines.gd
+msgid "Construction finished."
+msgstr "Construcción terminada."
+
+#: game/src/ui/settings_menu.gd
+msgid "Controls"
+msgstr "Controles"
+
+#: game/data/upgrades/kp_corps_gunnery.json
+msgid "Corps Gunnery"
+msgstr "Artillería de cuerpo"
+
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
+msgid "Could not connect to %s."
+msgstr "No se pudo conectar con %s."
+
+#: game/src/ui/lan_menu.gd
+msgid "Could not host (port %d busy?)."
+msgstr "No se pudo crear la partida (¿puerto %d ocupado?)."
+
+#: game/src/ui/pause_menu.gd
+msgid "Could not save"
+msgstr "No se pudo guardar"
+
+#: game/src/ui/pause_menu.gd
+msgid "Could not save (%s)"
+msgstr "No se pudo guardar (%s)"
+
+#: game/src/editor/map_editor.gd
+msgid "Couldn't save the map."
+msgstr "No se pudo guardar el mapa."
+
+#: game/src/ui/online_menu.gd
+msgid "Create a room"
+msgstr "Crear una sala"
+
+#: game/src/ui/credits_menu.gd game/src/ui/main_menu.gd
+msgid "Credits"
+msgstr "Créditos"
+
+#: game/src/ui/match_stats.gd
+msgid "Credits earned"
+msgstr "Créditos ganados"
+
+#: game/src/ui/credits_menu.gd
+msgid "Credits file missing."
+msgstr "Falta el archivo de créditos."
+
+#: game/src/ui/main_menu.gd
+msgid "Credits: %d"
+msgstr "Créditos: %d"
+
+#: game/data/buildings/eu_cruise_battery.json
+msgid "Cruise Missile Salvo"
+msgstr "Salva de misiles de crucero"
+
+#: game/data/units/eu_hero.json
+msgid "Cyber Intrusion"
+msgstr "Intrusión cibernética"
+
+#: game/data/units/eu_hero.json
+msgid "Cyber Warfare Command Vehicle"
+msgstr "Vehículo de mando de guerra cibernética"
+
+#: game/src/ui/hud.gd
+msgid "DEFEAT"
+msgstr "DERROTA"
+
+#: game/src/ui/hud.gd
+msgid "DRAW"
+msgstr "EMPATE"
+
+#: game/src/main/main.gd
+msgid "Defeat"
+msgstr "Derrota"
+
+#: game/src/view/voice_lines.gd
+msgid "Defeat. All units, withdraw."
+msgstr "Derrota. Todas las unidades, retirada."
+
+#: game/src/ui/touch_bar.gd
+msgid "Deselect all"
+msgstr "Deseleccionar todo"
+
+#: game/data/maps/desert_crossroads/map.json
+msgid "Desert Crossroads"
+msgstr "Cruce del Desierto"
+
+#: game/data/commands/ae_desert_lightning.json
+msgid "Desert Lightning Command"
+msgstr "Mando Relámpago del Desierto"
+
+#: game/src/ui/match_stats.gd
+msgid "Destroyed"
+msgstr "Destruidos"
+
+#: game/src/ui/settings_menu.gd
+msgid "Determinism check (compare a phone with a desktop)"
+msgstr "Prueba de determinismo (comparar un móvil con un ordenador)"
+
+#: game/src/ui/settings_menu.gd
+msgid "Developer"
+msgstr "Desarrollo"
+
+#: game/data/units/ae_sf_team.json
+msgid "Disable Building"
+msgstr "Inutilizar edificio"
+
+#: game/src/ui/settings_menu.gd
+msgid "Display"
+msgstr "Pantalla"
+
+#: game/src/main/main.gd
+msgid "Draw"
+msgstr "Empate"
+
+#: game/data/units/ae_hero.json
+msgid "Drone Swarm"
+msgstr "Enjambre de drones"
+
+#: game/data/commands/ae_swarm_command.json
+msgid "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more. Its own unit: the Swarm Hunter Team, infantry that launch small loitering munitions at vehicles more often than other teams."
+msgstr "Primero los drones: los lanzadores de enjambres, los drones de reconocimiento y el complejo de drones cuestan un 25% menos, y los drones de enjambre golpean un 20% más fuerte. El blindaje pesado se compra con mesura: los carros de combate cuestan un 20% más. Su unidad propia: el Equipo Cazador de Enjambre, infantería que lanza pequeñas municiones merodeadoras contra vehículos más a menudo que otros equipos."
+
+#: game/data/units/us_hero.json
+msgid "EMP Charge"
+msgstr "Carga EMP"
+
+#: game/src/data/match_config.gd
+msgid "EU"
+msgstr "UE"
+
+#: game/src/ui/main_menu.gd
+msgid "Easy"
+msgstr "Fácil"
+
+#: game/src/ui/replay_bar.gd
+msgid "End of replay (%s)"
+msgstr "Fin de la repetición (%s)"
+
+#: game/src/ui/menu_sides.gd
+msgid "Enemy 2: %s"
+msgstr "Enemigo 2: %s"
+
+#: game/src/ui/menu_sides.gd
+msgid "Enemy 3: %s"
+msgstr "Enemigo 3: %s"
+
+#: game/src/ui/main_menu.gd
+msgid "Enemy: %s"
+msgstr "Enemigo: %s"
+
+#: game/src/ui/command_menus.gd
+msgid "Engage"
+msgstr "Combatir"
+
+#: game/src/ui/command_menus.gd
+msgid "Engage (aggressive): go after enemies that come near, then come back. Hold (hold ground): never move on their own. No fire (hold fire): shoot only when told to. Press to change"
+msgstr "Combatir (agresiva): perseguir a los enemigos que se acercan y volver. Mantener (mantener terreno): no moverse por su cuenta. Sin fuego (alto el fuego): disparar solo cuando se ordena. Pulsa para cambiar"
+
+#: game/src/ui/credits_menu.gd
+msgid "Engine licenses"
+msgstr "Licencias del motor"
+
+#: game/src/editor/map_editor.gd
+msgid "Erase"
+msgstr "Borrar"
+
+#: game/src/ui/lan_menu.gd
+msgid "Every device must be on the same network."
+msgstr "Todos los dispositivos deben estar en la misma red."
+
+#: game/src/ui/online_menu.gd
+msgid "Everyone connects to the same relay server; ask whoever runs it for its address."
+msgstr "Todos se conectan al mismo servidor de retransmisión; pide su dirección a quien lo gestione."
+
+#: game/src/ui/lan_menu.gd
+msgid "Everyone else left. Waiting for players to join."
+msgstr "Los demás se han ido. Esperando a que se unan jugadores."
+
+#: game/src/ui/command_menus.gd
+msgid "Everyone inside comes out"
+msgstr "Todos los de dentro salen"
+
+#: game/src/ui/command_menus.gd
+msgid "Everyone inside gets out"
+msgstr "Todos los de dentro se bajan"
+
+#: game/src/ui/command_menus.gd
+msgid "Exit all"
+msgstr "Salir todos"
+
+#: game/data/units/ae_hero.json
+msgid "Falcon Command Vehicle"
+msgstr "Vehículo de mando Halcón"
+
+#: game/data/units/ae_hero.json
+msgid "Field Command"
+msgstr "Mando de campaña"
+
+#: game/src/view/voice_lines.gd
+msgid "Field commander deployed."
+msgstr "Comandante de campo desplegado."
+
+#: game/src/ui/gauntlet_menu.gd
+msgid "Fight"
+msgstr "Combatir"
+
+#: game/data/commands/us_precision_strike.json
+msgid "Find, fix and finish from far away: rocket artillery and loitering-munition teams reach 20% farther and hit 15% harder, and recon drones, recon teams and the network center cost 25% less. No attack helicopters. Its own unit: the Precision Missile Launcher, which fires one heavy guided missile at a spotted target from farther than any other launcher."
+msgstr "Localizar, fijar y rematar desde lejos: la artillería de cohetes y los equipos de municiones merodeadoras llegan un 20% más lejos y golpean un 15% más fuerte, y los drones de reconocimiento, los equipos de reconocimiento y el centro de red cuestan un 25% menos. Sin helicópteros de ataque. Su unidad propia: el Lanzamisiles de Precisión, que dispara un misil guiado pesado contra un blanco localizado desde más lejos que cualquier otro lanzador."
+
+#: game/src/ui/command_menus.gd
+msgid "Fire at"
+msgstr "Disparar a"
+
+#: game/src/ui/radial_menu.gd
+msgid "Fire here"
+msgstr "Disparar aquí"
+
+#: game/data/buildings/ae_strike_package.json
+msgid "Four strike jets fly in from off the map and bomb the area. Fighters and air defense can shoot them down."
+msgstr "Cuatro aviones de ataque llegan desde fuera del mapa y bombardean la zona. Los cazas y la defensa antiaérea pueden derribarlos."
+
+#: game/src/ui/settings_menu.gd
+msgid "Frame rate limit"
+msgstr "Límite de fotogramas"
+
+#: game/src/ui/menu_sides.gd
+msgid "Free-for-all"
+msgstr "Todos contra todos"
+
+#: game/data/maps/frostwood/map.json
+msgid "Frostwood"
+msgstr "Bosque Helado"
+
+#: game/data/maps/frozen_bay/map.json
+msgid "Frozen Bay (2v2)"
+msgstr "Bahía Helada (2c2)"
+
+#: game/src/ui/settings_menu.gd
+msgid "Full"
+msgstr "Completo"
+
+#: game/src/ui/pause_menu.gd
+msgid "Game saved"
+msgstr "Partida guardada"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Game speed applies to games against the computer only."
+msgstr "La velocidad del juego solo se aplica a partidas contra la computadora."
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Game speed: %d%%"
+msgstr "Velocidad del juego: %d%%"
+
+#: game/src/ui/main_menu.gd
+msgid "Gauntlet"
+msgstr "Desafío"
+
+#: game/src/ui/gauntlet_menu.gd
+msgid "Gauntlet: seven commanders"
+msgstr "Desafío: siete comandantes"
+
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
+msgid "Getting the match so far..."
+msgstr "Recibiendo la partida hasta ahora..."
+
+#: game/src/ui/command_menus.gd
+msgid "Guard"
+msgstr "Escoltar"
+
+#: game/src/ui/radial_menu.gd
+msgid "Guard this"
+msgstr "Proteger esto"
+
+#: game/data/units/eu_hero.json
+msgid "Hacks an enemy building within 60 m: no production, research, power or fire for 30 s."
+msgstr "Hackea un edificio enemigo a menos de 60 m: sin producción, investigación, energía ni fuego durante 30 s."
+
+#: game/src/ui/main_menu.gd
+msgid "Hard"
+msgstr "Difícil"
+
+#: game/data/buildings/kp_heavy_missile_site.json
+msgid "Heavy Missile"
+msgstr "Misil pesado"
+
+#: game/data/commands/us_air_cavalry.json
+msgid "Helicopters and jets carry the fight: attack helicopters, tiltrotors and stealth fighters cost 20% less and take 20% more damage before they go down, and airbases cost 20% less. The armored brigades are thinner: main battle tanks cost 20% more, and there is no rocket artillery. Its own unit: the Heavy Gunship, a big armored helicopter with guided missiles and rocket salvos."
+msgstr "Helicópteros y cazas llevan el combate: los helicópteros de ataque, los convertiplanos y los cazas furtivos cuestan un 20% menos y aguantan un 20% más de daño, y las bases aéreas cuestan un 20% menos. Las brigadas blindadas son más escasas: los carros de combate cuestan un 20% más y no hay artillería de cohetes. Su unidad propia: el Helicóptero Artillado Pesado, un gran helicóptero blindado con misiles guiados y salvas de cohetes."
+
+#: game/src/editor/map_editor.gd
+msgid "Hill"
+msgstr "Colina"
+
+#: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
+msgid "Hold"
+msgstr "Mantener posición"
+
+#: game/data/commands/eu_bastion.json
+msgid "Hold the line: bunkers, point defenses and SAM sites cost 25% less, and air-defense vehicles reach 20% farther. No fighters. Its own unit: the Mortar Carrier, a tracked heavy mortar that fires quick shells on attackers in front of the line."
+msgstr "Mantener la línea: los búnkeres, las defensas de punto y las baterías SAM cuestan un 25% menos, y los vehículos antiaéreos llegan un 20% más lejos. Sin cazas. Su unidad propia: el Portamorteros, un mortero pesado sobre orugas que dispara proyectiles rápidos contra los atacantes frente a la línea."
+
+#: game/src/ui/lan_menu.gd
+msgid "Host a game on this device"
+msgstr "Crear una partida en este dispositivo"
+
+#: game/src/ui/lan_menu.gd
+msgid "Host address, e.g. 192.168.1.20"
+msgstr "Dirección del anfitrión, p. ej. 192.168.1.20"
+
+#: game/src/ui/lan_menu.gd
+msgid "Hosting. Other players join with: %s"
+msgstr "Partida creada. Los demás jugadores se unen con: %s"
+
+#: game/data/buildings/civilian_house.json game/src/editor/map_editor.gd
+msgid "House"
+msgstr "Casa"
+
+#: game/data/buildings/us_hypersonic_battery.json
+msgid "Hypersonic Strike"
+msgstr "Ataque hipersónico"
+
+#: game/src/view/voice_lines.gd
+msgid "Incoming strike. Take cover."
+msgstr "Ataque entrante. A cubierto."
+
+#: game/src/ui/settings_menu.gd
+msgid "Interface size"
+msgstr "Tamaño de la interfaz"
+
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
+msgid "Join"
+msgstr "Unirse"
+
+#: game/src/ui/lan_menu.gd
+msgid "Joined as player %d (team %d). Waiting for the host to start."
+msgstr "Unido como jugador %d (equipo %d). Esperando a que el anfitrión empiece."
+
+#: game/src/ui/online_menu.gd
+msgid "Joined room %s as player %d (team %d). Waiting for player 1 to start."
+msgstr "En la sala %s como jugador %d (equipo %d). Esperando a que el jugador 1 empiece."
+
+#: game/src/ui/touch_bar.gd
+msgid "Jump to where you're under attack (Backspace)"
+msgstr "Ir a donde te atacan (Retroceso)"
+
+#: game/src/ui/lan_menu.gd game/src/ui/main_menu.gd
+msgid "LAN game"
+msgstr "Partida en red local"
+
+#: game/src/ui/settings_menu.gd
+msgid "Language"
+msgstr "Idioma"
+
+#: game/data/units/us_hero.json
+msgid "Laser Designation"
+msgstr "Designación láser"
+
+#: game/data/units/ae_hero.json
+msgid "Launches 4 strike drones at a point the team can see within 100 m. Air defense can shoot them down."
+msgstr "Lanza 4 drones de ataque sobre un punto que el equipo vea a menos de 100 m. La defensa antiaérea puede derribarlos."
+
+#: game/data/operations.json
+msgid "Learn the basics in one short mission: move, build, train troops and attack."
+msgstr "Aprende lo básico en una misión corta: mover, construir, entrenar tropas y atacar."
+
+#: game/src/ui/credits_menu.gd
+msgid "License: %s\n"
+msgstr "Licencia: %s\n"
+
+#: game/data/upgrades/ae_lightning_drills.json
+msgid "Lightning Drills"
+msgstr "Ejercicios relámpago"
+
+#: game/src/ui/load_menu.gd game/src/ui/main_menu.gd
+msgid "Load game"
+msgstr "Cargar partida"
+
+#: game/src/main/save_loader.gd
+msgid "Loading saved game… %d%%"
+msgstr "Cargando partida guardada… %d%%"
+
+#: game/src/ui/gauntlet_menu.gd game/src/ui/operations_menu.gd
+msgid "Locked"
+msgstr "Bloqueado"
+
+#: game/src/editor/map_editor.gd
+msgid "Look: %s"
+msgstr "Aspecto: %s"
+
+#: game/src/ui/online_menu.gd
+msgid "Lost the connection to the relay."
+msgstr "Se perdió la conexión con el servidor."
+
+#: game/src/main/main.gd
+msgid "Lost the connection to the relay. The match can't go on."
+msgstr "Se perdió la conexión con el servidor. No se puede continuar."
+
+#: game/src/editor/map_editor.gd game/src/ui/main_menu.gd
+msgid "Map editor"
+msgstr "Editor de mapas"
+
+#: game/src/editor/map_editor.gd
+msgid "Map name"
+msgstr "Nombre del mapa"
+
+#: game/src/ui/main_menu.gd
+msgid "Map: %s   (tap to change)"
+msgstr "Mapa: %s   (toca para cambiar)"
+
+#: game/data/commands/kp_artillery_corps.json
+msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. There are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter."
+msgstr "Cañones en masa: los obuses y la artillería de cohetes llegan un 15% más lejos y cuestan un 15% menos, y el puesto de artillería cuesta un 25% menos. No hay aviones de ataque. Su unidad propia: el Cañón de Largo Alcance, un enorme cañón autopropulsado que bombardea blancos desde muy atrás del frente sin necesidad de observador."
+
+#: game/src/ui/hud.gd
+msgid "Menu"
+msgstr "Menú"
+
+#: game/data/maps/mill_river/map.json
+msgid "Mill River (2v2)"
+msgstr "Río del Molino (2c2)"
+
+#: game/src/editor/map_editor.gd
+msgid "Mirror: %s"
+msgstr "Espejo: %s"
+
+#: game/src/ui/main_menu.gd
+msgid "Mode: %s"
+msgstr "Modo: %s"
+
+#: game/src/ui/radial_menu.gd
+msgid "Move here"
+msgstr "Mover aquí"
+
+#: game/src/ui/touch_bar.gd
+msgid "Moves and attacks join the end of each unit's route instead of replacing it (Shift)"
+msgstr "Los movimientos y ataques se suman al final de la ruta de cada unidad en vez de reemplazarla (Mayús)"
+
+#: game/src/ui/mission_ui.gd
+msgid "New objective: %s"
+msgstr "Nuevo objetivo: %s"
+
+#: game/src/ui/command_menus.gd
+msgid "No fire"
+msgstr "Sin fuego"
+
+#: game/src/ui/replay_menu.gd
+msgid "No replays yet. Save one from the pause menu (or F9) during a match."
+msgstr "Aún no hay repeticiones. Guarda una desde el menú de pausa (o F9) durante una partida."
+
+#: game/src/ui/online_menu.gd
+msgid "No room with that code, or it's full or already playing (watching needs a free watch seat)."
+msgstr "No hay ninguna sala con ese código, o está llena o ya está jugando (para mirar hace falta un puesto de espectador libre)."
+
+#: game/src/ui/load_menu.gd
+msgid "No saved games yet. Save from the pause menu during a match."
+msgstr "Aún no hay partidas guardadas. Guarda desde el menú de pausa durante una partida."
+
+#: game/src/editor/map_editor.gd
+msgid "No saved maps yet."
+msgstr "Aún no hay mapas guardados."
+
+#: game/src/ui/main_menu.gd
+msgid "Normal"
+msgstr "Normal"
+
+#: game/src/data/match_config.gd
+msgid "North Korea"
+msgstr "Corea del Norte"
+
+#: game/src/editor/map_editor.gd
+msgid "Nothing to redo."
+msgstr "No hay nada que rehacer."
+
+#: game/src/editor/map_editor.gd
+msgid "Nothing to undo."
+msgstr "No hay nada que deshacer."
+
+#: game/src/ui/mission_ui.gd
+msgid "Objective complete: %s"
+msgstr "Objetivo cumplido: %s"
+
+#: game/src/ui/mission_ui.gd
+msgid "Objective failed: %s"
+msgstr "Objetivo fallido: %s"
+
+#: game/src/ui/mission_ui.gd
+msgid "Objectives"
+msgstr "Objetivos"
+
+#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd game/src/ui/skirmish_options_menu.gd
+msgid "Off"
+msgstr "No"
+
+#: game/data/maps/old_frontier/map.json
+msgid "Old Frontier"
+msgstr "Vieja Frontera"
+
+#: game/data/maps/old_town/map.json
+msgid "Old Town"
+msgstr "Casco Antiguo"
+
+#: game/src/editor/map_editor.gd game/src/ui/settings_menu.gd game/src/ui/skirmish_options_menu.gd
+msgid "On"
+msgstr "Sí"
+
+#: game/data/buildings/us_hypersonic_battery.json
+msgid "One heavy, precise missile with little warning. Very hard to shoot down."
+msgstr "Un misil pesado y preciso, con poco aviso. Muy difícil de derribar."
+
+#: game/src/ui/touch_bar.gd
+msgid "One-finger drag selects instead of panning"
+msgstr "Arrastrar con un dedo selecciona en vez de desplazar"
+
+#: game/src/ui/main_menu.gd game/src/ui/online_menu.gd
+msgid "Online game"
+msgstr "Partida en línea"
+
+#: game/src/editor/map_editor.gd
+msgid "Open a saved map"
+msgstr "Abrir un mapa guardado"
+
+#: game/src/editor/map_editor.gd
+msgid "Opened %s."
+msgstr "Abierto: %s."
+
+#: game/data/operations.json
+msgid "Operation Clear Sky"
+msgstr "Operación Cielo Despejado"
+
+#: game/data/operations.json
+msgid "Operation Homecoming"
+msgstr "Operación Regreso"
+
+#: game/data/operations.json
+msgid "Operation Long Watch"
+msgstr "Operación Larga Guardia"
+
+#: game/data/operations.json
+msgid "Operation Sandglass"
+msgstr "Operación Reloj de Arena"
+
+#: game/src/ui/operations_menu.gd
+msgid "Operation complete."
+msgstr "Operación completada."
+
+#: game/src/ui/main_menu.gd game/src/ui/operations_menu.gd
+msgid "Operations"
+msgstr "Operaciones"
+
+#: game/src/ui/main_menu.gd
+msgid "Options"
+msgstr "Opciones"
+
+#: game/src/view/voice_lines.gd
+msgid "Our forces are taking fire."
+msgstr "Nuestras fuerzas están bajo fuego."
+
+#: game/src/main/main.gd
+msgid "Out of sync with the other player at tick %d. A replay was saved to %s: please send it with a bug report."
+msgstr "Desincronizado con el otro jugador en el tick %d. Se guardó una repetición en %s: envíala con un informe de error."
+
+#: game/src/ui/main_menu.gd
+msgid "PROJECT ZERO HOUR"
+msgstr "PROJECT ZERO HOUR"
+
+#: game/src/ui/settings_menu.gd
+msgid "Pan at the screen edge (mouse)"
+msgstr "Desplazar en el borde de la pantalla (ratón)"
+
+#: game/data/units/us_hero.json
+msgid "Pathfinder Commander"
+msgstr "Comandante Explorador"
+
+#: game/src/ui/command_menus.gd
+msgid "Patrol"
+msgstr "Patrullar"
+
+#: game/src/ui/radial_menu.gd
+msgid "Patrol here"
+msgstr "Patrullar hasta aquí"
+
+#: game/src/ui/replay_bar.gd
+msgid "Pause"
+msgstr "Pausa"
+
+#: game/src/ui/pause_menu.gd
+msgid "Paused"
+msgstr "En pausa"
+
+#: game/data/maps/pine_ridge/map.json
+msgid "Pine Ridge (2v2)"
+msgstr "Cresta de Pinos (2c2)"
+
+#: game/src/ui/hud.gd
+msgid "Place"
+msgstr "Colocar"
+
+#: game/src/editor/map_doc.gd
+msgid "Place 2, 4 or 6 start positions (now %d)."
+msgstr "Coloca 2, 4 o 6 posiciones de inicio (ahora %d)."
+
+#: game/src/editor/map_editor.gd
+msgid "Place two or four starts, then rocks, supply sites and buildings; hills, water and bridges shape the ground. Right-click (or the Erase tool) removes."
+msgstr "Coloca dos o cuatro inicios, luego rocas, suministros y edificios; las colinas, el agua y los puentes dan forma al terreno. El clic derecho (o la herramienta Borrar) quita."
+
+#: game/src/editor/map_editor.gd game/src/ui/operations_menu.gd
+msgid "Play"
+msgstr "Jugar"
+
+#: game/src/ui/chat_box.gd game/src/ui/match_stats.gd game/src/ui/superweapon_timers.gd
+msgid "Player %d"
+msgstr "Jugador %d"
+
+#: game/src/main/main.gd
+msgid "Player %d is back."
+msgstr "El jugador %d ha vuelto."
+
+#: game/src/main/main.gd
+msgid "Player %d left the game. A computer took over."
+msgstr "El jugador %d ha abandonado la partida. La computadora ocupa su puesto."
+
+#: game/src/view/voice_lines.gd
+msgid "Power grid overloaded."
+msgstr "Red eléctrica sobrecargada."
+
+#: game/src/ui/match_stats.gd
+msgid "Powers used"
+msgstr "Poderes usados"
+
+#: game/data/commands/us_precision_strike.json
+msgid "Precision Strike Command"
+msgstr "Mando de Ataque de Precisión"
+
+#: game/data/upgrades/us_precision_targeting.json
+msgid "Precision Targeting"
+msgstr "Puntería de precisión"
+
+#: game/src/ui/settings_menu.gd
+msgid "Press a key..."
+msgstr "Pulsa una tecla..."
+
+#: game/src/ui/hud.gd
+msgid "Promoted to rank %d. New command powers: open the Commander panel."
+msgstr "Ascenso al rango %d. Nuevos poderes de mando: abre el panel del Comandante."
+
+#: game/src/view/voice_lines.gd
+msgid "Promotion received. New command powers available."
+msgstr "Ascenso recibido. Nuevos poderes de mando disponibles."
+
+#: game/src/ui/settings_menu.gd
+msgid "Quality preset"
+msgstr "Calidad"
+
+#: game/src/ui/touch_bar.gd
+msgid "Queue"
+msgstr "Cola"
+
+#: game/src/ui/main_menu.gd
+msgid "Quit"
+msgstr "Salir"
+
+#: game/src/ui/pause_menu.gd
+msgid "Quit to menu"
+msgstr "Salir al menú"
+
+#: game/src/ui/radial_menu.gd
+msgid "Rally here"
+msgstr "Punto de reunión aquí"
+
+#: game/data/units/kp_hero.json
+msgid "Rally the Troops"
+msgstr "Arengar a las tropas"
+
+#: game/src/ui/main_menu.gd
+msgid "Random"
+msgstr "Aleatorio"
+
+#: game/src/ui/commander_panel.gd game/src/ui/resource_bar.gd
+msgid "Rank %d"
+msgstr "Rango %d"
+
+#: game/data/upgrades/eu_rapid_reaction_drills.json
+msgid "Rapid Reaction Drills"
+msgstr "Ejercicios de reacción rápida"
+
+#: game/data/commands/eu_rapid_reaction.json
+msgid "Rapid Reaction Force"
+msgstr "Fuerza de Reacción Rápida"
+
+#: game/src/editor/map_editor.gd
+msgid "Ready to play: %d players."
+msgstr "Listo para jugar: %d jugadores."
+
+#: game/src/editor/map_editor.gd
+msgid "Redo"
+msgstr "Rehacer"
+
+#: game/src/ui/settings_menu.gd
+msgid "Reduced"
+msgstr "Reducido"
+
+#: game/src/ui/lan_menu.gd
+msgid "Rejoin my last game (host %s, player %d)"
+msgstr "Volver a mi última partida (anfitrión %s, jugador %d)"
+
+#: game/src/ui/online_menu.gd
+msgid "Rejoin my last match (room %s, player %d)"
+msgstr "Volver a mi última partida (sala %s, jugador %d)"
+
+#: game/src/main/match_rejoin.gd
+msgid "Rejoining the match… %d%%"
+msgstr "Volviendo a la partida… %d%%"
+
+#: game/src/ui/online_menu.gd
+msgid "Relay server address"
+msgstr "Dirección del servidor"
+
+#: game/src/ui/settings_menu.gd
+msgid "Render scale"
+msgstr "Escala de renderizado"
+
+#: game/src/ui/replay_bar.gd
+msgid "Replay %s"
+msgstr "Repetición %s"
+
+#: game/src/ui/pause_menu.gd
+msgid "Replay saved"
+msgstr "Repetición guardada"
+
+#: game/src/ui/main_menu.gd game/src/ui/replay_menu.gd
+msgid "Replays"
+msgstr "Repeticiones"
+
+#: game/src/ui/upgrade_menu.gd
+msgid "Research %s (%d credits)%s"
+msgstr "Investigar %s (%d créditos)%s"
+
+#: game/src/view/voice_lines.gd
+msgid "Research complete."
+msgstr "Investigación completada."
+
+#: game/src/ui/settings_menu.gd
+msgid "Reset"
+msgstr "Restablecer"
+
+#: game/src/ui/settings_menu.gd
+msgid "Reset all keys"
+msgstr "Restablecer todas las teclas"
+
+#: game/src/ui/pause_menu.gd game/src/ui/replay_bar.gd
+msgid "Resume"
+msgstr "Continuar"
+
+#: game/data/maps/riverside/map.json
+msgid "Riverside"
+msgstr "Ribera"
+
+#: game/src/editor/map_editor.gd
+msgid "Rock"
+msgstr "Roca"
+
+#: game/data/powers/kp_rocket_barrage.json game/data/units/kp_hero.json
+msgid "Rocket Barrage"
+msgstr "Andanada de cohetes"
+
+#: game/src/ui/online_menu.gd
+msgid "Room %s. Your friends join with this code."
+msgstr "Sala %s. Tus amigos se unen con este código."
+
+#: game/src/ui/online_menu.gd
+msgid "Room code, e.g. KQXB"
+msgstr "Código de sala, p. ej. KQXB"
+
+#: game/src/ui/commander_panel.gd
+msgid "Ruled out"
+msgstr "Descartado"
+
+#: game/src/ui/settings_menu.gd
+msgid "Running %d%%"
+msgstr "En curso %d%%"
+
+#: game/data/ai/personalities.json
+msgid "Rusher"
+msgstr "Asaltante"
+
+#: game/data/units/kp_infiltrators.json
+msgid "Sabotage"
+msgstr "Sabotaje"
+
+#: game/data/units/ae_sf_team.json game/data/units/kp_infiltrators.json
+msgid "Sabotages an enemy building within 8 m of its walls: no production, research, power or fire for 25 s."
+msgstr "Sabotea un edificio enemigo a menos de 8 m de sus muros: sin producción, investigación, energía ni fuego durante 25 s."
+
+#: game/data/maps/salt_flats/map.json
+msgid "Salt Flats (2v2)"
+msgstr "Salinas (2c2)"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Salvage crates: %s"
+msgstr "Cajas de chatarra: %s"
+
+#: game/src/ui/main_menu.gd
+msgid "Sandbox"
+msgstr "Zona de pruebas"
+
+#: game/src/editor/map_editor.gd
+msgid "Save"
+msgstr "Guardar"
+
+#: game/src/ui/pause_menu.gd
+msgid "Save game"
+msgstr "Guardar partida"
+
+#: game/src/ui/pause_menu.gd
+msgid "Save replay"
+msgstr "Guardar repetición"
+
+#: game/src/editor/map_editor.gd
+msgid "Saved as %s. It's in the skirmish map list."
+msgstr "Guardado como %s. Ya está en la lista de mapas de escaramuza."
+
+#: game/src/ui/touch_bar.gd
+msgid "Select every combat unit (Ctrl+A)"
+msgstr "Seleccionar todas las unidades de combate (Ctrl+A)"
+
+#: game/src/ui/command_menus.gd
+msgid "Sell for %d credits (half the price, less if damaged)"
+msgstr "Vender por %d créditos (la mitad del precio, menos si está dañado)"
+
+#: game/src/ui/command_menus.gd
+msgid "Sell?\ntap again"
+msgstr "¿Vender?\ntoca otra vez"
+
+#: game/src/ui/command_menus.gd
+msgid "Sell\n+%d"
+msgstr "Vender\n+%d"
+
+#: game/src/ui/main_menu.gd game/src/ui/pause_menu.gd game/src/ui/settings_menu.gd
+msgid "Settings"
+msgstr "Ajustes"
+
+#: game/src/ui/settings_menu.gd
+msgid "Shadows"
+msgstr "Sombras"
+
+#: game/data/commands/kp_shock_armor.json
+msgid "Shock Armor Corps"
+msgstr "Cuerpo Acorazado de Choque"
+
+#: game/data/upgrades/kp_shock_plating.json
+msgid "Shock Plating"
+msgstr "Blindaje de choque"
+
+#: game/data/units/us_hero.json
+msgid "Shorts out enemy vehicles and drones within 12 m of a point up to 30 m away: they can't move or fire for 12 s."
+msgstr "Cortocircuita vehículos y drones enemigos a menos de 12 m de un punto a hasta 30 m: no pueden moverse ni disparar durante 12 s."
+
+#: game/data/units/eu_hero.json
+msgid "Shuts down enemy vehicles and drones within 18 m of a point up to 70 m away: they can't move or fire for 10 s."
+msgstr "Apaga vehículos y drones enemigos a menos de 18 m de un punto a hasta 70 m: no pueden moverse ni disparar durante 10 s."
+
+#: game/src/editor/map_editor.gd
+msgid "Size: %d m"
+msgstr "Tamaño: %d m"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Skirmish options"
+msgstr "Opciones de escaramuza"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Small army"
+msgstr "Ejército pequeño"
+
+#: game/src/ui/settings_menu.gd
+msgid "Sound"
+msgstr "Sonido"
+
+#: game/data/commands/ae_desert_lightning.json
+msgid "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them. Its own unit: the Dune Hunter, a fast wheeled tank hunter with anti-tank missiles."
+msgstr "La velocidad es blindaje: los vehículos de incursión, los VCI y los equipos de fuerzas especiales se mueven un 15% más rápido, y los vehículos de incursión cuestan un 25% menos. Sin obuses ni artillería de cohetes: la fuerza avanza demasiado rápido para ellos. Su unidad propia: el Cazador de Dunas, un rápido cazacarros de ruedas con misiles antitanque."
+
+#: game/src/ui/command_menus.gd
+msgid "Spoof"
+msgstr "Engañar"
+
+#: game/src/ui/command_menus.gd
+msgid "Stance:\n%s"
+msgstr "Actitud:\n%s"
+
+#: game/src/editor/map_editor.gd
+msgid "Start"
+msgstr "Inicio"
+
+#: game/src/editor/map_doc.gd
+msgid "Start %d can't be reached from start 1."
+msgstr "No se puede llegar al inicio %d desde el inicio 1."
+
+#: game/src/editor/map_doc.gd
+msgid "Start 1 is on blocked ground."
+msgstr "El inicio 1 está en terreno bloqueado."
+
+#: game/src/ui/gauntlet_menu.gd
+msgid "Start over"
+msgstr "Empezar de nuevo"
+
+#: game/src/ui/main_menu.gd
+msgid "Start skirmish vs computer"
+msgstr "Escaramuza contra el ordenador"
+
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
+msgid "Start the match"
+msgstr "Empezar la partida"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Starting force: %s"
+msgstr "Fuerza inicial: %s"
+
+#: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
+msgid "Stop"
+msgstr "Detener"
+
+#: game/data/buildings/ae_strike_package.json
+msgid "Strike Package"
+msgstr "Paquete de ataque"
+
+#: game/src/ui/unit_hints.gd
+msgid "Strong against: %s."
+msgstr "Fuerte contra: %s."
+
+#: game/src/ui/main_menu.gd
+msgid "Style: %s"
+msgstr "Estilo: %s"
+
+#: game/src/ui/settings_menu.gd
+msgid "Subtitles for the announcer"
+msgstr "Subtítulos del anunciador"
+
+#: game/src/ui/skirmish_options_menu.gd
+msgid "Superweapons: %s"
+msgstr "Superarmas: %s"
+
+#: game/src/editor/map_editor.gd
+msgid "Supply"
+msgstr "Suministro"
+
+#: game/src/ui/selection_text.gd
+msgid "Supply site   %d credits left"
+msgstr "Punto de suministro   quedan %d créditos"
+
+#: game/src/ui/settings_menu.gd
+msgid "Surface detail"
+msgstr "Detalle de superficie"
+
+#: game/data/commands/ae_swarm_command.json
+msgid "Swarm Command"
+msgstr "Mando de Enjambre"
+
+#: game/data/upgrades/ae_swarm_tuning.json
+msgid "Swarm Tuning"
+msgstr "Ajuste de enjambre"
+
+#: game/src/ui/touch_bar.gd
+msgid "Tap: select group %d. Hold: store the selection as group %d"
+msgstr "Toca: seleccionar el grupo %d. Mantén: guardar la selección como grupo %d"
+
+#: game/data/ai/personalities.json
+msgid "Tech"
+msgstr "Tecnológico"
+
+#: game/src/ui/lan_menu.gd
+msgid "That game is over, or someone has the seat."
+msgstr "Esa partida ha terminado o alguien ocupa el puesto."
+
+#: game/src/ui/online_menu.gd
+msgid "That match is over, or someone has the seat."
+msgstr "Esa partida ha terminado o alguien ocupa el puesto."
+
+#: game/src/editor/map_doc.gd
+msgid "The %s at (%d, %d) can't be reached."
+msgstr "No se puede llegar a: %s en (%d, %d)."
+
+#: game/src/ui/lan_menu.gd
+msgid "The host has different game data or mods. Use the same version and mods on both devices."
+msgstr "El anfitrión tiene otros datos de juego o mods. Usa la misma versión y los mismos mods en los dos dispositivos."
+
+#: game/src/main/main.gd
+msgid "The host left the game. The match can't go on."
+msgstr "El anfitrión ha abandonado la partida. No se puede continuar."
+
+#: game/src/editor/map_doc.gd
+msgid "The house at (%d, %d) can't be reached."
+msgstr "No se puede llegar a la casa en (%d, %d)."
+
+#: game/src/main/main.gd
+msgid "The players have left. There's nothing more to watch."
+msgstr "Los jugadores se han ido. No queda nada que mirar."
+
+#: game/src/editor/map_doc.gd
+msgid "The supply site at (%d, %d) can't be reached."
+msgstr "No se puede llegar al punto de suministro en (%d, %d)."
+
+#: game/src/ui/command_menus.gd
+msgid "Then tap or click a point: guns with splash shell it until another order (or Ctrl+right-click)"
+msgstr "Luego toca o haz clic en un punto: las armas de área lo bombardean hasta otra orden (o Ctrl+clic derecho)"
+
+#: game/src/ui/command_menus.gd
+msgid "Then tap or click the far end of the route"
+msgstr "Luego toca o haz clic en el final de la ruta"
+
+#: game/src/ui/command_menus.gd
+msgid "Then tap or click the target point"
+msgstr "Luego toca o haz clic en el punto objetivo"
+
+#: game/src/ui/command_menus.gd
+msgid "Then tap or click the unit or building to guard (key G)"
+msgstr "Luego toca o haz clic en la unidad o el edificio que escoltar (tecla G)"
+
+#: game/src/ui/command_menus.gd
+msgid "Then tap or click: enemy drones there fly off course and may attack their own side"
+msgstr "Luego toca o haz clic: los drones enemigos de esa zona pierden el rumbo y pueden atacar a su propio bando"
+
+#: game/src/editor/map_doc.gd
+msgid "There is no room for player %d's base at start %d."
+msgstr "No hay sitio para la base del jugador %d en el inicio %d."
+
+#: game/data/maps/three_bridges/map.json
+msgid "Three Bridges"
+msgstr "Tres Puentes"
+
+#: game/data/operations.json
+msgid "Training"
+msgstr "Entrenamiento"
+
+#: game/data/ai/personalities.json
+msgid "Turtle"
+msgstr "Tortuga"
+
+#: game/data/buildings/eu_cruise_battery.json
+msgid "Twelve low-flying cruise missiles on the area. Short-range air defense near the target can stop them."
+msgstr "Doce misiles de crucero a baja altura sobre la zona. La defensa antiaérea de corto alcance cerca del objetivo puede detenerlos."
+
+#: game/data/maps/twin_ridge/map.json
+msgid "Twin Ridge"
+msgstr "Cresta Doble"
+
+#: game/src/ui/lan_menu.gd
+msgid "Type the host's address first."
+msgstr "Escribe primero la dirección del anfitrión."
+
+#: game/src/ui/online_menu.gd
+msgid "Type the relay server's address first."
+msgstr "Escribe primero la dirección del servidor."
+
+#: game/src/ui/online_menu.gd
+msgid "Type the room code first."
+msgstr "Escribe primero el código de la sala."
+
+#: game/src/data/match_config.gd
+msgid "UAE"
+msgstr "EAU"
+
+#: game/src/editor/map_editor.gd
+msgid "Undo"
+msgstr "Deshacer"
+
+#: game/src/view/voice_lines.gd
+msgid "Unit deployed."
+msgstr "Unidad desplegada."
+
+#: game/src/ui/match_stats.gd
+msgid "Units built"
+msgstr "Unidades fabricadas"
+
+#: game/src/ui/match_stats.gd
+msgid "Units lost"
+msgstr "Unidades perdidas"
+
+#: game/data/units/ae_hero.json
+msgid "Units within 25 m get 30% of their health back and reload 20% faster for 15 s."
+msgstr "Las unidades a menos de 25 m recuperan el 30% de su salud y recargan un 20% más rápido durante 15 s."
+
+#: game/data/units/kp_hero.json
+msgid "Units within 30 m get a quarter of their health back and reload 25% faster for 15 s."
+msgstr "Las unidades a menos de 30 m recuperan una cuarta parte de su salud y recargan un 25% más rápido durante 15 s."
+
+#: game/src/ui/replay_menu.gd
+msgid "Unknown map"
+msgstr "Mapa desconocido"
+
+#: game/src/ui/settings_menu.gd
+msgid "Unlimited"
+msgstr "Sin límite"
+
+#: game/src/ui/command_menus.gd
+msgid "Unload"
+msgstr "Descargar"
+
+#: game/src/ui/hud.gd
+msgid "VICTORY"
+msgstr "VICTORIA"
+
+#: game/src/main/main.gd
+msgid "Victory"
+msgstr "Victoria"
+
+#: game/src/view/voice_lines.gd
+msgid "Victory. The field is ours."
+msgstr "Victoria. El campo es nuestro."
+
+#: game/src/view/voice_lines.gd
+msgid "Warning. Hostile fire on our base."
+msgstr "Atención. Fuego enemigo sobre nuestra base."
+
+#: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
+msgid "Watch"
+msgstr "Mirar"
+
+#: game/src/ui/main_menu.gd
+msgid "Watch computers"
+msgstr "Ver a las computadoras"
+
+#: game/src/ui/online_menu.gd
+msgid "Watching room %s. The match starts when player 1 starts it."
+msgstr "Mirando la sala %s. La partida empieza cuando el jugador 1 la inicie."
+
+#: game/src/editor/map_editor.gd
+msgid "Water"
+msgstr "Agua"
+
+#: game/src/view/voice_lines.gd
+msgid "We lost a structure."
+msgstr "Hemos perdido una estructura."
+
+#: game/src/ui/unit_hints.gd
+msgid "Weak to: %s."
+msgstr "Débil ante: %s."
+
+#: game/src/ui/operations_menu.gd
+msgid "Won"
+msgstr "Ganada"
+
+#: game/src/ui/match_stats.gd
+msgid "You"
+msgstr "Tú"
+
+#: game/src/ui/main_menu.gd
+msgid "You: %s"
+msgstr "Tú: %s"
+
+#: game/src/main/main.gd
+msgid "Your ally is on the way."
+msgstr "Tu aliado va en camino."
+
+#: game/src/ui/credits_menu.gd
+msgid "[b]%s[/b]\nMade by %s.\n%s\n\n"
+msgstr "[b]%s[/b]\nHecho por %s.\n%s\n\n"
+
+#: game/src/ui/credits_menu.gd
+msgid "[b]Godot Engine[/b]\n%s\n\n[b]Third-party components in the engine[/b]\n"
+msgstr "[b]Godot Engine[/b]\n%s\n\n[b]Componentes de terceros del motor[/b]\n"
+
+#: game/src/ui/credits_menu.gd
+msgid "[b]Licenses[/b]\nCode: %s\nArt, sound, maps and data: %s\n\n"
+msgstr "[b]Licencias[/b]\nCódigo: %s\nArte, sonido, mapas y datos: %s\n\n"
+
+#: game/src/ui/selection_text.gd
+msgid "\n%d in mixed groups: faster reload"
+msgstr "\n%d en grupos mixtos: recarga más rápida"
+
+#: game/src/ui/selection_text.gd
+msgid "\nCollapsed: builders can repair it (open again at %d%%)"
+msgstr "\nDerrumbado: los constructores pueden repararlo (se abre al %d%%)"
+
+#: game/src/ui/selection_text.gd
+msgid "\nInside: %d / %d"
+msgstr "\nDentro: %d / %d"
+
+#: game/src/ui/selection_text.gd
+msgid "\nQueue: %s (%d%%)%s"
+msgstr "\nCola: %s (%d%%)%s"
+
+#: game/src/ui/unit_hints.gd
+msgid "air defense"
+msgstr "defensa antiaérea"
+
+#: game/src/ui/unit_hints.gd
+msgid "aircraft"
+msgstr "aeronaves"
+
+#: game/src/ui/unit_hints.gd
+msgid "anti-tank weapons"
+msgstr "armas antitanque"
+
+#: game/src/ui/unit_hints.gd
+msgid "artillery and explosives"
+msgstr "artillería y explosivos"
+
+#: game/src/ui/unit_hints.gd
+msgid "autocannons"
+msgstr "cañones automáticos"
+
+#: game/src/ui/command_menus.gd
+msgid "building"
+msgstr "el edificio"
+
+#: game/src/ui/unit_hints.gd
+msgid "buildings"
+msgstr "edificios"
+
+#: game/src/ui/unit_hints.gd
+msgid "counter-drone weapons"
+msgstr "armas antidrón"
+
+#: game/src/ui/unit_hints.gd
+msgid "drones"
+msgstr "drones"
+
+#: game/src/ui/main_menu.gd
+msgid "early development build"
+msgstr "versión temprana de desarrollo"
+
+#: game/src/ui/unit_hints.gd
+msgid "infantry"
+msgstr "infantería"
+
+#: game/src/ui/unit_hints.gd
+msgid "light vehicles"
+msgstr "vehículos ligeros"
+
+#: game/src/ui/command_menus.gd
+msgid "needs %s"
+msgstr "requiere %s"
+
+#: game/src/ui/command_menus.gd
+msgid "needs commander rank %d"
+msgstr "requiere rango de comandante %d"
+
+#: game/src/ui/command_menus.gd
+msgid "only one at a time"
+msgstr "solo uno a la vez"
+
+#: game/src/ui/unit_hints.gd
+msgid "rifles and machine guns"
+msgstr "fusiles y ametralladoras"
+
+#: game/src/ui/unit_hints.gd
+msgid "tanks"
+msgstr "tanques"
+
+#: game/src/ui/command_menus.gd
+msgid "target point"
+msgstr "punto objetivo"
+
+#: game/src/ui/unit_hints.gd
+msgid "thermobaric weapons"
+msgstr "armas termobáricas"
+
+#: game/src/ui/lan_menu.gd
+msgid "this device's address"
+msgstr "la dirección de este dispositivo"

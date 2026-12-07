@@ -1,0 +1,13 @@
+{
+  "id": "dune_hunter_missile",
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "damage": 165,
+  "damage_type": "anti_tank",
+  "range_cm": 5500,
+  "reload_ms": 3500,
+  "projectile": "guided",
+  "targets": [
+    "ground"
+  ],
+  "projectile_speed_cm_per_s": 8000
+}

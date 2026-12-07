@@ -1,0 +1,25 @@
+{
+  "id": "us_network_center",
+  "faction": "us",
+  "name": "Battle Network Center",
+  "description": "Ties sensors and shooters together. Researches Networked Fires: longer range for rocket artillery and loitering munitions.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 1600,
+  "cost": 1500,
+  "footprint_cells": [
+    3,
+    3
+  ],
+  "build_time_ms": 20000,
+  "power": -3,
+  "vision_cm": 3000,
+  "requires": [
+    "us_vehicle_depot"
+  ],
+  "produces": [],
+  "visual": {
+    "model": "res://assets/models/buildings/us_network_center.glb",
+    "icon": "res://assets/icons/buildings/us_network_center.png"
+  }
+}

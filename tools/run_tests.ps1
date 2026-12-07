@@ -13,4 +13,7 @@ function Run-Step($title, $arguments) {
 Run-Step "Importing assets" @("--headless", "--path", "game", "--import")
 Run-Step "Unit tests" @("--headless", "--path", "game", "--script", "res://tests/run_tests.gd")
 Run-Step "Smoke test (main scene)" @("--headless", "--path", "game", "--script", "res://tests/smoke_main.gd")
+Run-Step "Smoke test (menus)" @("--headless", "--path", "game", "--script", "res://tests/smoke_menu.gd")
+Run-Step "Smoke test (LAN lockstep)" @("--headless", "--path", "game", "--script", "res://tests/smoke_lan.gd")
+Run-Step "Smoke test (six-person games and watchers)" @("--headless", "--path", "game", "--script", "res://tests/smoke_watch.gd")
 Write-Host "== All tests passed"

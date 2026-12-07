@@ -1,0 +1,24 @@
+{
+  "id": "kp_rocket_artillery",
+  "faction": "kp",
+  "role": "artillery",
+  "name": "Heavy Rocket Launcher",
+  "armor_class": "light_vehicle",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 420,
+  "cost": 1100,
+  "speed_cm_per_s": 650,
+  "radius_cm": 300,
+  "vision_cm": 3500,
+  "build_time_ms": 18000,
+  "requires": [],
+  "weapons": [
+    "kp_heavy_rockets"
+  ],
+  "turn_rate_deg_per_s": 80,
+  "_doc": "P3-01: unguided heavy rockets: wide splash, no spotter needed, long reload.",
+  "visual": {
+    "model": "res://assets/models/units/kp_rocket_artillery.glb",
+    "icon": "res://assets/icons/units/kp_rocket_artillery.png"
+  }
+}

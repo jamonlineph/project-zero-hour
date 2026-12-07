@@ -1,0 +1,171 @@
+{
+  "id": "op_sandglass_1",
+  "name": "Operation Sandglass 1: Oil and Water",
+  "map": "desert_crossroads",
+  "victory": "mission",
+  "players": [
+    {
+      "id": 1,
+      "team": 1,
+      "faction": "ae",
+      "credits": 5000
+    },
+    {
+      "id": 2,
+      "team": 2,
+      "faction": "kp",
+      "credits": 0
+    }
+  ],
+  "spawns": [
+    {
+      "def": "ae_command_hq",
+      "player": 1,
+      "x_m": 40,
+      "y_m": 200,
+      "tag": "hq"
+    },
+    {
+      "def": "ae_engineer",
+      "player": 1,
+      "x_m": 52,
+      "y_m": 194
+    },
+    {
+      "def": "ae_logistics_truck",
+      "player": 1,
+      "x_m": 52,
+      "y_m": 200
+    },
+    {
+      "def": "ae_raider",
+      "player": 1,
+      "x_m": 62,
+      "y_m": 196,
+      "count": 2,
+      "step_y_m": 8
+    },
+    {
+      "def": "ae_rifle_squad",
+      "player": 1,
+      "x_m": 56,
+      "y_m": 212,
+      "count": 2,
+      "step_x_m": 6
+    },
+    {
+      "def": "kp_drone_launch_site",
+      "player": 2,
+      "x_m": 205,
+      "y_m": 70,
+      "tag": "launch_site"
+    },
+    {
+      "def": "kp_sam_site",
+      "player": 2,
+      "x_m": 222,
+      "y_m": 66
+    },
+    {
+      "def": "kp_infantry_squad",
+      "player": 2,
+      "x_m": 196,
+      "y_m": 76,
+      "count": 3,
+      "step_y_m": 6
+    },
+    {
+      "def": "kp_shorad",
+      "player": 2,
+      "x_m": 190,
+      "y_m": 64
+    }
+  ],
+  "mission": {
+    "title": "Oil and Water",
+    "briefing": "The rogue command's drones have been flying from the desert in the north-east, hitting the desalination plants the whole coast drinks from.\n\nThe fund pays for what you build here: secure an oil field to keep the money coming, then find and destroy the drone launch site.",
+    "objectives": [
+      {
+        "id": "oil",
+        "text": "Secure an oil field",
+        "kind": "capture",
+        "def": "oil_field"
+      },
+      {
+        "id": "site",
+        "text": "Destroy the drone launch site in the north-east",
+        "kind": "destroy",
+        "tag": "launch_site",
+        "after": "oil"
+      },
+      {
+        "id": "hq",
+        "text": "Keep your command HQ standing",
+        "kind": "protect",
+        "tag": "hq"
+      }
+    ],
+    "triggers": [
+      {
+        "at_s": 3,
+        "message": "Command: infantry can take the oil field west of the base. Banked credits earn interest in the sovereign fund."
+      },
+      {
+        "at_s": 150,
+        "message": "Drone teams heading for the base!",
+        "spawn": [
+          {
+            "def": "kp_loitering_team",
+            "player": 2,
+            "x_m": 216,
+            "y_m": 150,
+            "count": 2,
+            "step_y_m": 6,
+            "attack_m": [
+              40,
+              200
+            ]
+          },
+          {
+            "def": "kp_infantry_squad",
+            "player": 2,
+            "x_m": 216,
+            "y_m": 166,
+            "count": 2,
+            "step_y_m": 6,
+            "attack_m": [
+              40,
+              200
+            ]
+          }
+        ]
+      },
+      {
+        "after": "oil",
+        "message": "The oil is flowing. Now the launch site: it's well defended against aircraft, so go in on the ground."
+      },
+      {
+        "at_s": 360,
+        "message": "Armor coming from the north.",
+        "spawn": [
+          {
+            "def": "kp_mbt",
+            "player": 2,
+            "x_m": 216,
+            "y_m": 110,
+            "count": 3,
+            "step_y_m": 6,
+            "attack_m": [
+              40,
+              200
+            ]
+          }
+        ]
+      },
+      {
+        "after": "site",
+        "message": "The launch site is gone. The coast can breathe again."
+      }
+    ]
+  }
+}

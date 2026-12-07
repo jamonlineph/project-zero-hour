@@ -1,0 +1,90 @@
+{
+  "id": "op_homecoming_2",
+  "name": "Operation Homecoming 2: The Last Gun",
+  "map": "riverside",
+  "victory": "mission",
+  "players": [
+    {
+      "id": 1,
+      "team": 1,
+      "faction": "kp",
+      "credits": 10000
+    },
+    {
+      "id": 2,
+      "team": 2,
+      "faction": "kp",
+      "credits": 6000,
+      "ai": "kp_default",
+      "difficulty": "normal",
+      "personality": "rusher"
+    }
+  ],
+  "spawns": [
+    {
+      "def": "kp_command_hq",
+      "player": 1,
+      "x_m": 36,
+      "y_m": 128,
+      "tag": "hq"
+    },
+    {
+      "def": "kp_engineer",
+      "player": 1,
+      "x_m": 48,
+      "y_m": 122
+    },
+    {
+      "def": "kp_logistics_truck",
+      "player": 1,
+      "x_m": 48,
+      "y_m": 128
+    },
+    {
+      "def": "kp_command_hq",
+      "player": 2,
+      "x_m": 220,
+      "y_m": 128
+    },
+    {
+      "def": "kp_engineer",
+      "player": 2,
+      "x_m": 208,
+      "y_m": 122
+    },
+    {
+      "def": "kp_logistics_truck",
+      "player": 2,
+      "x_m": 208,
+      "y_m": 128
+    }
+  ],
+  "mission": {
+    "title": "The Last Gun",
+    "briefing": "What is left of the renegade command has gathered at the river crossing, with everything it could carry. It will throw it all at you early.\n\nSurvive their first rush, then destroy their base. Both bridges matter: hold one, and you choose where the fight happens.",
+    "objectives": [
+      {
+        "id": "base",
+        "text": "Destroy the renegade base across the river",
+        "kind": "eliminate",
+        "player": 2
+      },
+      {
+        "id": "hq",
+        "text": "Keep your command HQ standing",
+        "kind": "protect",
+        "tag": "hq"
+      }
+    ],
+    "triggers": [
+      {
+        "at_s": 3,
+        "message": "Command: trench lines are cheap and the river is wide. Make them come to you first."
+      },
+      {
+        "after": "base",
+        "message": "The renegade command is finished. Operation Homecoming is complete."
+      }
+    ]
+  }
+}

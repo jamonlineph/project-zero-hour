@@ -1,0 +1,22 @@
+{
+  "id": "us_air_cavalry",
+  "faction": "us",
+  "name": "Air Cavalry Command",
+  "description": "Helicopters and jets carry the fight: attack helicopters, tiltrotors and stealth fighters cost 20% less and take 20% more damage before they go down, and airbases cost 20% less. The armored brigades are thinner: main battle tanks cost 20% more, and there is no rocket artillery. Its own unit: the Heavy Gunship, a big armored helicopter with guided missiles and rocket salvos.",
+  "upgrades": [
+    "us_air_cavalry_training"
+  ],
+  "cost_percent": {
+    "us_attack_heli": -20,
+    "us_tiltrotor": -20,
+    "us_stealth_fighter": -20,
+    "us_airbase": -20,
+    "us_mbt": 20
+  },
+  "banned": [
+    "us_rocket_artillery"
+  ],
+  "units": {
+    "us_heavy_gunship": 2
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "id": "airfield",
+  "name": "Airfield",
+  "_doc": "A 1v1 temperate map (P3-23c), its feature an abandoned airbase in the middle: a long open runway runs east-west between the bases, lined with hangars infantry can hold, and the old control tower (a data center) watches over it. A fence rings the airfield, open at the runway's ends and at gates north and south. Mirrored across x = 128.",
+  "skirmish": true,
+  "biome": "temperate",
+  "width_m": 256,
+  "height_m": 256,
+  "_terrain_doc": "height.r16 is built from terrain_gen by tools/make_heightmap.py: gentle hills outside the fence; the airfield stays level.",
+  "height": "height.r16",
+  "height_scale_cm": 800,
+  "max_step_cm": 100,
+  "terrain_gen": {
+    "base_m": 2.0,
+    "hills": [
+      [
+        26,
+        36,
+        16,
+        1.0
+      ],
+      [
+        26,
+        220,
+        16,
+        1.0
+      ],
+      [
+        50,
+        128,
+        10,
+        0.5
+      ]
+    ],
+    "raise_obstacles_m": 0.6,
+    "mirror_x": true
+  },
+  "_obstacles_doc": "Fence segments and copses [x_m, y_m, w_m, h_m], west side first, then their mirrors.",
+  "obstacles_m": [
+    [
+      70,
+      80,
+      36,
+      2
+    ],
+    [
+      70,
+      174,
+      36,
+      2
+    ],
+    [
+      68,
+      82,
+      2,
+      30
+    ],
+    [
+      68,
+      144,
+      2,
+      30
+    ],
+    [
+      20,
+      90,
+      14,
+      10
+    ],
+    [
+      20,
+      156,
+      14,
+      10
+    ],
+    [
+      150,
+      80,
+      36,
+      2
+    ],
+    [
+      150,
+      174,
+      36,
+      2
+    ],
+    [
+      186,
+      82,
+      2,
+      30
+    ],
+    [
+      186,
+      144,
+      2,
+      30
+    ],
+    [
+      222,
+      90,
+      14,
+      10
+    ],
+    [
+      222,
+      156,
+      14,
+      10
+    ]
+  ],
+  "_civilian_doc": "Hangars [x_m, y_m, w_m, h_m, roof_height_m] (garrisonable, P3-05) north and south of the runway, west side first, then their mirrors.",
+  "civilian_buildings_m": [
+    [
+      86,
+      98,
+      16,
+      12,
+      7
+    ],
+    [
+      86,
+      146,
+      16,
+      12,
+      7
+    ],
+    [
+      108,
+      98,
+      14,
+      12,
+      7
+    ],
+    [
+      108,
+      146,
+      14,
+      12,
+      7
+    ],
+    [
+      154,
+      98,
+      16,
+      12,
+      7
+    ],
+    [
+      154,
+      146,
+      16,
+      12,
+      7
+    ],
+    [
+      134,
+      98,
+      14,
+      12,
+      7
+    ],
+    [
+      134,
+      146,
+      14,
+      12,
+      7
+    ]
+  ],
+  "_neutral_doc": "Capturable neutral buildings [building_id, x_m, y_m], west side first, then mirrors, then the control tower (a data center) on the middle line.",
+  "neutral_buildings": [
+    [
+      "oil_field",
+      24,
+      30
+    ],
+    [
+      "cell_tower",
+      100,
+      60
+    ],
+    [
+      "field_hospital",
+      100,
+      200
+    ],
+    [
+      "rail_depot",
+      40,
+      232
+    ],
+    [
+      "oil_field",
+      232,
+      30
+    ],
+    [
+      "cell_tower",
+      156,
+      60
+    ],
+    [
+      "field_hospital",
+      156,
+      200
+    ],
+    [
+      "rail_depot",
+      216,
+      232
+    ],
+    [
+      "data_center",
+      128,
+      88
+    ]
+  ],
+  "roads_m": [[8, 36, 128, 103, 131, 220, 128],
+    [6, 104, 104, 103, 111, 36, 128],
+    [6, 104, 152, 103, 145, 36, 128],
+    [6, 151, 104, 153, 111, 220, 128],
+    [6, 151, 152, 153, 145, 220, 128]],
+  "start_positions_m": [
+    [
+      36,
+      128
+    ],
+    [
+      220,
+      128
+    ]
+  ],
+  "_supply_doc": "Per side: a safe site by the base, north-west and south-west expansions, and one on the runway.",
+  "supply_sites_m": [
+    [
+      58,
+      118,
+      30000
+    ],
+    [
+      34,
+      52,
+      15000
+    ],
+    [
+      34,
+      206,
+      15000
+    ],
+    [
+      100,
+      128,
+      15000
+    ],
+    [
+      198,
+      118,
+      30000
+    ],
+    [
+      222,
+      52,
+      15000
+    ],
+    [
+      222,
+      206,
+      15000
+    ],
+    [
+      156,
+      128,
+      15000
+    ]
+  ]
+}
