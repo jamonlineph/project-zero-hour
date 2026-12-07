@@ -29,6 +29,7 @@ if HERE not in sys.path:
 
 import sf_common as common  # noqa: E402
 import sf_finish  # noqa: E402
+import sf_markings  # noqa: E402
 from sf_generators import ARCHETYPES  # noqa: E402
 
 REPO = os.path.dirname(HERE)
@@ -77,6 +78,7 @@ def build_one(spec, palette, args):
     rows.append(manifest_row(glb_rel, spec["id"]))
 
     if not args.no_icons or args.sheets:
+        sf_markings.hide_for_icons()
         sf_finish.render_look(spec["archetype"] == "building")
         sf_finish.icon_lights()
     if not args.no_icons:

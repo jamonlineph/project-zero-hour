@@ -37,7 +37,7 @@ Every item below is built from our own designs, generated or commissioned, under
 | Area | Today | Status |
 |---|---|---|
 | Camera angle and zoom | 55° pitch, zoom, rotate | ✅ |
-| Unit models | Generated in Blender, art pass 2: textures, baked shading, team colors | ◐ |
+| **Unit models** | Generated in Blender, art pass 2: textures, baked shading, team colors. ✅ 2026-12-07 (P4-20c): every truck role has its own outline (missile racks, raised launch tube, long howitzer barrel with spades, standing canisters, twin guns, armored troop box, sensor masts), checked in a black-on-white sheet of all 86 units; every vehicle and aircraft wears its faction's insignia and its own number; armor panel and concrete block normal maps on the High preset | ✅ |
 | **Buildings** | ✅ 2026-12-05 (P4-20): each faction has its own architecture (glass and parapets; leaning concrete and camouflage nets; stepped desert blocks and domes; pitched roofs and solar panels). ✅ 2026-12-07 (P4-20b): each role has its own outline on top (watchtower, gantry crane, cooling tower, control tower, tower crane, drone catapult, radome) | ✅ |
 | **Animations** | ✅ 2026-12-05 (P4-20): gun recoil, aircraft banking, turning dishes, smoking stacks. ✅ 2026-12-07 (P4-20b): wheels roll, tracks run, dishes turn in place, steam from cooling towers | ✅ |
 | **Battle effects** | ✅ 2026-12-01 (P4-11): textured fireballs, smoke, fire, sparks, debris, dust, scorch marks, shockwave rings; shells and missiles visible in flight with trails | ✅ |

@@ -13,6 +13,7 @@ The options, part names and pivots are the same as before (turret, barrel,
 muzzle_0, upg_*), so the game and its tests see no difference.
 """
 
+import sf_markings  # noqa: E402  (marking plates, P4-20c)
 from sf_common import box, chamfer_box, cylinder, empty, loft, set_origin
 
 
@@ -50,6 +51,11 @@ def tracked(spec, palette):
         for side, sx in (("l", -1), ("r", 1)):
             box(f"team_panel_{side}", (0.06, length * 0.5, track_h * 0.32),
                 (sx * (width / 2 + 0.07), 0, fender_z - track_h * 0.12), m["team"], hull)
+        # Markings on the skirts, either side of the team panel (P4-20c).
+        mk = sf_markings.materials()
+        size = min(track_h * 0.55, 0.6)
+        sf_markings.pair("number", width / 2 + 0.1, length * 0.33, fender_z - track_h * 0.12, *sf_markings.number_size(size * 0.6), mk["number"], hull)
+        sf_markings.pair("insignia", width / 2 + 0.1, -length * 0.33, fender_z - track_h * 0.12, size, size, mk["insignia"], hull)
         return
 
     ts = spec.get("turret_scale", 1.0)
@@ -66,6 +72,15 @@ def tracked(spec, palette):
                    (-tw * 0.3, front + t_l * 0.12), (-tw, front + t_l * 0.44)],
                   hull_top + t_h, m["body"], parent=hull)
     _turret_details(m, turret, t_w, t_l, t_h, t_y, hull_top)
+    # Markings on the turret sides (P4-20c), painted on the team panel
+    # (_turret_details): the number forward, the insignia back. Anywhere
+    # else on the side the panel, which stands out from the leaning wall,
+    # would hide them.
+    mk = sf_markings.materials()
+    side_x, side_z = t_w / 2 + 0.055, hull_top + t_h * 0.55
+    sf_markings.pair("number", side_x, t_y - t_l * 0.06, side_z, *sf_markings.number_size(min(t_h * 0.42, 0.45)), mk["number"], turret)
+    ins = min(t_h * 0.48, t_l * 0.2, 0.9)
+    sf_markings.pair("insignia", side_x, t_y + t_l * 0.24, side_z, ins, ins, mk["insignia"], turret)
 
     barrel_len = spec.get("barrel_length", length * 0.62)
     barrel_r = spec.get("barrel_radius", 0.1)
@@ -93,6 +108,7 @@ def tracked(spec, palette):
     set_origin(turret, (0, t_y, hull_top))
     if barrel_len > 0:
         set_origin(barrel, (0, front, gun_z))
+        barrel.rotation_euler = (-spec.get("barrel_pitch", 0.0), 0, 0)   # a mortar's tube stands steep (P4-20c)
 
 
 def _running_gear(m, hull, length, width, track_w, track_h, fender_z):

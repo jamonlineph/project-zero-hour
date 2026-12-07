@@ -14,6 +14,7 @@ rotor_l and rotor_r, so the view can spin them.
 import bmesh
 from mathutils import Vector
 
+import sf_markings  # noqa: E402  (marking plates, P4-20c)
 from sf_common import _object_from_bmesh, box, chamfer_box, cylinder, empty, loft, prism_x, set_origin, sphere
 
 
@@ -86,6 +87,11 @@ def heli(spec, palette):
         cylinder(f"skid_{side}", 0.05, length * 0.6, (sx * width * 0.62, y0 + length * 0.4, 0.05), m["metal"], axis="Y", segments=6, parent=body)
         for k, ky in enumerate((0.25, 0.55)):
             box(f"strut_{side}{k}", (0.06, 0.06, lift + 0.05), (sx * width * 0.56, y0 + length * ky, (lift + 0.05) / 2), m["metal"], body)
+    # Markings (P4-20c): the insignia behind the team panel, the number on the fin.
+    mk = sf_markings.materials()
+    ins = min(h * 0.42, length * 0.1)
+    sf_markings.pair("insignia", width / 2, y0 + length * 0.6, lift + h * 0.5, ins, ins, mk["insignia"], body)
+    sf_markings.pair("number", 0.04, tail_y - length * 0.034, tail_z + h * 0.3, *sf_markings.number_size(min(h * 0.2, length * 0.04)), mk["number"], body)
     deck_y = y0 + length * (0.45 if transport else 0.5)
     chamfer_box("engine", (width * 0.8, length * 0.26, h * 0.22), (0, deck_y, lift + h + h * 0.1), m["accent"], 0.05, body)
     box("team_roof", (width * 0.6, length * 0.16, 0.03), (0, deck_y + length * 0.04, lift + h + h * 0.22), m["team"], body)
@@ -138,6 +144,7 @@ def jet(spec, palette):
     if spec.get("canopy", True):
         prism_x("canopy", [(y0 + length * 0.14, lift + h * 0.8), (y0 + length * 0.22, lift + h * 1.35),
                            (y0 + length * 0.34, lift + h * 1.3), (y0 + length * 0.4, lift + h * 0.95)], width * 0.55, m["glass"], parent=body)
+    mk = sf_markings.materials()
     sweep = 0.62 if stealth else 0.5
     root_front, root_back = y0 + length * 0.42, y0 + length * 0.85
     tip_x = size * (0.62 if stealth else 0.7)
@@ -147,6 +154,13 @@ def jet(spec, palette):
         if sx > 0:
             outline.reverse()
         plate(f"wing_{side}", outline, 0.08, lift + h * 0.5, m["accent"], body)
+        # The insignia on top of each wing, a third of the way out (P4-20c).
+        root_x = width * 0.45
+        ins_x = root_x + (tip_x - root_x) * 0.35
+        lead = root_front + (tip_front - root_front) * 0.35
+        trail = root_back + (tip_front + length * 0.08 - root_back) * 0.35
+        ins = min((trail - lead) * 0.6, (tip_x - root_x) * 0.3)
+        sf_markings.top(f"insignia_wing_{side}", sx * ins_x, (lead + trail) / 2, lift + h * 0.5 + 0.04, ins, ins, mk["insignia"], body)
         # Team color on the top of each wing, the part the camera sees most.
         box(f"team_wing_{side}", (tip_x * 0.35, length * 0.1, 0.02), (sx * tip_x * 0.6, tip_front + length * 0.02, lift + h * 0.5 + 0.05), m["team"], body)
         tail = [(sx * width * 0.45, length / 2 - length * 0.16), (sx * size * 0.32, length / 2 - length * 0.02),
@@ -157,6 +171,8 @@ def jet(spec, palette):
         fin_x = sx * width * (0.55 if stealth else 0.35)
         prism_x(f"fin_{side}", [(length / 2 - length * 0.2, lift + h), (length / 2 - length * 0.06, lift + h + size * 0.28),
                                 (length / 2 - length * 0.01, lift + h + size * 0.28), (length / 2, lift + h)], 0.06, m["accent"], x=fin_x, parent=body)
+        sf_markings.side(f"number_{side}", sx, abs(fin_x) + 0.03, length / 2 - length * 0.072, lift + h + size * 0.12,
+                         *sf_markings.number_size(min(size * 0.09, length * 0.05)), mk["number"], body)
         box(f"intake_{side}", (width * 0.35, length * 0.18, h * 0.6), (sx * width * 0.6, y0 + length * 0.4, lift + h * 0.45), m["dark"], body)
         if not stealth:
             cylinder(f"nozzle_{side}", h * 0.32, length * 0.06, (sx * width * 0.22, length / 2 + length * 0.02, lift + h * 0.5), m["dark"], axis="Y", segments=8, parent=body)

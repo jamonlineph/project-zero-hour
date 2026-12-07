@@ -4,6 +4,32 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-07: P4-20c unit outlines, markings and surface detail (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **Unit silhouette audit**: `tools/silhouette_sheet.py` renders every unit's `.glb` flat black at true scale from the game camera (`blender/render_silhouettes.py`, Cycles on the CPU) into one row per faction (`art/unit_silhouettes.png`; `--kind buildings` for the building sheet). It showed most trucks as one box.
+  - **Role mounts on wheeled vehicles** (`blender/sf_cargo.py`): missile racks out past the sides with a radar panel (air defense); one big tube raised over the cab (strike launcher); a long barrel with a muzzle brake and spades (howitzers); four canisters standing upright (long-range SAM); raised twin guns and a dome (counter-drone); an armored troop box with a small gun (APC); tall masts (laser, EW). Rocket pods now stand higher, the swarm launcher stands upright, supply trucks carry a stepped load under a team tarp, tracked air defense gets a radar drum on a mast and the mortar carrier's tube stands nearly upright. 59 vehicle and aircraft models and their icons were rebuilt, all within their triangle budgets.
+  - **Markings** (`blender/sf_markings.py`, `Markings`): tanks, trucks, helicopters and jets carry flat plates painted with the owner's insignia and the unit's own number (01-99 from its entity id). The plates are on the turret's team band, the cab roof and doors, the fuselage, fins and wings. Materials are shared per faction and per number. The insignia are original geometric marks (America: chevron under a bar; UAE: diamond split by a bar; North Korea: sight ring; EU: hexagon with three bars) and the numbers are stencil digits, all drawn by `tools/gen_markings.py` with no font. Plates take a surface material, so wrecks char them like the hull.
+  - **Surface detail**: armor-panel and concrete-block normal maps on the shared textured materials (`ModelLook.set_detail`). A new setting, "Surface detail", is on with the High preset, off with Low and Medium, and off under battery saver. Spanish translation added.
+  - Fixed while checking in game:
+    - Turret plates were hidden behind the team panel; they now sit on it.
+    - Plates picked up the hull's baked shading, which turned them nearly black; they now use plain off-white paint.
+    - The first North Korean mark (a triangle in a ring) pointed forward like a "play" icon on cab roofs; it is now a sight ring, which has no direction.
+- Tests: new `test_markings_and_detail.gd` (11 tests):
+  - every vehicle and aircraft has insignia and number plates, and all of them get painted;
+  - drones and infantry carry no plates;
+  - plates get the faction's insignia and the right number cell, with shared materials;
+  - each faction has its own insignia;
+  - numbers stay within 01-99 and neighboring units differ;
+  - a tank in the game wears its marks, and its wreck chars them without `material_override`;
+  - each truck role has its signature part;
+  - role mounts break the outline (racks past the body, howitzer barrels past the cab, the strike tube over the cab, canisters upright, the radar drum above the turret);
+  - surface detail follows the presets and battery saver, is saved, and toggles normal maps on the shared materials.
+
+  `tools/run_tests.sh` -> 661 tests, 0 failed, smoke main, menu, lan and watch ok; `check_repo` ok. Screenshots: `art/unit_silhouettes.png`, `art/insignia.png`, `art/markings_in_game.png`, `art/markings_tanks.png`, `art/markings_aircraft.png` (a staged scene on the sandbox; the staging file is not committed).
+- Not verified: the normal maps on a phone GPU (the screenshots run the Compatibility renderer, which picks the Low preset); how readable the numbers are at the default zoom on a small screen (they are small: real markings, not labels).
+- Next: every row of the look-and-feel plan is now ✅. Clean-ups: `unit_view.gd` (567 lines) and `net_session.gd` (445) are past the 400-line guideline and worth splitting; then the open backlog items (P2-11f Riverside balance, the rest of the P4-04 campaign).
+- For the owner: none.
+
 ## 2026-12-07: P4-24b online watchers and six-person network games (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Six people**: a LAN host now takes five clients (`NetSession.MAX_CLIENTS` 5) and relay rooms seat six (`RelayRooms.MAX_SEATS` 6). The LAN and Online screens count a map's seats from its starts (2, 4 or 6, `LanMenu.seats_on`), and on Long Valley the host or player 1 starts a 3v3 of people (`MatchConfig.lan_2v2`: odd players against even, each team's Command on all its players, computers in the empty seats).

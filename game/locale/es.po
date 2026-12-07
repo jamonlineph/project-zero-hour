@@ -206,8 +206,8 @@ msgid "Bastion Radars"
 msgstr "Radares de bastión"
 
 #: game/src/ui/settings_menu.gd
-msgid "Battery saver (30 fps, lower resolution, no shadows)"
-msgstr "Ahorro de batería (30 fps, menos resolución, sin sombras)"
+msgid "Battery saver (30 fps, lower resolution, no shadows or surface detail)"
+msgstr "Ahorro de batería (30 fps, menos resolución, sin sombras ni detalle de superficie)"
 
 #: game/src/ui/gauntlet_menu.gd
 msgid "Beaten"
@@ -1284,6 +1284,10 @@ msgstr "Suministro"
 #: game/src/ui/selection_text.gd
 msgid "Supply site   %d credits left"
 msgstr "Punto de suministro   quedan %d créditos"
+
+#: game/src/ui/settings_menu.gd
+msgid "Surface detail"
+msgstr "Detalle de superficie"
 
 #: game/data/commands/ae_swarm_command.json
 msgid "Swarm Command"

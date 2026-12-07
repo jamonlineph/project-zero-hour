@@ -64,6 +64,8 @@ This file is the single source of truth for every AI agent working in this repo:
 | Update the in-game credits after adding assets by a new author or of a new kind | `python3 tools/gen_credits.py` (`check_repo` says when it's needed) |
 | Update translations after changing UI text (docs/localization.md) | `python3 tools/extract_strings.py`, then `python3 tools/i18n/build_po.py es` for each language (`check_repo` says when it's needed) |
 | Rebuild placeholder sounds | `python3 tools/gen_sounds.py` (weapons, explosions, alerts) and `python3 tools/gen_sounds_world.py` (engine loops, ambience, building and interface sounds); both need numpy and write `game/assets/audio/sfx/` and the manifest rows |
+| Black-on-white silhouette sheet of every unit (or building) model, to check that each reads on its own | `python3 tools/silhouette_sheet.py` (set `BLENDER=`; `--kind buildings`, `--out PATH`; writes `docs/screenshots/art/unit_silhouettes.png`) |
+| Rebuild the vehicle insignia, unit numbers and surface-detail normal maps | `python3 tools/gen_markings.py` (needs numpy and pillow; writes `game/assets/textures/markings/`, `panels_n.png`, `blocks_n.png` and the manifest rows) |
 | Rebuild the terrain layer textures | `python3 tools/gen_terrain_textures.py` (needs numpy and pillow; writes `game/assets/textures/terrain/` and the manifest rows) |
 | Plan the skirmish maps' roads (after moving starts, rocks, houses or bridges) | `tools/gen_roads.sh` (set `GODOT=`; writes `roads_m` into each map.json; scenery only, no replay change) |
 | Rebuild the music track | `python3 tools/gen_music.py` (needs numpy and ffmpeg; writes `game/assets/audio/music/main_theme.ogg` and its manifest row) |

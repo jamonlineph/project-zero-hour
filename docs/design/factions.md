@@ -67,7 +67,7 @@ Four sides, chosen by the owner on 2026-11-26: **America, the United Arab Emirat
 
 ## Hard rules for all factions
 
-- Real nations are fine. Their leaders, flags and emblems don't appear; team colors mark sides.
+- Real nations are fine. Their leaders, flags and emblems don't appear; team colors mark sides. Vehicles and aircraft wear an invented tactical insignia per faction instead (P4-20c, `tools/gen_markings.py`): America a chevron under a bar, the UAE a diamond split by a bar, North Korea a sight ring, the EU a hexagon with three bars. They are plain geometric marks, not stars, roundels, crosses or crescents.
 - No nuclear, chemical or biological weapons.
 - No attacks on civilians, no terror tactics, no suicide infantry.
 - Story and mission text (Phase 4) is a fictional 2026 crisis, not a real war.

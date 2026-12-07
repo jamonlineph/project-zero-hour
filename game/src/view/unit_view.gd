@@ -448,6 +448,7 @@ func _make_model(def: UnitDef, radius_m: float, team_color: Color) -> Node3D:
 	if instance != null:
 		ModelLook.apply(instance, false)   # shared textures and baked shading (art pass)
 		TeamColors.apply(instance, team_color)
+		Markings.apply(instance, def.faction, Markings.number_of(entity_id))   # insignia and number (P4-20c)
 		return instance
 	return _make_placeholder(def, radius_m, team_color)
 

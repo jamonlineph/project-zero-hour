@@ -11,11 +11,12 @@ const FPS_CHOICES: Array[int] = [30, 60, 0]          ## 0 = unlimited
 const RENDER_SCALES: Array[float] = [0.5, 0.67, 0.75, 0.85, 1.0]
 const UI_SCALES: Array[float] = [0.75, 0.9, 1.0, 1.15, 1.3, 1.5]
 const BUSES: Array[String] = ["Master", "Music", "SFX", "UI", "Voice"]
-## Quality presets (P1-36): render scale, shadows, frame-rate limit.
+## Quality presets (P1-36): render scale, shadows, frame-rate limit, and
+## surface detail (normal maps on the models, P4-20c).
 const PRESETS: Dictionary = {
-	"low": {"render_scale": 0.67, "shadows": false, "fps_cap": 30},
-	"medium": {"render_scale": 0.85, "shadows": true, "fps_cap": 60},
-	"high": {"render_scale": 1.0, "shadows": true, "fps_cap": 60},
+	"low": {"render_scale": 0.67, "shadows": false, "fps_cap": 30, "surface_detail": false},
+	"medium": {"render_scale": 0.85, "shadows": true, "fps_cap": 60, "surface_detail": false},
+	"high": {"render_scale": 1.0, "shadows": true, "fps_cap": 60, "surface_detail": true},
 }
 ## Devices with less memory than this start on the low preset.
 const LOW_END_MEMORY_BYTES: int = 4500 * 1024 * 1024
@@ -30,6 +31,7 @@ static var file_path: String = PATH
 var render_scale: float = 1.0
 var fps_cap: int = 60
 var shadows: bool = true
+var surface_detail: bool = true   ## normal maps on vehicles and buildings (ModelLook.detail)
 var ui_scale: float = 1.0
 var edge_pan: bool = true
 var battery_saver: bool = false
@@ -75,13 +77,15 @@ func apply_preset(preset: String) -> void:
 	render_scale = p["render_scale"]
 	shadows = p["shadows"]
 	fps_cap = p["fps_cap"]
+	surface_detail = p["surface_detail"]
 
 
 ## The preset the current values match, or "custom".
 func preset_name() -> String:
 	for name: String in PRESETS:
 		var p: Dictionary = PRESETS[name]
-		if is_equal_approx(render_scale, p["render_scale"]) and shadows == p["shadows"] and fps_cap == p["fps_cap"]:
+		if is_equal_approx(render_scale, p["render_scale"]) and shadows == p["shadows"] and fps_cap == p["fps_cap"] \
+				and surface_detail == p["surface_detail"]:
 			return name
 	return "custom"
 
@@ -99,6 +103,10 @@ func effective_shadows() -> bool:
 	return shadows and not battery_saver
 
 
+func effective_surface_detail() -> bool:
+	return surface_detail and not battery_saver
+
+
 ## Applies everything to the running game. Safe to call at any time.
 func apply(tree: SceneTree) -> void:
 	Engine.max_fps = effective_fps()
@@ -107,6 +115,7 @@ func apply(tree: SceneTree) -> void:
 	root.content_scale_factor = ui_scale
 	for node: Node in tree.get_nodes_in_group("shadow_lights"):
 		(node as Light3D).shadow_enabled = effective_shadows()
+	ModelLook.set_detail(effective_surface_detail())
 	GameSounds.ensure_buses()
 	for bus: String in volumes:
 		var index: int = AudioServer.get_bus_index(bus)
@@ -152,6 +161,7 @@ func save_to(path: String) -> Error:
 	cfg.set_value("video", "render_scale", render_scale)
 	cfg.set_value("video", "fps_cap", fps_cap)
 	cfg.set_value("video", "shadows", shadows)
+	cfg.set_value("video", "surface_detail", surface_detail)
 	cfg.set_value("video", "battery_saver", battery_saver)
 	cfg.set_value("accessibility", "colorblind_colors", colorblind_colors)
 	cfg.set_value("accessibility", "confirm_sell", confirm_sell)
@@ -185,6 +195,7 @@ func load_from(path: String) -> void:
 	var fps: int = int(cfg.get_value("video", "fps_cap", fps_cap))
 	fps_cap = fps if FPS_CHOICES.has(fps) else 60
 	shadows = bool(cfg.get_value("video", "shadows", shadows))
+	surface_detail = bool(cfg.get_value("video", "surface_detail", surface_detail))
 	battery_saver = bool(cfg.get_value("video", "battery_saver", battery_saver))
 	colorblind_colors = bool(cfg.get_value("accessibility", "colorblind_colors", colorblind_colors))
 	confirm_sell = bool(cfg.get_value("accessibility", "confirm_sell", confirm_sell))

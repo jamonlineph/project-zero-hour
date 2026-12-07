@@ -16,6 +16,8 @@ import sf_structures  # noqa: E402  (special building styles, art pass 2026-11-3
 import sf_buildings  # noqa: E402  (faction architecture, models pass 3, P4-20)
 import sf_roles  # noqa: E402  (a shape per building role, models pass 3b, P4-20b)
 import sf_vehicles  # noqa: E402  (tracked vehicles, art pass 2026-11-30)
+import sf_markings  # noqa: E402  (marking plates, P4-20c)
+import sf_cargo  # noqa: E402  (role mounts on wheeled vehicles, models pass 3c, P4-20c)
 from sf_common import TEAM_MATERIAL, box, chamfer_box, cylinder, empty, get_material, loft, prism_x, set_origin, sphere
 
 
@@ -73,6 +75,13 @@ def wheeled(spec, palette):
         box(f"team_door_{side}", (0.04, cab_l * 0.45, height * 0.25), (sx * (width * 0.46 + 0.02), y0 + cab_l * 0.68, body_z + height * 0.3), m["team"], cab)
         box(f"headlight_{side}", (width * 0.14, 0.05, height * 0.07), (sx * width * 0.34, y0 - 0.02, body_z + height * 0.2), m["glass"], cab)
         box(f"mirror_{side}", (0.1, 0.05, 0.22), (sx * (width * 0.5 + 0.08), y0 + cab_l * 0.4, body_z + height * 0.5), m["dark"], cab)
+    # Markings (P4-20c): the insignia on the cab roof and doors, the number at the back.
+    mk = sf_markings.materials()
+    roof = min(width * 0.45, cab_l * 0.4)
+    sf_markings.top("insignia_roof", 0, y0 + cab_l * 0.75, body_z + height * 0.62, roof, roof, mk["insignia"], cab)
+    door = min(cab_l * 0.4, height * 0.22)
+    sf_markings.pair("insignia", width * 0.46 + 0.04, y0 + cab_l * 0.68, body_z + height * 0.3, door, door, mk["insignia"], cab)
+    sf_markings.pair("number", width * 0.46, length * 0.36, body_z + height * 0.34, *sf_markings.number_size(min(height * 0.15, 0.4)), mk["number"], body)
     for a in range(axles):
         y = -length * 0.32 + a * (length * 0.68 / max(axles - 1, 1))
         for side, sx in (("l", -1), ("r", 1)):
@@ -86,28 +95,27 @@ def wheeled(spec, palette):
     elif cargo == "crates":
         for i in range(3):
             box(f"crate_{i}", (width * 0.7, length * 0.18, height * 0.3), (0, length * (0.0 + i * 0.2), body_z + height * 0.6), m["metal"], body)
+        # A second layer stands above the cab: every supply truck has the same stepped load (P4-20c).
+        for i in range(2):
+            box(f"crate_top_{i}", (width * 0.6, length * 0.16, height * 0.28), (0, length * (0.1 + i * 0.2), body_z + height * 0.89), m["accent"], body)
+        box("cargo_team_tarp", (width * 0.62, length * 0.14, 0.05), (0, length * 0.1, body_z + height * 1.04), m["team"], body)
     elif cargo == "launcher":
-        launcher = box("launcher", (width * 0.8, length * 0.55, height * 0.35), (0, length * 0.15, body_z + height * 0.75), m["metal"], body)
+        # A short, wide box of launch cells standing almost upright at the back (P4-20c):
+        # unlike a rocket truck's pack, which leans over the cab.
+        launcher = box("launcher", (width * 1.2, length * 0.36, height * 0.45), (0, length * 0.24, body_z + height * 0.8), m["metal"], body)
+        box("launcher_face", (width * 1.1, 0.06, height * 0.36), (0, length * 0.24 - length * 0.18 - 0.03, body_z + height * 0.8), m["dark"], launcher)
         set_origin(launcher, (0, length * 0.42, body_z + height * 0.6))
-        launcher.rotation_euler = (-0.35, 0, 0)
+        launcher.rotation_euler = (-1.15, 0, 0)
     elif cargo == "pods":
         # Two rocket pods on a turntable, raised toward the front.
         table = cylinder("turret", width * 0.3, 0.2, (0, length * 0.2, body_z + height * 0.55), m["metal"], parent=body)
         pods = box("barrel", (width * 0.06, length * 0.4, 0.1), (0, length * 0.2, body_z + height * 0.68), m["metal"], table)
         for i, sx in enumerate((-1, 1)):
-            box(f"pod_{i}", (width * 0.38, length * 0.42, height * 0.3), (sx * width * 0.2, length * 0.2, body_z + height * 0.8), m["accent"], pods)
+            box(f"pod_{i}", (width * 0.42, length * 0.5, height * 0.34), (sx * width * 0.22, length * 0.2, body_z + height * 0.8), m["accent"], pods)
             empty(f"muzzle_{i}", (sx * width * 0.2, length * 0.0, body_z + height * 0.8), parent=pods)
         set_origin(table, (0, length * 0.2, body_z + height * 0.55))
         set_origin(pods, (0, length * 0.38, body_z + height * 0.68))
-        pods.rotation_euler = (-0.45, 0, 0)
-    elif cargo == "laser":
-        head_z = body_z + height * 0.6 + width * 0.2
-        mount = cylinder("turret", width * 0.25, 0.3, (0, length * 0.2, body_z + height * 0.6), m["metal"], parent=body)
-        head = box("barrel", (width * 0.35, width * 0.35, width * 0.3), (0, length * 0.2, head_z), m["accent"], mount)
-        cylinder("laser_lens", width * 0.1, 0.1, (0, length * 0.2 - width * 0.2, head_z), m["glass"], axis="Y", parent=head)
-        empty("muzzle_0", (0, length * 0.2 - width * 0.26, head_z), parent=head)
-        set_origin(mount, (0, length * 0.2, body_z + height * 0.45))
-        set_origin(head, (0, length * 0.2, head_z))
+        pods.rotation_euler = (-0.65, 0, 0)   # raised high, so the rocket trucks read from above (P4-20c)
     elif cargo == "gun":
         # A turret with an autocannon (8x8 fighting vehicles, P3-02a).
         top = body_z + height * 0.45
@@ -134,11 +142,9 @@ def wheeled(spec, palette):
         empty("muzzle_0", (0, length * 0.05 - gun_l, top + height * 0.62), parent=gun)
         set_origin(mount, (0, length * 0.05, top + height * 0.52))
         set_origin(gun, (0, length * 0.05, top + height * 0.62))
-    elif cargo == "ew":
-        shelter = box("ew_shelter", (width * 0.88, length * 0.55, height * 0.55), (0, length * 0.16, body_z + height * 0.67), m["accent"], body)
-        for i, (sx, h) in enumerate(((-1, 2.4), (1, 1.8), (0, 3.0))):
-            cylinder(f"antenna_{i}", 0.05, h, (sx * width * 0.3, length * (0.05 + 0.12 * i), body_z + height * 0.95 + h / 2), m["metal"], parent=shelter)
-        sphere("ew_dome", width * 0.22, (0, length * 0.34, body_z + height * 0.98), m["metal"], scale=(1, 1, 0.6), parent=shelter)
+    elif cargo in sf_cargo.BUILDERS:
+        dims = {"length": length, "width": width, "height": height, "body_z": body_z, "wheel_r": wheel_r, "top": body_z + height * 0.45}
+        sf_cargo.BUILDERS[cargo](spec, m, body, dims)
 
 
 def infantry(spec, palette):
@@ -315,6 +321,11 @@ def _turret_extras(spec, m, turret, t_w, t_l, t_h, t_y, hull_top):
         box("missile_box", (t_w * 0.3, t_l * 0.7, t_h * 0.5), (t_w * 0.5 + t_w * 0.15, t_y, hull_top + t_h * 0.8), m["metal"], turret)
     if "sight" in extras:
         box("sight", (t_w * 0.2, t_l * 0.2, t_h * 0.4), (-t_w * 0.25, t_y - t_l * 0.2, hull_top + t_h + t_h * 0.2), m["glass"], turret)
+    if "radar_mast" in extras:   # air defense on tracks (P4-20c): a panel on a mast above the turret
+        cylinder("radar_mast", 0.1, 2.2, (0, t_y + t_l * 0.3, hull_top + t_h + 1.1), m["metal"], parent=turret)
+        # A drum, not a flat panel: a panel goes edge-on from the side and vanishes.
+        cylinder("radar_drum", t_w * 0.4, 0.8, (0, t_y + t_l * 0.3, hull_top + t_h + 2.6), m["accent"], segments=10, parent=turret)
+        cylinder("radar_drum_cap", t_w * 0.42, 0.1, (0, t_y + t_l * 0.3, hull_top + t_h + 3.05), m["team"], segments=10, parent=turret)
 
 
 ARCHETYPES = {

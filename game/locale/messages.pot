@@ -397,7 +397,7 @@ msgid "Bastion digs in behind bunkers and air defense. Break the wall before the
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
-msgid "Battery saver (30 fps, lower resolution, no shadows)"
+msgid "Battery saver (30 fps, lower resolution, no shadows or surface detail)"
 msgstr ""
 
 #: game/data/buildings/us_network_center.json
@@ -2374,6 +2374,10 @@ msgstr ""
 
 #: game/src/ui/loading_screen.gd
 msgid "Supply trucks are your income: guard them, and build more as the fields spread out."
+msgstr ""
+
+#: game/src/ui/settings_menu.gd
+msgid "Surface detail"
 msgstr ""
 
 #: game/data/commands/ae_swarm_command.json

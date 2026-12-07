@@ -223,6 +223,30 @@ Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_asset
 - **Running gear** (`VehicleMotion`): nodes named `wheel_*`, `road_wheel_*`, `sprocket_*` and `idler_*` turn about their axles by the distance driven (speed from the entity's previous and current positions, negative in reverse). Nodes named `track_*` get `tread.gdshader`: plates every 0.32 m that run forward above the track's middle and back below it. One tread material per vehicle.
 - **Stack smoke** starts just above the top middle of each `stack_*` part (with its children), and is wider over a wide stack, so a cooling tower steams and a chimney puffs.
 
+## Unit outlines, markings and surface detail (2026-12-07, P4-20c)
+
+- **Unit silhouette audit**: `python3 tools/silhouette_sheet.py` (set `BLENDER=`) imports every unit's `.glb`, the file the game shows, and renders it flat black at true scale from the game camera's 55° pitch, mostly side-on (`blender/render_silhouettes.py`, Cycles on the CPU, so no GPU is needed). It stitches one labeled row per faction into `docs/screenshots/art/unit_silhouettes.png`. Use `--kind buildings` for the building sheet and `--out` for another path; the frames go to `build/silhouettes/`.
+- **Role mounts on wheeled vehicles** (`blender/sf_cargo.py`, picked by the spec's `cargo`). The audit showed most trucks as the same box, so each role now gets a mount that changes the outline:
+  - `sam`: missile racks out past the sides and a radar panel on a mast;
+  - `tube`: one big launch tube raised over the cab;
+  - `howitzer`: a long barrel past the cab, a muzzle brake and spades at the back;
+  - `vls`: four canisters standing upright at the back;
+  - `cuas`: raised twin guns and a radar dome;
+  - `apc`: a sloped armored troop box with a small remote gun;
+  - `laser`: a tall mast with the laser head;
+  - `ew`: a shelter, a dome and a tall mast with an array.
+  
+  Rocket pods now stand high, the swarm launcher stands upright at the back, supply trucks carry a stepped load under a team tarp, and tracked air defense gets a radar drum on a mast (`turret_extras: radar_mast`). A spec's `barrel_pitch` raises a tracked gun (the mortar carrier's tube stands almost upright). Every part that rotates is given its own origin first (`set_origin`), or it swings round the model's middle.
+- **Markings** (`blender/sf_markings.py`, `game/src/view/markings.gd`): tracked, wheeled, helicopter and jet models carry flat plates 2.5 cm off the surface:
+  - tanks: on the turret sides (on the skirts when there is no turret);
+  - trucks: on the cab roof, the doors and the back of the body;
+  - helicopters: on the fuselage and the tail fin;
+  - jets: on top of the wings and on the fins.
+  
+  Plates named `insignia*` get the owner's insignia and plates named `number_*` get the unit's own number, 01 to 99 from its entity id (`Markings.number_of`). Materials are shared, one per faction and one per number, so a hundred tanks add no materials. Drones and infantry carry none, because they are too small to read. The icons hide the plates.
+- **Insignia** (`tools/gen_markings.py`): plain geometric marks of our own, white with a dark rim. America has a chevron under a bar, the UAE a diamond split by a bar, North Korea a sight ring (four ticks and a dot), and the EU a hexagon with three bars. They are not flags, stars, roundels or protected emblems (`docs/design/factions.md`). Numbers are stencil digits drawn from bars, with no font involved, ten to a row in `unit_numbers.png`. A top plate reads with its top toward the vehicle's front, and a side plate reads left to right from that side.
+- **Surface detail** (`ModelLook`, Settings → "Surface detail"): adds a tileable normal map to the shared textured materials, armor panels and rivets (`panels_n.png`) on vehicles and concrete blocks (`blocks_n.png`) on buildings. It costs a texture read per pixel, so only the High preset turns it on, and battery saver turns it off. Switching it changes every material already made.
+
 ## Flight and deaths (2026-12-07, P4-12b)
 
 - **Flying height** (`FlightLook`): the sim keeps every unit on the ground plane, and the models sit on z = 0, so the view lifts flyers. Helicopters fly at 8 m, jets at 12 m, drones at 6 m. Parked aircraft (rearming at their airbase) and docked drones settle onto the pad at 4 m/s and climb again when they leave. A soft round shadow on the ground marks where a flyer is. Picking, box selection, tracers, missiles and hit flashes use the flying height (`UnitView.pick_position`, `GameView.air_lift_at`).

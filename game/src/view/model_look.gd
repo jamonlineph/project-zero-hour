@@ -20,6 +20,12 @@ const TILE_M: float = 4.0   ## meters per texture repeat (sf_finish uses the sam
 
 static var _made: Dictionary = {}       ## key -> StandardMaterial3D, shared by all units
 static var _textures: Dictionary = {}   ## texture name -> Texture2D (or null if missing)
+## Surface detail (P4-20c): a normal map on the shared materials, armor
+## panels and rivets on vehicles, concrete blocks on buildings. It costs a
+## texture read per pixel, so only the High preset turns it on
+## (GameSettings.surface_detail; battery saver turns it off).
+static var detail: bool = false
+const NORMAL_STRENGTH: float = 0.7
 
 
 ## Applies the look to every generated surface under `model`. Call before
@@ -79,8 +85,25 @@ static func material_for(mat: BaseMaterial3D, building: bool) -> StandardMateria
 	# Without sky reflections (the game has none, and phones can't afford
 	# them) metallic surfaces turn black: keep them mostly painted steel.
 	look.metallic = minf(mat.metallic, 0.15)
+	look.set_meta("detail_normal", "" if texture == "rubber" else ("blocks_n" if texture == "concrete" else "panels_n"))
+	_set_normal(look, detail)
 	_made[key] = look
 	return look
+
+
+## Turns surface detail on or off on every shared material, now and later.
+static func set_detail(on: bool) -> void:
+	detail = on
+	for look: StandardMaterial3D in _made.values():
+		_set_normal(look, on)
+
+
+static func _set_normal(look: StandardMaterial3D, on: bool) -> void:
+	var normal: String = str(look.get_meta("detail_normal", ""))
+	var tex: Texture2D = _texture(normal) if on and normal != "" else null
+	look.normal_enabled = tex != null
+	look.normal_texture = tex
+	look.normal_scale = NORMAL_STRENGTH
 
 
 static func _has_shading(mesh: Mesh) -> bool:

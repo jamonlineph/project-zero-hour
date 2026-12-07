@@ -75,7 +75,9 @@ func _build_rows() -> void:
 		var i: int = GameSettings.FPS_CHOICES.find(settings.fps_cap)
 		settings.fps_cap = GameSettings.FPS_CHOICES[(i + 1) % GameSettings.FPS_CHOICES.size()])
 	_cycle("Shadows", "On" if settings.shadows else "Off", func() -> void: settings.shadows = not settings.shadows)
-	_cycle("Battery saver (30 fps, lower resolution, no shadows)", "On" if settings.battery_saver else "Off",
+	_cycle("Surface detail", "On" if settings.surface_detail else "Off",
+		func() -> void: settings.surface_detail = not settings.surface_detail).name = "SurfaceDetail"
+	_cycle("Battery saver (30 fps, lower resolution, no shadows or surface detail)", "On" if settings.battery_saver else "Off",
 		func() -> void: settings.battery_saver = not settings.battery_saver).name = "BatterySaver"
 	_cycle("Interface size", "%d%%" % roundi(settings.ui_scale * 100.0), func() -> void:
 		settings.ui_scale = _next(GameSettings.UI_SCALES, settings.ui_scale))
