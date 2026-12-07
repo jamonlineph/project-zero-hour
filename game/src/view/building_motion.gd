@@ -2,8 +2,10 @@ class_name BuildingMotion
 extends Node3D
 ## Life on buildings (models pass 3, P4-20), the way RotorSpinner does for
 ## aircraft:
-## - radar dishes (nodes named dish, dish_big) turn slowly once the building is up;
-## - smoke stacks (stack_*) puff a thin plume;
+## - radar dishes (nodes named dish, dish_big) turn slowly about their own
+##   middle once the building is up (PartPivot, P4-20b);
+## - smoke stacks (stack_*, and a power plant's stack_cooling tower) puff a
+##   plume from their top, as wide as the stack;
 ## - while it's being built, a scaffold of poles and rails stands around it
 ##   and the odd spark flies from the top (GameView plays the sparks).
 ## View only; `active` (built) and `building` come from UnitView every frame.
@@ -16,6 +18,7 @@ var active: bool = false     ## built: dishes turn, stacks smoke
 var dishes: Array[Node3D] = []
 var stacks: Array[Node3D] = []
 var scaffold: MeshInstance3D
+var _pivots: Array[PartPivot] = []
 var _smoke: Array[GPUParticles3D] = []
 
 
@@ -24,6 +27,7 @@ func setup(model: Node3D, size: Vector3) -> void:
 	name = "BuildingMotion"
 	for node: Node in model.find_children("dish*", "Node3D", true, false):
 		dishes.append(node as Node3D)
+		_pivots.append(PartPivot.new(node as Node3D))
 	for node: Node in model.find_children("stack_*", "Node3D", true, false):
 		stacks.append(node as Node3D)
 	scaffold = MeshInstance3D.new()
@@ -37,12 +41,23 @@ func setup(model: Node3D, size: Vector3) -> void:
 	add_child(scaffold)
 	if not GameSettings.current().battery_saver:
 		for s: Node3D in stacks:
-			var plume: GPUParticles3D = FxLook.loop(FxLook.Kind.SMOKE, 0.35, false)
+			var plume: GPUParticles3D = FxLook.loop(FxLook.Kind.SMOKE, plume_size(s), false)
 			plume.name = "StackSmoke"
-			plume.position = Vector3(0.0, 1.2, 0.0)
+			plume.position = plume_spot(s)
 			plume.emitting = false
 			s.add_child(plume)
 			_smoke.append(plume)
+
+
+## Just above the middle of the stack's top, in the stack's own space.
+static func plume_spot(stack: Node3D) -> Vector3:
+	var box: AABB = PartPivot.bounds(stack)
+	return Vector3(box.get_center().x, box.end.y + 0.2, box.get_center().z)
+
+
+## Thin smoke from a chimney, a broad plume of steam from a cooling tower.
+static func plume_size(stack: Node3D) -> float:
+	return clampf(PartPivot.bounds(stack).size.x * 0.3, 0.35, 1.6)
 
 
 ## Poles at the corners and along the sides, with rails every 1.5 m.
@@ -77,7 +92,7 @@ func _process(delta: float) -> void:
 func update(delta: float) -> void:
 	scaffold.visible = building
 	if active:
-		for d: Node3D in dishes:
-			d.rotate_y(DISH_SPEED * delta)
+		for p: PartPivot in _pivots:
+			p.turn_to(Vector3.UP, fposmod(p.angle + DISH_SPEED * delta, TAU))
 	for plume: GPUParticles3D in _smoke:
 		plume.emitting = active

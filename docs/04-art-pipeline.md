@@ -207,6 +207,22 @@ Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_asset
   - `BuildingMotion`: a scaffold of poles and rails around a building under construction (with sparks from `GameView` now and then); once built, nodes named `dish*` turn and nodes named `stack_*` puff smoke. Battery saver drops the smoke.
   - Name new parts the same way (`dish`, `stack_0`, `barrel`) and they move by themselves.
 
+## Building roles and running gear (2026-12-07, P4-20b)
+
+- **Role shapes** (`blender/sf_roles.py`): on top of the faction's architecture, each kind of building gets a part that rises above its roof, so the outline says what it is in any faction. The role comes from the building id (`role_of`), so specs need no new field:
+  - barracks: a watchtower on four open legs with a team-colored roof, a yard wall and hurdles;
+  - vehicle factory: a gantry crane over the front apron (team-colored beam, trolley, hook);
+  - power plant: a cooling tower named `stack_cooling` (so it steams) and a lattice pylon; the US microreactor gets a transformer yard and a pylon;
+  - airfield: a control tower with a wide glass cab and a team cap, runway stripes, a windsock;
+  - logistics hub: a tower crane over stacked shipping containers;
+  - drone site: a catapult rail at 40° with a fixed-wing drone on it;
+  - intel, network, EW and satellite stations: a radome on a drum;
+  - EU field hospital: two tents (no cross or crescent emblem: those are protected).
+- **Silhouette check**: `docs/screenshots/art/building_silhouettes.png` (black) and `building_roles.png` (color) are eight buildings per faction, one row per faction, columns HQ, barracks, factory, power, logistics, drones, airfield, tech. The columns read the same across the rows, and the rows still read as four factions.
+- **Pivots** (`PartPivot`): the generator puts every vertex where it sits on the model, so most parts have their origin at the model's middle. Rotating a part node would swing it round the model. `PartPivot` keeps the part's rest transform and the middle of its mesh and turns it about an axis through that middle. Dishes and wheels use it; a part made with `set_origin` (turrets, barrels, the drone rail) already has its own pivot.
+- **Running gear** (`VehicleMotion`): nodes named `wheel_*`, `road_wheel_*`, `sprocket_*` and `idler_*` turn about their axles by the distance driven (speed from the entity's previous and current positions, negative in reverse). Nodes named `track_*` get `tread.gdshader`: plates every 0.32 m that run forward above the track's middle and back below it. One tread material per vehicle.
+- **Stack smoke** starts just above the top middle of each `stack_*` part (with its children), and is wider over a wide stack, so a cooling tower steams and a chimney puffs.
+
 ## Flight and deaths (2026-12-07, P4-12b)
 
 - **Flying height** (`FlightLook`): the sim keeps every unit on the ground plane, and the models sit on z = 0, so the view lifts flyers. Helicopters fly at 8 m, jets at 12 m, drones at 6 m. Parked aircraft (rearming at their airbase) and docked drones settle onto the pad at 4 m/s and climb again when they leave. A soft round shadow on the ground marks where a flyer is. Picking, box selection, tracers, missiles and hit flashes use the flying height (`UnitView.pick_position`, `GameView.air_lift_at`).

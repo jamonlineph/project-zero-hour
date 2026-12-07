@@ -38,8 +38,8 @@ Every item below is built from our own designs, generated or commissioned, under
 |---|---|---|
 | Camera angle and zoom | 55° pitch, zoom, rotate | ✅ |
 | Unit models | Generated in Blender, art pass 2: textures, baked shading, team colors | ◐ |
-| **Buildings** | ✅ 2026-12-05 (P4-20): each faction has its own architecture (glass and parapets; leaning concrete and camouflage nets; stepped desert blocks and domes; pitched roofs and solar panels); buildings of one faction still share a shape (P4-20b) | ◐ |
-| **Animations** | ✅ 2026-12-05 (P4-20): gun recoil, aircraft banking, turning dishes, smoking stacks; tread motion is still to do (P4-20b) | ◐ |
+| **Buildings** | ✅ 2026-12-05 (P4-20): each faction has its own architecture (glass and parapets; leaning concrete and camouflage nets; stepped desert blocks and domes; pitched roofs and solar panels). ✅ 2026-12-07 (P4-20b): each role has its own outline on top (watchtower, gantry crane, cooling tower, control tower, tower crane, drone catapult, radome) | ✅ |
+| **Animations** | ✅ 2026-12-05 (P4-20): gun recoil, aircraft banking, turning dishes, smoking stacks. ✅ 2026-12-07 (P4-20b): wheels roll, tracks run, dishes turn in place, steam from cooling towers | ✅ |
 | **Battle effects** | ✅ 2026-12-01 (P4-11): textured fireballs, smoke, fire, sparks, debris, dust, scorch marks, shockwave rings; shells and missiles visible in flight with trails | ✅ |
 | **Damage states** | ✅ 2026-12-01 (P4-12): smoke below half health, fire below a quarter; burning wrecks; buildings go up in stages | ✅ |
 | **Deaths and wrecks** | ✅ 2026-12-07 (P4-12b): charred hulks, turrets blown off, light vehicles rolled over, aircraft crashing out of the sky, buildings collapsing into rubble; bridges collapse | ✅ |

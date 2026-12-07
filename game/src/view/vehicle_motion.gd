@@ -4,7 +4,10 @@ extends RefCounted
 ## UnitView every frame:
 ## - gun recoil: the barrel kicks back along its own axis when the unit fires
 ##   and eases forward again over RECOIL_S;
-## - banking: aircraft (and, a little, drones) roll into their turns.
+## - banking: aircraft (and, a little, drones) roll into their turns;
+## - running gear (P4-20b): wheels, road wheels, sprockets and idlers turn
+##   about their own axles by the distance driven, and tracks get a TREAD
+##   material whose links run with them.
 ## View only.
 
 const RECOIL_M: float = 0.35
@@ -12,6 +15,8 @@ const RECOIL_S: float = 0.25
 const BANK_PER_TURN: float = 8.0    ## roll for each radian turned in a tick
 const AIRCRAFT_BANK: float = 0.5    ## the most an aircraft rolls (radians)
 const DRONE_BANK: float = 0.25
+const GEAR: PackedStringArray = ["wheel_*", "road_wheel_*", "sprocket_*", "idler_*"]
+const TREAD: Shader = preload("res://src/view/tread.gdshader")
 
 var barrel: Node3D
 var barrel_rest := Vector3.ZERO
@@ -19,6 +24,10 @@ var model: Node3D
 var max_bank: float = 0.0
 var recoil_left: float = 0.0
 var bank: float = 0.0
+var travel: float = 0.0      ## meters driven, forward positive
+var wheels: Array[PartPivot] = []
+var tread: ShaderMaterial    ## shared by both of this vehicle's tracks
+var _radius: Array[float] = []
 
 
 func _init(unit_model: Node3D, unit_barrel: Node3D, def: UnitDef) -> void:
@@ -28,11 +37,50 @@ func _init(unit_model: Node3D, unit_barrel: Node3D, def: UnitDef) -> void:
 		barrel_rest = barrel.position
 	if def != null and def.flying:
 		max_bank = DRONE_BANK if def.armor_class == "drone" else AIRCRAFT_BANK
+	elif model != null:
+		_find_gear()
 
 
 ## Whether a unit of `def` with these parts has anything to move.
-static func wanted(unit_barrel: Node3D, def: UnitDef) -> bool:
-	return unit_barrel != null or (def != null and def.flying)
+static func wanted(unit_model: Node3D, unit_barrel: Node3D, def: UnitDef) -> bool:
+	if unit_barrel != null or (def != null and def.flying):
+		return true
+	if unit_model == null:
+		return false
+	for pattern: String in GEAR:
+		if unit_model.find_child(pattern, true, false) != null:
+			return true
+	return unit_model.find_child("track_*", true, false) != null
+
+
+func _find_gear() -> void:
+	for pattern: String in GEAR:
+		for node: Node in model.find_children(pattern, "MeshInstance3D", true, false):
+			var p := PartPivot.new(node as Node3D)
+			wheels.append(p)
+			_radius.append(maxf(p.size.y * 0.5, 0.05))
+	for node: Node in model.find_children("track_*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		if tread == null:
+			tread = ShaderMaterial.new()
+			tread.shader = TREAD
+			var mat := mi.get_active_material(0) as BaseMaterial3D
+			if mat != null:
+				tread.set_shader_parameter("tint", mat.albedo_color)
+		var box: AABB = mi.get_aabb()
+		tread.set_shader_parameter("mid_y", box.get_center().y)
+		for i: int in mi.mesh.get_surface_count():
+			mi.set_surface_override_material(i, tread)
+
+
+## Meters a second `e` is driving along its facing (negative in reverse).
+static func ground_speed(e: SimEntity) -> float:
+	var dx: float = Fx.to_float(e.x - e.prev_x)
+	var dy: float = Fx.to_float(e.y - e.prev_y)
+	var a: float = float(e.facing) * TAU / float(Fx.ANGLE_FULL)
+	return (dx * cos(a) + dy * sin(a)) * float(SimWorld.TICK_RATE)
 
 
 func recoil() -> void:
@@ -50,3 +98,16 @@ func step(e: SimEntity, delta: float) -> void:
 		var target: float = clampf(-turn * BANK_PER_TURN, -max_bank, max_bank)
 		bank = lerpf(bank, target, clampf(delta * 5.0, 0.0, 1.0))
 		model.rotation.z = bank
+	if not wheels.is_empty() or tread != null:
+		var moved: float = ground_speed(e) * delta
+		if moved != 0.0:
+			roll(moved)
+
+
+## Turns the wheels and runs the tracks on by `meters` driven.
+func roll(meters: float) -> void:
+	travel += meters
+	for i: int in wheels.size():
+		wheels[i].turn_to(Vector3.RIGHT, fposmod(wheels[i].angle + meters / _radius[i], TAU))
+	if tread != null:
+		tread.set_shader_parameter("travel", fposmod(travel, 64.0))

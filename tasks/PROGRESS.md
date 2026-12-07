@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-07: P4-20b building roles and running gear (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - **A shape per building role** (`blender/sf_roles.py`, from the building id): barracks get a watchtower and a training yard; vehicle factories a gantry crane over the apron; power plants a cooling tower (`stack_cooling`, so it steams) and a lattice pylon, the US microreactor a transformer yard; airfields a control tower with a glass cab, runway stripes and a windsock; logistics hubs a tower crane over shipping containers; drone sites a catapult rail with a drone on it; intel, network, EW and satellite stations a radome; the EU field hospital tents. Each one rises above the roof, so the outline changes in all four factions. All 37 faction buildings and their icons were rebuilt. The North Korean EW station lost its chimneys (they made it read as a power plant).
+  - **Running gear** (`VehicleMotion`): wheels, road wheels, sprockets and idlers turn about their own axles by the distance driven; tracks get a tread (`tread.gdshader`) whose links run forward on top and back underneath; reverse runs them backward.
+  - **Fixed**: radar dishes swung round the middle of the building instead of turning in place, and stack smoke started near the building's middle, inside the roof. Both came from the generator putting part origins at the model's middle. `PartPivot` turns a part about the middle of its own mesh, and smoke now starts above each stack's top, wider over a cooling tower.
+- Tests: new `test_role_shapes_and_gear.gd` (7: every role's part is on its building in each faction; the part clears the roof; a dish turns in place; smoke starts above each stack's middle, bigger over the cooling tower; a truck's wheels roll the distance driven and stay on their axles, and don't turn when parked; tank tracks have the tread and run forward and back; a helicopter has no running gear). `tools/run_tests.sh` -> 645 unit tests passed, smoke main, menu and lan ok; `check_repo` ok. Screenshots: `art/building_silhouettes.png` and `art/building_roles.png` (the sheet in black and in color), `art/kp_roles_in_game.png`, `art/us_roles_in_game.png` (a staged scene on the sandbox; the staging file is not committed).
+- Not verified: the wheels and treads in motion (screenshots only); how the tread shader looks on a phone's GPU.
+- Next: P4-24b (online watchers, six-person network games), then P4-20c (insignia and decals, normal maps, the unit silhouette audit).
+- For the owner: none.
+
 ## 2026-12-07: P4-12b deaths, wrecks and flight (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Aircraft fly.** Helicopters and jets were drawn on the ground: their models sit on z = 0 and nothing lifted them (only drones were). `FlightLook` now lifts every flyer (helicopters 8 m, jets 12 m, drones 6 m), sets it down on its pad while it is parked at its airbase or launcher, and draws a soft shadow under it. Clicking and box selection (`UnitView.pick_position`), tracers, missiles (`ProjectileView.lift_at`) and hit flashes (`GameView.air_lift_at`) find flyers in the air; smoke and fire on a hurt flyer ride on its model.

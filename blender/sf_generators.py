@@ -14,6 +14,7 @@ import sf_rig  # noqa: E402
 import sf_aircraft  # noqa: E402  (helicopters and jets, art pass 2026-11-30)
 import sf_structures  # noqa: E402  (special building styles, art pass 2026-11-30)
 import sf_buildings  # noqa: E402  (faction architecture, models pass 3, P4-20)
+import sf_roles  # noqa: E402  (a shape per building role, models pass 3b, P4-20b)
 import sf_vehicles  # noqa: E402  (tracked vehicles, art pass 2026-11-30)
 from sf_common import TEAM_MATERIAL, box, chamfer_box, cylinder, empty, get_material, loft, prism_x, set_origin, sphere
 
@@ -260,6 +261,7 @@ def building(spec, palette):
     if "flag" in details:
         cylinder("flagpole", 0.06, h * 1.4, (-w * 0.42, -d * 0.42, 0.3 + h * 0.7), m["metal"], parent=base)
         box("flag", (0.03, 1.2, 0.7), (-w * 0.42, -d * 0.42 + 0.6, 0.3 + h * 1.25), m["team"], base)
+    sf_roles.add(spec, m, base, w, d, h)   # each role's own outline (P4-20b)
 
 
 def _block_details(m, main, w, d, h):

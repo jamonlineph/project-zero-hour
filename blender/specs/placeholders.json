@@ -127,7 +127,7 @@
     {"id": "us_space_ops", "category": "buildings", "archetype": "building", "faction": "us", "width": 6.0, "depth": 6.0, "height": 2.8, "details": ["dish", "mast"], "tri_budget": 3000},
     {"id": "us_point_defense", "category": "buildings", "archetype": "building", "faction": "us", "style": "sam", "width": 4.0, "depth": 4.0, "height": 1.6, "tri_budget": 2000},
     {"id": "kp_artillery_post", "category": "buildings", "archetype": "building", "faction": "kp", "style": "bunker", "width": 6.0, "depth": 6.0, "height": 2.4, "tri_budget": 2000},
-    {"id": "kp_ew_station", "category": "buildings", "archetype": "building", "faction": "kp", "width": 6.0, "depth": 6.0, "height": 2.6, "details": ["mast", "dish", "stacks"], "tri_budget": 3000},
+    {"id": "kp_ew_station", "category": "buildings", "archetype": "building", "faction": "kp", "width": 6.0, "depth": 6.0, "height": 2.6, "details": ["mast", "dish"], "tri_budget": 3000},
     {"id": "kp_gun_position", "category": "buildings", "archetype": "building", "faction": "kp", "style": "bunker", "width": 6.0, "depth": 6.0, "height": 2.0, "tri_budget": 2000},
     {"id": "kp_aa_guns", "category": "buildings", "archetype": "building", "faction": "kp", "style": "sam", "width": 4.0, "depth": 4.0, "height": 1.4, "tri_budget": 2000},
     {"id": "ae_howitzer", "category": "units", "archetype": "wheeled", "faction": "ae", "length": 9.0, "width": 2.8, "height": 3.0, "axles": 3, "cargo": "gun", "tri_budget": 2500},
