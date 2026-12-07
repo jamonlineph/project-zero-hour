@@ -4,6 +4,16 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-07: P4-25 code tidy-up: UnitModels and NetRelay (Claude Code, branch claude/phase-0-wrapup)
+- Done: the two files past the 400-line guideline are split, with no behavior change.
+  - `UnitView` (567 → 420 lines) now asks `UnitModels` for its nodes: the unit or building model with its look, team colors and markings; placeholders; supply crates; missiles and strike jets; and the selection and jamming rings.
+  - `NetSession` (445 → 371 lines) hands the relay server's room calls (create, join, start, batch, hash, someone leaving, the player list) to `NetRelay`. It is a child named "Relay" with the same path on every machine, like Ping, Rejoin, Chat and Watch. The client side of rooms stays on the session.
+  - `docs/relay-server.md` names it.
+- Tests: `tools/run_tests.sh` -> 661 tests and the smoke tests pass; `check_repo` ok.
+- Not verified: a real relay on the internet (loopback only, as before).
+- Next: the open backlog items: P2-11f (Riverside balance), the rest of the P4-04 campaign, P5-02c (Command balance).
+- For the owner: none.
+
 ## 2026-12-07: P4-20c unit outlines, markings and surface detail (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - **Unit silhouette audit**: `tools/silhouette_sheet.py` renders every unit's `.glb` flat black at true scale from the game camera (`blender/render_silhouettes.py`, Cycles on the CPU) into one row per faction (`art/unit_silhouettes.png`; `--kind buildings` for the building sheet). It showed most trucks as one box.

@@ -5,7 +5,7 @@ extends Node3D
 ## veterancy pips, turret aiming, and a wreck when it dies. It reads sim state
 ## and never writes it.
 
-const RING_COLOR := Color(0.35, 1.0, 0.45)
+const RING_COLOR := UnitModels.RING_COLOR
 const HOVER_OWN_COLOR := Color(0.85, 1.0, 0.85, 0.6)
 const HOVER_ENEMY_COLOR := Color(1.0, 0.3, 0.25)
 const DRONE_HOVER_M: float = 6.0  ## drones fly; the sim keeps them on the ground plane
@@ -55,13 +55,12 @@ func _setup_sensor(entity: SimEntity) -> void:
 	_model.name = "Placeholder"
 	add_child(_model)
 	if entity.jammer != null:
-		add_child(_make_field_ring(Fx.to_float(entity.jammer.radius)))
+		add_child(UnitModels.field_ring(Fx.to_float(entity.jammer.radius)))
 	elif entity.vision > 0 and entity.mover == null:
-		var ring := _make_field_ring(Fx.to_float(entity.vision))
+		var ring := UnitModels.field_ring(Fx.to_float(entity.vision))
 		(ring.material_override as StandardMaterial3D).albedo_color = Color(0.4, 0.75, 1.0, 0.35)
 		add_child(ring)
-	_ring = _make_ring(1.0)
-	_ring.visible = false
+	_ring = UnitModels.selection_ring(1.0)
 	add_child(_ring)
 	position = Vector3(Fx.to_float(entity.x), 0.0, Fx.to_float(entity.y))
 
@@ -72,30 +71,10 @@ func _setup_strike(entity: SimEntity, team_color: Color) -> void:
 	entity_id = entity.id
 	name = "Strike_%d" % entity.id
 	kind = Kind.STRIKE
-	var holder := Node3D.new()
-	holder.name = "Placeholder"
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.55, 0.56, 0.55)
-	var body := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(0.5, 0.5, 3.2) if not entity.strike.aircraft else Vector3(1.4, 0.8, 7.0)
-	body.mesh = box
-	body.material_override = mat
-	holder.add_child(body)
-	if entity.strike.aircraft:
-		var wing := MeshInstance3D.new()
-		var wbox := BoxMesh.new()
-		wbox.size = Vector3(8.0, 0.2, 2.2)
-		wing.mesh = wbox
-		var wmat := StandardMaterial3D.new()
-		wmat.albedo_color = team_color
-		wing.material_override = wmat
-		holder.add_child(wing)
-	_model = holder
+	_model = UnitModels.strike(entity.strike.aircraft, team_color)
 	_model.position.y = STRIKE_ALTITUDE_M
 	add_child(_model)
-	_ring = _make_ring(1.0)
-	_ring.visible = false
+	_ring = UnitModels.selection_ring(1.0)
 	add_child(_ring)
 	position = Vector3(Fx.to_float(entity.x), 0.0, Fx.to_float(entity.y))
 	rotation.y = yaw_from_sim_angle(float(entity.facing))
@@ -118,14 +97,13 @@ func setup_entity(entity: SimEntity, content: ContentDb, team_color: Color) -> v
 	var radius_m: float = Fx.to_float(entity.radius)
 	if entity.supply != null:
 		kind = Kind.SUPPLY
-		_model = _make_supply_crates()
+		_model = UnitModels.supply_crates()
 	else:
 		kind = Kind.BUILDING
 		var def: BuildingDef = content.get_building(entity.def_id) if content != null else null
-		_model = _make_building_model(def, entity, team_color)
+		_model = UnitModels.building(def, entity, team_color)
 	add_child(_model)
-	_ring = _make_ring(radius_m * 1.3)
-	_ring.visible = false
+	_ring = UnitModels.selection_ring(radius_m * 1.3)
 	add_child(_ring)
 	_find_parts()
 	if kind == Kind.BUILDING:
@@ -143,7 +121,7 @@ func setup(entity: SimEntity, def: UnitDef, team_color: Color) -> void:
 	entity_id = entity.id
 	name = "Unit_%d" % entity.id
 	var radius_m: float = Fx.to_float(entity.radius)
-	_model = _make_model(def, radius_m, team_color)
+	_model = UnitModels.unit(def, radius_m, team_color, entity_id)
 	_def = def
 	if def != null and def.armor_class == "drone":
 		kind = Kind.DRONE
@@ -152,8 +130,7 @@ func setup(entity: SimEntity, def: UnitDef, team_color: Color) -> void:
 	add_child(_model)
 	if kind == Kind.INFANTRY:
 		animator = InfantryAnimator.attach_to(_model)
-	_ring = _make_ring(radius_m)
-	_ring.visible = false
+	_ring = UnitModels.selection_ring(radius_m)
 	add_child(_ring)
 	_find_parts()
 	if FlightLook.wanted(def):   # lifted after measuring, so _height is the model's own
@@ -163,7 +140,7 @@ func setup(entity: SimEntity, def: UnitDef, team_color: Color) -> void:
 	if flight != null:
 		status.position.y += flight.lift
 	if entity.jammer != null:
-		add_child(_make_field_ring(Fx.to_float(entity.jammer.radius)))
+		add_child(UnitModels.field_ring(Fx.to_float(entity.jammer.radius)))
 	position = Vector3(Fx.to_float(entity.x), 0.0, Fx.to_float(entity.y))
 	rotation.y = yaw_from_sim_angle(float(entity.facing))
 
@@ -441,127 +418,3 @@ func recoil() -> void:
 ## (sin t, cos t), so t = PI/2 - a.
 static func yaw_from_sim_angle(sim_angle: float) -> float:
 	return wrapf(PI * 0.5 - sim_angle * TAU / float(Fx.ANGLE_FULL), -PI, PI)
-
-
-func _make_model(def: UnitDef, radius_m: float, team_color: Color) -> Node3D:
-	var instance: Node3D = ModAssets.load_model(def.model_path) if def != null else null   # or a mod's .glb (P3-17)
-	if instance != null:
-		ModelLook.apply(instance, false)   # shared textures and baked shading (art pass)
-		TeamColors.apply(instance, team_color)
-		Markings.apply(instance, def.faction, Markings.number_of(entity_id))   # insignia and number (P4-20c)
-		return instance
-	return _make_placeholder(def, radius_m, team_color)
-
-
-func _make_building_model(def: BuildingDef, e: SimEntity, team_color: Color) -> Node3D:
-	if def != null and def.id == "civilian_house":
-		return HouseModel.make(e.building.w * 2.0, e.building.h * 2.0, e.building.cell_x + e.building.cell_y)
-	if def != null and def.bridge:
-		return BridgeModel.make(e.building.w * 2.0, e.building.h * 2.0)   # P3-11
-	var instance: Node3D = ModAssets.load_model(def.model_path) if def != null else null   # or a mod's .glb (P3-17)
-	if instance != null:
-		ModelLook.apply(instance, true)
-		TeamColors.apply(instance, team_color)
-		return instance
-	# Placeholder: a block the size of the footprint with a team-colored band.
-	var size := Vector3(e.building.w * 2.0 * 0.9, 4.0, e.building.h * 2.0 * 0.9)
-	var holder := Node3D.new()
-	holder.name = "Placeholder"
-	var body := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = size
-	body.mesh = box
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.5, 0.5, 0.47)
-	body.material_override = mat
-	body.position.y = size.y * 0.5
-	holder.add_child(body)
-	var band := MeshInstance3D.new()
-	var band_box := BoxMesh.new()
-	band_box.size = Vector3(size.x * 1.02, 0.6, size.z * 1.02)
-	band.mesh = band_box
-	var band_mat := StandardMaterial3D.new()
-	band_mat.albedo_color = team_color
-	band.material_override = band_mat
-	band.position.y = size.y * 0.7
-	holder.add_child(band)
-	return holder
-
-
-func _make_supply_crates() -> Node3D:
-	var holder := Node3D.new()
-	holder.name = "SupplyCrates"
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.78, 0.62, 0.25)
-	for i: int in 4:
-		var crate := MeshInstance3D.new()
-		var box := BoxMesh.new()
-		box.size = Vector3(1.4, 1.0, 1.4)
-		crate.mesh = box
-		crate.material_override = mat
-		crate.position = Vector3((i % 2) * 1.6 - 0.8, 0.5 + (1.0 if i == 3 else 0.0), (i / 2) * 1.6 - 0.8 if i < 3 else 0.0)
-		holder.add_child(crate)
-	return holder
-
-
-## Used until a Blender model exists for this unit.
-func _make_placeholder(def: UnitDef, radius_m: float, team_color: Color) -> Node3D:
-	var mesh_instance := MeshInstance3D.new()
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = team_color
-	if def != null and def.is_infantry():
-		var capsule := CapsuleMesh.new()
-		capsule.radius = radius_m * 0.35
-		capsule.height = radius_m * 1.4
-		mesh_instance.mesh = capsule
-		mesh_instance.position.y = capsule.height * 0.5
-	else:
-		var box := BoxMesh.new()
-		box.size = Vector3(radius_m * 1.2, radius_m * 0.6, radius_m * 1.8)
-		mesh_instance.mesh = box
-		mesh_instance.position.y = box.size.y * 0.5
-	mesh_instance.material_override = mat
-	var holder := Node3D.new()
-	holder.name = "Placeholder"
-	holder.add_child(mesh_instance)
-	return holder
-
-
-## A faint ring showing a jamming field's reach (P2-03).
-func _make_field_ring(radius_m: float) -> MeshInstance3D:
-	var torus := TorusMesh.new()
-	torus.inner_radius = radius_m - 0.4
-	torus.outer_radius = radius_m
-	torus.rings = 64
-	torus.ring_segments = 3
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color(0.75, 0.4, 1.0, 0.45)
-	var ring := MeshInstance3D.new()
-	ring.name = "JammingField"
-	ring.mesh = torus
-	ring.material_override = mat
-	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	ring.scale = Vector3(1.0, 0.05, 1.0)
-	ring.position.y = 0.3
-	return ring
-
-
-func _make_ring(radius_m: float) -> MeshInstance3D:
-	var torus := TorusMesh.new()
-	torus.inner_radius = radius_m * 1.05
-	torus.outer_radius = radius_m * 1.2
-	torus.rings = 32
-	torus.ring_segments = 4
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = RING_COLOR
-	var ring := MeshInstance3D.new()
-	ring.name = "SelectionRing"
-	ring.mesh = torus
-	ring.material_override = mat
-	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	ring.scale = Vector3(1.0, 0.15, 1.0)
-	ring.position.y = 0.05
-	return ring

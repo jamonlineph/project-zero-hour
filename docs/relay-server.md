@@ -46,7 +46,7 @@ Everyone needs the same game version and mods; the match refuses to start otherw
 
 ## What the relay does
 
-- Seats players in rooms by code (`RelayRooms`): the creator is player 1, then the lowest free seat.
+- Seats players in rooms by code (`RelayRooms`; the relay's calls are in `NetRelay`, a child of the session): the creator is player 1, then the lowest free seat.
 - Forwards each player's command batches and state hashes to the others in the room and its watchers, only for that player's own seat. Watchers send nothing.
 - Forwards the match from player 1 when they start it, and closes the room to new players.
 - If a player leaves mid-match, tells everyone in the room (watchers too) that a computer takes over their seat from the tick after their last batch, so every machine switches at the same tick.

@@ -17,7 +17,7 @@ extends Node
 ## - Online (P3-15), everyone connects to a relay (a session in relay mode,
 ##   `serve_relay`, run by src/main/relay_main.gd; docs/relay-server.md). It
 ##   seats players in rooms by code, forwards within a room only, and
-##   announces takeovers as the LAN host does. Watchers (NetWatch, P4-24b)
+##   announces takeovers as the LAN host does (the `relay` child, NetRelay). Watchers (NetWatch, P4-24b)
 ##   sit in a room without a seat and get what its players send. Clients and relay share this
 ##   script: Godot checks that both ends of a remote call have the same calls.
 ## - The host or relay measures round trips (the `ping` child, NetPing), and
@@ -62,6 +62,7 @@ var ping: NetPing   ## round trips and this player's adaptive input delay (P3-14
 var rejoin: NetRejoin   ## getting a seat back in a running online match (P3-15)
 var chat: NetChat       ## chat lines between the players (P4-24)
 var watch: NetWatch     ## watching a LAN match without a seat (P4-24)
+var relay: NetRelay     ## the relay server's room calls (P3-15)
 var watching: bool = false   ## this client watches: no seat, sends nothing
 
 
@@ -76,6 +77,7 @@ func _enter_tree() -> void:
 		rejoin = _helper(NetRejoin.new(), "Rejoin")
 		chat = _helper(NetChat.new(), "Chat")
 		watch = _helper(NetWatch.new(), "Watch")
+		relay = _helper(NetRelay.new(), "Relay")
 
 
 func _helper(n: Node, helper_name: String) -> Node:
@@ -139,11 +141,11 @@ func join_relay(address: String, port: int = RELAY_PORT) -> Error:
 
 
 func create_room() -> void:
-	_relay_create.rpc_id(1)
+	relay._create.rpc_id(1)
 
 
 func join_room(code: String) -> void:
-	_relay_join.rpc_id(1, code)
+	relay._join.rpc_id(1, code)
 
 
 func connected() -> bool:
@@ -164,7 +166,7 @@ func human_players() -> Array[int]:
 ## A peer left. Host, mid-match: a computer takes over its seat everywhere.
 func _on_peer_disconnected(peer_id: int) -> void:
 	if relay_server:
-		_relay_left(peer_id)
+		relay.left(peer_id)
 		return
 	var pid: int = _seats.get(peer_id, 0)
 	_seats.erase(peer_id)
@@ -235,7 +237,7 @@ func start_match(config: Dictionary) -> void:
 	if is_host:
 		_recv_match.rpc(config)
 	elif via_relay and local_player_id == 1:
-		_relay_start.rpc_id(1, config)
+		relay._start.rpc_id(1, config)
 
 
 func relay_rooms() -> RelayRooms:
@@ -270,7 +272,7 @@ func _on_batch_sealed(player_id: int, tick: int, cmds: Array[SimCommand]) -> voi
 	for c: SimCommand in cmds:
 		dicts.append(c.to_dict())
 	if via_relay:
-		_relay_batch.rpc_id(1, player_id, tick, dicts)
+		relay._batch.rpc_id(1, player_id, tick, dicts)
 	else:
 		_recv_batch.rpc(player_id, tick, dicts)
 
@@ -280,7 +282,7 @@ func _on_hash_logged(tick: int, hash_value: int) -> void:
 		_check_hash(tick)   # a watcher checks the players' hashes but sends none
 		return
 	if via_relay:
-		_relay_hash.rpc_id(1, local_player_id, tick, hash_value)
+		relay._hash.rpc_id(1, local_player_id, tick, hash_value)
 	else:
 		_recv_hash.rpc(local_player_id, tick, hash_value)
 	_check_hash(tick)
@@ -335,7 +337,7 @@ func _report_desync(tick: int, mine: int, theirs: int) -> void:
 	desynced.emit(tick, mine, theirs)
 
 
-# --- Relay server (P3-15): runs only where serve_relay() was called. ---------
+# --- Seats and rooms, LAN host or relay (the relay's own calls: NetRelay). ----
 
 ## The player number a peer plays as: the LAN host's seat table, or the
 ## relay's room; 0 if none (P4-24, NetChat).
@@ -348,82 +350,6 @@ func seat_of(peer: int) -> int:
 ## Relay: the other peers in a peer's room.
 func room_others(peer: int) -> Array:
 	return _rooms.others(peer) if relay_server else []
-
-
-@rpc("any_peer", "call_remote", "reliable")
-func _relay_create() -> void:
-	if not relay_server:
-		return
-	var peer: int = _api.get_remote_sender_id()
-	var code: String = _rooms.create(peer)
-	_room_made.rpc_id(peer, code)
-	_assign_seat.rpc_id(peer, 1)
-	_send_players(code)
-
-
-@rpc("any_peer", "call_remote", "reliable")
-func _relay_join(code: String) -> void:
-	if not relay_server:
-		return
-	var peer: int = _api.get_remote_sender_id()
-	var pid: int = _rooms.join(code, peer)
-	if pid == 0:
-		_room_no.rpc_id(peer)
-		return
-	_room_made.rpc_id(peer, _rooms.room_of(peer))
-	_assign_seat.rpc_id(peer, pid)
-	_send_players(_rooms.room_of(peer))
-
-
-## Player 1 starts the match: it goes to everyone else in the room.
-@rpc("any_peer", "call_remote", "reliable")
-func _relay_start(config: Dictionary) -> void:
-	var peer: int = _api.get_remote_sender_id()
-	if not relay_server or _rooms.player_of(peer) != 1:
-		return
-	_rooms.mark_started(_rooms.room_of(peer))
-	for p: int in _rooms.others(peer):
-		_recv_match.rpc_id(p, config)
-
-
-## A batch for the room; only for the sender's own seat.
-@rpc("any_peer", "call_remote", "reliable")
-func _relay_batch(player_id: int, tick: int, dicts: Array) -> void:
-	var peer: int = _api.get_remote_sender_id()
-	if not relay_server or _rooms.player_of(peer) != player_id:
-		return
-	_rooms.note_batch(peer, player_id, tick)
-	for p: int in _rooms.others(peer):
-		_recv_batch.rpc_id(p, player_id, tick, dicts)
-
-
-@rpc("any_peer", "call_remote", "reliable")
-func _relay_hash(player_id: int, tick: int, hash_value: int) -> void:
-	var peer: int = _api.get_remote_sender_id()
-	if not relay_server or _rooms.player_of(peer) != player_id:
-		return
-	for p: int in _rooms.others(peer):
-		_recv_hash.rpc_id(p, player_id, tick, hash_value)
-
-
-## Someone left: the room's list changes; mid-match a computer takes the seat (from the tick after their last batch).
-func _relay_left(peer: int) -> void:
-	var left: Array = _rooms.leave(peer)
-	if left.is_empty():
-		return
-	var code: String = left[0]
-	if int(left[2]) >= 0:
-		for p: int in _rooms.everyone(code):   # watchers run the computer too
-			_take_over.rpc_id(p, int(left[1]), int(left[2]))
-	for w: Variant in left[3]:
-		watch.room_closed_for(int(w))   # the last player left: nothing more to watch
-	_send_players(code)
-
-
-func _send_players(code: String) -> void:
-	var players: Array[int] = _rooms.players(code)
-	for p: int in _rooms.everyone(code):
-		_players_in_room.rpc_id(p, players)
 
 
 # --- Online client side (P3-15). ------------------------------------------------
