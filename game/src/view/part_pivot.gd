@@ -12,6 +12,8 @@ var rest := Transform3D.IDENTITY
 var center := Vector3.ZERO   ## the middle of the part's mesh, in its own space
 var size := Vector3.ZERO     ## its mesh's size, in its own space
 var angle: float = 0.0
+var pivot := Vector3.ZERO   ## the middle at rest, in the parent's space
+var plain: bool = true      ## the rest transform doesn't rotate or scale
 
 
 func _init(part: Node3D) -> void:
@@ -20,12 +22,16 @@ func _init(part: Node3D) -> void:
 	var box: AABB = bounds(part)
 	center = box.get_center()
 	size = box.size
+	pivot = rest * center
+	plain = rest.basis == Basis.IDENTITY
 
 
-## Sets the part's turn about `axis` (in its own space) to `turn` radians.
+## Sets the part's turn about `axis` (in its own space) to `turn` radians:
+## rest * move(center) * spin * move(-center), worked out directly.
 func turn_to(axis: Vector3, turn: float) -> void:
 	angle = turn
-	node.transform = rest * Transform3D(Basis(), center) * Transform3D(Basis(axis, turn), Vector3.ZERO) * Transform3D(Basis(), -center)
+	var b: Basis = Basis(axis, turn) if plain else rest.basis * Basis(axis, turn)
+	node.transform = Transform3D(b, pivot - b * center)
 
 
 ## Where the middle of the part is now, in its parent's space.

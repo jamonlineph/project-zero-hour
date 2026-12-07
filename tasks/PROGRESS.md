@@ -4,6 +4,20 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-07: P4-20d running gear cheap enough for big battles (Claude Code, branch claude/phase-0-wrapup)
+- Done: CI's "Godot tests" job had failed its performance check since P4-20b: `view_300` was +66% to +100% over the baseline (3.1 ms a frame before P4-20b on CI, 7.1 ms after). The cause was the rolling wheels: every moving vehicle set the transform of each of its 14-16 wheels, sprockets and idlers every frame through `PartPivot`.
+  - `UnitView` now moves the wheels and tracks every other frame (`VehicleMotion.GEAR_EVERY`, staggered by entity id), and not at all while the unit is hidden in the fog. The distance driven meanwhile rolls on at the next update, so wheels never slip.
+  - Wheels of one size share a turn. Each vehicle keeps its wheels' nodes and middles in packed arrays, so a wheel costs one transform write. `PartPivot.turn_to` works the turn out directly instead of multiplying three transforms.
+  - Measured in one process on 120 moving tanks and IFVs: about 2.3 ms of wheel work a frame before, 0.35 ms after, before the frame skipping halves it again. Comparing `view_300` with and without the gear, back to back, now shows no difference beyond the run-to-run noise.
+  - The baseline is unchanged.
+- Tests: `test_role_shapes_and_gear`:
+  - the wheel test now reads the turn from `VehicleMotion.wheel_turn` and also checks that the wheel's node really turned by it;
+  - new `test_skipped_and_hidden_frames_roll_on_later`.
+  - `tools/run_tests.sh` -> 662 tests and the smoke tests pass; `check_repo` ok.
+- Not verified: the absolute `view_300` number on this machine, where identical runs vary by 2× (the sim-only `battle_300` swung from +13% to +30% with no change); CI decides.
+- Next: as below.
+- For the owner: none.
+
 ## 2026-12-07: P4-25 code tidy-up: UnitModels and NetRelay (Claude Code, branch claude/phase-0-wrapup)
 - Done: the two files past the 400-line guideline are split, with no behavior change.
   - `UnitView` (567 → 420 lines) now asks `UnitModels` for its nodes: the unit or building model with its look, team colors and markings; placeholders; supply crates; missiles and strike jets; and the selection and jamming rings.

@@ -404,7 +404,10 @@ func update_from_sim(e: SimEntity, alpha: float) -> void:
 	if animator != null:
 		animator.update(e, get_process_delta_time())
 	if vehicle_motion != null:
-		vehicle_motion.step(e, get_process_delta_time())
+		# Wheels and tracks move every few frames, and not while the unit is
+		# hidden (`visible` is from the last frame; P4-20d).
+		var gear: bool = visible and (Engine.get_process_frames() + entity_id) % VehicleMotion.GEAR_EVERY == 0
+		vehicle_motion.step(e, get_process_delta_time(), gear)
 
 
 ## The gun kicks back (P4-20); GameView calls it when this unit fires.

@@ -135,13 +135,41 @@ func test_wheels_turn_on_their_axles_as_a_truck_drives() -> void:
 	motion.step(e, 1.0 / float(SimWorld.TICK_RATE))
 	assert_true(absf(motion.travel - 0.5) < 0.02, "it didn't count the distance driven")
 	var radius: float = wheel.size.y * 0.5
-	assert_true(absf(wheel.angle - 0.5 / radius) < 0.05, "the wheel didn't roll the distance")
+	assert_true(absf(motion.wheel_turn(0) - 0.5 / radius) < 0.05, "the wheel didn't roll the distance")
+	var turned: Basis = wheel.rest.basis.inverse() * wheel.node.transform.basis   # what the node shows
+	assert_true(absf(angle_difference(atan2(turned.y.z, turned.y.y), motion.wheel_turn(0))) < 0.01,
+			"the wheel's node didn't turn about its axle")
 	assert_true(wheel.middle().distance_to(middle) < 0.01, "the wheel left its axle")
 	e.prev_x = e.x
 	e.prev_y = e.y
-	var still: float = wheel.angle
+	var still: Transform3D = wheel.node.transform
 	motion.step(e, 0.1)
-	assert_eq(wheel.angle, still, "a parked truck's wheels turn")
+	assert_true(wheel.node.transform.is_equal_approx(still), "a parked truck's wheels turn")
+	assert_true(absf(motion.wheel_turn(0) - 0.5 / radius) < 0.05, "a parked truck's wheels turn")
+	gv.free()
+
+
+## UnitView moves the gear only every few frames and not while the unit is
+## hidden (P4-20d); the distance driven meanwhile isn't lost.
+func test_skipped_and_hidden_frames_roll_on_later() -> void:
+	var w := _world()
+	var gv := _view(w)
+	var id: int = w.spawn_unit(_content().get_unit("us_logistics_truck"), 1, Fx.from_int(50), Fx.from_int(50))
+	gv.sync(0.0)
+	var v: UnitView = gv.get_view(id)
+	var motion: VehicleMotion = v.vehicle_motion
+	var e: SimEntity = w.get_entity(id)
+	var rest: Transform3D = motion.wheels[0].node.transform
+	_drive(e, 0.3)
+	motion.step(e, 1.0 / float(SimWorld.TICK_RATE), false)
+	assert_eq(motion.travel, 0.0, "the gear moved on a skipped frame")
+	assert_true(motion.wheels[0].node.transform.is_equal_approx(rest), "a wheel turned on a skipped frame")
+	motion.step(e, 1.0 / float(SimWorld.TICK_RATE))
+	assert_true(absf(motion.travel - 0.6) < 0.02, "the distance driven on the skipped frame was lost")
+	v.visible = false
+	for i: int in 4:
+		v.update_from_sim(e, 1.0)
+	assert_true(absf(motion.travel - 0.6) < 0.02, "a hidden truck's wheels turn")
 	gv.free()
 
 
