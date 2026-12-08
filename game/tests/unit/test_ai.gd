@@ -187,3 +187,25 @@ func test_a_stalled_army_attacks_without_a_full_wave() -> void:
 				attacked_at = w.tick
 	assert_true(attacked_at >= AiPlayer.STALL_TICKS, "one tank attacked before the army stalled (tick %d)" % attacked_at)
 	assert_true(attacked_at <= AiPlayer.STALL_TICKS + ai.think_interval, "a stalled army never attacked")
+
+
+## Units that only heal wait until the army has `support_after` armed units
+## (P4-01, 2026-12-08: the EU computer's early medics cost it the first fights).
+func test_healers_wait_for_an_armed_army() -> void:
+	var w := _base_world()
+	w.get_player(1).faction = "eu"
+	w.get_player(1).credits = 20000
+	w.spawn_building(_content().get_building("eu_barracks"), 1, 30, 40, true)
+	var ai: AiPlayer = AiPlayer.from_preset(_content(), "eu_default", 1)
+	assert_eq(ai.support_after, 6, "the default changed")
+	assert_true(AiProduction.healer_only(_content().get_unit("eu_medics")), "medics aren't seen as healers")
+	assert_true(not AiProduction.healer_only(_content().get_unit("eu_rifle_squad")), "a rifle squad is seen as a healer")
+	ai.unit_mix.clear()
+	ai.unit_mix["eu_medics"] = 1   # the barracks would build nothing else
+	assert_eq(_produced(ai.think(w), "eu_medics"), 0, "a medic came before any fighters")
+	for i: int in 6:
+		w.spawn_unit(_content().get_unit("eu_rifle_squad"), 1, Fx.from_int(60 + i * 4), Fx.from_int(100))
+	var ai2: AiPlayer = AiPlayer.from_preset(_content(), "eu_default", 1)
+	ai2.unit_mix.clear()
+	ai2.unit_mix["eu_medics"] = 1
+	assert_true(_produced(ai2.think(w), "eu_medics") >= 1, "no medic once six armed units are in the field")

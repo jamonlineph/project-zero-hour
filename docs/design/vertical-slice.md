@@ -12,7 +12,7 @@
 
 ## Units (first-pass numbers; tune in playtests)
 
-`game/tests/unit/test_slice_data.gd` checks that `game/data` matches these tables (cost, hp, armor, speed, weapon; building cost, hp, power). When balancing, change both in the same commit.
+`game/tests/unit/test_slice_data.gd` checks that `game/data` matches these tables (cost, hp, armor, speed, weapon; building cost, hp, power). When balancing, change both in the same commit. America's rifle squad, missile team and IFV gun were raised on 2026-12-08 (P4-01) to match the other factions' cost-efficiency.
 
 Speeds in cm/s; ranges in meters; reload in seconds; build time in seconds.
 
@@ -20,9 +20,9 @@ Speeds in cm/s; ranges in meters; reload in seconds; build time in seconds.
 |---|---|---|---|---|---|---|---|
 | `us_engineer` | Builder | 1,000 | 600 | light_vehicle | 600 | — | Builds and repairs |
 | `us_logistics_truck` | Gatherer | 600 | 500 | light_vehicle | 700 | — | |
-| `us_rifle_squad` | Basic infantry | 250 | 240 | infantry | 380 | small_arms 12, 30 m, 1.0 s | Can capture (P3) |
-| `us_at_team` | Anti-tank infantry | 400 | 200 | infantry | 340 | anti_tank 140, 45 m, 4.0 s | Top-attack |
-| `us_ifv` | Armored transport | 800 | 700 | light_vehicle | 800 | autocannon 25, 40 m, 0.8 s | Carries 1 squad |
+| `us_rifle_squad` | Basic infantry | 250 | 250 | infantry | 380 | small_arms 12, 30 m, 1.0 s | Can capture (P3) |
+| `us_at_team` | Anti-tank infantry | 400 | 210 | infantry | 340 | anti_tank 150, 45 m, 4.0 s | Top-attack |
+| `us_ifv` | Armored transport | 800 | 700 | light_vehicle | 800 | autocannon 28, 40 m, 0.8 s | Carries 1 squad |
 | `us_mbt` | Main battle tank | 1,000 | 1,200 | heavy_armor | 750 | anti_tank 160, 50 m, 3.0 s | Active protection: 2 charges |
 | `us_rocket_artillery` | Artillery | 1,300 | 450 | light_vehicle | 700 | high_explosive 220 (splash 6 m), 160 m, 10 s | Kill chain; shoot and scoot |
 | `us_laser_cuas` | Counter-drone | 900 | 450 | light_vehicle | 650 | counter_drone 60, 50 m, 0.5 s | Drones only |

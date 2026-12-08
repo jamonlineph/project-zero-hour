@@ -4,6 +4,29 @@ Newest entry at the top. Every session adds one entry using the template in [AGE
 
 ---
 
+## 2026-12-08: P4-01 balance pass on all nine 1v1 maps, P3-12d, P3-23e (Claude Code, branch claude/phase-0-wrapup)
+- Done: balanced the four factions using AI-vs-AI round-robins: every ordered pair of factions on all nine 1v1 maps, 2 games each, 216 games per round.
+  - Before: of decided games, the EU won 30%, the UAE 57%, North Korea 60% and America 53%.
+  - **EU.** Class by class (hp × damage per second / cost²) the EU was last in tanks, IFVs and rifles. Its computer also built medics as a quarter of its first units: by minute 5 it had 2–4 medics and 0–1 tanks against North Korea's 3–5 tanks.
+    - Tank 1,100 → 1,200 hp and 1,050 → 1,000 credits (1,250 hp would break `test_pace`'s 8-hit rule).
+    - IFV 850 → 800, and its gun reloads in 0.9 s.
+    - Rifle squad 230 → 250 hp.
+    - A new AI rule: no healer-only units until the army has `support_after` (default 6) armed units.
+    - Result: the EU at 53–54%. America dropped to 37%.
+  - **America.** Its rifle squad (250 hp), missile team (210 hp, missile 150 damage and 80 m/s) and IFV gun (28) were raised to the others' cost-efficiency. That alone didn't help: 32–33% in two 108-game runs.
+    - An economy and army probe found the cause. America out-earned North Korea until 2:30. Then North Korea's rank-3 barrage (24 heavy rockets) took America's army from 6,400 to 2,500 credits in one go.
+    - America's computer had spent its first point on the satellite reveal, and America has no damaging rank-3 power.
+    - With precision rockets bought first, America won 51% of 72 games against North Korea and the UAE. A third wingman jet only went to 56%, within noise, so it wasn't kept.
+  - Final round-robin with everything, a different seed per pairing: UAE 52%, North Korea 52%, America 50%, EU 45%; west 99, east 113.
+  - P3-23e, side fairness: mirror runs (America and North Korea, both orientations, 40 games per map) on Twin Ridge, Three Bridges, Riverside and Old Frontier came out west 79, east 79. The 18–6 side splits in the earlier round-robins came from every game on a map sharing two seeds.
+  - The golden replays and the determinism check were regenerated: the sandbox scenario has an American rifle squad, whose health changed.
+  - `docs/design/vertical-slice.md` has America's new numbers. `docs/design/ai-opponent.md` has `support_after`.
+  - P3-12 (EU) is done. The BACKLOG note for P4-10 now says spoken acknowledgements came with P4-15.
+- Tests: new `test_ai::test_healers_wait_for_an_armed_army`. `tools/run_tests.sh` -> 663 tests and the smoke tests pass once the replays were regenerated; `check_repo` ok.
+- Not verified: human play. These are AI-vs-AI numbers at normal difficulty; a person picks powers and armies differently.
+- Next: the EU is lowest (about 45% over 300 games against North Korea and the UAE); look at beta replays before changing it again. P5-02c, Command balance, on more maps.
+- For the owner: none.
+
 ## 2026-12-07: P4-20d running gear cheap enough for big battles (Claude Code, branch claude/phase-0-wrapup)
 - Done: CI's "Godot tests" job had failed its performance check since P4-20b: `view_300` was +66% to +100% over the baseline (3.1 ms a frame before P4-20b on CI, 7.1 ms after). The cause was the rolling wheels: every moving vehicle set the transform of each of its 14-16 wheels, sprockets and idlers every frame through `PartPivot`.
   - `UnitView` now moves the wheels and tracks every other frame (`VehicleMotion.GEAR_EVERY`, staggered by entity id), and not at all while the unit is hidden in the fog. The distance driven meanwhile rolls on at the next update, so wheels never slip.

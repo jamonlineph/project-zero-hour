@@ -3,8 +3,9 @@ extends RefCounted
 ## What the skirmish AI's factories build (split out of AiPlayer in P2-11e).
 ## Each idle factory picks the unit type the army lacks most against the
 ## preset's unit mix (plus counters, AiStrategy), at most `max_spotters`
-## unarmed recon drones; then it buys in order of need and saves for the
-## neediest unit when it can't afford it yet.
+## unarmed recon drones, and no healers until `support_after` armed units;
+## then it buys in order of need and saves for the neediest unit when it
+## can't afford it yet.
 
 
 static func produce(world: SimWorld, ai: AiPlayer, army: Array[SimEntity], buildings: Array[SimEntity],
@@ -34,6 +35,10 @@ static func produce(world: SimWorld, ai: AiPlayer, army: Array[SimEntity], build
 	for u: String in counts:
 		if unarmed_spotter(world, u):
 			spotters += counts[u]
+	var armed: int = 0
+	for e: SimEntity in army:
+		if not e.weapons.is_empty():
+			armed += 1
 	# Each idle factory's most-needed unit first; then buy in order of need,
 	# and when the neediest can't be afforded yet, stop and save for it.
 	# Without saving, the barracks spent every credit and America's depot
@@ -55,6 +60,8 @@ static func produce(world: SimWorld, ai: AiPlayer, army: Array[SimEntity], build
 				continue
 			if def.requires_unlock != "" and not world.get_player(ai.player_id).powers.has(def.requires_unlock):
 				continue   # not unlocked yet: don't hold the factory for it (P3-12b)
+			if armed < ai.support_after and healer_only(def):
+				continue   # fighters first (P4-01)
 			# How far below its share of the army this unit type is, plus up
 			# to one unit's worth of noise so mixes vary between matches.
 			var score: int = (army.size() + 1) * mix[u] - counts.get(u, 0) * total_weight \
@@ -73,6 +80,11 @@ static func produce(world: SimWorld, ai: AiPlayer, army: Array[SimEntity], build
 			break
 		cmds.append(SimCommand.make_produce(choice["building"], choice["unit"]))
 		credits -= cost
+
+
+## A unit that only heals: a healing aura and no weapons (medics).
+static func healer_only(def: UnitDef) -> bool:
+	return def.heal_radius > 0 and def.weapons.is_empty()
 
 
 static func unarmed_spotter(world: SimWorld, unit_id: String) -> bool:

@@ -53,9 +53,9 @@
     ]
   },
   "power_priority": [
-    "us_satellite_pass",
     "us_precision_rockets",
     "us_wingman_patrol",
+    "us_satellite_pass",
     "us_cyberattack",
     "us_unlock_recon_team"
   ],
