@@ -1,14 +1,14 @@
 # Factions
 
-Four sides, chosen by the owner on 2026-11-26: **America, the United Arab Emirates, North Korea and the European Union**. Each has a distinct way to win. Rosters are in [units-and-buildings.md](units-and-buildings.md); powers are in [commander.md](commander.md).
+Four sides: **America, China, the Philippines and the European Union**. The owner chose America, the United Arab Emirates, North Korea and the EU on 2026-11-26, then replaced North Korea with China and the UAE with the Philippines on 2026-12-11 ([Q-12](../../tasks/QUESTIONS.md), backlog P3-26). The ids changed with them: `kp` → `cn`, `ae` → `ph`. Each has a distinct way to win. Rosters are in [units-and-buildings.md](units-and-buildings.md); powers are in [commander.md](commander.md).
 
 "X-class" in these docs names the real-world system a unit is based on, for the designers' reference. **In-game names are always generic or invented** ([../06-legal-and-licensing.md](../06-legal-and-licensing.md)). No real political leaders, no real flags or emblems on units (team colors instead), no nuclear weapons.
 
 | ID | Faction | In one line | Playable |
 |---|---|---|---|
 | `us` | America | Expensive and precise: see first, strike from far away | Now (vertical slice) |
-| `kp` | North Korea | Mass and firepower: artillery, jamming and fortifications | Now (vertical slice) |
-| `ae` | United Arab Emirates | Rich and fast: buys the best, strikes with drones and special forces | Playable since P3-02a (base roster); signature mechanics in P3-02b–f |
+| `cn` | China | Scale and systems: drones, unmanned vehicles, precision rockets, jamming | Now (vertical slice); still plays as North Korea until P3-26d |
+| `ph` | Philippines | Defenders of the islands: light forces, coastal missiles, Bayanihan | Now; still plays as the UAE until P3-26c |
 | `eu` | European Union | A coalition: well-rounded, tough, adapts its doctrine | Playable since P3-12a (base roster); doctrines since P3-12b; interoperability since P3-12c |
 
 ## America (`us`): expensive and precise
@@ -24,33 +24,126 @@ Four sides, chosen by the owner on 2026-11-26: **America, the United Arab Emirat
 - **Economy flavor:** logistics trucks can be upgraded to drive themselves (faster, no crew needed).
 - **Look:** angular hulls, sensor domes, sand and olive.
 
-## North Korea (`kp`): mass and firepower
+## China (`cn`): scale and systems
 
-- **Fantasy:** a huge, dug-in army that buries the enemy under artillery and rockets while jamming knocks their drones and guided weapons out of the sky.
-- **Strengths:** massed long-range artillery and rocket launchers, cheap infantry, field fortifications, strong jamming, heavy ballistic missiles.
-- **Weaknesses:** older, slower vehicles; weak air force; poor at hitting fast, mobile targets; easy to outmaneuver once the guns are found.
+Replaces North Korea (owner, 2026-12-11, [Q-12](../../tasks/QUESTIONS.md)). The conversion is backlog task P3-26d; until it is done, `cn_` units still play as North Korea's did (see "Former factions" below).
+
+- **Fantasy:** a huge, modern military-industrial machine that fields more drones and unmanned vehicles than anyone else, and hits from far away once its sensors find you.
+- **Strengths:**
+  - mass-produced drones and unmanned ground vehicles
+  - precision long-range rockets
+  - electronic warfare
+  - amphibious armor
+  - cheap numbers
+- **Weaknesses:**
+  - its units are individually weaker than America's or the EU's;
+  - its long-range fires depend on its sensors: kill the drones and spotters and the rockets go quiet;
+  - few heavy tanks.
 - **Signature mechanics:**
-  - **Hardened gun positions:** artillery built into hillside shelters. It rolls out, fires a salvo and pulls back under cover, where only heavy weapons can reach it.
-  - **Jamming fields:** blind enemy drones and guided weapons. **GPS jamming** makes enemy precision strikes scatter.
-  - **Fortifications:** engineers dig trenches, tank obstacles and minefields.
-  - **Mass mobilization:** infantry squads cost less the more barracks you own.
-  - **Cage armor:** tanks shrug off the first drone hits.
-- **Economy flavor:** armored logistics trucks: slower, but they survive raids.
-- **Look:** boxy, older hulls with add-on armor and cages; dark olive green.
+  - **Swarm drones:** swarm-drone trucks launch groups of small drones that hunt together (moved from the UAE).
+  - **Unmanned forces:** robot squads (armed four-legged robots): cheap and expendable, and they don't gain veterancy.
+  - **Rocket force:** guided long-range rockets that fire only at targets its drones or spotters can see.
+  - **Jamming:** electronic-warfare vehicles and GPS jamming blind enemy drones and guided weapons (kept from North Korea).
+  - **Decoys:** decoy vehicles draw fire (kept).
+  - **Amphibious assault:** amphibious light tanks and IFVs.
+- **Superweapon:** the **Drone Mothership**, a large launcher that releases a huge drone swarm over a target area after a countdown.
+- **Hero:** the **Joint Operations Commander**, an infantry officer and spotter. Abilities: Precision Salvo and Drone Swarm.
+- **Commands:**
+  - **Swarm Command**, from the UAE.
+  - **Rocket Force Command**, which was the Artillery Corps.
+  - **Amphibious Assault Command**, which was the Shock Armor Corps. Its own unit is an amphibious light tank.
+- **Kept clear of *Generals*' China** (golden rule 1):
+  - no minefields;
+  - no power that scatters a barrage of unguided rockets;
+  - no infantry discount for having more barracks;
+  - no giant multi-gun tank;
+  - nothing nuclear;
+  - no propaganda buildings or units;
+  - no hackers that steal money.
+- **Economy flavor:** armored logistics trucks, slower but they survive raids (kept).
+- **Look:** modern angular hulls, grey-green digital camouflage, and an invented insignia (no stars).
 
-## United Arab Emirates (`ae`): rich and fast
+What changes from North Korea's roster (P3-26d):
 
-- **Fantasy:** a small, wealthy military that buys the best equipment in the world and fights fast: drone swarms, special forces and long-range air defense over the desert.
-- **Strengths:** the strongest economy, top-tier imported vehicles, drone swarms from its own defense industry, layered air defense, elite special forces.
-- **Weaknesses:** few units on the field, expensive losses, needs its economy running to keep up; heavy armor is limited.
+| North Korea today | China | Why |
+|---|---|---|
+| Minefields (and the AI's mines) | **Unmanned Sentry Post**, an automatic gun | stay clear of *Generals*' China mines |
+| Rocket Barrage power and the hero's barrage (24 or 8 scattering rockets) | **Precision Rocket Salvo**: fewer guided rockets on a spotted point | stay clear of *Generals*' artillery barrage |
+| Infantry cheaper per barracks | removed | stay clear of *Generals*' horde infantry |
+| Assault Tank (Shock Armor Corps) | **Amphibious Light Tank** (Amphibious Assault Command) | no giant-tank look-alike |
+| Heavy Missile Site superweapon | **Drone Mothership** | modern and original |
+| Reserve Call-Up power | moves to the Philippines | |
+| (UAE swarm drones) | swarm-drone truck, Swarm Command, a new **Robot Squad** | China's drone identity |
+| Artillery Marshal (hero) | **Joint Operations Commander** | |
+| Artillery Corps | **Rocket Force Command** | |
+| IFV, electronic-warfare vehicle, decoys, drone sweep, howitzer, trenches, air defense | kept, with new names and look | |
+
+## Philippines (`ph`): defenders of the islands
+
+Replaces the United Arab Emirates (owner, 2026-12-11, [Q-12](../../tasks/QUESTIONS.md)). The conversion is backlog task P3-26c; until it is done, `ph_` units still play as the UAE's did (see "Former factions" below).
+
+- **Fantasy:** a lean, resilient island defense force. It has jungle-wise light infantry, fast light armor and coastal missiles, and a whole community that rebuilds whatever gets knocked down.
+- **Strengths:**
+  - cheap, tough light forces
+  - stealthy Scout Rangers
+  - long-range coastal missiles
+  - fast repair and rebuilding
+  - a cheap, quick light air arm
+- **Weaknesses:**
+  - no heavy tanks;
+  - limited air superiority;
+  - little high-tech gear: no lasers and few drones.
 - **Signature mechanics:**
-  - **Procurement:** units can be ordered off-map for a premium; a transport aircraft delivers them to a landing pad (it can be shot down).
-  - **Sovereign fund:** unspent credits earn a small interest every minute, up to a cap. Saving pays off, but so does spending well. In the game (P3-02b): 3% of unspent credits every 60 s, at most 300 per payment, 600 with the rank-5 unlock (`sovereign_fund` in rules.json, `FundSystem`); the top bar shows "(+N fund)" for a few seconds.
-  - **Swarm drones:** trucks that launch groups of small drones that hunt together. In the game (P3-02c): the swarm-drone truck (`ae_swarm_launcher`, from the drone industry complex) launches 5 drones at the nearest ground enemy it can see within 90 m, every 40 s. They are real flying units (30 hp, 30 s of flight, small explosive charges), so lasers, jammers and rifles can shoot them down; they crash when their flight time ends.
-  - **Desert raiders:** fast wheeled vehicles that move faster off-road.
-  - **Special forces:** elite infantry that can call in precision strikes and disable buildings. In the game (P3-02f): the special-forces team has two abilities, "Call Strike" (2 guided rockets on a point it can see within 70 m, every 90 s) and "Disable Building" (an enemy building within 8 m of its walls makes, trains, researches and fires nothing for 25 s; every 60 s). The AI uses both.
-- **Economy flavor:** contracted logistics trucks are faster than other trucks, a little cheaper, and carry a little more (575 credits, 7.7 m/s, 315 per load). The 2026-11-30 pass had cut them to the others' level when the UAE won almost every match, but those matches were skewed by a bug that removed the map's supply sites (fixed 2026-12-01); the recheck put half of it back.
-- **Look:** clean modern wheeled vehicles, desert sand and pale grey.
+  - **Bayanihan:** infantry and engineers near a damaged or unfinished building or vehicle help repair or build it faster.
+  - **Remittance Office:** a steady flat income per office, at most 2 offices, whether you save or spend. It replaces the UAE's sovereign fund, which paid interest on saved money.
+  - **Scout Rangers:** invisible while standing still; they keep the "Call Strike" ability.
+  - **Coastal missiles:** truck-mounted launchers fire a few very long-range missiles that hit vehicles hard. They need a spotter.
+  - **Reservist Mobilization:** a power that brings free reservist squads to the barracks (moved from North Korea's call-up).
+  - **Light tanks:** instead of a main battle tank, a cheaper, lighter, faster tank fielded in numbers. The real Philippine Army has light tanks, not heavy ones.
+- **Superweapon:** the **Air Strike Wing**, a combined raid of light combat jets and turboprops. It uses the UAE's strike-package mechanic.
+- **Hero:** the **Haribon Command Vehicle** (amphibious; the haribon is the Philippine eagle). Abilities: Bayanihan Rally and Coastal Strike.
+- **Commands:**
+  - **Scout Ranger Command**, which was Desert Lightning. Its own unit is a tank destroyer.
+  - **Coastal Defense Command**, new: longer-range coastal missiles and air defense.
+- **Economy flavor:** the **Supply Jeepney**, a normal logistics truck built like a jeepney.
+- **Look:** jungle greens and olive drab, with an invented insignia (no sun or stars).
+
+What changes from the UAE's roster (P3-26c):
+
+| UAE today | Philippines | What changes |
+|---|---|---|
+| Rifle Squad | Rifle Squad | same |
+| Missile Team | Anti-Tank Team | same |
+| Special Forces Team | **Scout Ranger Team** | invisible while standing still; keeps "Call Strike" |
+| Presidential Guard (power unlock) | **Marine Raider Team** | elite rifles and anti-tank missiles, unlocked the same way |
+| Desert Raider | **Jungle Patrol Vehicle** | fast light vehicle with a machine gun |
+| 8×8 IFV | **Amphibious Assault Vehicle** | same role, marine look |
+| Main Battle Tank | **Light Tank** | cheaper, lighter and faster |
+| Wheeled Howitzer | Truck-Mounted Howitzer | same |
+| Rocket Launcher | **Coastal Missile Launcher** | few, very long-range missiles that hit vehicles hard; needs a spotter |
+| Laser Vehicle | **Anti-Drone Gun Truck** | a gun instead of a laser; cheaper |
+| Gun-Missile Air Defense | Air Defense Vehicle | same |
+| Swarm-Drone Truck | **Close-Support Turboprop** (airbase) | swarm drones go to China; a slow, cheap plane that circles and strafes |
+| Recon Drone | **Coast Watch Drone** | longer flight time, wider view |
+| Multirole Fighter | **Light Combat Jet** | cheaper and lighter |
+| Attack Helicopter, Transport Helicopter | Attack Helicopter, **Utility Helicopter** | same |
+| Engineering Vehicle | Combat Engineer Truck | same, plus Bayanihan |
+| Contracted Truck | **Supply Jeepney** | normal truck numbers (no "contracted" bonus) |
+| Falcon Command Vehicle (hero) | **Haribon Command Vehicle** | Bayanihan Rally (heal and faster reload) and **Coastal Strike** (3 coastal missiles) instead of the drone swarm |
+| Solar-Gas Power Plant | **Geothermal Plant** | same |
+| Defense Procurement Office and sovereign fund | **Remittance Office** | flat income per office (at most 2) |
+| Intelligence Center | **Coast Watch Center** | same |
+| Laser Turret | Gun Turret | a gun instead of a laser |
+| Strike Package Airfield | **Air Strike Wing** | same raid, jets and turboprops |
+| Satellite Recon Pass | Coast Watch Patrol | same reveal |
+| Drone Swarm Strike | **Turboprop Strike** | a strafing run instead of drones |
+| Laser Shield | **Reservist Mobilization** | free reservist squads |
+| Stand-off Missile Strike | **Coastal Missile Salvo** | same idea, coastal missiles |
+| Emergency Procurement | removed | no procurement |
+| Unlock: Larger Sovereign Fund | **Unlock: Larger Remittances** | offices pay more |
+| Swarm Command | moves to China | |
+| Desert Lightning Command | **Scout Ranger Command** | light infantry and patrol vehicles |
+| (new) | **Coastal Defense Command** | coastal missiles and air defense |
 
 ## European Union (`eu`): a coalition that adapts
 
@@ -67,12 +160,15 @@ Four sides, chosen by the owner on 2026-11-26: **America, the United Arab Emirat
 
 ## Hard rules for all factions
 
-- Real nations are fine. Their leaders, flags and emblems don't appear; team colors mark sides. Vehicles and aircraft wear an invented tactical insignia per faction instead (P4-20c, `tools/gen_markings.py`): America a chevron under a bar, the UAE a diamond split by a bar, North Korea a sight ring, the EU a hexagon with three bars. They are plain geometric marks, not stars, roundels, crosses or crescents.
+- Real nations are fine. Their leaders, flags and emblems don't appear; team colors mark sides. Vehicles and aircraft wear an invented tactical insignia per faction instead (P4-20c, `tools/gen_markings.py`): America a chevron under a bar, the Philippines (for now the UAE's) a diamond split by a bar, China (for now North Korea's) a sight ring; P3-26e gives China and the Philippines marks of their own, the EU a hexagon with three bars. They are plain geometric marks, not stars, roundels, crosses or crescents.
 - No nuclear, chemical or biological weapons.
 - No attacks on civilians, no terror tactics, no suicide infantry.
 - Story and mission text (Phase 4) is a fictional 2026 crisis, not a real war.
+- China and the Philippines (since 2026-12-11): story, missions and maps stay fictional. They use invented islands and places, with no real incidents, disputes, leaders, flags or emblems.
 
 ## Commands: sub-faction variants (P5-02, done 2026-11-30)
+
+The tables below describe the Commands as they are in the game today, with the old faction names. P3-26 changes them: Swarm Command moves to China, Desert Lightning becomes the Philippines' Scout Ranger Command, the Philippines get a Coastal Defense Command, and North Korea's two become China's Rocket Force and Amphibious Assault Commands (see the faction sections above).
 
 Before a match each side picks its faction's standard Command or one of two others, the way the genre's sub-faction commanders work (all names and content original). The faction button in the skirmish menu cycles through them ("You: America · Air Cavalry Command"); computer opponents and the Gauntlet's commanders use them too. In LAN and online games the host's two choices apply: "You" to the host's side, the other to the other side (in 2v2, to both players of each team). A Command (`game/data/commands/<id>.json`, `CommandRules`) grants upgrades from the start, changes some prices and rules some units out:
 
@@ -101,3 +197,35 @@ Each Command also has **a unit of its own** (P5-02b) that no other Command, and 
 | Bastion Command | Mortar Carrier (`eu_mortar_carrier`) | Vehicle works | tracked heavy mortar, 90 m, fires every 3.5 s |
 
 The EU's battlegroup doctrines (above) still work on top of its Commands. Numbers are first-pass: tune them with AI matches and playtests (P4-01).
+
+## Former factions (replaced 2026-12-11)
+
+These two designs describe what the `cn_` and `ph_` rosters still play like until P3-26c and P3-26d convert them. Delete this section when both are done.
+
+### North Korea (now `cn`): mass and firepower
+
+- **Fantasy:** a huge, dug-in army that buries the enemy under artillery and rockets while jamming knocks their drones and guided weapons out of the sky.
+- **Strengths:** massed long-range artillery and rocket launchers, cheap infantry, field fortifications, strong jamming, heavy ballistic missiles.
+- **Weaknesses:** older, slower vehicles; weak air force; poor at hitting fast, mobile targets; easy to outmaneuver once the guns are found.
+- **Signature mechanics:**
+  - **Hardened gun positions:** artillery built into hillside shelters. It rolls out, fires a salvo and pulls back under cover, where only heavy weapons can reach it.
+  - **Jamming fields:** blind enemy drones and guided weapons. **GPS jamming** makes enemy precision strikes scatter.
+  - **Fortifications:** engineers dig trenches, tank obstacles and minefields.
+  - **Mass mobilization:** infantry squads cost less the more barracks you own.
+  - **Cage armor:** tanks shrug off the first drone hits.
+- **Economy flavor:** armored logistics trucks: slower, but they survive raids.
+- **Look:** boxy, older hulls with add-on armor and cages; dark olive green.
+
+### United Arab Emirates (now `ph`): rich and fast
+
+- **Fantasy:** a small, wealthy military that buys the best equipment in the world and fights fast: drone swarms, special forces and long-range air defense over the desert.
+- **Strengths:** the strongest economy, top-tier imported vehicles, drone swarms from its own defense industry, layered air defense, elite special forces.
+- **Weaknesses:** few units on the field, expensive losses, needs its economy running to keep up; heavy armor is limited.
+- **Signature mechanics:**
+  - **Procurement:** units can be ordered off-map for a premium; a transport aircraft delivers them to a landing pad (it can be shot down).
+  - **Sovereign fund:** unspent credits earn a small interest every minute, up to a cap. Saving pays off, but so does spending well. In the game (P3-02b): 3% of unspent credits every 60 s, at most 300 per payment, 600 with the rank-5 unlock (`sovereign_fund` in rules.json, `FundSystem`); the top bar shows "(+N fund)" for a few seconds.
+  - **Swarm drones:** trucks that launch groups of small drones that hunt together. In the game (P3-02c): the swarm-drone truck (`ae_swarm_launcher`, from the drone industry complex) launches 5 drones at the nearest ground enemy it can see within 90 m, every 40 s. They are real flying units (30 hp, 30 s of flight, small explosive charges), so lasers, jammers and rifles can shoot them down; they crash when their flight time ends.
+  - **Desert raiders:** fast wheeled vehicles that move faster off-road.
+  - **Special forces:** elite infantry that can call in precision strikes and disable buildings. In the game (P3-02f): the special-forces team has two abilities, "Call Strike" (2 guided rockets on a point it can see within 70 m, every 90 s) and "Disable Building" (an enemy building within 8 m of its walls makes, trains, researches and fires nothing for 25 s; every 60 s). The AI uses both.
+- **Economy flavor:** contracted logistics trucks are faster than other trucks, a little cheaper, and carry a little more (575 credits, 7.7 m/s, 315 per load). The 2026-11-30 pass had cut them to the others' level when the UAE won almost every match, but those matches were skewed by a bug that removed the map's supply sites (fixed 2026-12-01); the recheck put half of it back.
+- **Look:** clean modern wheeled vehicles, desert sand and pale grey.
