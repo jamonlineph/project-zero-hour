@@ -42,24 +42,24 @@ func test_a_rusher_attacks_sooner_with_light_units_and_no_research() -> void:
 
 
 func test_a_turtle_builds_extra_defenses_and_attacks_late() -> void:
-	var plain := _ai("balanced", "kp")
-	var turtle := _ai("turtle", "kp")
+	var plain := _ai("balanced", "cn")
+	var turtle := _ai("turtle", "cn")
 	assert_true(turtle.first_attack_tick > plain.first_attack_tick)
 	assert_true(turtle.attack_wave_size > plain.attack_wave_size)
-	assert_eq(AiPersonality.defensive_buildings(_content(), "kp"),
-		["kp_aa_guns", "kp_gun_position", "kp_sam_site", "kp_trench_line"] as Array[String])
+	assert_eq(AiPersonality.defensive_buildings(_content(), "cn"),
+		["cn_aa_guns", "cn_gun_position", "cn_sam_site", "cn_trench_line"] as Array[String])
 	# Only defenses the order can reach: without an artillery post in the
 	# order, the gun position (which needs one) would stall it (P3-01).
 	var no_post: PackedStringArray = plain.build_order.duplicate()
-	while no_post.has("kp_artillery_post"):
-		no_post.remove_at(no_post.find("kp_artillery_post"))
-	assert_eq(AiPersonality.buildable_defenses(_content(), "kp", no_post),
-		["kp_aa_guns", "kp_sam_site", "kp_trench_line"] as Array[String])
-	var extra: Array[String] = AiPersonality.buildable_defenses(_content(), "kp", plain.build_order)
-	assert_true(plain.build_order.has("kp_artillery_post") == extra.has("kp_gun_position"))
+	while no_post.has("cn_artillery_post"):
+		no_post.remove_at(no_post.find("cn_artillery_post"))
+	assert_eq(AiPersonality.buildable_defenses(_content(), "cn", no_post),
+		["cn_aa_guns", "cn_sam_site", "cn_trench_line"] as Array[String])
+	var extra: Array[String] = AiPersonality.buildable_defenses(_content(), "cn", plain.build_order)
+	assert_true(plain.build_order.has("cn_artillery_post") == extra.has("cn_gun_position"))
 	assert_eq(turtle.build_order.size(), plain.build_order.size() + 2 * extra.size())
-	var starting: PackedStringArray = AiPersonality.start_buildings(_content(), "kp")
-	assert_true(starting.has("kp_command_hq"))
+	var starting: PackedStringArray = AiPersonality.start_buildings(_content(), "cn")
+	assert_true(starting.has("cn_command_hq"))
 	for id: String in turtle.build_order:
 		for req: String in _content().buildings[id].requires:
 			assert_true(turtle.build_order.has(req) or starting.has(req), "%s needs %s, which the turtle never builds" % [id, req])
@@ -86,7 +86,7 @@ func test_random_resolves_the_same_way_for_the_same_match() -> void:
 
 
 func _resolved(seed_value: int) -> String:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "twin_ridge", "us", 10000, false, "normal", "kp", "random")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "twin_ridge", "us", 10000, false, "normal", "cn", "random")
 	var runner := SimRunner.new()
 	runner.world = MatchSetup.build_from(_content(), sc, seed_value)
 	runner.add_ai_from_scenario(_content(), sc)
@@ -103,7 +103,7 @@ func _resolved(seed_value: int) -> String:
 ## at a building its build order (or the start kit) provides, or everything
 ## after it would never come (P3-01: the tech buildings joined the orders).
 func test_every_upgrade_the_ai_wants_can_be_researched() -> void:
-	for faction: String in ["us", "ae", "kp", "eu"]:
+	for faction: String in ["us", "ph", "cn", "eu"]:
 		for style: String in ["balanced", "tech"]:
 			var ai: AiPlayer = _ai(style, faction)
 			var have: PackedStringArray = ai.build_order.duplicate()

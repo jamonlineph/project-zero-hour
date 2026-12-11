@@ -1,0 +1,24 @@
+{
+  "id": "ph_guard_unit",
+  "faction": "ph",
+  "role": "elite_infantry",
+  "name": "Presidential Guard Detachment",
+  "armor_class": "infantry",
+  "status": "first-pass numbers (P3-02a, docs/design/factions.md: rich and fast)",
+  "max_hp": 380,
+  "cost": 900,
+  "speed_cm_per_s": 420,
+  "radius_cm": 150,
+  "vision_cm": 5500,
+  "build_time_ms": 14000,
+  "requires": [],
+  "weapons": [
+    "ph_guard_rifles",
+    "ph_at_missile"
+  ],
+  "requires_unlock": "ph_unlock_guard",
+  "visual": {
+    "model": "res://assets/models/units/ph_guard_unit.glb",
+    "icon": "res://assets/icons/units/ph_guard_unit.png"
+  }
+}

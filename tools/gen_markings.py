@@ -5,8 +5,8 @@
   faction, white with a dark rim, for the plates on vehicles and aircraft.
   They are plain geometric marks of our own: no national flags, stars,
   roundels or emblems (docs/design/factions.md), nothing from any game.
-    us  a chevron under a bar        ae  a diamond split by a bar
-    kp  a sight ring (four ticks, a dot)
+    us  a chevron under a bar        ph  a diamond split by a bar (the former UAE mark until P3-26e)
+    cn  a sight ring (four ticks, a dot) (the former North Korea mark until P3-26e)
     eu  a hexagon with three bars
 - markings/unit_numbers.png: "00" to "99" in stencil digits drawn here from
   bars (no font), ten to a row, for the number plates (cell = n % 10,
@@ -60,13 +60,13 @@ def _us(d, s):   # a chevron under a bar
     _poly(d, [(0.18, 0.18), (0.82, 0.18), (0.82, 0.31), (0.18, 0.31)], s)
 
 
-def _ae(d, s):   # a diamond split by a bar
+def _ph(d, s):   # a diamond split by a bar
     _poly(d, [(0.50, 0.08), (0.92, 0.50), (0.50, 0.92), (0.08, 0.50)], s)
     _poly(d, [(0.50, 0.24), (0.76, 0.50), (0.50, 0.76), (0.24, 0.50)], s, 0)
     _poly(d, [(0.20, 0.44), (0.80, 0.44), (0.80, 0.56), (0.20, 0.56)], s)
 
 
-def _kp(d, s):   # a sight ring: four ticks and a center dot (no direction, so a roof plate reads the same any way round)
+def _cn(d, s):   # a sight ring: four ticks and a center dot (no direction, so a roof plate reads the same any way round)
     d.ellipse([0.08 * s, 0.08 * s, 0.92 * s, 0.92 * s], fill=255)
     d.ellipse([0.20 * s, 0.20 * s, 0.80 * s, 0.80 * s], fill=0)
     for x0, y0, x1, y1 in ((0.44, 0.16, 0.56, 0.38), (0.44, 0.62, 0.56, 0.84), (0.16, 0.44, 0.38, 0.56), (0.62, 0.44, 0.84, 0.56)):
@@ -170,8 +170,8 @@ def main():
     os.makedirs(MARKS, exist_ok=True)
     out = {
         "markings/insignia_us.png": _outlined(_us),
-        "markings/insignia_ae.png": _outlined(_ae),
-        "markings/insignia_kp.png": _outlined(_kp),
+        "markings/insignia_ph.png": _outlined(_ph),
+        "markings/insignia_cn.png": _outlined(_cn),
         "markings/insignia_eu.png": _outlined(_eu),
         "markings/unit_numbers.png": unit_numbers(),
         "panels_n.png": panels_normal(),

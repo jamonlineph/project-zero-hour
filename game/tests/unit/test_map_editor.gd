@@ -85,7 +85,7 @@ func test_a_saved_map_loads_as_a_mod_and_hosts_a_skirmish() -> void:
 	assert_eq(m.obstacles_m.size(), 1)
 	var again: MapDoc = MapDoc.from_json(doc.to_json())
 	assert_eq(again.to_json(), doc.to_json(), "reading the map.json back changed it")
-	var w: SimWorld = MatchSetup.build_from(db, MatchConfig.skirmish(db, "test_edited", "us", 10000, true, "normal", "kp"), 2)
+	var w: SimWorld = MatchSetup.build_from(db, MatchConfig.skirmish(db, "test_edited", "us", 10000, true, "normal", "cn"), 2)
 	var hqs: int = 0
 	for id: int in w.entity_ids:
 		if w.entities[id].def_id.ends_with("_command_hq"):
@@ -222,7 +222,7 @@ func test_terrain_saves_with_its_height_file_and_reads_back() -> void:
 	assert_true(m != null and m.has_water(), "the saved map has no water")
 	assert_eq(m.heights_cm, doc.to_map_def().heights_cm, "the game reads different heights than the editor checked")
 	assert_eq(m.bridges_m.size(), 1)
-	var w: SimWorld = MatchSetup.build_from(db, MatchConfig.skirmish(db, "test_river", "us", 10000, true, "normal", "kp"), 2)
+	var w: SimWorld = MatchSetup.build_from(db, MatchConfig.skirmish(db, "test_river", "us", 10000, true, "normal", "cn"), 2)
 	var bridges: int = 0
 	for id: int in w.entity_ids:
 		if w.entities[id].building != null and w.entities[id].building.bridge:

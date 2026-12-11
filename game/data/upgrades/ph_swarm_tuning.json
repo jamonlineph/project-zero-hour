@@ -1,0 +1,17 @@
+{
+  "id": "ph_swarm_tuning",
+  "_doc": "Granted by a faction Command (P5-02) at the start of a match, never researched.",
+  "faction": "ph",
+  "name": "Swarm Tuning",
+  "scope": "global",
+  "cost": 0,
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "ph_swarm_drone"
+  ],
+  "effects": {
+    "damage_percent": 20
+  },
+  "granted": true
+}

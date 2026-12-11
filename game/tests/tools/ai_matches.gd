@@ -8,8 +8,8 @@ extends SceneTree
 ## start positions differ, which isolates a side advantage (P2-12b).
 ## "flip" (with mirror=) puts player 1 in the east, to tell a side
 ## advantage apart from a player-order one.
-## "vs=ae,kp" (with map=) sets player 1's and player 2's factions.
-## "cmd=us_air_cavalry,kp_shock_armor" (with vs= and map=) gives them those Commands (P5-02b).
+## "vs=ph,cn" (with map=) sets player 1's and player 2's factions.
+## "cmd=us_air_cavalry,cn_shock_armor" (with vs= and map=) gives them those Commands (P5-02b).
 ## Writes build/ai/results.json and prints a summary. Used for balance and
 ## map fairness checks (P2-12 needs neither side above 55% over 40 runs), and
 ## for pace (P4-23): each run's length and first contact (the first shot
@@ -52,12 +52,12 @@ func _initialize() -> void:
 			# Any map: a computer-vs-computer skirmish from its start positions.
 			if db.get_map(map_id).start_positions.size() >= 4:   # a 2v2 map (P3-23b): teams 1 and 2
 				sc = MatchConfig.skirmish_2v2(db, map_id, vs[0] if vs.size() == 2 else "us", 10000, true, "normal",
-					vs[1] if vs.size() == 2 else "kp")
+					vs[1] if vs.size() == 2 else "cn")
 			elif vs.size() == 2:
 				sc = MatchConfig.skirmish(db, map_id, vs[0], 10000, true, "normal", vs[1], "balanced",
 					cmds[0], cmds[1] if cmds.size() > 1 else "")
 			else:
-				sc = MatchConfig.skirmish(db, map_id, "kp" if swap else "us", 10000, true)
+				sc = MatchConfig.skirmish(db, map_id, "cn" if swap else "us", 10000, true)
 			if mirror != "":
 				_make_mirror(sc, mirror)
 			if args.has("flip"):

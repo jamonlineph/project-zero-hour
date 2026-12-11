@@ -1,0 +1,22 @@
+{
+  "id": "cn_loitering_team",
+  "faction": "cn",
+  "role": "strike_drone",
+  "name": "Loitering Munition Team",
+  "armor_class": "infantry",
+  "status": "first-pass numbers (docs/design/vertical-slice.md)",
+  "max_hp": 180,
+  "cost": 600,
+  "speed_cm_per_s": 340,
+  "radius_cm": 140,
+  "vision_cm": 4000,
+  "build_time_ms": 10000,
+  "requires": [],
+  "weapons": [
+    "cn_loitering_munition"
+  ],
+  "visual": {
+    "model": "res://assets/models/units/cn_loitering_team.glb",
+    "icon": "res://assets/icons/units/cn_loitering_team.png"
+  }
+}

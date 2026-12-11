@@ -4,8 +4,8 @@ extends TestCase
 
 var _db: ContentDb
 var _seq: int = 0
-const SITES: Dictionary = {"us": "us_hypersonic_battery", "ae": "ae_strike_package",
-	"kp": "kp_heavy_missile_site", "eu": "eu_cruise_battery"}
+const SITES: Dictionary = {"us": "us_hypersonic_battery", "ph": "ph_strike_package",
+	"cn": "cn_heavy_missile_site", "eu": "eu_cruise_battery"}
 
 
 func _content() -> ContentDb:
@@ -24,18 +24,18 @@ func _world() -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "kp" if pid == 1 else "us"
+		p.faction = "cn" if pid == 1 else "us"
 		p.credits = 20000
 		p.rank = 3
 	return w
 
 
 func _site(w: SimWorld) -> SimEntity:
-	return w.get_entity(w.spawn_building(_content().get_building("kp_heavy_missile_site"), 1, 10, 10, true))
+	return w.get_entity(w.spawn_building(_content().get_building("cn_heavy_missile_site"), 1, 10, 10, true))
 
 
 func _fire(w: SimWorld, site: SimEntity, x_m: int, y_m: int) -> void:
-	var c := SimCommand.make_use_ability([site.id], "kp_heavy_missile", Fx.from_int(x_m), Fx.from_int(y_m))
+	var c := SimCommand.make_use_ability([site.id], "cn_heavy_missile", Fx.from_int(x_m), Fx.from_int(y_m))
 	c.player_id = 1
 	_seq += 1
 	c.seq = _seq
@@ -69,8 +69,8 @@ func test_every_faction_has_one_superweapon() -> void:
 
 func test_rank_and_limit_gate_building_it() -> void:
 	var w := _world()
-	var def: BuildingDef = _content().get_building("kp_heavy_missile_site")
-	w.spawn_building(_content().get_building("kp_vehicle_plant"), 1, 60, 60, true)
+	var def: BuildingDef = _content().get_building("cn_heavy_missile_site")
+	w.spawn_building(_content().get_building("cn_vehicle_plant"), 1, 60, 60, true)
 	w.get_player(1).rank = 2
 	assert_eq(BaseCommands.blocker(w, 1, def), "needs commander rank 3")
 	w.get_player(1).rank = 3
@@ -82,20 +82,20 @@ func test_rank_and_limit_gate_building_it() -> void:
 func test_it_charges_then_strikes_anywhere_then_charges_again() -> void:
 	var w := _world()
 	var site := _site(w)
-	assert_eq(int(site.ability_ready["kp_heavy_missile"]), 240 * SimWorld.TICK_RATE, "the charge didn't start")
+	assert_eq(int(site.ability_ready["cn_heavy_missile"]), 240 * SimWorld.TICK_RATE, "the charge didn't start")
 	_fire(w, site, 220, 220)
 	assert_eq(_strikes(w), 0, "it fired before it was charged")
 	for i: int in 240 * SimWorld.TICK_RATE:
 		w.step()
 	_fire(w, site, 220, 220)   # far away and unseen: superweapons don't need sight
 	assert_eq(_strikes(w), 1, "one heavy missile")
-	assert_eq(int(site.ability_ready["kp_heavy_missile"]), w.tick - 1 + 240 * SimWorld.TICK_RATE, "the charge didn't restart")
+	assert_eq(int(site.ability_ready["cn_heavy_missile"]), w.tick - 1 + 240 * SimWorld.TICK_RATE, "the charge didn't restart")
 
 
 func test_a_disabled_site_cannot_fire() -> void:
 	var w := _world()
 	var site := _site(w)
-	site.ability_ready["kp_heavy_missile"] = 0
+	site.ability_ready["cn_heavy_missile"] = 0
 	site.building.disabled_until = w.tick + 100
 	_fire(w, site, 220, 220)
 	assert_eq(_strikes(w), 0)
@@ -106,7 +106,7 @@ func test_everyone_sees_the_countdown() -> void:
 	_site(w)
 	var timers := SuperweaponTimers.new()
 	timers.refresh(w)
-	assert_true(timers.text.contains("North Korea Heavy Missile  4:00"), "countdown text: '%s'" % timers.text)
+	assert_true(timers.text.contains("China Heavy Missile  4:00"), "countdown text: '%s'" % timers.text)
 	timers.free()
 
 
@@ -114,7 +114,7 @@ func test_the_ai_fires_a_charged_superweapon() -> void:
 	var w := _world()
 	var site := _site(w)
 	assert_false(AiTactics.superweapon_ready(w, [site]))
-	site.ability_ready["kp_heavy_missile"] = 0
+	site.ability_ready["cn_heavy_missile"] = 0
 	assert_true(AiTactics.superweapon_ready(w, [site]))
 	var target: SimEntity = w.get_entity(w.spawn_building(_content().get_building("us_barracks"), 2, 100, 100, true))
 	var cmds: Array[SimCommand] = []

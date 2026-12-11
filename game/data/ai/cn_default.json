@@ -1,0 +1,72 @@
+{
+  "id": "cn_default",
+  "faction": "cn",
+  "_doc": "Skirmish AI preset (docs/design/ai-opponent.md). build_order lists buildings in order; repeat an id to build it again.",
+  "build_order": [
+    "cn_power_plant",
+    "cn_logistics_hub",
+    "cn_barracks",
+    "cn_vehicle_plant",
+    "cn_power_plant",
+    "cn_logistics_hub",
+    "cn_drone_launch_site",
+    "cn_power_plant",
+    "cn_sam_site",
+    "cn_airstrip",
+    "cn_artillery_post"
+  ],
+  "unit_mix": {
+    "cn_mbt": 3,
+    "cn_infantry_squad": 3,
+    "cn_at_team": 1,
+    "cn_ifv": 1,
+    "cn_howitzer": 1,
+    "cn_recon_drone": 1,
+    "cn_strike_jet": 1,
+    "cn_rocket_artillery": 1,
+    "cn_light_truck": 1,
+    "cn_transport_heli": 1
+  },
+  "max_gatherers": 4,
+  "gatherer_unit": "cn_logistics_truck",
+  "attack_wave_size": 7,
+  "first_attack_after_s": 200,
+  "think_interval_ticks": 15,
+  "defend_radius_m": 45,
+  "counters": {
+    "heavy_armor": [
+      "cn_at_team",
+      "cn_mbt"
+    ],
+    "infantry": [
+      "cn_ifv",
+      "cn_howitzer"
+    ],
+    "light_vehicle": [
+      "cn_mbt"
+    ],
+    "drone": [
+      "cn_ew_vehicle"
+    ],
+    "aircraft": [
+      "cn_shorad"
+    ]
+  },
+  "power_priority": [
+    "cn_reserve_callup",
+    "cn_drone_sweep",
+    "cn_rocket_barrage",
+    "cn_gps_jamming",
+    "cn_unlock_spotter_officer"
+  ],
+  "research": [
+    "cn_reactive_armor",
+    "cn_massed_fires"
+  ],
+  "_doc_v1": "v1 (P2-11): counters add weight to listed units per 3 visible enemies of an armor class; power_priority is the order points are spent; research is the order upgrades are bought.",
+  "superweapon": "cn_heavy_missile_site",
+  "mines": {
+    "def": "cn_minefield",
+    "count": 3
+  }
+}

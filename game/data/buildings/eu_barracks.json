@@ -3,7 +3,7 @@
   "faction": "eu",
   "name": "Barracks",
   "armor_class": "structure",
-  "status": "first-pass numbers (P3-12a; cost-efficiency near North Korea's, class by class)",
+  "status": "first-pass numbers (P3-12a; cost-efficiency near China's, class by class)",
   "max_hp": 1600,
   "cost": 550,
   "footprint_cells": [

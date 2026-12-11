@@ -1,0 +1,25 @@
+{
+  "id": "cn_light_truck",
+  "faction": "cn",
+  "role": "light_vehicle",
+  "name": "Light Utility Truck",
+  "armor_class": "light_vehicle",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 300,
+  "cost": 300,
+  "speed_cm_per_s": 950,
+  "radius_cm": 200,
+  "vision_cm": 3200,
+  "build_time_ms": 7000,
+  "requires": [],
+  "weapons": [
+    "vehicle_mg"
+  ],
+  "turn_rate_deg_per_s": 150,
+  "transport_capacity": 2,
+  "_doc": "P3-01: cheap and unarmored; carries two infantry squads to the front.",
+  "visual": {
+    "model": "res://assets/models/units/cn_light_truck.glb",
+    "icon": "res://assets/icons/units/cn_light_truck.png"
+  }
+}

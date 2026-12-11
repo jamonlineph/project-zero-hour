@@ -1,0 +1,19 @@
+{
+  "id": "ph_swarm_command",
+  "faction": "ph",
+  "name": "Swarm Command",
+  "description": "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more. Its own unit: the Swarm Hunter Team, infantry that launch small loitering munitions at vehicles more often than other teams.",
+  "upgrades": [
+    "ph_swarm_tuning"
+  ],
+  "cost_percent": {
+    "ph_swarm_launcher": -25,
+    "ph_recon_drone": -25,
+    "ph_drone_complex": -25,
+    "ph_mbt": 20
+  },
+  "banned": [],
+  "units": {
+    "ph_swarm_hunters": 2
+  }
+}

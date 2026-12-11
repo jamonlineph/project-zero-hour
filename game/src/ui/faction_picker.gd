@@ -11,17 +11,17 @@ signal picked(faction: String, command: String)
 ## Three units that show what each faction is about (their build icons).
 const SIGNATURE: Dictionary = {
 	"us": ["us_mbt", "us_recon_drone", "us_stealth_fighter"],
-	"ae": ["ae_swarm_launcher", "ae_sf_team", "ae_dune_hunter"],
-	"kp": ["kp_rocket_artillery", "kp_infantry_squad", "kp_ew_vehicle"],
+	"ph": ["ph_swarm_launcher", "ph_sf_team", "ph_dune_hunter"],
+	"cn": ["cn_rocket_artillery", "cn_infantry_squad", "cn_ew_vehicle"],
 	"eu": ["eu_heavy_mbt", "eu_medics", "eu_lr_sam"],
 }
 ## How each plays (docs/design/factions.md), in two short lines.
 const STYLE: Dictionary = {
 	"us": ["Expensive and precise: see first, strike from far away.",
 		"Sensors, precision fire, stealth aircraft. Costly units and a slow start."],
-	"ae": ["Rich and fast: buys the best, strikes with drones and special forces.",
+	"ph": ["Rich and fast: buys the best, strikes with drones and special forces.",
 		"The strongest economy, drone swarms, air defense. Few units, costly losses."],
-	"kp": ["Mass and firepower: artillery, jamming and fortifications.",
+	"cn": ["Mass and firepower: artillery, jamming and fortifications.",
 		"Cheap infantry, massed rockets, jamming. Slow vehicles, a weak air force."],
 	"eu": ["A coalition: well-rounded, tough, adapts its doctrine.",
 		"Tough tanks, the best repair, strong air defense. Slow to mass up."],

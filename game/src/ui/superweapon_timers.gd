@@ -15,7 +15,7 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-## Lines like "North Korea superweapon  2:31" or "... READY", or nothing.
+## Lines like "China superweapon  2:31" or "... READY", or nothing.
 func refresh(world: SimWorld) -> void:
 	var lines: PackedStringArray = []
 	for id: int in world.entity_ids:

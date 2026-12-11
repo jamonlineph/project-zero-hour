@@ -2,7 +2,7 @@ extends TestCase
 # The AI's transports, aircraft, superweapons and mines (AiArmy): squads
 # board a transport nearby (a helicopter too, which sets them down at the
 # target once the army is close), aircraft rearm before flying out again, a
-# superweapon goes to the most valuable cluster (P3-13c), and North Korea
+# superweapon goes to the most valuable cluster (P3-13c), and China
 # lays minefields ahead of its base once its build order is done (P3-10b).
 
 var _db: ContentDb
@@ -25,7 +25,7 @@ func _world() -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "us" if pid == 1 else "kp"
+		p.faction = "us" if pid == 1 else "cn"
 		p.credits = 20000
 	return w
 
@@ -108,10 +108,10 @@ func test_aircraft_rearm_before_flying_out_again() -> void:
 
 func test_a_superweapon_aims_at_the_richest_cluster() -> void:
 	var w := _world()
-	var lone := _building(w, "kp_barracks", 2, 40, 180)
-	_building(w, "kp_barracks", 2, 170, 60)
-	var factory := _building(w, "kp_vehicle_plant", 2, 186, 60)
-	_building(w, "kp_power_plant", 2, 178, 76)
+	var lone := _building(w, "cn_barracks", 2, 40, 180)
+	_building(w, "cn_barracks", 2, 170, 60)
+	var factory := _building(w, "cn_vehicle_plant", 2, 186, 60)
+	_building(w, "cn_power_plant", 2, 178, 76)
 	var radius: int = 20 * Fx.ONE
 	var pick: SimEntity = AiArmy.strike_point(w, 1, radius)
 	assert_true(pick != null and pick.id != lone.id, "the strike went to a lone building")
@@ -135,8 +135,8 @@ func test_the_strike_radius_comes_from_the_charged_superweapon() -> void:
 
 func test_minefields_go_ahead_of_the_base_until_the_preset_count() -> void:
 	var w := _world()
-	var hq := _building(w, "kp_command_hq", 2, 40, 120)
-	var def: BuildingDef = _content().get_building("kp_minefield")
+	var hq := _building(w, "cn_command_hq", 2, 40, 120)
+	var def: BuildingDef = _content().get_building("cn_minefield")
 	var spots: Array[Vector2i] = []
 	for n: int in 3:
 		var p: Vector2i = AiArmy.mine_spot(w, def, hq, n)
@@ -146,28 +146,28 @@ func test_minefields_go_ahead_of_the_base_until_the_preset_count() -> void:
 		assert_false(spots.has(p), "two minefields on one spot")
 		spots.append(p)
 	var buildings: Array[SimEntity] = [hq]
-	assert_eq(AiArmy.mine_to_lay("kp_minefield", 2, buildings), "kp_minefield")
+	assert_eq(AiArmy.mine_to_lay("cn_minefield", 2, buildings), "cn_minefield")
 	for i: int in 2:
-		buildings.append(_building(w, "kp_minefield", 2, spots[i].x / Fx.ONE, spots[i].y / Fx.ONE))
-	assert_eq(AiArmy.mine_to_lay("kp_minefield", 2, buildings), "", "laid more than the preset's count")
+		buildings.append(_building(w, "cn_minefield", 2, spots[i].x / Fx.ONE, spots[i].y / Fx.ONE))
+	assert_eq(AiArmy.mine_to_lay("cn_minefield", 2, buildings), "", "laid more than the preset's count")
 	assert_eq(AiArmy.mine_to_lay("", 3, [hq] as Array[SimEntity]), "", "a preset without mines laid one")
 
 
 func test_the_north_korean_ai_lays_mines_once_its_base_is_up() -> void:
 	var w := _world()
 	w.get_player(2).credits = 5000
-	var hq := _building(w, "kp_command_hq", 2, 40, 120)
-	_building(w, "kp_barracks", 2, 40, 96)
-	w.get_entity(w.spawn_unit(_content().get_unit("kp_engineer"), 2, Fx.from_int(52), Fx.from_int(120)))
-	var ai: AiPlayer = AiPlayer.from_preset(_content(), "kp_default", 2)
-	assert_eq(ai.mine_def, "kp_minefield")
+	var hq := _building(w, "cn_command_hq", 2, 40, 120)
+	_building(w, "cn_barracks", 2, 40, 96)
+	w.get_entity(w.spawn_unit(_content().get_unit("cn_engineer"), 2, Fx.from_int(52), Fx.from_int(120)))
+	var ai: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2)
+	assert_eq(ai.mine_def, "cn_minefield")
 	ai.build_order = PackedStringArray()   # the base is "done"
 	ai.superweapon = ""
 	var built: Array = ai.think(w).filter(func(c: SimCommand) -> bool: return c.type == SimCommand.Type.BUILD)
 	assert_eq(built.size(), 1, "the AI didn't lay a minefield")
-	assert_eq((built[0] as SimCommand).def_id, "kp_minefield")
+	assert_eq((built[0] as SimCommand).def_id, "cn_minefield")
 	assert_true((built[0] as SimCommand).target_x > hq.x)
-	var rusher: AiPlayer = AiPlayer.from_preset(_content(), "kp_default", 2, "normal", "rusher")
+	var rusher: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2, "normal", "rusher")
 	assert_eq(rusher.mine_count, 0, "a rusher spends on mines")
 
 
@@ -211,7 +211,7 @@ func test_transport_helicopters_leave_the_escort_while_attacking() -> void:
 func test_a_loaded_helicopter_waits_over_the_army_then_drops_at_the_target() -> void:
 	var w := _world()
 	var heli := _loaded_heli(w, 40, 40, 2)
-	var target := _building(w, "kp_barracks", 2, 200, 40)
+	var target := _building(w, "cn_barracks", 2, 200, 40)
 	var tank := _unit(w, "us_mbt", 1, 60, 40)
 	var fighters: Array[SimEntity] = [tank]
 	var cmds: Array[SimCommand] = []
@@ -242,7 +242,7 @@ func test_an_empty_helicopter_flies_home_during_an_attack() -> void:
 	var w := _world()
 	var heli := _loaded_heli(w, 150, 150, 0)
 	var hq := _building(w, "us_command_hq", 1, 30, 30)
-	var target := _building(w, "kp_barracks", 2, 200, 200)
+	var target := _building(w, "cn_barracks", 2, 200, 200)
 	var cmds: Array[SimCommand] = []
 	AiArmy.airlift([heli] as Array[SimEntity], target, [] as Array[SimEntity], [] as Array[SimEntity], Vector2i(hq.x, hq.y), cmds)
 	assert_eq(cmds.size(), 1)
@@ -255,7 +255,7 @@ func test_an_empty_helicopter_flies_home_during_an_attack() -> void:
 
 
 func test_an_idle_builder_repairs_the_collapsed_bridge_nearest_home() -> void:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, "normal", "kp")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, "normal", "cn")
 	var w: SimWorld = MatchSetup.build_from(_content(), sc, 5)
 	var bridges: Array[SimEntity] = []
 	for id: int in w.entity_ids:
@@ -283,7 +283,7 @@ func test_a_helicopter_at_home_picks_up_new_squads_and_waits_for_them() -> void:
 	var w := _world()
 	var heli := _loaded_heli(w, 100, 100, 0)
 	var fresh := _unit(w, "us_rifle_squad", 1, 110, 100)
-	var target := _building(w, "kp_barracks", 2, 200, 200)
+	var target := _building(w, "cn_barracks", 2, 200, 200)
 	var army: Array[SimEntity] = [heli, fresh]
 	var cmds: Array[SimCommand] = []
 	var boarding: Dictionary = AiArmy.airlift([heli] as Array[SimEntity], target, army, [fresh] as Array[SimEntity],

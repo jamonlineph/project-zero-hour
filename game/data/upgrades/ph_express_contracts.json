@@ -1,0 +1,18 @@
+{
+  "id": "ph_express_contracts",
+  "_doc": "Faster contracted logistics.",
+  "faction": "ph",
+  "name": "Express Contracts",
+  "scope": "global",
+  "cost": 800,
+  "research_time_ms": 30000,
+  "researched_at": "ph_logistics_hub",
+  "requires": [],
+  "requires_rank": 3,
+  "applies_to": [
+    "ph_logistics_truck"
+  ],
+  "effects": {
+    "speed_percent": 20
+  }
+}

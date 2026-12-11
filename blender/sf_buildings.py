@@ -4,10 +4,10 @@ designs, from generic building anatomy:
 
 - America ("us"): an angular modern block with a dark glass curtain wall, a
   parapet roof with a sensor dome and an antenna cluster.
-- North Korea ("kp"): heavy concrete with leaning walls, firing-slit
+- China ("cn"): heavy concrete with leaning walls, firing-slit
   windows, a blast door under a thick lintel, sandbags at the corners and a
   camouflage net on the roof.
-- The UAE ("ae"): clean, stepped desert blocks, tall narrow windows, a shade
+- The Philippines ("ph"): clean, stepped desert blocks, tall narrow windows, a shade
   canopy on slim posts over the entrance and a dome on the upper tier.
 - The EU ("eu"): stacked modular units with ribbed sides, a pitched roof and
   a row of solar panels on a flat annex.
@@ -43,7 +43,7 @@ def us_block(m, base, w, d, h):
     return main
 
 
-def kp_block(m, base, w, d, h):
+def cn_block(m, base, w, d, h):
     main = _frustum("main", w * 0.86, d * 0.76, w * 0.7, d * 0.6, 0.3, 0.3 + h, m["body"], base, y=d * 0.04)
     front, top = -d * 0.34, 0.3 + h
     box("team_band", (w * 0.84, d * 0.74, h * 0.1), (0, d * 0.04, 0.3 + h * 0.12), m["team"], main)
@@ -61,7 +61,7 @@ def kp_block(m, base, w, d, h):
     return main
 
 
-def ae_block(m, base, w, d, h):
+def ph_block(m, base, w, d, h):
     lower = h * 0.62
     main = chamfer_box("main", (w * 0.84, d * 0.72, lower), (0, d * 0.04, 0.3 + lower / 2), m["body"], 0.1, base)
     upper = chamfer_box("upper_tier", (w * 0.56, d * 0.48, h * 0.38), (w * 0.08, d * 0.1, 0.3 + lower + h * 0.19), m["body"], 0.1, main)
@@ -98,4 +98,4 @@ def eu_block(m, base, w, d, h):
     return main
 
 
-STYLES = {"us": us_block, "kp": kp_block, "ae": ae_block, "eu": eu_block}
+STYLES = {"us": us_block, "cn": cn_block, "ph": ph_block, "eu": eu_block}

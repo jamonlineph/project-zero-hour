@@ -1,0 +1,35 @@
+{
+  "id": "cn_vehicle_plant",
+  "faction": "cn",
+  "name": "Vehicle Plant",
+  "armor_class": "structure",
+  "status": "first-pass numbers (docs/design/vertical-slice.md)",
+  "max_hp": 2500,
+  "cost": 2000,
+  "footprint_cells": [
+    7,
+    6
+  ],
+  "build_time_ms": 20000,
+  "power": -2,
+  "vision_cm": 5000,
+  "requires": [
+    "cn_logistics_hub"
+  ],
+  "produces": [
+    "cn_mbt",
+    "cn_logistics_truck",
+    "cn_ifv",
+    "cn_howitzer",
+    "cn_ew_vehicle",
+    "cn_shorad",
+    "cn_light_truck",
+    "cn_rocket_artillery",
+    "cn_long_range_gun",
+    "cn_assault_tank"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/cn_vehicle_plant.glb",
+    "icon": "res://assets/icons/buildings/cn_vehicle_plant.png"
+  }
+}

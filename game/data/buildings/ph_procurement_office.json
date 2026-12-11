@@ -1,0 +1,33 @@
+{
+  "id": "ph_procurement_office",
+  "faction": "ph",
+  "name": "Defense Procurement Office",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-02e)",
+  "_doc": "Off-map orders (P3-02e, docs/design/economy.md): top-tier units at +30% cost, flown in by a cargo flight to the office's landing pad 30 s after ordering. The flight can be shot down, and the order is lost. Orders don't use a factory, so they add to the Philippines' production.",
+  "max_hp": 2200,
+  "cost": 1400,
+  "footprint_cells": [
+    6,
+    6
+  ],
+  "build_time_ms": 18000,
+  "power": -2,
+  "vision_cm": 5000,
+  "requires": [
+    "ph_vehicle_depot"
+  ],
+  "produces": [
+    "ph_mbt",
+    "ph_ifv",
+    "ph_rocket_artillery",
+    "ph_attack_heli"
+  ],
+  "procurement_percent": 45,
+  "delivery_s": 40,
+  "delivery_strike": "ph_cargo_flight",
+  "visual": {
+    "model": "res://assets/models/buildings/ph_procurement_office.glb",
+    "icon": "res://assets/icons/buildings/ph_procurement_office.png"
+  }
+}

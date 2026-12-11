@@ -1,0 +1,28 @@
+{
+  "id": "cn_gun_position",
+  "faction": "cn",
+  "name": "Hardened Gun Position",
+  "description": "A long-range gun dug in under concrete: slow, tough and hard to silence.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 2600,
+  "cost": 1800,
+  "footprint_cells": [
+    3,
+    3
+  ],
+  "build_time_ms": 25000,
+  "power": -3,
+  "vision_cm": 5000,
+  "requires": [
+    "cn_artillery_post"
+  ],
+  "produces": [],
+  "weapons": [
+    "cn_howitzer_152"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/cn_gun_position.glb",
+    "icon": "res://assets/icons/buildings/cn_gun_position.png"
+  }
+}

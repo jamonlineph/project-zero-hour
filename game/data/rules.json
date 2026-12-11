@@ -9,8 +9,8 @@
   "building_kill_xp_percent": 50,
   "_crush_doc": "Crushing (P3-07): a moving tank deals this percent of a max hp per second to enemies it drives into (touching, ahead of it). The damage matrix's 'crush' row says who can be crushed.",
   "crush_percent_per_s": 100,
-  "_fund_doc": "UAE sovereign fund (P3-02b): every interval_s, a player of this faction earns percent of their unspent credits, at most cap per payment (doubled by the cap_doubled_by power).",
-  "sovereign_fund": {"faction": "ae", "interval_s": 60, "percent": 3, "cap": 300, "cap_doubled_by": "ae_unlock_fund"},
+  "_fund_doc": "Philippine sovereign fund (P3-02b): every interval_s, a player of this faction earns percent of their unspent credits, at most cap per payment (doubled by the cap_doubled_by power).",
+  "sovereign_fund": {"faction": "ph", "interval_s": 60, "percent": 3, "cap": 300, "cap_doubled_by": "ph_unlock_fund"},
   "_interop_doc": "EU interoperability (P3-12c): a unit of this faction with at least min_types different unit types of its own side within radius_cm (itself included) reloads reload_percent faster; doubled by the doubled_by power.",
   "interoperability": {"faction": "eu", "radius_cm": 2500, "min_types": 3, "reload_percent": 10, "doubled_by": "eu_unlock_interop"},
   "_start_kit_doc": "Skirmish starting units: [id pattern ({f} = faction id), dx_m, dy_m] from the start position. dx is mirrored for starts on the east half of the map.",
@@ -22,8 +22,8 @@
   "_start_army_doc": "Skirmish option 'Starting force: small army' (P4-10): extra units per faction, [unit id, dx_m, dy_m] from the start position like start_kit.",
   "start_army": {
     "us": [["us_rifle_squad", 22, -10], ["us_rifle_squad", 22, 10], ["us_at_team", 20, 0], ["us_mbt", 30, -6], ["us_mbt", 30, 6]],
-    "ae": [["ae_rifle_squad", 22, -10], ["ae_rifle_squad", 22, 10], ["ae_at_team", 20, 0], ["ae_mbt", 30, -6], ["ae_mbt", 30, 6]],
-    "kp": [["kp_infantry_squad", 22, -10], ["kp_infantry_squad", 22, 10], ["kp_at_team", 20, 0], ["kp_mbt", 30, -6], ["kp_mbt", 30, 6]],
+    "ph": [["ph_rifle_squad", 22, -10], ["ph_rifle_squad", 22, 10], ["ph_at_team", 20, 0], ["ph_mbt", 30, -6], ["ph_mbt", 30, 6]],
+    "cn": [["cn_infantry_squad", 22, -10], ["cn_infantry_squad", 22, 10], ["cn_at_team", 20, 0], ["cn_mbt", 30, -6], ["cn_mbt", 30, 6]],
     "eu": [["eu_rifle_squad", 22, -10], ["eu_rifle_squad", 22, 10], ["eu_at_team", 20, 0], ["eu_mbt", 30, -6], ["eu_mbt", 30, 6]]
   },
   "skirmish_credits": [5000, 10000, 20000]

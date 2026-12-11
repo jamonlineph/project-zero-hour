@@ -1,0 +1,23 @@
+{
+  "id": "cn_long_range_gun",
+  "faction": "cn",
+  "role": "artillery",
+  "name": "Long-Range Gun",
+  "armor_class": "light_vehicle",
+  "max_hp": 600,
+  "cost": 1600,
+  "speed_cm_per_s": 500,
+  "turn_rate_deg_per_s": 60,
+  "radius_cm": 340,
+  "vision_cm": 3500,
+  "build_time_ms": 22000,
+  "requires": [],
+  "weapons": [
+    "cn_long_gun_shell"
+  ],
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "visual": {
+    "model": "res://assets/models/units/cn_long_range_gun.glb",
+    "icon": "res://assets/icons/units/cn_long_range_gun.png"
+  }
+}

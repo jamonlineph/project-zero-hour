@@ -1,0 +1,23 @@
+{
+  "id": "ph_dune_hunter",
+  "faction": "ph",
+  "role": "tank_destroyer",
+  "name": "Dune Hunter",
+  "armor_class": "light_vehicle",
+  "max_hp": 520,
+  "cost": 900,
+  "speed_cm_per_s": 1100,
+  "turn_rate_deg_per_s": 160,
+  "radius_cm": 240,
+  "vision_cm": 5500,
+  "build_time_ms": 11000,
+  "requires": [],
+  "weapons": [
+    "dune_hunter_missile"
+  ],
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "visual": {
+    "model": "res://assets/models/units/ph_dune_hunter.glb",
+    "icon": "res://assets/icons/units/ph_dune_hunter.png"
+  }
+}

@@ -14,7 +14,7 @@ func _content() -> ContentDb:
 	return _db
 
 
-func _world(command_1: String = "", command_2: String = "", faction_1: String = "us", faction_2: String = "kp") -> SimWorld:
+func _world(command_1: String = "", command_2: String = "", faction_1: String = "us", faction_2: String = "cn") -> SimWorld:
 	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", faction_1, 10000, false, "normal", faction_2,
 		"balanced", command_1, command_2)
 	return MatchSetup.build_from(_content(), sc, 7)
@@ -80,7 +80,7 @@ func test_a_command_rules_units_out() -> void:
 	assert_true(depot.building.queue.is_empty(), "Air Cavalry built rocket artillery")
 	assert_eq(w.get_player(1).credits, before)
 	assert_false(CommandRules.allowed(w, 1, "us_rocket_artillery"))
-	assert_true(CommandRules.allowed(w, 2, "kp_rocket_artillery"), "the other player lost a unit")
+	assert_true(CommandRules.allowed(w, 2, "cn_rocket_artillery"), "the other player lost a unit")
 
 
 func test_a_command_rules_buildings_out() -> void:
@@ -92,7 +92,7 @@ func test_a_command_rules_buildings_out() -> void:
 	c.name = "Test"
 	c.banned = PackedStringArray(["us_bunker"])
 	db.commands[c.id] = c
-	var sc: Dictionary = MatchConfig.skirmish(db, "riverside", "us", 10000, false, "normal", "kp", "balanced", c.id)
+	var sc: Dictionary = MatchConfig.skirmish(db, "riverside", "us", 10000, false, "normal", "cn", "balanced", c.id)
 	var w: SimWorld = MatchSetup.build_from(db, sc, 7)
 	assert_eq(w.get_player(1).command, c.id)
 	assert_true(BaseCommands.blocker(w, 1, db.get_building("us_bunker")) != "", "a ruled-out building could be placed")
@@ -100,9 +100,9 @@ func test_a_command_rules_buildings_out() -> void:
 
 
 func test_a_commands_upgrades_apply_from_the_start() -> void:
-	var w: SimWorld = _world("", "kp_shock_armor")
-	assert_true(w.get_player(2).upgrades.has("kp_shock_plating"))
-	var mbt: UnitDef = _content().get_unit("kp_mbt")
+	var w: SimWorld = _world("", "cn_shock_armor")
+	assert_true(w.get_player(2).upgrades.has("cn_shock_plating"))
+	var mbt: UnitDef = _content().get_unit("cn_mbt")
 	var tank: SimEntity = w.get_entity(w.spawn_unit(mbt, 2, Fx.from_int(200), Fx.from_int(100)))
 	var hp: int = mbt.max_hp + mbt.max_hp * 15 / 100
 	assert_eq(tank.max_hp, hp, "a tank built later didn't get the Command's armor")
@@ -112,14 +112,14 @@ func test_a_commands_upgrades_apply_from_the_start() -> void:
 
 
 func test_a_command_of_another_faction_is_ignored() -> void:
-	var w: SimWorld = _world("kp_shock_armor")   # player 1 plays America
+	var w: SimWorld = _world("cn_shock_armor")   # player 1 plays America
 	assert_eq(w.get_player(1).command, "")
 	assert_true(w.get_player(1).upgrades.is_empty())
 
 
 func test_the_ai_follows_its_command() -> void:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "kp", 10000, true, "normal", "us",
-		"balanced", "kp_artillery_corps", "us_air_cavalry")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "cn", 10000, true, "normal", "us",
+		"balanced", "cn_artillery_corps", "us_air_cavalry")
 	var r := SimRunner.new()
 	r.world = MatchSetup.build_from(_content(), sc, 11)
 	r.players = [1, 2]
@@ -134,7 +134,7 @@ func test_the_ai_follows_its_command() -> void:
 		if int(c["type"]) == SimCommand.Type.PRODUCE:
 			built[str(c["def_id"])] = built.get(str(c["def_id"]), 0) + 1
 	assert_false(built.has("us_rocket_artillery"), "the Air Cavalry AI ordered rocket artillery")
-	assert_false(built.has("kp_strike_jet"), "the Artillery Corps AI ordered strike jets")
+	assert_false(built.has("cn_strike_jet"), "the Artillery Corps AI ordered strike jets")
 	assert_true(built.size() > 3, "the AIs hardly built anything: %s" % str(built))
 	r.free()
 
@@ -179,26 +179,26 @@ func test_only_its_command_can_build_its_unit() -> void:
 
 
 func test_the_ai_mix_gains_its_commands_unit() -> void:
-	var w: SimWorld = _world("", "kp_shock_armor")
-	assert_eq(CommandRules.ai_mix(w, 2).get("kp_assault_tank", 0), 2)
+	var w: SimWorld = _world("", "cn_shock_armor")
+	assert_eq(CommandRules.ai_mix(w, 2).get("cn_assault_tank", 0), 2)
 	assert_true(CommandRules.ai_mix(w, 1).is_empty(), "a standard Command changes nothing")
-	var arty: SimWorld = _world("", "kp_artillery_corps")
+	var arty: SimWorld = _world("", "cn_artillery_corps")
 	var mix: Dictionary[String, int] = CommandRules.ai_mix(arty, 2)
-	assert_true(mix.get("kp_howitzer", 0) > 0 and mix.get("kp_mbt", 0) < 0, "Artillery Corps should lean to guns: %s" % mix)
+	assert_true(mix.get("cn_howitzer", 0) > 0 and mix.get("cn_mbt", 0) < 0, "Artillery Corps should lean to guns: %s" % mix)
 
 
 func test_lan_games_carry_the_hosts_commands() -> void:
-	var sc: Dictionary = MatchConfig.lan(_content(), "twin_ridge", "us", "kp", 10000, "us_air_cavalry", "kp_shock_armor")
+	var sc: Dictionary = MatchConfig.lan(_content(), "twin_ridge", "us", "cn", 10000, "us_air_cavalry", "cn_shock_armor")
 	var w: SimWorld = MatchSetup.build_from(_content(), sc, 3)
 	assert_eq(w.get_player(1).command, "us_air_cavalry")
-	assert_eq(w.get_player(2).command, "kp_shock_armor")
+	assert_eq(w.get_player(2).command, "cn_shock_armor")
 	var humans: Array[int] = [1, 2, 3, 4]
-	var sc2: Dictionary = MatchConfig.lan_2v2(_content(), "pine_ridge", "us", "kp", 10000, humans,
-		"us_precision_strike", "kp_artillery_corps")
+	var sc2: Dictionary = MatchConfig.lan_2v2(_content(), "pine_ridge", "us", "cn", 10000, humans,
+		"us_precision_strike", "cn_artillery_corps")
 	var w2: SimWorld = MatchSetup.build_from(_content(), sc2, 3)
 	assert_eq(w2.get_player(1).command, "us_precision_strike")
 	assert_eq(w2.get_player(3).command, "us_precision_strike", "the host's teammate got another Command")
-	assert_eq(w2.get_player(2).command, "kp_artillery_corps")
-	assert_eq(w2.get_player(4).command, "kp_artillery_corps")
-	var plain: SimWorld = MatchSetup.build_from(_content(), MatchConfig.lan(_content(), "twin_ridge", "us", "kp", 10000), 3)
+	assert_eq(w2.get_player(2).command, "cn_artillery_corps")
+	assert_eq(w2.get_player(4).command, "cn_artillery_corps")
+	var plain: SimWorld = MatchSetup.build_from(_content(), MatchConfig.lan(_content(), "twin_ridge", "us", "cn", 10000), 3)
 	assert_eq(plain.get_player(1).command, "", "a LAN game without Commands changed")

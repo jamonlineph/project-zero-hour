@@ -13,7 +13,7 @@
     {
       "id": 2,
       "team": 2,
-      "faction": "kp",
+      "faction": "cn",
       "credits": 0
     }
   ],
@@ -100,7 +100,7 @@
         "message": "Contact east: infantry and carriers.",
         "spawn": [
           {
-            "def": "kp_infantry_squad",
+            "def": "cn_infantry_squad",
             "player": 2,
             "x_m": 222,
             "y_m": 40,
@@ -112,7 +112,7 @@
             ]
           },
           {
-            "def": "kp_ifv",
+            "def": "cn_ifv",
             "player": 2,
             "x_m": 222,
             "y_m": 68,
@@ -130,7 +130,7 @@
         "message": "Tanks in the forest, coming down the north road.",
         "spawn": [
           {
-            "def": "kp_mbt",
+            "def": "cn_mbt",
             "player": 2,
             "x_m": 222,
             "y_m": 110,
@@ -142,7 +142,7 @@
             ]
           },
           {
-            "def": "kp_at_team",
+            "def": "cn_at_team",
             "player": 2,
             "x_m": 222,
             "y_m": 126,
@@ -160,7 +160,7 @@
         "message": "Their main force: armor, infantry and a gun battery.",
         "spawn": [
           {
-            "def": "kp_mbt",
+            "def": "cn_mbt",
             "player": 2,
             "x_m": 222,
             "y_m": 40,
@@ -172,7 +172,7 @@
             ]
           },
           {
-            "def": "kp_infantry_squad",
+            "def": "cn_infantry_squad",
             "player": 2,
             "x_m": 222,
             "y_m": 62,
@@ -184,7 +184,7 @@
             ]
           },
           {
-            "def": "kp_howitzer",
+            "def": "cn_howitzer",
             "player": 2,
             "x_m": 222,
             "y_m": 84,
@@ -202,7 +202,7 @@
         "message": "One last push. Hold on.",
         "spawn": [
           {
-            "def": "kp_mbt",
+            "def": "cn_mbt",
             "player": 2,
             "x_m": 222,
             "y_m": 110,
@@ -214,7 +214,7 @@
             ]
           },
           {
-            "def": "kp_ifv",
+            "def": "cn_ifv",
             "player": 2,
             "x_m": 222,
             "y_m": 138,

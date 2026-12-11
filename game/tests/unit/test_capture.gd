@@ -23,7 +23,7 @@ func _world() -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "us" if pid == 1 else "kp"
+		p.faction = "us" if pid == 1 else "cn"
 	return w
 
 
@@ -77,7 +77,7 @@ func test_infantry_capture_it_and_the_enemy_can_take_it_back() -> void:
 	assert_eq(oil.player_id, 1, "the oil field wasn't captured")
 	assert_eq(squad.order, SimEntity.Order.IDLE, "the capturer kept its order")
 	assert_true(tank.order != SimEntity.Order.CAPTURE, "a tank was sent to capture")
-	var enemy := _unit(w, "kp_infantry_squad", 2, 120, 90)
+	var enemy := _unit(w, "cn_infantry_squad", 2, 120, 90)
 	_capture(w, [enemy], oil)
 	_run(w, 20 * SimWorld.TICK_RATE)
 	assert_eq(oil.player_id, 2, "the enemy couldn't take it back")
@@ -87,7 +87,7 @@ func test_two_sides_at_once_contest_it() -> void:
 	var w := _world()
 	var oil := _neutral(w, "oil_field")
 	var ours := _unit(w, "us_rifle_squad", 1, 120, 128)
-	var theirs := _unit(w, "kp_infantry_squad", 2, 120, 112)
+	var theirs := _unit(w, "cn_infantry_squad", 2, 120, 112)
 	ours.weapons.clear()
 	theirs.weapons.clear()
 	_capture(w, [ours], oil)
@@ -149,7 +149,7 @@ func test_captured_buildings_dont_keep_a_player_alive() -> void:
 	w.victory_rule = "buildings"
 	var oil := _neutral(w, "oil_field")
 	oil.player_id = 1
-	w.spawn_building(_content().get_building("kp_power_plant"), 2, 10, 10, true)
+	w.spawn_building(_content().get_building("cn_power_plant"), 2, 10, 10, true)
 	_run(w, SimWorld.TICK_RATE * 2)
 	assert_true(w.get_player(1).defeated, "an oil field kept a player with nothing else alive")
 	assert_false(oil.dead)
@@ -172,7 +172,7 @@ func _capture_hash() -> int:
 	var w := _world()
 	var oil := _neutral(w, "oil_field")
 	_capture(w, [_unit(w, "us_rifle_squad", 1, 120, 150)], oil)
-	_capture(w, [_unit(w, "kp_infantry_squad", 2, 120, 90)], oil)
+	_capture(w, [_unit(w, "cn_infantry_squad", 2, 120, 90)], oil)
 	_run(w, 15 * SimWorld.TICK_RATE)
 	return w.state_hash()
 

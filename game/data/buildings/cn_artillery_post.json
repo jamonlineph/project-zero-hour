@@ -1,0 +1,25 @@
+{
+  "id": "cn_artillery_post",
+  "faction": "cn",
+  "name": "Artillery Command Post",
+  "description": "Counter-battery radar sees 90 m around it. Researches Massed Fires: longer range for heavy rocket launchers.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 1700,
+  "cost": 1400,
+  "footprint_cells": [
+    3,
+    3
+  ],
+  "build_time_ms": 20000,
+  "power": -2,
+  "vision_cm": 9000,
+  "requires": [
+    "cn_vehicle_plant"
+  ],
+  "produces": [],
+  "visual": {
+    "model": "res://assets/models/buildings/cn_artillery_post.glb",
+    "icon": "res://assets/icons/buildings/cn_artillery_post.png"
+  }
+}

@@ -2,7 +2,30 @@
 
 Newest entry at the top. Every session adds one entry using the template in [AGENTS.md](../AGENTS.md) section 8.
 
+Entries before 2026-12-11 use the old faction ids: `ae` / `ae_` (the UAE, now `ph`, the Philippines) and `kp` / `kp_` (North Korea, now `cn`, China).
+
 ---
+
+## 2026-12-11: P3-26a/b China and the Philippines replace North Korea and the UAE: decision, designs and id rename (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - P3-26a: recorded the owner's change (Q-12) and the full designs and conversion tables for both new factions in `docs/design/factions.md`.
+  - P3-26b: renamed the faction ids with no gameplay change: `kp` → `cn` and `ae` → `ph`.
+    - Covered: data files and their contents, code, tests, AI presets, Commands, the start kits and `fund_faction` in rules.json, UI theme colors, assets (models, icons, voices, camo and insignia textures, `game/assets/ui/ph/` and `cn/`), `ASSET_MANIFEST.csv` and the `.import` files (re-imported).
+    - Players now see "China" and "Philippines" (`match_config.gd`, Spanish "China" and "Filipinas").
+    - Living docs updated (AGENTS.md, README, vision, legal, testing, architecture, units-and-buildings).
+    - Notes at the top of BACKLOG.md, PROGRESS.md and the screenshots README explain that older entries use `ae` and `kp`.
+  - Until P3-26c and P3-26d, `ph` and `cn` still play as the former UAE and North Korea rosters. The faction picker's style lines and the store listing still describe the old rosters; they change with the new content.
+  - Golden replays and the determinism check were regenerated: their hashes include unit and faction id strings, so only the ids changed them.
+- Tests:
+  - Same three AI-vs-AI matchups (2 games each) before and after the rename, with full unit stats: byte-identical apart from the ids.
+    - Riverside us vs cn: 13.1 and 14.4 min.
+    - Frostwood ph vs eu: 6.9 and 11.0 min.
+    - Twin Ridge cn vs ph: 5.2 and 5.4 min.
+  - `tools/run_tests.sh` -> 663 unit tests, 0 failed; smoke tests main, menus, LAN and watch ok. The first run caught a smoke-menu button name that still used `kp`; fixed and re-run.
+  - `python3 tools/check_repo.py` -> ok (446 assets).
+- Not verified: no new screenshots (art is unchanged); not run on a phone.
+- Next: P3-26c (Philippines content), then P3-26d (China), P3-26e (art and audio), P3-26f (AI, store text, balance).
+- For the owner: none. The China voices are still the old generated lines until P3-26e.
 
 ## 2026-12-08: P4-01 balance pass on all nine 1v1 maps, P3-12d, P3-23e (Claude Code, branch claude/phase-0-wrapup)
 - Done: balanced the four factions using AI-vs-AI round-robins: every ordered pair of factions on all nine 1v1 maps, 2 games each, 216 games per round.

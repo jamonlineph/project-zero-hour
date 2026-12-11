@@ -6,15 +6,15 @@
   "victory": "mission",
   "players": [
     {"id": 1, "team": 1, "faction": "us", "credits": 3000},
-    {"id": 2, "team": 2, "faction": "kp", "credits": 0}
+    {"id": 2, "team": 2, "faction": "cn", "credits": 0}
   ],
   "spawns": [
     {"def": "us_command_hq", "player": 1, "x_m": 20, "y_m": 46, "tag": "hq"},
     {"def": "us_engineer", "player": 1, "x_m": 32, "y_m": 40},
     {"def": "us_logistics_truck", "player": 1, "x_m": 32, "y_m": 48},
     {"def": "us_mbt", "player": 1, "x_m": 30, "y_m": 58, "count": 2, "step_y_m": 8, "facing_deg": 0},
-    {"def": "kp_power_plant", "player": 2, "x_m": 106, "y_m": 100, "tag": "outpost"},
-    {"def": "kp_infantry_squad", "player": 2, "x_m": 96, "y_m": 96, "count": 2, "step_y_m": 8, "facing_deg": 180, "tag": "outpost"}
+    {"def": "cn_power_plant", "player": 2, "x_m": 106, "y_m": 100, "tag": "outpost"},
+    {"def": "cn_infantry_squad", "player": 2, "x_m": 96, "y_m": 96, "count": 2, "step_y_m": 8, "facing_deg": 180, "tag": "outpost"}
   ],
   "mission": {
     "title": "First Command",

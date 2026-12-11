@@ -25,7 +25,7 @@ func _world(rank: int = 3) -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "eu" if pid == 1 else "kp"
+		p.faction = "eu" if pid == 1 else "cn"
 		p.rank = rank
 		p.credits = 20000
 	return w

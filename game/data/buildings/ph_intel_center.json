@@ -1,0 +1,25 @@
+{
+  "id": "ph_intel_center",
+  "faction": "ph",
+  "name": "Intelligence Center",
+  "description": "Satellite and signals intelligence: sees 120 m around it.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-02, P3-12)",
+  "max_hp": 1400,
+  "cost": 1800,
+  "footprint_cells": [
+    3,
+    3
+  ],
+  "build_time_ms": 22000,
+  "power": -4,
+  "vision_cm": 12000,
+  "requires": [
+    "ph_drone_complex"
+  ],
+  "produces": [],
+  "visual": {
+    "model": "res://assets/models/buildings/ph_intel_center.glb",
+    "icon": "res://assets/icons/buildings/ph_intel_center.png"
+  }
+}

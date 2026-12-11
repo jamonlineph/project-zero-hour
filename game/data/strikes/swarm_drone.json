@@ -2,7 +2,7 @@
   "id": "swarm_drone",
   "name": "Swarm Drone",
   "kind": "missile",
-  "_doc": "UAE drone swarm strike (P3-02a): small, slow, easy to shoot down one by one; many of them.",
+  "_doc": "Philippine drone swarm strike (P3-02a): small, slow, easy to shoot down one by one; many of them.",
   "max_hp": 15,
   "speed_cm_per_s": 3500,
   "radius_cm": 40,

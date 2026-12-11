@@ -6,20 +6,20 @@ extends TestCase
 ## Every model with marking plates (the tracked, wheeled, helicopter and jet
 ## generators in blender/specs/placeholders.json).
 const MARKED: Array[String] = [
-	"us_mbt", "kp_mbt", "us_engineer", "us_ifv", "kp_howitzer", "ae_mbt", "eu_heavy_mbt", "us_shorad", "eu_mortar_carrier",
-	"us_logistics_truck", "us_rocket_artillery", "kp_ew_vehicle", "ae_ifv", "kp_light_truck", "ae_hero", "eu_apc",
-	"eu_howitzer", "eu_cuas_truck", "ae_shorad", "eu_lr_sam", "us_strike_launcher", "kp_long_range_gun", "eu_wheeled_gun",
-	"us_attack_heli", "kp_transport_heli", "us_heavy_gunship", "us_tiltrotor",
-	"us_stealth_fighter", "ae_fighter", "kp_strike_jet", "eu_patrol_fighter",
+	"us_mbt", "cn_mbt", "us_engineer", "us_ifv", "cn_howitzer", "ph_mbt", "eu_heavy_mbt", "us_shorad", "eu_mortar_carrier",
+	"us_logistics_truck", "us_rocket_artillery", "cn_ew_vehicle", "ph_ifv", "cn_light_truck", "ph_hero", "eu_apc",
+	"eu_howitzer", "eu_cuas_truck", "ph_shorad", "eu_lr_sam", "us_strike_launcher", "cn_long_range_gun", "eu_wheeled_gun",
+	"us_attack_heli", "cn_transport_heli", "us_heavy_gunship", "us_tiltrotor",
+	"us_stealth_fighter", "ph_fighter", "cn_strike_jet", "eu_patrol_fighter",
 ]
 
 ## The part that marks each kind of truck (blender/sf_cargo.py).
 const TRUCK_PARTS: Dictionary = {
-	"ae_shorad": "rack_0", "kp_shorad": "rack_0", "eu_shorad": "radar_panel",
-	"us_strike_launcher": "tube_cap", "ae_howitzer": "spade_0", "eu_howitzer": "muzzle_brake",
-	"kp_long_range_gun": "spade_arm_0", "eu_lr_sam": "canister_3", "eu_cuas_truck": "gun_1",
-	"eu_apc": "troop_glacis", "us_laser_cuas": "laser_mast", "kp_ew_vehicle": "ew_array_bar",
-	"us_rocket_artillery": "pod_1", "ae_swarm_launcher": "launcher_face", "us_logistics_truck": "crate_top_1",
+	"ph_shorad": "rack_0", "cn_shorad": "rack_0", "eu_shorad": "radar_panel",
+	"us_strike_launcher": "tube_cap", "ph_howitzer": "spade_0", "eu_howitzer": "muzzle_brake",
+	"cn_long_range_gun": "spade_arm_0", "eu_lr_sam": "canister_3", "eu_cuas_truck": "gun_1",
+	"eu_apc": "troop_glacis", "us_laser_cuas": "laser_mast", "cn_ew_vehicle": "ew_array_bar",
+	"us_rocket_artillery": "pod_1", "ph_swarm_launcher": "launcher_face", "us_logistics_truck": "crate_top_1",
 }
 
 var _db: ContentDb
@@ -85,12 +85,12 @@ func test_drones_and_infantry_carry_no_plates() -> void:
 
 func test_plates_get_the_faction_insignia_and_the_unit_number() -> void:
 	var model: Node3D = _model("us_mbt")
-	Markings.apply(model, "kp", 37)
+	Markings.apply(model, "cn", 37)
 	var insignia: MeshInstance3D = _plates(model, "insignia")[0]
 	var mat := insignia.get_surface_override_material(0) as StandardMaterial3D
 	assert_true(mat != null and mat.albedo_texture != null, "the insignia plate wasn't painted")
-	assert_true(mat.albedo_texture.resource_path.ends_with("insignia_kp.png"), "it isn't the owner's insignia")
-	assert_true(mat == Markings.insignia_material("kp"), "insignia materials aren't shared per faction")
+	assert_true(mat.albedo_texture.resource_path.ends_with("insignia_cn.png"), "it isn't the owner's insignia")
+	assert_true(mat == Markings.insignia_material("cn"), "insignia materials aren't shared per faction")
 	var number := _plates(model, "number_")[0].get_surface_override_material(0) as StandardMaterial3D
 	assert_true(number.uv1_offset.is_equal_approx(Vector3(0.7, 0.3, 0.0)), "37 reads from the wrong cell: %s" % number.uv1_offset)
 	assert_true(number.uv1_scale.is_equal_approx(Vector3(0.1, 0.1, 1.0)), "a number shows more than one cell")
@@ -102,7 +102,7 @@ func test_plates_get_the_faction_insignia_and_the_unit_number() -> void:
 
 func test_every_faction_has_an_insignia() -> void:
 	var seen: Dictionary = {}
-	for faction: String in ["us", "ae", "kp", "eu"]:
+	for faction: String in ["us", "ph", "cn", "eu"]:
 		var mat: StandardMaterial3D = Markings.insignia_material(faction)
 		assert_true(mat != null, "no insignia for %s" % faction)
 		if mat != null:
@@ -154,11 +154,11 @@ func test_each_kind_of_truck_has_its_own_outline() -> void:
 
 func test_role_mounts_break_the_truck_outline() -> void:
 	# Air defense: the missile racks stand out past the sides.
-	var sam: Node3D = _model("ae_shorad")
+	var sam: Node3D = _model("ph_shorad")
 	assert_true(_box(sam, "rack_1").end.x > _box(sam, "body").end.x + 0.3, "the SAM racks sit inside the body")
 	sam.free()
 	# Howitzers: the barrel reaches past the cab (the model faces +Z).
-	for id: String in ["ae_howitzer", "eu_howitzer", "kp_long_range_gun"]:
+	for id: String in ["ph_howitzer", "eu_howitzer", "cn_long_range_gun"]:
 		var gun: Node3D = _model(id)
 		var muzzle: Vector3 = _to_model(gun, gun.find_child("muzzle_0", true, false)).origin
 		assert_true(muzzle.z > _box(gun, "cab").end.z, "%s's barrel doesn't reach past the cab" % id)

@@ -132,11 +132,11 @@ msgstr ""
 msgid "2 unmanned jets patrol an area for 60 s."
 msgstr ""
 
-#: game/data/powers/ae_drone_swarm.json
+#: game/data/powers/ph_drone_swarm.json
 msgid "24 small drones dive on an area. Each is easy to shoot down; together they are hard to stop."
 msgstr ""
 
-#: game/data/powers/kp_rocket_barrage.json
+#: game/data/powers/cn_rocket_barrage.json
 msgid "24 unguided heavy rockets scatter over an area."
 msgstr ""
 
@@ -144,7 +144,7 @@ msgstr ""
 msgid "2v2 with ally"
 msgstr ""
 
-#: game/data/powers/kp_reserve_callup.json
+#: game/data/powers/cn_reserve_callup.json
 msgid "3 free infantry squads at the HQ."
 msgstr ""
 
@@ -156,7 +156,7 @@ msgstr ""
 msgid "3v3 with allies"
 msgstr ""
 
-#: game/data/powers/ae_standoff_strike.json
+#: game/data/powers/ph_standoff_strike.json
 msgid "4 heavy missiles on a point. Air defense can shoot them down."
 msgstr ""
 
@@ -164,7 +164,7 @@ msgstr ""
 msgid "4 low-flying cruise missiles on one target. Air defense can shoot them down."
 msgstr ""
 
-#: game/data/powers/kp_decoy_deployment.json
+#: game/data/powers/cn_decoy_deployment.json
 msgid "6 decoy tanks appear at a point."
 msgstr ""
 
@@ -172,7 +172,7 @@ msgstr ""
 msgid "8x8 Armored Carrier"
 msgstr ""
 
-#: game/data/units/ae_ifv.json
+#: game/data/units/ph_ifv.json
 msgid "8x8 Infantry Fighting Vehicle"
 msgstr ""
 
@@ -180,7 +180,7 @@ msgstr ""
 msgid "A coalition: well-rounded, tough, adapts its doctrine."
 msgstr ""
 
-#: game/data/powers/kp_drone_sweep.json
+#: game/data/powers/cn_drone_sweep.json
 msgid "A drone flies across the map through the chosen point, revealing the ground below."
 msgstr ""
 
@@ -192,11 +192,11 @@ msgstr ""
 msgid "A gun and short-range missiles against drones and aircraft."
 msgstr ""
 
-#: game/data/buildings/kp_heavy_missile_site.json
+#: game/data/buildings/cn_heavy_missile_site.json
 msgid "A heavy ballistic missile that splits into 6 warheads over the target. Shoot it down before it arrives."
 msgstr ""
 
-#: game/data/buildings/kp_gun_position.json
+#: game/data/buildings/cn_gun_position.json
 msgid "A long-range gun dug in under concrete: slow, tough and hard to silence."
 msgstr ""
 
@@ -216,7 +216,7 @@ msgstr ""
 msgid "A superweapon's target shows for everyone as soon as it launches. Move out."
 msgstr ""
 
-#: game/data/upgrades/ae_ifv_aps_kit.json game/data/upgrades/eu_ifv_aps_kit.json game/data/upgrades/us_ifv_aps_kit.json
+#: game/data/upgrades/eu_ifv_aps_kit.json game/data/upgrades/ph_ifv_aps_kit.json game/data/upgrades/us_ifv_aps_kit.json
 msgid "Active Protection Kit"
 msgstr ""
 
@@ -244,11 +244,11 @@ msgstr ""
 msgid "Air-Assault Squad"
 msgstr ""
 
-#: game/data/units/kp_shorad.json
+#: game/data/units/cn_shorad.json
 msgid "Air-Defense Missile Vehicle"
 msgstr ""
 
-#: game/data/buildings/ae_sam_site.json game/data/buildings/eu_sam_site.json
+#: game/data/buildings/eu_sam_site.json game/data/buildings/ph_sam_site.json
 msgid "Air-Defense Site"
 msgstr ""
 
@@ -260,7 +260,7 @@ msgstr ""
 msgid "Air-mobile: air-assault squads and transport and attack helicopters cost 20% less, and the helicopters fly 15% faster. No heavy breakthrough tanks. Its own unit: the Wheeled Gun Carrier, an eight-wheeled vehicle with a tank gun: fast, hard-hitting and lightly armored."
 msgstr ""
 
-#: game/data/buildings/ae_airbase.json game/data/buildings/eu_airbase.json game/data/buildings/us_airbase.json
+#: game/data/buildings/eu_airbase.json game/data/buildings/ph_airbase.json game/data/buildings/us_airbase.json
 msgid "Airbase"
 msgstr ""
 
@@ -296,11 +296,11 @@ msgstr ""
 msgid "An off-map battery fires 12 precision shells on an area. Air defense can shoot them down."
 msgstr ""
 
-#: game/data/buildings/kp_aa_guns.json
+#: game/data/buildings/cn_aa_guns.json
 msgid "Anti-Aircraft Gun Nest"
 msgstr ""
 
-#: game/data/units/kp_at_team.json
+#: game/data/units/cn_at_team.json
 msgid "Anti-Tank Missile Team"
 msgstr ""
 
@@ -312,7 +312,7 @@ msgstr ""
 msgid "Armored Engineer Vehicle"
 msgstr ""
 
-#: game/data/commands/kp_shock_armor.json
+#: game/data/commands/cn_shock_armor.json
 msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators. Its own unit: the Assault Tank, a slow, very heavy tank whose machine gun also shoots down drones."
 msgstr ""
 
@@ -320,27 +320,27 @@ msgstr ""
 msgid "Army"
 msgstr ""
 
-#: game/data/buildings/kp_artillery_post.json
+#: game/data/buildings/cn_artillery_post.json
 msgid "Artillery Command Post"
 msgstr ""
 
-#: game/data/commands/kp_artillery_corps.json
+#: game/data/commands/cn_artillery_corps.json
 msgid "Artillery Corps"
 msgstr ""
 
-#: game/data/units/kp_hero.json
+#: game/data/units/cn_hero.json
 msgid "Artillery Marshal"
 msgstr ""
 
-#: game/data/units/kp_spotter_officer.json
+#: game/data/units/cn_spotter_officer.json
 msgid "Artillery Spotter Officer"
 msgstr ""
 
-#: game/data/units/kp_assault_tank.json
+#: game/data/units/cn_assault_tank.json
 msgid "Assault Tank"
 msgstr ""
 
-#: game/data/units/ae_attack_heli.json game/data/units/eu_attack_heli.json game/data/units/us_attack_heli.json
+#: game/data/units/eu_attack_heli.json game/data/units/ph_attack_heli.json game/data/units/us_attack_heli.json
 msgid "Attack Helicopter"
 msgstr ""
 
@@ -364,15 +364,15 @@ msgstr ""
 msgid "Balanced"
 msgstr ""
 
-#: game/data/buildings/ae_barracks.json game/data/buildings/eu_barracks.json game/data/buildings/kp_barracks.json game/data/buildings/us_barracks.json
+#: game/data/buildings/cn_barracks.json game/data/buildings/eu_barracks.json game/data/buildings/ph_barracks.json game/data/buildings/us_barracks.json
 msgid "Barracks"
 msgstr ""
 
-#: game/data/powers/kp_unlock_spotter_officer.json
+#: game/data/powers/cn_unlock_spotter_officer.json
 msgid "Barracks can train the artillery spotter officer."
 msgstr ""
 
-#: game/data/powers/ae_unlock_guard.json
+#: game/data/powers/ph_unlock_guard.json
 msgid "Barracks can train the presidential guard detachment, elite assault infantry with missiles."
 msgstr ""
 
@@ -460,7 +460,7 @@ msgstr ""
 msgid "Bunker"
 msgstr ""
 
-#: game/data/buildings/ae_point_defense.json
+#: game/data/buildings/ph_point_defense.json
 msgid "Burns drones and aircraft out of the sky close to your base."
 msgstr ""
 
@@ -468,15 +468,15 @@ msgstr ""
 msgid "Buy %s for %d selected unit(s)"
 msgstr ""
 
-#: game/data/upgrades/kp_ifv_cage_kit.json
+#: game/data/upgrades/cn_ifv_cage_kit.json
 msgid "Cage Armor Kit"
 msgstr ""
 
-#: game/data/units/ae_sf_team.json
+#: game/data/units/ph_sf_team.json
 msgid "Call Strike"
 msgstr ""
 
-#: game/data/units/ae_sf_team.json
+#: game/data/units/ph_sf_team.json
 msgid "Calls 2 guided rockets on a point the team can see within 70 m. Air defense can shoot them down."
 msgstr ""
 
@@ -484,7 +484,7 @@ msgstr ""
 msgid "Calls 3 guided rockets on a point the team can see within 90 m. Air defense can shoot them down."
 msgstr ""
 
-#: game/data/units/kp_hero.json
+#: game/data/units/cn_hero.json
 msgid "Calls 8 heavy rockets on a point the team can see within 150 m. They scatter; air defense can shoot them down."
 msgstr ""
 
@@ -516,12 +516,16 @@ msgstr ""
 msgid "Cheap infantry, massed rockets, jamming. Slow vehicles, a weak air force."
 msgstr ""
 
-#: game/data/buildings/kp_aa_guns.json
+#: game/data/buildings/cn_aa_guns.json
 msgid "Cheap twin guns against drones and helicopters."
 msgstr ""
 
 #: game/src/editor/map_editor.gd
 msgid "Check"
+msgstr ""
+
+#: game/src/data/match_config.gd
+msgid "China"
 msgstr ""
 
 #: game/src/ui/commander_panel.gd
@@ -568,7 +572,7 @@ msgstr ""
 msgid "Colorblind-safe team colors"
 msgstr ""
 
-#: game/data/units/kp_engineer.json
+#: game/data/units/cn_engineer.json
 msgid "Combat Engineer Vehicle"
 msgstr ""
 
@@ -576,7 +580,7 @@ msgstr ""
 msgid "Combat Medic Team"
 msgstr ""
 
-#: game/data/buildings/ae_command_hq.json game/data/buildings/kp_command_hq.json game/data/buildings/us_command_hq.json
+#: game/data/buildings/cn_command_hq.json game/data/buildings/ph_command_hq.json game/data/buildings/us_command_hq.json
 msgid "Command HQ"
 msgstr ""
 
@@ -664,7 +668,7 @@ msgstr ""
 msgid "Contact east: infantry and carriers."
 msgstr ""
 
-#: game/data/units/ae_logistics_truck.json
+#: game/data/units/ph_logistics_truck.json
 msgid "Contracted Truck"
 msgstr ""
 
@@ -676,7 +680,7 @@ msgstr ""
 msgid "Coordinates the coalition's fires. Researches Joint Fires: longer range for howitzers."
 msgstr ""
 
-#: game/data/upgrades/kp_corps_gunnery.json
+#: game/data/upgrades/cn_corps_gunnery.json
 msgid "Corps Gunnery"
 msgstr ""
 
@@ -700,7 +704,7 @@ msgstr ""
 msgid "Couldn't save the map."
 msgstr ""
 
-#: game/data/buildings/kp_artillery_post.json
+#: game/data/buildings/cn_artillery_post.json
 msgid "Counter-battery radar sees 90 m around it. Researches Massed Fires: longer range for heavy rocket launchers."
 msgstr ""
 
@@ -764,11 +768,11 @@ msgstr ""
 msgid "Data Center"
 msgstr ""
 
-#: game/data/powers/kp_decoy_deployment.json
+#: game/data/powers/cn_decoy_deployment.json
 msgid "Decoy Deployment"
 msgstr ""
 
-#: game/data/units/kp_decoy_tank.json
+#: game/data/units/cn_decoy_tank.json
 msgid "Decoy Tank"
 msgstr ""
 
@@ -780,7 +784,7 @@ msgstr ""
 msgid "Defeat. All units, withdraw."
 msgstr ""
 
-#: game/data/buildings/ae_procurement_office.json
+#: game/data/buildings/ph_procurement_office.json
 msgid "Defense Procurement Office"
 msgstr ""
 
@@ -792,11 +796,11 @@ msgstr ""
 msgid "Desert Crossroads"
 msgstr ""
 
-#: game/data/commands/ae_desert_lightning.json
+#: game/data/commands/ph_desert_lightning.json
 msgid "Desert Lightning Command"
 msgstr ""
 
-#: game/data/units/ae_raider.json
+#: game/data/units/ph_raider.json
 msgid "Desert Raider"
 msgstr ""
 
@@ -848,7 +852,7 @@ msgstr ""
 msgid "Development Sandbox"
 msgstr ""
 
-#: game/data/units/ae_sf_team.json
+#: game/data/units/ph_sf_team.json
 msgid "Disable Building"
 msgstr ""
 
@@ -876,11 +880,11 @@ msgstr ""
 msgid "Drone Center"
 msgstr ""
 
-#: game/data/buildings/ae_drone_complex.json
+#: game/data/buildings/ph_drone_complex.json
 msgid "Drone Industry Complex"
 msgstr ""
 
-#: game/data/buildings/kp_drone_launch_site.json
+#: game/data/buildings/cn_drone_launch_site.json
 msgid "Drone Launch Site"
 msgstr ""
 
@@ -888,11 +892,11 @@ msgstr ""
 msgid "Drone Operations Center"
 msgstr ""
 
-#: game/data/units/ae_hero.json
+#: game/data/units/ph_hero.json
 msgid "Drone Swarm"
 msgstr ""
 
-#: game/data/powers/ae_drone_swarm.json
+#: game/data/powers/ph_drone_swarm.json
 msgid "Drone Swarm Strike"
 msgstr ""
 
@@ -904,11 +908,11 @@ msgstr ""
 msgid "Drone-Wingman Patrol"
 msgstr ""
 
-#: game/data/commands/ae_swarm_command.json
+#: game/data/commands/ph_swarm_command.json
 msgid "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more. Its own unit: the Swarm Hunter Team, infantry that launch small loitering munitions at vehicles more often than other teams."
 msgstr ""
 
-#: game/data/units/ae_dune_hunter.json
+#: game/data/units/ph_dune_hunter.json
 msgid "Dune Hunter"
 msgstr ""
 
@@ -924,11 +928,11 @@ msgstr ""
 msgid "Easy"
 msgstr ""
 
-#: game/data/units/kp_ew_vehicle.json
+#: game/data/units/cn_ew_vehicle.json
 msgid "Electronic Warfare Vehicle"
 msgstr ""
 
-#: game/data/powers/ae_emergency_procurement.json
+#: game/data/powers/ph_emergency_procurement.json
 msgid "Emergency Procurement"
 msgstr ""
 
@@ -944,7 +948,7 @@ msgstr ""
 msgid "Enemy 3: %s"
 msgstr ""
 
-#: game/data/powers/kp_gps_jamming.json
+#: game/data/powers/cn_gps_jamming.json
 msgid "Enemy guided weapons and drones in an area are jammed for 20 s."
 msgstr ""
 
@@ -972,7 +976,7 @@ msgstr ""
 msgid "Engineer Tank"
 msgstr ""
 
-#: game/data/units/ae_engineer.json
+#: game/data/units/ph_engineer.json
 msgid "Engineering Vehicle"
 msgstr ""
 
@@ -1012,19 +1016,19 @@ msgstr ""
 msgid "Expensive and precise: see first, strike from far away."
 msgstr ""
 
-#: game/data/upgrades/ae_export_armor.json
+#: game/data/upgrades/ph_export_armor.json
 msgid "Export Armor Package"
 msgstr ""
 
-#: game/data/upgrades/ae_express_contracts.json
+#: game/data/upgrades/ph_express_contracts.json
 msgid "Express Contracts"
 msgstr ""
 
-#: game/data/upgrades/kp_extended_range_shells.json
+#: game/data/upgrades/cn_extended_range_shells.json
 msgid "Extended-Range Shells"
 msgstr ""
 
-#: game/data/units/ae_hero.json
+#: game/data/units/ph_hero.json
 msgid "Falcon Command Vehicle"
 msgstr ""
 
@@ -1036,7 +1040,7 @@ msgstr ""
 msgid "Ferryman holds the canal. Three bridges, and every one of them is covered."
 msgstr ""
 
-#: game/data/units/ae_hero.json
+#: game/data/units/ph_hero.json
 msgid "Field Command"
 msgstr ""
 
@@ -1084,11 +1088,11 @@ msgstr ""
 msgid "For 30 s your drones and guided weapons ignore jamming and spoofing."
 msgstr ""
 
-#: game/data/powers/ae_laser_shield.json
+#: game/data/powers/ph_laser_shield.json
 msgid "For 30 s, your air-defense sites in the area also burn down enemy shells, rockets, missiles and drones that come within 35 m."
 msgstr ""
 
-#: game/data/buildings/ae_fortified_post.json
+#: game/data/buildings/ph_fortified_post.json
 msgid "Fortified Post"
 msgstr ""
 
@@ -1096,7 +1100,7 @@ msgstr ""
 msgid "Fortifies its base with extra defenses and attacks late, in big waves."
 msgstr ""
 
-#: game/data/buildings/ae_strike_package.json
+#: game/data/buildings/ph_strike_package.json
 msgid "Four strike jets fly in from off the map and bomb the area. Fighters and air defense can shoot them down."
 msgstr ""
 
@@ -1124,7 +1128,7 @@ msgstr ""
 msgid "Full"
 msgstr ""
 
-#: game/data/powers/kp_gps_jamming.json
+#: game/data/powers/cn_gps_jamming.json
 msgid "GPS Jamming"
 msgstr ""
 
@@ -1188,7 +1192,7 @@ msgstr ""
 msgid "Gun-Drone Interceptor Truck"
 msgstr ""
 
-#: game/data/units/ae_shorad.json
+#: game/data/units/ph_shorad.json
 msgid "Gun-Missile Air Defense"
 msgstr ""
 
@@ -1212,7 +1216,7 @@ msgstr ""
 msgid "Hard"
 msgstr ""
 
-#: game/data/buildings/kp_airstrip.json
+#: game/data/buildings/cn_airstrip.json
 msgid "Hardened Airstrip"
 msgstr ""
 
@@ -1220,7 +1224,7 @@ msgstr ""
 msgid "Hardened Bunker"
 msgstr ""
 
-#: game/data/buildings/kp_gun_position.json
+#: game/data/buildings/cn_gun_position.json
 msgid "Hardened Gun Position"
 msgstr ""
 
@@ -1236,15 +1240,15 @@ msgstr ""
 msgid "Heavy Gunship"
 msgstr ""
 
-#: game/data/buildings/kp_heavy_missile_site.json
+#: game/data/buildings/cn_heavy_missile_site.json
 msgid "Heavy Missile"
 msgstr ""
 
-#: game/data/buildings/kp_heavy_missile_site.json
+#: game/data/buildings/cn_heavy_missile_site.json
 msgid "Heavy Missile Site"
 msgstr ""
 
-#: game/data/units/kp_rocket_artillery.json
+#: game/data/units/cn_rocket_artillery.json
 msgid "Heavy Rocket Launcher"
 msgstr ""
 
@@ -1304,11 +1308,11 @@ msgstr ""
 msgid "Incoming strike. Take cover."
 msgstr ""
 
-#: game/data/units/eu_ifv.json game/data/units/kp_ifv.json game/data/units/us_ifv.json
+#: game/data/units/cn_ifv.json game/data/units/eu_ifv.json game/data/units/us_ifv.json
 msgid "Infantry Fighting Vehicle"
 msgstr ""
 
-#: game/data/units/kp_infantry_squad.json
+#: game/data/units/cn_infantry_squad.json
 msgid "Infantry Squad"
 msgstr ""
 
@@ -1316,7 +1320,7 @@ msgstr ""
 msgid "Infantry can capture neutral buildings for their bonuses."
 msgstr ""
 
-#: game/data/units/kp_infiltrators.json
+#: game/data/units/cn_infiltrators.json
 msgid "Infiltration Team"
 msgstr ""
 
@@ -1324,7 +1328,7 @@ msgstr ""
 msgid "Integrated Air Defense Doctrine"
 msgstr ""
 
-#: game/data/buildings/ae_intel_center.json
+#: game/data/buildings/ph_intel_center.json
 msgid "Intelligence Center"
 msgstr ""
 
@@ -1340,11 +1344,11 @@ msgstr ""
 msgid "Jammers blind drones nearby; fiber-optic drones ignore them."
 msgstr ""
 
-#: game/data/buildings/kp_ew_station.json
+#: game/data/buildings/cn_ew_station.json
 msgid "Jamming Station"
 msgstr ""
 
-#: game/data/buildings/kp_ew_station.json
+#: game/data/buildings/cn_ew_station.json
 msgid "Jams enemy drones within 50 m and sees 80 m around it, while powered."
 msgstr ""
 
@@ -1408,19 +1412,19 @@ msgstr ""
 msgid "Laser Designation"
 msgstr ""
 
-#: game/data/powers/ae_laser_shield.json
+#: game/data/powers/ph_laser_shield.json
 msgid "Laser Shield"
 msgstr ""
 
-#: game/data/buildings/ae_point_defense.json
+#: game/data/buildings/ph_point_defense.json
 msgid "Laser Turret"
 msgstr ""
 
-#: game/data/units/ae_laser_cuas.json
+#: game/data/units/ph_laser_cuas.json
 msgid "Laser Vehicle"
 msgstr ""
 
-#: game/data/units/ae_hero.json
+#: game/data/units/ph_hero.json
 msgid "Launches 4 strike drones at a point the team can see within 100 m. Air defense can shoot them down."
 msgstr ""
 
@@ -1440,11 +1444,11 @@ msgstr ""
 msgid "Light Tactical Vehicle"
 msgstr ""
 
-#: game/data/units/kp_light_truck.json
+#: game/data/units/cn_light_truck.json
 msgid "Light Utility Truck"
 msgstr ""
 
-#: game/data/upgrades/ae_lightning_drills.json
+#: game/data/upgrades/ph_lightning_drills.json
 msgid "Lightning Drills"
 msgstr ""
 
@@ -1464,7 +1468,7 @@ msgstr ""
 msgid "Locked"
 msgstr ""
 
-#: game/data/buildings/ae_logistics_hub.json game/data/buildings/eu_logistics_hub.json game/data/buildings/kp_logistics_hub.json game/data/buildings/us_logistics_hub.json
+#: game/data/buildings/cn_logistics_hub.json game/data/buildings/eu_logistics_hub.json game/data/buildings/ph_logistics_hub.json game/data/buildings/us_logistics_hub.json
 msgid "Logistics Hub"
 msgstr ""
 
@@ -1472,11 +1476,11 @@ msgstr ""
 msgid "Logistics Network"
 msgstr ""
 
-#: game/data/units/eu_logistics_truck.json game/data/units/kp_logistics_truck.json game/data/units/us_logistics_truck.json
+#: game/data/units/cn_logistics_truck.json game/data/units/eu_logistics_truck.json game/data/units/us_logistics_truck.json
 msgid "Logistics Truck"
 msgstr ""
 
-#: game/data/units/eu_loitering_team.json game/data/units/kp_loitering_team.json game/data/units/us_loitering_team.json
+#: game/data/units/cn_loitering_team.json game/data/units/eu_loitering_team.json game/data/units/us_loitering_team.json
 msgid "Loitering Munition Team"
 msgstr ""
 
@@ -1484,7 +1488,7 @@ msgstr ""
 msgid "Long Valley (3v3)"
 msgstr ""
 
-#: game/data/buildings/kp_sam_site.json game/data/buildings/us_sam_site.json
+#: game/data/buildings/cn_sam_site.json game/data/buildings/us_sam_site.json
 msgid "Long-Range Air Defense"
 msgstr ""
 
@@ -1492,7 +1496,7 @@ msgstr ""
 msgid "Long-Range Air-Defense Vehicle"
 msgstr ""
 
-#: game/data/units/kp_long_range_gun.json
+#: game/data/units/cn_long_range_gun.json
 msgid "Long-Range Gun"
 msgstr ""
 
@@ -1516,7 +1520,7 @@ msgstr ""
 msgid "MALE Recon Drone"
 msgstr ""
 
-#: game/data/units/ae_mbt.json game/data/units/eu_mbt.json game/data/units/kp_mbt.json game/data/units/us_mbt.json
+#: game/data/units/cn_mbt.json game/data/units/eu_mbt.json game/data/units/ph_mbt.json game/data/units/us_mbt.json
 msgid "Main Battle Tank"
 msgstr ""
 
@@ -1536,11 +1540,11 @@ msgstr ""
 msgid "Mass and firepower: artillery, jamming and fortifications."
 msgstr ""
 
-#: game/data/upgrades/kp_massed_fires.json
+#: game/data/upgrades/cn_massed_fires.json
 msgid "Massed Fires"
 msgstr ""
 
-#: game/data/commands/kp_artillery_corps.json
+#: game/data/commands/cn_artillery_corps.json
 msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. There are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter."
 msgstr ""
 
@@ -1556,7 +1560,7 @@ msgstr ""
 msgid "Mill River (2v2)"
 msgstr ""
 
-#: game/data/buildings/kp_minefield.json
+#: game/data/buildings/cn_minefield.json
 msgid "Minefield"
 msgstr ""
 
@@ -1564,7 +1568,7 @@ msgstr ""
 msgid "Mirror: %s"
 msgstr ""
 
-#: game/data/units/ae_at_team.json game/data/units/eu_at_team.json
+#: game/data/units/eu_at_team.json game/data/units/ph_at_team.json
 msgid "Missile Team"
 msgstr ""
 
@@ -1596,7 +1600,7 @@ msgstr ""
 msgid "Moves and attacks join the end of each unit's route instead of replacing it (Shift)"
 msgstr ""
 
-#: game/data/units/ae_fighter.json
+#: game/data/units/ph_fighter.json
 msgid "Multirole Fighter"
 msgstr ""
 
@@ -1630,10 +1634,6 @@ msgstr ""
 
 #: game/src/ui/main_menu.gd
 msgid "Normal"
-msgstr ""
-
-#: game/src/data/match_config.gd
-msgid "North Korea"
 msgstr ""
 
 #: game/src/editor/map_editor.gd
@@ -1676,7 +1676,7 @@ msgstr ""
 msgid "Old Town"
 msgstr ""
 
-#: game/data/units/kp_transport_heli.json
+#: game/data/units/cn_transport_heli.json
 msgid "Old Transport Helicopter"
 msgstr ""
 
@@ -1784,6 +1784,10 @@ msgstr ""
 msgid "Paused"
 msgstr ""
 
+#: game/src/data/match_config.gd
+msgid "Philippines"
+msgstr ""
+
 #: game/data/maps/pine_ridge/map.json
 msgid "Pine Ridge (2v2)"
 msgstr ""
@@ -1832,7 +1836,7 @@ msgstr ""
 msgid "Point Defense Turret"
 msgstr ""
 
-#: game/data/buildings/kp_power_plant.json
+#: game/data/buildings/cn_power_plant.json
 msgid "Power Plant"
 msgstr ""
 
@@ -1868,7 +1872,7 @@ msgstr ""
 msgid "Precision Targeting"
 msgstr ""
 
-#: game/data/units/ae_guard_unit.json
+#: game/data/units/ph_guard_unit.json
 msgid "Presidential Guard Detachment"
 msgstr ""
 
@@ -1912,7 +1916,7 @@ msgstr ""
 msgid "Rally here"
 msgstr ""
 
-#: game/data/units/kp_hero.json
+#: game/data/units/cn_hero.json
 msgid "Rally the Troops"
 msgstr ""
 
@@ -1932,7 +1936,7 @@ msgstr ""
 msgid "Rapid Reaction Force"
 msgstr ""
 
-#: game/data/upgrades/kp_reactive_armor.json
+#: game/data/upgrades/cn_reactive_armor.json
 msgid "Reactive Armor"
 msgstr ""
 
@@ -1940,11 +1944,11 @@ msgstr ""
 msgid "Ready to play: %d players."
 msgstr ""
 
-#: game/data/units/ae_recon_drone.json game/data/units/kp_recon_drone.json game/data/units/us_recon_drone.json
+#: game/data/units/cn_recon_drone.json game/data/units/ph_recon_drone.json game/data/units/us_recon_drone.json
 msgid "Recon Drone"
 msgstr ""
 
-#: game/data/powers/kp_drone_sweep.json
+#: game/data/powers/cn_drone_sweep.json
 msgid "Recon Drone Sweep"
 msgstr ""
 
@@ -2004,7 +2008,7 @@ msgstr ""
 msgid "Researches every upgrade, favors aircraft and attacks a little later."
 msgstr ""
 
-#: game/data/powers/kp_reserve_callup.json
+#: game/data/powers/cn_reserve_callup.json
 msgid "Reserve Call-Up"
 msgstr ""
 
@@ -2024,7 +2028,7 @@ msgstr ""
 msgid "Reveal an area for 20 s; it also counts as a spotter for the kill chain."
 msgstr ""
 
-#: game/data/powers/ae_satellite_pass.json
+#: game/data/powers/ph_satellite_pass.json
 msgid "Reveals an area for 20 s; it also counts as a spotter."
 msgstr ""
 
@@ -2032,7 +2036,7 @@ msgstr ""
 msgid "Rich and fast: buys the best, strikes with drones and special forces."
 msgstr ""
 
-#: game/data/units/ae_rifle_squad.json game/data/units/eu_rifle_squad.json game/data/units/us_rifle_squad.json
+#: game/data/units/eu_rifle_squad.json game/data/units/ph_rifle_squad.json game/data/units/us_rifle_squad.json
 msgid "Rifle Squad"
 msgstr ""
 
@@ -2048,11 +2052,11 @@ msgstr ""
 msgid "Rock"
 msgstr ""
 
-#: game/data/powers/kp_rocket_barrage.json game/data/units/kp_hero.json
+#: game/data/powers/cn_rocket_barrage.json game/data/units/cn_hero.json
 msgid "Rocket Barrage"
 msgstr ""
 
-#: game/data/units/ae_rocket_artillery.json
+#: game/data/units/ph_rocket_artillery.json
 msgid "Rocket Launcher"
 msgstr ""
 
@@ -2064,7 +2068,7 @@ msgstr ""
 msgid "Room code, e.g. KQXB"
 msgstr ""
 
-#: game/data/buildings/kp_tank_obstacles.json
+#: game/data/buildings/cn_tank_obstacles.json
 msgid "Rows of concrete blocks. Stops every ground vehicle; infantry walk between them."
 msgstr ""
 
@@ -2080,11 +2084,11 @@ msgstr ""
 msgid "Rusher"
 msgstr ""
 
-#: game/data/units/kp_infiltrators.json
+#: game/data/units/cn_infiltrators.json
 msgid "Sabotage"
 msgstr ""
 
-#: game/data/units/ae_sf_team.json game/data/units/kp_infiltrators.json
+#: game/data/units/cn_infiltrators.json game/data/units/ph_sf_team.json
 msgid "Sabotages an enemy building within 8 m of its walls: no production, research, power or fire for 25 s."
 msgstr ""
 
@@ -2104,11 +2108,11 @@ msgstr ""
 msgid "Satellite Ground Station"
 msgstr ""
 
-#: game/data/powers/ae_satellite_pass.json game/data/powers/us_satellite_pass.json
+#: game/data/powers/ph_satellite_pass.json game/data/powers/us_satellite_pass.json
 msgid "Satellite Recon Pass"
 msgstr ""
 
-#: game/data/buildings/ae_intel_center.json
+#: game/data/buildings/ph_intel_center.json
 msgid "Satellite and signals intelligence: sees 120 m around it."
 msgstr ""
 
@@ -2160,7 +2164,7 @@ msgstr ""
 msgid "Self-Driving Logistics"
 msgstr ""
 
-#: game/data/units/kp_howitzer.json
+#: game/data/units/cn_howitzer.json
 msgid "Self-Propelled Howitzer"
 msgstr ""
 
@@ -2192,11 +2196,11 @@ msgstr ""
 msgid "Shift queues orders: set waypoints for a flanking route."
 msgstr ""
 
-#: game/data/commands/kp_shock_armor.json
+#: game/data/commands/cn_shock_armor.json
 msgid "Shock Armor Corps"
 msgstr ""
 
-#: game/data/upgrades/kp_shock_plating.json
+#: game/data/upgrades/cn_shock_plating.json
 msgid "Shock Plating"
 msgstr ""
 
@@ -2240,7 +2244,7 @@ msgstr ""
 msgid "Solar Farm"
 msgstr ""
 
-#: game/data/buildings/ae_power_plant.json
+#: game/data/buildings/ph_power_plant.json
 msgid "Solar-Gas Power Plant"
 msgstr ""
 
@@ -2252,7 +2256,7 @@ msgstr ""
 msgid "Space Operations Center"
 msgstr ""
 
-#: game/data/units/ae_sf_team.json
+#: game/data/units/ph_sf_team.json
 msgid "Special Forces Team"
 msgstr ""
 
@@ -2260,7 +2264,7 @@ msgstr ""
 msgid "Special Recon Team"
 msgstr ""
 
-#: game/data/commands/ae_desert_lightning.json
+#: game/data/commands/ph_desert_lightning.json
 msgid "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them. Its own unit: the Dune Hunter, a fast wheeled tank hunter with anti-tank missiles."
 msgstr ""
 
@@ -2288,7 +2292,7 @@ msgstr ""
 msgid "Stance:\n%s"
 msgstr ""
 
-#: game/data/powers/ae_standoff_strike.json
+#: game/data/powers/ph_standoff_strike.json
 msgid "Stand-off Missile Strike"
 msgstr ""
 
@@ -2336,15 +2340,15 @@ msgstr ""
 msgid "Stop"
 msgstr ""
 
-#: game/data/units/kp_strike_jet.json
+#: game/data/units/cn_strike_jet.json
 msgid "Strike Jet"
 msgstr ""
 
-#: game/data/buildings/ae_strike_package.json
+#: game/data/buildings/ph_strike_package.json
 msgid "Strike Package"
 msgstr ""
 
-#: game/data/buildings/ae_strike_package.json
+#: game/data/buildings/ph_strike_package.json
 msgid "Strike Package Airfield"
 msgstr ""
 
@@ -2380,23 +2384,23 @@ msgstr ""
 msgid "Surface detail"
 msgstr ""
 
-#: game/data/commands/ae_swarm_command.json
+#: game/data/commands/ph_swarm_command.json
 msgid "Swarm Command"
 msgstr ""
 
-#: game/data/units/ae_swarm_drone.json
+#: game/data/units/ph_swarm_drone.json
 msgid "Swarm Drone"
 msgstr ""
 
-#: game/data/units/ae_swarm_hunters.json
+#: game/data/units/ph_swarm_hunters.json
 msgid "Swarm Hunter Team"
 msgstr ""
 
-#: game/data/upgrades/ae_swarm_tuning.json
+#: game/data/upgrades/ph_swarm_tuning.json
 msgid "Swarm Tuning"
 msgstr ""
 
-#: game/data/units/ae_swarm_launcher.json
+#: game/data/units/ph_swarm_launcher.json
 msgid "Swarm-Drone Truck"
 msgstr ""
 
@@ -2408,7 +2412,7 @@ msgstr ""
 msgid "Take the field hospital"
 msgstr ""
 
-#: game/data/buildings/kp_tank_obstacles.json
+#: game/data/buildings/cn_tank_obstacles.json
 msgid "Tank Obstacles"
 msgstr ""
 
@@ -2488,7 +2492,7 @@ msgstr ""
 msgid "The main force is on the bridge. Well done, commander: the sky is opening."
 msgstr ""
 
-#: game/data/powers/ae_emergency_procurement.json
+#: game/data/powers/ph_emergency_procurement.json
 msgid "The next off-map order from the procurement office arrives in half the time."
 msgstr ""
 
@@ -2520,7 +2524,7 @@ msgstr ""
 msgid "The site is down. Enemy armor is coming for the bridge: hold it!"
 msgstr ""
 
-#: game/data/powers/ae_unlock_fund.json
+#: game/data/powers/ph_unlock_fund.json
 msgid "The sovereign fund pays up to twice as much interest each minute."
 msgstr ""
 
@@ -2600,11 +2604,11 @@ msgstr ""
 msgid "Training complete. Hold Shift to queue waypoints, Ctrl+right-click to shell the ground with artillery, Backspace to jump to an attack. Try a skirmish, the Operations or the Gauntlet next."
 msgstr ""
 
-#: game/data/units/ae_transport_heli.json game/data/units/eu_transport_heli.json
+#: game/data/units/eu_transport_heli.json game/data/units/ph_transport_heli.json
 msgid "Transport Helicopter"
 msgstr ""
 
-#: game/data/buildings/kp_trench_line.json
+#: game/data/buildings/cn_trench_line.json
 msgid "Trench Line"
 msgstr ""
 
@@ -2636,10 +2640,6 @@ msgstr ""
 msgid "Type the room code first."
 msgstr ""
 
-#: game/src/data/match_config.gd
-msgid "UAE"
-msgstr ""
-
 #: game/src/editor/map_editor.gd
 msgid "Undo"
 msgstr ""
@@ -2656,11 +2656,11 @@ msgstr ""
 msgid "Units lost"
 msgstr ""
 
-#: game/data/units/ae_hero.json
+#: game/data/units/ph_hero.json
 msgid "Units within 25 m get 30% of their health back and reload 20% faster for 15 s."
 msgstr ""
 
-#: game/data/units/kp_hero.json
+#: game/data/units/cn_hero.json
 msgid "Units within 30 m get a quarter of their health back and reload 25% faster for 15 s."
 msgstr ""
 
@@ -2676,7 +2676,7 @@ msgstr ""
 msgid "Unload"
 msgstr ""
 
-#: game/data/powers/kp_unlock_spotter_officer.json
+#: game/data/powers/cn_unlock_spotter_officer.json
 msgid "Unlock: Artillery Spotter Officer"
 msgstr ""
 
@@ -2684,11 +2684,11 @@ msgstr ""
 msgid "Unlock: Full Interoperability"
 msgstr ""
 
-#: game/data/powers/ae_unlock_fund.json
+#: game/data/powers/ph_unlock_fund.json
 msgid "Unlock: Larger Sovereign Fund"
 msgstr ""
 
-#: game/data/powers/ae_unlock_guard.json
+#: game/data/powers/ph_unlock_guard.json
 msgid "Unlock: Presidential Guard"
 msgstr ""
 
@@ -2716,11 +2716,11 @@ msgstr ""
 msgid "VICTORY"
 msgstr ""
 
-#: game/data/buildings/ae_vehicle_depot.json game/data/buildings/us_vehicle_depot.json
+#: game/data/buildings/ph_vehicle_depot.json game/data/buildings/us_vehicle_depot.json
 msgid "Vehicle Depot"
 msgstr ""
 
-#: game/data/buildings/kp_vehicle_plant.json
+#: game/data/buildings/cn_vehicle_plant.json
 msgid "Vehicle Plant"
 msgstr ""
 
@@ -2796,7 +2796,7 @@ msgstr ""
 msgid "Wheeled Gun Carrier"
 msgstr ""
 
-#: game/data/units/ae_howitzer.json
+#: game/data/units/ph_howitzer.json
 msgid "Wheeled Howitzer"
 msgstr ""
 

@@ -1,5 +1,5 @@
 extends TestCase
-# The UAE's sovereign fund (P3-02b): interest on unspent credits once a
+# The Philippines' sovereign fund (P3-02b): interest on unspent credits once a
 # minute, capped; the rank-5 unlock doubles the cap.
 
 var _db: ContentDb
@@ -12,13 +12,13 @@ func _content() -> ContentDb:
 	return _db
 
 
-## Players 1..3: the UAE, America, the UAE, with the given credits.
+## Players 1..3: the Philippines, America, the Philippines, with the given credits.
 func _world(credits: Array[int]) -> SimWorld:
 	var w := SimWorld.new(17, 128, 128)
 	w.content = _content()
 	w.damage_matrix = _content().damage_matrix
 	w.rules = _content().rules
-	var factions: Array[String] = ["ae", "us", "ae"]
+	var factions: Array[String] = ["ph", "us", "ph"]
 	for i: int in credits.size():
 		var pid: int = i + 1
 		w.player_team[pid] = pid
@@ -41,7 +41,7 @@ func _run(w: SimWorld, ticks: int) -> Array[Dictionary]:
 
 func test_rules_load_from_data() -> void:
 	var r: SimRules = _content().rules
-	assert_eq(r.fund_faction, "ae")
+	assert_eq(r.fund_faction, "ph")
 	assert_eq(r.fund_interval_ticks, 60 * SimWorld.TICK_RATE)
 	assert_eq(r.fund_percent, 3)
 	assert_eq(r.fund_cap, 300)

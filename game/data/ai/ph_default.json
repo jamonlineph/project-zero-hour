@@ -1,0 +1,72 @@
+{
+  "id": "ph_default",
+  "faction": "ph",
+  "_doc": "Skirmish AI preset (docs/design/ai-opponent.md). The Philippines fields fewer, better units and raids with fast raiders.",
+  "build_order": [
+    "ph_power_plant",
+    "ph_logistics_hub",
+    "ph_barracks",
+    "ph_vehicle_depot",
+    "ph_power_plant",
+    "ph_logistics_hub",
+    "ph_drone_complex",
+    "ph_power_plant",
+    "ph_airbase",
+    "ph_sam_site",
+    "ph_procurement_office",
+    "ph_intel_center"
+  ],
+  "unit_mix": {
+    "ph_mbt": 3,
+    "ph_at_team": 2,
+    "ph_rifle_squad": 2,
+    "ph_raider": 1,
+    "ph_ifv": 1,
+    "ph_recon_drone": 1,
+    "ph_rocket_artillery": 1,
+    "ph_swarm_launcher": 1,
+    "ph_attack_heli": 1,
+    "ph_fighter": 1,
+    "ph_howitzer": 1,
+    "ph_transport_heli": 1
+  },
+  "max_gatherers": 4,
+  "max_spotters": 3,
+  "gatherer_unit": "ph_logistics_truck",
+  "attack_wave_size": 7,
+  "first_attack_after_s": 200,
+  "think_interval_ticks": 15,
+  "defend_radius_m": 45,
+  "counters": {
+    "heavy_armor": [
+      "ph_at_team",
+      "ph_mbt"
+    ],
+    "infantry": [
+      "ph_ifv",
+      "ph_rocket_artillery"
+    ],
+    "light_vehicle": [
+      "ph_mbt"
+    ],
+    "drone": [
+      "ph_laser_cuas"
+    ],
+    "aircraft": [
+      "ph_shorad"
+    ]
+  },
+  "power_priority": [
+    "ph_satellite_pass",
+    "ph_drone_swarm",
+    "ph_unlock_guard",
+    "ph_laser_shield",
+    "ph_standoff_strike",
+    "ph_unlock_fund",
+    "ph_emergency_procurement"
+  ],
+  "research": [
+    "ph_export_armor"
+  ],
+  "superweapon": "ph_strike_package"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "cn_long_gun_shell",
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "damage": 260,
+  "damage_type": "high_explosive",
+  "range_cm": 21000,
+  "reload_ms": 12000,
+  "projectile": "ballistic",
+  "targets": [
+    "ground"
+  ],
+  "min_range_cm": 4000,
+  "projectile_speed_cm_per_s": 7500,
+  "splash_radius_cm": 800,
+  "splash_edge_percent": 35
+}

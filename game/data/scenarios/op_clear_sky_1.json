@@ -13,7 +13,7 @@
     {
       "id": 2,
       "team": 2,
-      "faction": "kp",
+      "faction": "cn",
       "credits": 0
     }
   ],
@@ -51,14 +51,14 @@
       "tag": "task_force"
     },
     {
-      "def": "kp_sam_site",
+      "def": "cn_sam_site",
       "player": 2,
       "x_m": 156,
       "y_m": 56,
       "tag": "aa_site"
     },
     {
-      "def": "kp_infantry_squad",
+      "def": "cn_infantry_squad",
       "player": 2,
       "x_m": 150,
       "y_m": 64,
@@ -66,7 +66,7 @@
       "step_y_m": 5
     },
     {
-      "def": "kp_ifv",
+      "def": "cn_ifv",
       "player": 2,
       "x_m": 162,
       "y_m": 72
@@ -106,7 +106,7 @@
         "message": "The site is down. Enemy armor is coming for the bridge: hold it!",
         "spawn": [
           {
-            "def": "kp_mbt",
+            "def": "cn_mbt",
             "player": 2,
             "x_m": 236,
             "y_m": 40,
@@ -118,7 +118,7 @@
             ]
           },
           {
-            "def": "kp_infantry_squad",
+            "def": "cn_infantry_squad",
             "player": 2,
             "x_m": 236,
             "y_m": 96,

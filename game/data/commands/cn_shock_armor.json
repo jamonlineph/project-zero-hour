@@ -1,0 +1,19 @@
+{
+  "id": "cn_shock_armor",
+  "faction": "cn",
+  "name": "Shock Armor Corps",
+  "description": "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators. Its own unit: the Assault Tank, a slow, very heavy tank whose machine gun also shoots down drones.",
+  "upgrades": [
+    "cn_shock_plating"
+  ],
+  "cost_percent": {
+    "cn_mbt": -10,
+    "cn_infantry_squad": 25
+  },
+  "banned": [
+    "cn_infiltrators"
+  ],
+  "units": {
+    "cn_assault_tank": 2
+  }
+}

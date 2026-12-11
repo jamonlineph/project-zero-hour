@@ -290,9 +290,9 @@ func _setup_problems(content: ContentDb) -> PackedStringArray:
 	content.maps[id] = to_map_def()
 	var sc: Dictionary
 	if starts.size() == 4:
-		sc = MatchConfig.skirmish_2v2(content, id, "us", 10000, true, "normal", "kp")
+		sc = MatchConfig.skirmish_2v2(content, id, "us", 10000, true, "normal", "cn")
 	else:
-		sc = MatchConfig.skirmish(content, id, "us", 10000, true, "normal", "kp")
+		sc = MatchConfig.skirmish(content, id, "us", 10000, true, "normal", "cn")
 	var w: SimWorld = MatchSetup.build_from(content, sc, 1)
 	for pid: int in range(1, starts.size() + 1):
 		var hq: bool = false

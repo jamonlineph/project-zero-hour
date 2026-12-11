@@ -94,7 +94,7 @@ static func unarmed_spotter(world: SimWorld, unit_id: String) -> bool:
 
 ## Trains the faction's hero (P4-10) once the rank allows. With half its
 ## price or more in hand, the factories save for the rest (without saving,
-## the UAE and the EU spent every credit on the army and never had 1800 at
+## the Philippines and the EU spent every credit on the army and never had 1800 at
 ## once); poorer than that, the army comes first, so a starved economy
 ## doesn't stop building altogether. Returns the credits spent or set aside.
 static func _hero(world: SimWorld, ai: AiPlayer, buildings: Array[SimEntity], credits: int, cmds: Array[SimCommand]) -> int:

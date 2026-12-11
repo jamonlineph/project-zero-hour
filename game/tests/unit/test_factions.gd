@@ -1,7 +1,7 @@
 extends TestCase
 # Every faction offered in skirmish (MatchConfig.FACTIONS) is complete and
 # playable: start kit, AI preset, production paths, powers (P3-02a adds the
-# UAE).
+# Philippines).
 
 var _db: ContentDb
 
@@ -14,11 +14,11 @@ func _content() -> ContentDb:
 
 
 func test_the_uae_is_playable() -> void:
-	assert_true(MatchConfig.FACTIONS.has("ae"))
-	assert_eq(MatchConfig.default_enemy("us"), "kp")
-	assert_eq(MatchConfig.default_enemy("kp"), "us")
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "twin_ridge", "ae", 10000, false, "normal", "us")
-	assert_eq((sc["players"] as Array)[0]["faction"], "ae")
+	assert_true(MatchConfig.FACTIONS.has("ph"))
+	assert_eq(MatchConfig.default_enemy("us"), "cn")
+	assert_eq(MatchConfig.default_enemy("cn"), "us")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "twin_ridge", "ph", 10000, false, "normal", "us")
+	assert_eq((sc["players"] as Array)[0]["faction"], "ph")
 	assert_eq((sc["players"] as Array)[1]["faction"], "us")
 	assert_eq((sc["players"] as Array)[1]["ai"], "us_default")
 
@@ -48,7 +48,7 @@ func test_ai_presets_only_use_their_own_factions_content() -> void:
 
 
 func test_every_factions_drop_off_comes_with_a_free_truck() -> void:
-	# The UAE and EU hubs once lacked it and their early economy ran at half
+	# The Philippines and EU hubs once lacked it and their early economy ran at half
 	# speed, which lost them nearly every AI game (2026-11-28).
 	for f: String in MatchConfig.FACTIONS:
 		var ai: AiPlayer = AiPlayer.from_preset(_content(), f + "_default", 1)
@@ -83,7 +83,7 @@ func test_every_faction_has_powers_in_tiers_1_and_3() -> void:
 
 
 func test_uae_against_north_korea_builds_and_fights() -> void:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "twin_ridge", "ae", 10000, true, "normal", "kp")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "twin_ridge", "ph", 10000, true, "normal", "cn")
 	var runner := SimRunner.new()
 	runner.world = MatchSetup.build_from(_content(), sc, 5)
 	runner.players = [1, 2]
@@ -91,7 +91,7 @@ func test_uae_against_north_korea_builds_and_fights() -> void:
 	runner.local_player_id = 0
 	runner.add_ai_from_scenario(_content(), sc)
 	runner.start()
-	# Count what the UAE trained, not what survived: North Korea's early
+	# Count what the Philippines trained, not what survived: China's early
 	# infantry raids can kill a small first army (a balance matter, P3-02g).
 	var trained: int = 0
 	var fought: bool = false
@@ -108,11 +108,11 @@ func test_uae_against_north_korea_builds_and_fights() -> void:
 	var buildings: int = 0
 	for id: int in world.entity_ids:
 		var e: SimEntity = world.entities[id]
-		if e.player_id == 1 and e.def_id.begins_with("ae_") and e.building != null and e.building.built:
+		if e.player_id == 1 and e.def_id.begins_with("ph_") and e.building != null and e.building.built:
 			buildings += 1
-	assert_true(buildings >= 4, "the UAE AI has only %d finished buildings after 2.5 min" % buildings)
-	assert_true(trained >= 3, "the UAE AI trained only %d combat units in 2.5 min" % trained)
-	assert_true(fought, "the UAE killed nothing in 2.5 min")
+	assert_true(buildings >= 4, "the Philippine AI has only %d finished buildings after 2.5 min" % buildings)
+	assert_true(trained >= 3, "the Philippine AI trained only %d combat units in 2.5 min" % trained)
+	assert_true(fought, "the Philippines killed nothing in 2.5 min")
 	runner.free()
 
 
@@ -133,11 +133,11 @@ func test_uae_strike_powers_launch_interceptable_strikes() -> void:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "ae" if pid == 1 else "kp"
+		p.faction = "ph" if pid == 1 else "cn"
 		p.rank = 5
 		p.credits = 10000
 	var seq: int = 0
-	for power: String in ["ae_drone_swarm", "ae_standoff_strike"]:
+	for power: String in ["ph_drone_swarm", "ph_standoff_strike"]:
 		for c: SimCommand in [SimCommand.make_choose_power(power), SimCommand.make_use_power(power, Fx.from_int(180), Fx.from_int(128))]:
 			c.player_id = 1
 			seq += 1

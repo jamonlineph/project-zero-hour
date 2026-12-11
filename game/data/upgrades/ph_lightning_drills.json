@@ -1,0 +1,19 @@
+{
+  "id": "ph_lightning_drills",
+  "_doc": "Granted by a faction Command (P5-02) at the start of a match, never researched.",
+  "faction": "ph",
+  "name": "Lightning Drills",
+  "scope": "global",
+  "cost": 0,
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "ph_raider",
+    "ph_ifv",
+    "ph_sf_team"
+  ],
+  "effects": {
+    "speed_percent": 15
+  },
+  "granted": true
+}

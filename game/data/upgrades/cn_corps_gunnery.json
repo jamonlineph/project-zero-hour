@@ -1,0 +1,18 @@
+{
+  "id": "cn_corps_gunnery",
+  "_doc": "Granted by a faction Command (P5-02) at the start of a match, never researched.",
+  "faction": "cn",
+  "name": "Corps Gunnery",
+  "scope": "global",
+  "cost": 0,
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "cn_howitzer",
+    "cn_rocket_artillery"
+  ],
+  "effects": {
+    "range_percent": 15
+  },
+  "granted": true
+}

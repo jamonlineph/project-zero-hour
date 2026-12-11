@@ -9,7 +9,7 @@ const DEFAULT_MAP: String = "riverside"
 
 var content: ContentDb
 var faction: String = "us"
-var enemy: String = "kp"   ## the computer's faction (P3-02a)
+var enemy: String = "cn"   ## the computer's faction (P3-02a)
 var command: String = ""         ## your faction's Command (P5-02); "" = standard
 var enemy_command: String = ""   ## the computer's
 var credits_index: int = 1

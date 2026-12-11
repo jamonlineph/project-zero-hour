@@ -1,0 +1,25 @@
+{
+  "id": "cn_artillery_corps",
+  "faction": "cn",
+  "name": "Artillery Corps",
+  "description": "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. There are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter.",
+  "upgrades": [
+    "cn_corps_gunnery"
+  ],
+  "cost_percent": {
+    "cn_howitzer": -15,
+    "cn_rocket_artillery": -15,
+    "cn_artillery_post": -25
+  },
+  "banned": [
+    "cn_strike_jet"
+  ],
+  "units": {
+    "cn_long_range_gun": 2
+  },
+  "ai_mix": {
+    "cn_howitzer": 1,
+    "cn_rocket_artillery": 1,
+    "cn_mbt": -1
+  }
+}

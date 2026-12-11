@@ -1,7 +1,7 @@
 class_name SimLauncher
 extends RefCounted
 ## A vehicle that launches a group of drones at enemies in range (P3-02c, the
-## UAE swarm-drone truck). See LaunchSystem.
+## Philippine swarm-drone truck). See LaunchSystem.
 
 var unit_id: String = ""     ## the drone unit it launches
 var count: int = 1           ## drones per launch

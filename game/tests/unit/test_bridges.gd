@@ -15,7 +15,7 @@ func _content() -> ContentDb:
 
 
 func _riverside() -> SimWorld:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, "normal", "kp")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, "normal", "cn")
 	return MatchSetup.build_from(_content(), sc, 5)
 
 
@@ -81,7 +81,7 @@ func test_units_only_attack_a_bridge_when_ordered() -> void:
 func test_a_collapsed_bridge_blocks_the_crossing_and_drops_units() -> void:
 	var w := _riverside()
 	var bridge: SimEntity = _bridge_at(w, 128, 70)
-	var on_deck := _unit(w, "kp_infantry_squad", 2, 128, 70)
+	var on_deck := _unit(w, "cn_infantry_squad", 2, 128, 70)
 	var helo := _unit(w, "us_attack_heli", 1, 128, 70)
 	_run(w, 1)
 	w.apply_damage(bridge, 1000000, "anti_tank", 0)
@@ -107,7 +107,7 @@ func test_builders_of_any_side_repair_it_for_free() -> void:
 	var w := _riverside()
 	var bridge: SimEntity = _bridge_at(w, 128, 70)
 	w.apply_damage(bridge, 1000000, "anti_tank", 0)
-	var eng := _unit(w, "kp_engineer", 2, 108, 70)
+	var eng := _unit(w, "cn_engineer", 2, 108, 70)
 	var credits: int = w.get_player(2).credits
 	_cmd(w, SimCommand.make_repair([eng.id] as Array[int], bridge.id), 2)
 	_run(w, 30 * SimWorld.TICK_RATE)
@@ -136,7 +136,7 @@ func test_neutral_attack_orders_are_bridges_only() -> void:
 func _bridge_hash() -> int:
 	var w := _riverside()
 	var bridge: SimEntity = _bridge_at(w, 128, 186)
-	var tank := _unit(w, "kp_mbt", 2, 150, 186)
+	var tank := _unit(w, "cn_mbt", 2, 150, 186)
 	_cmd(w, SimCommand.make_attack([tank.id] as Array[int], bridge.id), 2)
 	_run(w, 20 * SimWorld.TICK_RATE)
 	return w.state_hash()

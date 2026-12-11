@@ -22,7 +22,7 @@ func test_every_line_exists_with_its_subtitle() -> void:
 
 func test_replies_take_turns() -> void:
 	var v := VoicePlayer.new()
-	v.faction = "kp"
+	v.faction = "cn"
 	assert_true(v.reply("select", 1000))
 	assert_false(v.reply("move", 1000 + VoicePlayer.REPLY_GAP_MS - 1), "two replies at once")
 	assert_true(v.reply("move", 1000 + VoicePlayer.REPLY_GAP_MS))
@@ -56,7 +56,7 @@ func test_events_pick_the_right_announcement() -> void:
 	s.play_alert({"type": "rank_up", "player": 2, "rank": 2}, w, 1)
 	assert_true(heard.is_empty(), "another player's promotion was announced")
 	s.play_alert({"type": "rank_up", "player": 1, "rank": 2}, w, 1)
-	s.play_alert({"type": "built", "id": 5, "def_id": "kp_heavy_missile_site", "player": 2}, w, 1)
+	s.play_alert({"type": "built", "id": 5, "def_id": "cn_heavy_missile_site", "player": 2}, w, 1)
 	s.play_alert({"type": "produced", "id": 6, "def_id": "us_hero", "player": 1, "building": 3}, w, 1)
 	assert_eq(heard, [str(VoiceLines.TEXT["announcer_rank_up"]), str(VoiceLines.TEXT["announcer_superweapon_detected"]),
 		str(VoiceLines.TEXT["announcer_hero_ready"])] as Array[String])

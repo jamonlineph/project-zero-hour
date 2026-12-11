@@ -41,8 +41,8 @@ The rosters in [design/units-and-buildings.md](design/units-and-buildings.md) ar
 
 **Factions:** four.
 - America
-- the United Arab Emirates
-- North Korea
+- China
+- the Philippines
 - the European Union
 
 **Per faction:** about 15–20 units and 12 buildings, commander ranks 1–5 with powers, and one superweapon.

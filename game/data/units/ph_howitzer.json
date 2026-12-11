@@ -1,0 +1,24 @@
+{
+  "id": "ph_howitzer",
+  "faction": "ph",
+  "role": "artillery",
+  "name": "Wheeled Howitzer",
+  "armor_class": "light_vehicle",
+  "status": "first-pass numbers (P3-02)",
+  "_doc": "G6-class: a fast wheeled howitzer.",
+  "max_hp": 520,
+  "cost": 1250,
+  "speed_cm_per_s": 900,
+  "turn_rate_deg_per_s": 90,
+  "radius_cm": 300,
+  "vision_cm": 3800,
+  "build_time_ms": 18000,
+  "requires": [],
+  "weapons": [
+    "ph_howitzer_155"
+  ],
+  "visual": {
+    "model": "res://assets/models/units/ph_howitzer.glb",
+    "icon": "res://assets/icons/units/ph_howitzer.png"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ph_hunter_munition",
+  "status": "first-pass numbers (P5-02b: a Command's own unit)",
+  "damage": 130,
+  "damage_type": "anti_tank",
+  "range_cm": 18000,
+  "reload_ms": 14000,
+  "projectile": "guided",
+  "targets": [
+    "ground"
+  ],
+  "projectile_speed_cm_per_s": 5000,
+  "drone_attack": true
+}

@@ -3,14 +3,14 @@
 Rosters as **role × faction** tables. Every faction fills the same roles in its own way.
 
 - Names here are working names. "X-class" marks a real-world reference and **never appears in the game**.
-- IDs (`us_mbt` and so on) are the data file names in `game/data/units/` and `game/data/buildings/`. Prefixes: `us_` America, `ae_` UAE, `kp_` North Korea, `eu_` EU.
+- IDs (`us_mbt` and so on) are the data file names in `game/data/units/` and `game/data/buildings/`. Prefixes: `us_` America, `ph_` the Philippines, `cn_` China, `eu_` EU (before 2026-12-11: `ae_` UAE and `kp_` North Korea). Until P3-26c and P3-26d, `ph_` and `cn_` still hold the former UAE and North Korea rosters described below; [factions.md](factions.md) has the new designs.
 - First-pass numbers for the Phase 2 matchup (America vs North Korea) are in [vertical-slice.md](vertical-slice.md). Ids marked ✓ already exist with placeholder art.
 - The UAE's first roster (P3-02a) is in `game/data/` with first-pass numbers: fewer, pricier, faster units. Its raider is simply fast until terrain types exist (P3-02d); the swarm-drone truck came in P3-02c; procurement (the Defense Procurement Office) in P3-02e.
 - The EU's first roster (P3-12a) is in `game/data/` too: tough, well-rounded units, combat medics and logistics trucks with healing auras (`heal_aura`), and a patrol fighter for the air-policing power. Its three doctrine units arrived in P3-12b (below); the interoperability bonus comes in P3-12c.
 
 ## Units
 
-| Role | America (`us_`) | UAE (`ae_`) | North Korea (`kp_`) | EU (`eu_`) |
+| Role | America (`us_`) | Philippines (`ph_`, former UAE roster) | China (`cn_`, former North Korea roster) | EU (`eu_`) |
 |---|---|---|---|---|
 | Builder | Armored engineer vehicle `engineer` ✓ | Engineering vehicle `engineer` ✓ | Combat engineer vehicle `engineer` ✓ (also digs trenches) | Engineer tank `engineer` ✓ (repairs faster) |
 | Gatherer | Logistics truck `logistics_truck` ✓ (self-driving upgrade) | Contracted truck `logistics_truck` ✓ (a little faster) | Armored logistics truck `logistics_truck` ✓ | Logistics truck `logistics_truck` ✓ (repairs vehicles nearby) |
@@ -28,8 +28,8 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 | Strike drones | Loitering munition team `loitering_team` ✓ (from the barracks; P3-01) | Swarm-drone truck `swarm_launcher` ✓ (Hunter-class) | Loitering munition team `loitering_team` ✓ | Loitering munition team `loitering_team` ✓ |
 | Attack helicopter | Apache-class `attack_heli` ✓ | Apache-class `attack_heli` ✓ | — | Tiger-class `attack_heli` ✓ |
 | Air transport | MV-75-class tiltrotor `tiltrotor` ✓ | Chinook-class `transport_heli` ✓ | Old transport helicopter `transport_heli` ✓ | NH90-class `transport_heli` ✓ |
-| Fighter / strike | F-35-class `stealth_fighter` ✓ + drone wingmen `wingman_drone` | Rafale-class `fighter` ✓ | Old strike jet `strike_jet` ✓ (cheap, fragile; from the hardened airstrip `kp_airstrip`) | Eurofighter-class `fighter` ✓ |
-| Deception | — | — | Inflatable decoys: the Decoy Deployment power ✓ (`kp_decoy_tank`) | — |
+| Fighter / strike | F-35-class `stealth_fighter` ✓ + drone wingmen `wingman_drone` | Rafale-class `fighter` ✓ | Old strike jet `strike_jet` ✓ (cheap, fragile; from the hardened airstrip `cn_airstrip`) | Eurofighter-class `fighter` ✓ |
+| Deception | — | — | Inflatable decoys: the Decoy Deployment power ✓ (`cn_decoy_tank`) | — |
 
 **EU doctrine units** (one per doctrine, chosen at match start): Heavy Armor → breakthrough tank `heavy_mbt`; Air Mobile → air-assault squad `air_assault` (dropped by helicopter: a finished squad is flown from the map edge to the barracks' rally point, P3-12b); Integrated Air Defense → long-range air-defense vehicle `lr_sam` (SAMP/T-class). In the game since P3-12b: `eu_heavy_mbt` (1,700 hp, 130 mm gun, crushes, 1,800 credits), `eu_air_assault` (rifles and anti-tank missiles, 450; walks until air transports exist) and `eu_lr_sam` (120 m anti-air missiles, 1,600). Each needs its doctrine (`requires_unlock`). **Transport helicopters (P3-04b):** each faction's airfield builds one (America and the UAE carry 3 squads, the EU 3, North Korea's old one 2). Infantry board it like an IFV, ride over rivers and cliffs, and get out on the nearest open ground with Unload; shot down, everyone aboard is lost. The EU's air-assault squads ride theirs into battle.
 

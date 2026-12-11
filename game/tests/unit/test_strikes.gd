@@ -49,7 +49,7 @@ func test_strikes_load() -> void:
 
 func test_missile_flies_in_and_hits_its_target() -> void:
 	var w := _world()
-	var tank: SimEntity = _spawn(w, "kp_mbt", 2, 200, 128)
+	var tank: SimEntity = _spawn(w, "cn_mbt", 2, 200, 128)
 	tank.weapons.clear()
 	var m: SimEntity = _launch(w, "guided_rocket", 1, 200, 128)
 	assert_eq(m.armor_class, "aircraft")
@@ -62,7 +62,7 @@ func test_strike_jet_bombs_and_leaves() -> void:
 	var w := _world()
 	var squads: Array[SimEntity] = []
 	for i: int in 4:
-		var s: SimEntity = _spawn(w, "kp_infantry_squad", 2, 180 + (i % 2) * 6, 120 + (i / 2) * 6)
+		var s: SimEntity = _spawn(w, "cn_infantry_squad", 2, 180 + (i % 2) * 6, 120 + (i / 2) * 6)
 		s.weapons.clear()
 		squads.append(s)
 	var jet: SimEntity = _launch(w, "strike_jet", 1, 183, 123)
@@ -84,9 +84,9 @@ func test_strike_jet_bombs_and_leaves() -> void:
 
 func test_air_defense_shoots_strikes_down_and_spends_stock() -> void:
 	var w := _world()
-	var sam: SimEntity = w.get_entity(w.spawn_building(_content().get_building("kp_sam_site"), 2, 70, 60, true))
-	w.spawn_building(_content().get_building("kp_power_plant"), 2, 90, 90, true)
-	var target: SimEntity = _spawn(w, "kp_infantry_squad", 2, 150, 128)
+	var sam: SimEntity = w.get_entity(w.spawn_building(_content().get_building("cn_sam_site"), 2, 70, 60, true))
+	w.spawn_building(_content().get_building("cn_power_plant"), 2, 90, 90, true)
+	var target: SimEntity = _spawn(w, "cn_infantry_squad", 2, 150, 128)
 	target.weapons.clear()
 	var m: SimEntity = _launch(w, "guided_rocket", 1, 150, 128)
 	var killed: bool = false
@@ -104,8 +104,8 @@ func test_air_defense_shoots_strikes_down_and_spends_stock() -> void:
 
 func test_interceptor_stock_runs_out_and_restocks() -> void:
 	var w := _world()
-	var sam: SimEntity = w.get_entity(w.spawn_building(_content().get_building("kp_sam_site"), 2, 70, 60, true))
-	w.spawn_building(_content().get_building("kp_power_plant"), 2, 90, 90, true)
+	var sam: SimEntity = w.get_entity(w.spawn_building(_content().get_building("cn_sam_site"), 2, 70, 60, true))
+	w.spawn_building(_content().get_building("cn_power_plant"), 2, 90, 90, true)
 	var weapon: SimWeapon = sam.weapons[0]
 	for i: int in 8:
 		_launch(w, "heavy_rocket", 1, 150, 110 + i * 4)
@@ -125,7 +125,7 @@ func test_interceptor_stock_runs_out_and_restocks() -> void:
 func test_strikes_do_not_count_for_victory() -> void:
 	var w := _world()
 	w.victory_rule = "units"
-	var p2: SimEntity = _spawn(w, "kp_infantry_squad", 2, 200, 200)
+	var p2: SimEntity = _spawn(w, "cn_infantry_squad", 2, 200, 200)
 	p2.weapons.clear()
 	_launch(w, "strike_jet", 1, 10, 10)   # player 1 owns nothing but a jet in flight
 	for i: int in SimWorld.TICK_RATE + 2:
@@ -135,10 +135,10 @@ func test_strikes_do_not_count_for_victory() -> void:
 
 func _strike_hash() -> int:
 	var w := _world(44)
-	w.spawn_building(_content().get_building("kp_sam_site"), 2, 70, 60, true)
-	w.spawn_building(_content().get_building("kp_power_plant"), 2, 90, 90, true)
+	w.spawn_building(_content().get_building("cn_sam_site"), 2, 70, 60, true)
+	w.spawn_building(_content().get_building("cn_power_plant"), 2, 90, 90, true)
 	for i: int in 6:
-		_spawn(w, "kp_infantry_squad", 2, 160 + i * 3, 128).weapons.clear()
+		_spawn(w, "cn_infantry_squad", 2, 160 + i * 3, 128).weapons.clear()
 		_launch(w, "heavy_rocket", 1, 165, 128)
 	_launch(w, "strike_jet", 1, 170, 120)
 	for i: int in 900:

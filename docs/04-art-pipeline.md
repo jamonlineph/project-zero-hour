@@ -128,7 +128,7 @@ Still to do: infantry, drones, the special building styles (bunker, trench, SAM,
 The owner found the first pass still poor. The second pass changes how every generated model is finished, and redoes the shapes that looked worst:
 
 - **Shared textures** (`tools/gen_textures.py`, numpy and Pillow, fixed seed): tileable 512 px images in `game/assets/textures/`:
-  - a camouflage per faction (`camo_us`, `camo_ae`, `camo_kp`, `camo_eu`), with grime, faint panel seams and a few chips
+  - a camouflage per faction (`camo_us`, `camo_ph`, `camo_cn`, `camo_eu`), with grime, faint panel seams and a few chips
   - `metal`, `rubber` (with tread), `concrete` and `roof`
   - `ground`, the terrain's detail layer
 - **The finishing pass** (`blender/sf_finish.py`, run by `build_assets.py` on every model):

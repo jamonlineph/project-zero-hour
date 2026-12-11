@@ -42,7 +42,7 @@ func _seconds_to_kill(attacker: String, target: String, shooters: int) -> float:
 
 
 func test_tanks_die_to_three_or_four_equal_tanks_in_four_to_six_seconds() -> void:
-	for pair: Array in [["us_mbt", "kp_mbt"], ["kp_mbt", "us_mbt"], ["ae_mbt", "eu_mbt"], ["eu_mbt", "ae_mbt"]]:
+	for pair: Array in [["us_mbt", "cn_mbt"], ["cn_mbt", "us_mbt"], ["ph_mbt", "eu_mbt"], ["eu_mbt", "ph_mbt"]]:
 		var three: float = _seconds_to_kill(pair[0], pair[1], 3)
 		var four: float = _seconds_to_kill(pair[0], pair[1], 4)
 		var mean: float = (three + four) * 0.5

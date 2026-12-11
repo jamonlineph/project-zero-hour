@@ -1,0 +1,44 @@
+{
+  "id": "ph_sf_team",
+  "faction": "ph",
+  "role": "special_forces",
+  "name": "Special Forces Team",
+  "armor_class": "infantry",
+  "status": "first-pass numbers (P3-02g: cost-efficiency matched to China's, class by class)",
+  "max_hp": 320,
+  "cost": 650,
+  "speed_cm_per_s": 460,
+  "radius_cm": 140,
+  "vision_cm": 6500,
+  "build_time_ms": 12000,
+  "requires": [],
+  "weapons": [
+    "ph_sf_carbines"
+  ],
+  "spotter": true,
+  "abilities": [
+    {
+      "id": "sf_precision_strike",
+      "kind": "strike",
+      "name": "Call Strike",
+      "description": "Calls 2 guided rockets on a point the team can see within 70 m. Air defense can shoot them down.",
+      "range_cm": 7000,
+      "cooldown_s": 90,
+      "strike": "guided_rocket",
+      "count": 2
+    },
+    {
+      "id": "sf_disable",
+      "kind": "disable",
+      "name": "Disable Building",
+      "description": "Sabotages an enemy building within 8 m of its walls: no production, research, power or fire for 25 s.",
+      "range_cm": 800,
+      "cooldown_s": 60,
+      "duration_s": 25
+    }
+  ],
+  "visual": {
+    "model": "res://assets/models/units/ph_sf_team.glb",
+    "icon": "res://assets/icons/units/ph_sf_team.png"
+  }
+}

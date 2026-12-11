@@ -3,7 +3,7 @@ extends TestCase
 # EMP stops enemy vehicles, the rally heals and speeds reloads; computers
 # train and use them.
 
-const HEROES: Dictionary = {"us": "us_hero", "kp": "kp_hero", "ae": "ae_hero", "eu": "eu_hero"}
+const HEROES: Dictionary = {"us": "us_hero", "cn": "cn_hero", "ph": "ph_hero", "eu": "eu_hero"}
 
 var _db: ContentDb
 var _seq: int = 0
@@ -86,8 +86,8 @@ func test_one_hero_at_a_time_and_only_from_rank_three() -> void:
 func test_an_emp_stops_vehicles_not_infantry() -> void:
 	var w := _world()
 	var hero: SimEntity = _spawn(w, "us_hero", 1, 100, 100)
-	var tank: SimEntity = _spawn(w, "kp_mbt", 2, 125, 100)
-	var squad: SimEntity = _spawn(w, "kp_infantry_squad", 2, 127, 106)
+	var tank: SimEntity = _spawn(w, "cn_mbt", 2, 125, 100)
+	var squad: SimEntity = _spawn(w, "cn_infantry_squad", 2, 127, 106)
 	_spawn(w, "us_engineer", 1, 115, 104)   # eyes on the point
 	w.step()
 	_command(w, SimCommand.make_use_ability([hero.id], "emp_charge", tank.x, tank.y))
@@ -112,9 +112,9 @@ func test_an_emp_stops_vehicles_not_infantry() -> void:
 
 func test_a_rally_heals_and_speeds_reloads() -> void:
 	var w := _world()
-	var hero: SimEntity = _spawn(w, "kp_hero", 1, 100, 100)
-	var tank: SimEntity = _spawn(w, "kp_mbt", 1, 110, 100)
-	var far_tank: SimEntity = _spawn(w, "kp_mbt", 1, 180, 100)
+	var hero: SimEntity = _spawn(w, "cn_hero", 1, 100, 100)
+	var tank: SimEntity = _spawn(w, "cn_mbt", 1, 110, 100)
+	var far_tank: SimEntity = _spawn(w, "cn_mbt", 1, 180, 100)
 	tank.hp = tank.max_hp / 2
 	far_tank.hp = far_tank.max_hp / 2
 	var w0: SimWeapon = tank.weapons[0]
@@ -131,9 +131,9 @@ func test_a_rally_heals_and_speeds_reloads() -> void:
 
 func test_a_computer_trains_its_hero_once_it_can() -> void:
 	var w := _world()
-	var barracks: int = w.spawn_building(_content().get_building("kp_barracks"), 2, 10, 10, true)
+	var barracks: int = w.spawn_building(_content().get_building("cn_barracks"), 2, 10, 10, true)
 	w.get_player(2).credits = 5000
-	var ai: AiPlayer = AiPlayer.from_preset(_content(), "kp_default", 2)
+	var ai: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2)
 	var cmds: Array[SimCommand] = []
 	assert_eq(AiProduction._hero(w, ai, [w.get_entity(barracks)], 5000, cmds), 0, "trained below rank 3")
 	assert_true(cmds.is_empty())
@@ -141,11 +141,11 @@ func test_a_computer_trains_its_hero_once_it_can() -> void:
 	var spent: int = AiProduction._hero(w, ai, [w.get_entity(barracks)], 5000, cmds)
 	assert_eq(spent, 1400)
 	assert_eq(cmds.size(), 1)
-	assert_eq(cmds[0].def_id, "kp_hero")
+	assert_eq(cmds[0].def_id, "cn_hero")
 	# Short of the price, it saves for the hero instead of spending on others.
 	var saving: Array[SimCommand] = []
 	var w2 := _world()
-	var b2: int = w2.spawn_building(_content().get_building("kp_barracks"), 2, 10, 10, true)
+	var b2: int = w2.spawn_building(_content().get_building("cn_barracks"), 2, 10, 10, true)
 	w2.get_player(2).rank = 3
 	assert_eq(AiProduction._hero(w2, ai, [w2.get_entity(b2)], 900, saving), 900)
 	assert_true(saving.is_empty())
@@ -154,9 +154,9 @@ func test_a_computer_trains_its_hero_once_it_can() -> void:
 
 func test_a_computer_rallies_in_a_fight() -> void:
 	var w := _world()
-	var hero: SimEntity = _spawn(w, "kp_hero", 2, 100, 100)
-	_spawn(w, "kp_infantry_squad", 2, 106, 100)
-	_spawn(w, "kp_infantry_squad", 2, 100, 106)
+	var hero: SimEntity = _spawn(w, "cn_hero", 2, 100, 100)
+	_spawn(w, "cn_infantry_squad", 2, 106, 100)
+	_spawn(w, "cn_infantry_squad", 2, 100, 106)
 	var a: AbilityDef = AbilitySystem.find(w, hero, "rally_troops")
 	w.step()
 	assert_false(AiTactics._rally_worth(w, hero, a), "rallied with no enemy near")

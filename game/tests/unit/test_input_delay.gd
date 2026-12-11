@@ -77,7 +77,7 @@ func test_computer_seats_keep_the_shared_delay() -> void:
 	var r := _runner(1)
 	r.players = [1, 2]
 	r.local_players = [1, 2]
-	r.ai_players[2] = AiPlayer.from_preset(_content(), "kp_default", 2)
+	r.ai_players[2] = AiPlayer.from_preset(_content(), "cn_default", 2)
 	r.local_delay = 6
 	r.start()
 	var sealed: Dictionary[int, Array] = {1: [], 2: []}

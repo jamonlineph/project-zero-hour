@@ -189,10 +189,10 @@ Each Command also has **a unit of its own** (P5-02b) that no other Command, and 
 |---|---|---|---|
 | Air Cavalry Command | Heavy Gunship (`us_heavy_gunship`) | Airbase | armored helicopter, 1400 hp: guided missiles for armor, rocket salvos with splash for infantry; slower than the attack helicopter |
 | Precision Strike Command | Precision Missile Launcher (`us_strike_launcher`) | Vehicle depot | one heavy guided missile (420 damage) at a spotted target from 220 m, every 20 s |
-| Swarm Command | Swarm Hunter Team (`ae_swarm_hunters`) | Barracks | infantry with small loitering munitions: 180 m, every 14 s, lighter hits than other teams |
-| Desert Lightning Command | Dune Hunter (`ae_dune_hunter`) | Vehicle depot | fast wheeled tank hunter with anti-tank missiles |
-| Artillery Corps | Long-Range Gun (`kp_long_range_gun`) | Vehicle plant | huge self-propelled gun, 210 m, no spotter needed; slow and can't hit anything closer than 40 m |
-| Shock Armor Corps | Assault Tank (`kp_assault_tank`) | Vehicle plant | slow, very heavy tank (1750 hp, three cage hits) with a machine gun that also hits drones and aircraft |
+| Swarm Command | Swarm Hunter Team (`ph_swarm_hunters`) | Barracks | infantry with small loitering munitions: 180 m, every 14 s, lighter hits than other teams |
+| Desert Lightning Command | Dune Hunter (`ph_dune_hunter`) | Vehicle depot | fast wheeled tank hunter with anti-tank missiles |
+| Artillery Corps | Long-Range Gun (`cn_long_range_gun`) | Vehicle plant | huge self-propelled gun, 210 m, no spotter needed; slow and can't hit anything closer than 40 m |
+| Shock Armor Corps | Assault Tank (`cn_assault_tank`) | Vehicle plant | slow, very heavy tank (1750 hp, three cage hits) with a machine gun that also hits drones and aircraft |
 | Rapid Reaction Force | Wheeled Gun Carrier (`eu_wheeled_gun`) | Vehicle works | eight-wheeled tank-gun carrier: almost a tank's punch at raider speed, light armor |
 | Bastion Command | Mortar Carrier (`eu_mortar_carrier`) | Vehicle works | tracked heavy mortar, 90 m, fires every 3.5 s |
 
@@ -224,7 +224,7 @@ These two designs describe what the `cn_` and `ph_` rosters still play like unti
 - **Signature mechanics:**
   - **Procurement:** units can be ordered off-map for a premium; a transport aircraft delivers them to a landing pad (it can be shot down).
   - **Sovereign fund:** unspent credits earn a small interest every minute, up to a cap. Saving pays off, but so does spending well. In the game (P3-02b): 3% of unspent credits every 60 s, at most 300 per payment, 600 with the rank-5 unlock (`sovereign_fund` in rules.json, `FundSystem`); the top bar shows "(+N fund)" for a few seconds.
-  - **Swarm drones:** trucks that launch groups of small drones that hunt together. In the game (P3-02c): the swarm-drone truck (`ae_swarm_launcher`, from the drone industry complex) launches 5 drones at the nearest ground enemy it can see within 90 m, every 40 s. They are real flying units (30 hp, 30 s of flight, small explosive charges), so lasers, jammers and rifles can shoot them down; they crash when their flight time ends.
+  - **Swarm drones:** trucks that launch groups of small drones that hunt together. In the game (P3-02c): the swarm-drone truck (`ph_swarm_launcher`, from the drone industry complex) launches 5 drones at the nearest ground enemy it can see within 90 m, every 40 s. They are real flying units (30 hp, 30 s of flight, small explosive charges), so lasers, jammers and rifles can shoot them down; they crash when their flight time ends.
   - **Desert raiders:** fast wheeled vehicles that move faster off-road.
   - **Special forces:** elite infantry that can call in precision strikes and disable buildings. In the game (P3-02f): the special-forces team has two abilities, "Call Strike" (2 guided rockets on a point it can see within 70 m, every 90 s) and "Disable Building" (an enemy building within 8 m of its walls makes, trains, researches and fires nothing for 25 s; every 60 s). The AI uses both.
 - **Economy flavor:** contracted logistics trucks are faster than other trucks, a little cheaper, and carry a little more (575 credits, 7.7 m/s, 315 per load). The 2026-11-30 pass had cut them to the others' level when the UAE won almost every match, but those matches were skewed by a bug that removed the map's supply sites (fixed 2026-12-01); the recheck put half of it back.

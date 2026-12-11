@@ -27,8 +27,8 @@ func _duel(seed_value: int, levels: Array = ["normal", "normal"]) -> SimRunner:
 
 func test_presets_load() -> void:
 	assert_true(_content().ai_presets.has("us_default"))
-	var ai: AiPlayer = AiPlayer.from_preset(_content(), "kp_default", 2)
-	assert_eq(ai.build_order[0], "kp_power_plant")
+	var ai: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2)
+	assert_eq(ai.build_order[0], "cn_power_plant")
 	assert_eq(ai.first_attack_tick, 200 * SimWorld.TICK_RATE)
 
 
@@ -90,8 +90,8 @@ func test_easy_is_slower_and_attacks_later() -> void:
 
 
 func test_hard_reacts_faster_gathers_more_and_attacks_sooner() -> void:
-	var hard: AiPlayer = AiPlayer.from_preset(_content(), "kp_default", 2, "hard")
-	var normal: AiPlayer = AiPlayer.from_preset(_content(), "kp_default", 2, "normal")
+	var hard: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2, "hard")
+	var normal: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2, "normal")
 	assert_eq(hard.difficulty, "hard")
 	assert_true(hard.think_interval < normal.think_interval)
 	assert_eq(hard.max_gatherers, normal.max_gatherers + 2)
@@ -107,7 +107,7 @@ func test_counter_bonus_follows_what_the_ai_sees() -> void:
 	var ai: AiPlayer = AiPlayer.from_preset(_content(), "us_default", 1)
 	w.spawn_unit(_content().get_unit("us_rifle_squad"), 1, Fx.from_int(100), Fx.from_int(100))
 	for i: int in 6:
-		w.spawn_unit(_content().get_unit("kp_recon_drone"), 2, Fx.from_int(110 + i), Fx.from_int(100))
+		w.spawn_unit(_content().get_unit("cn_recon_drone"), 2, Fx.from_int(110 + i), Fx.from_int(100))
 	w.step()
 	var bonus: Dictionary[String, int] = AiStrategy.counter_bonus(w, ai)
 	assert_eq(bonus.get("us_laser_cuas", 0), 2, "6 visible drones should add 2 weight to the laser vehicle")
@@ -140,7 +140,7 @@ func _base_world() -> SimWorld:
 	for pid: int in [1, 2]:
 		w.player_team[pid] = pid
 		w.get_player(pid).team = pid
-		w.get_player(pid).faction = "us" if pid == 1 else "kp"
+		w.get_player(pid).faction = "us" if pid == 1 else "cn"
 	w.spawn_building(_content().get_building("us_command_hq"), 1, 10, 40, true)
 	w.spawn_building(_content().get_building("us_microreactor"), 1, 10, 60, true)
 	return w
@@ -159,7 +159,7 @@ func test_ai_keeps_at_most_max_spotters_recon_drones() -> void:
 	w.get_player(1).credits = 20000
 	w.spawn_building(_content().get_building("us_drone_center"), 1, 30, 40, true)
 	var ai: AiPlayer = AiPlayer.from_preset(_content(), "us_default", 1)
-	assert_eq(AiPlayer.from_preset(_content(), "kp_default", 2).max_spotters, 2, "the default cap changed")
+	assert_eq(AiPlayer.from_preset(_content(), "cn_default", 2).max_spotters, 2, "the default cap changed")
 	assert_eq(ai.max_spotters, 3, "America's preset keeps 3 for its kill chain (P2-11e)")
 	assert_true(_produced(ai.think(w), "us_recon_drone") >= 1, "no drone was queued with none in the field")
 	var w2 := _base_world()
@@ -175,7 +175,7 @@ func test_a_stalled_army_attacks_without_a_full_wave() -> void:
 	var w := _base_world()
 	w.get_player(1).credits = 0
 	var tank: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("us_mbt"), 1, Fx.from_int(60), Fx.from_int(100)))
-	w.spawn_building(_content().get_building("kp_power_plant"), 2, 85, 85, true)
+	w.spawn_building(_content().get_building("cn_power_plant"), 2, 85, 85, true)
 	var ai: AiPlayer = AiPlayer.from_preset(_content(), "us_default", 1)
 	ai.think(w)   # first think picks this match's timings
 	ai._first_attack = 0

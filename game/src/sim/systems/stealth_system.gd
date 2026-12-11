@@ -3,7 +3,7 @@ extends RefCounted
 ## Stealth and detection (P3-09), after the spatial index rebuild and before
 ## combat.
 ##
-## - A stealthy unit ("stealth": true, such as North Korea's infiltrators)
+## - A stealthy unit ("stealth": true, such as China's infiltrators)
 ##   can't be seen or targeted by a team unless one of that team's detectors
 ##   ("detection_cm": snipers, recon drones) has it in range, any of that
 ##   team's units is within PROXIMITY, or it fired in the last REVEAL_TICKS.

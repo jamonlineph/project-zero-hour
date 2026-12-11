@@ -1,5 +1,5 @@
 extends TestCase
-# The UAE's laser shield (P3-02f): for 30 s, air-defense sites inside the
+# The Philippines' laser shield (P3-02f): for 30 s, air-defense sites inside the
 # power's area also burn down enemy shells and drones that come close.
 
 var _db: ContentDb
@@ -22,7 +22,7 @@ func _world() -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "ae" if pid == 1 else "kp"
+		p.faction = "ph" if pid == 1 else "cn"
 		p.credits = 20000
 		p.rank = 3
 	return w
@@ -36,18 +36,18 @@ func _cmd(w: SimWorld, c: SimCommand) -> void:
 	w.queue_command(c)
 
 
-## A powered UAE base with an air-defense site at (100, 100) m, a building
-## to protect next to it, and North Korean artillery shelling that building.
+## A powered Philippine base with an air-defense site at (100, 100) m, a building
+## to protect next to it, and Chinese artillery shelling that building.
 func _shelled(w: SimWorld, shield: bool) -> SimEntity:
-	w.spawn_building(_content().get_building("ae_power_plant"), 1, 4, 4, true)
-	w.spawn_building(_content().get_building("ae_sam_site"), 1, 48, 48, true)
-	var target: SimEntity = w.get_entity(w.spawn_building(_content().get_building("ae_barracks"), 1, 54, 48, true))
-	var gun: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("kp_howitzer"), 2, Fx.from_int(120), Fx.from_int(170)))
+	w.spawn_building(_content().get_building("ph_power_plant"), 1, 4, 4, true)
+	w.spawn_building(_content().get_building("ph_sam_site"), 1, 48, 48, true)
+	var target: SimEntity = w.get_entity(w.spawn_building(_content().get_building("ph_barracks"), 1, 54, 48, true))
+	var gun: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("cn_howitzer"), 2, Fx.from_int(120), Fx.from_int(170)))
 	gun.vision = Fx.from_int(120)
 	if shield:
-		_cmd(w, SimCommand.make_choose_power("ae_laser_shield"))
+		_cmd(w, SimCommand.make_choose_power("ph_laser_shield"))
 		w.step()
-		_cmd(w, SimCommand.make_use_power("ae_laser_shield", Fx.from_int(100), Fx.from_int(100)))
+		_cmd(w, SimCommand.make_use_power("ph_laser_shield", Fx.from_int(100), Fx.from_int(100)))
 		w.step()
 	var c := SimCommand.make_attack([gun.id] as Array[int], target.id)
 	c.player_id = 2
@@ -59,7 +59,7 @@ func _shelled(w: SimWorld, shield: bool) -> SimEntity:
 
 
 func test_the_power_is_data() -> void:
-	var p: PowerDef = _content().get_power("ae_laser_shield")
+	var p: PowerDef = _content().get_power("ph_laser_shield")
 	assert_eq(p.kind, "laser_shield")
 	assert_eq(p.tier, 3)
 	assert_eq(p.duration_ticks, 30 * SimWorld.TICK_RATE)
@@ -97,7 +97,7 @@ func test_the_shield_wears_off() -> void:
 func test_drones_near_a_shielded_site_burn() -> void:
 	var w := _world()
 	_shelled(w, true)
-	var drone: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("kp_recon_drone"), 2, Fx.from_int(100), Fx.from_int(110)))
+	var drone: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("cn_recon_drone"), 2, Fx.from_int(100), Fx.from_int(110)))
 	drone.weapons.clear()
 	for i: int in 3 * SimWorld.TICK_RATE:
 		w.step()

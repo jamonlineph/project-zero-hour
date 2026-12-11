@@ -1,5 +1,5 @@
 extends TestCase
-# UAE procurement (P3-02e): orders at the procurement office cost more
+# Philippine procurement (P3-02e): orders at the procurement office cost more
 # (procurement_percent), use no factory time, and a cargo flight drops them
 # off after the delivery time. Shot down on the way, the order is lost.
 # Emergency procurement halves the wait.
@@ -24,7 +24,7 @@ func _world() -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "ae" if pid == 1 else "kp"
+		p.faction = "ph" if pid == 1 else "cn"
 		p.credits = 20000
 		p.rank = 1
 	return w
@@ -39,9 +39,9 @@ func _cmd(w: SimWorld, c: SimCommand, player: int = 1) -> void:
 
 
 func _office(w: SimWorld) -> SimEntity:
-	w.spawn_building(_content().get_building("ae_power_plant"), 1, 4, 4, true)
-	w.spawn_building(_content().get_building("ae_vehicle_depot"), 1, 4, 40, true)
-	return w.get_entity(w.spawn_building(_content().get_building("ae_procurement_office"), 1, 30, 20, true))
+	w.spawn_building(_content().get_building("ph_power_plant"), 1, 4, 4, true)
+	w.spawn_building(_content().get_building("ph_vehicle_depot"), 1, 4, 40, true)
+	return w.get_entity(w.spawn_building(_content().get_building("ph_procurement_office"), 1, 30, 20, true))
 
 
 func _count(w: SimWorld, def_id: String) -> int:
@@ -53,52 +53,52 @@ func _count(w: SimWorld, def_id: String) -> int:
 
 
 func test_the_office_is_data() -> void:
-	var b: BuildingDef = _content().get_building("ae_procurement_office")
+	var b: BuildingDef = _content().get_building("ph_procurement_office")
 	assert_eq(b.procurement_percent, 45)   # 30, then 50 in the 2026-11-30 pass; 45 since the 2026-12-01 recheck (P4-01)
 	assert_eq(b.delivery_ticks, 40 * SimWorld.TICK_RATE)
 	assert_true(_content().get_strike(b.delivery_strike) != null)
-	assert_true(AiPlayer.from_preset(_content(), "ae_default", 1).build_order.has("ae_procurement_office"))
+	assert_true(AiPlayer.from_preset(_content(), "ph_default", 1).build_order.has("ph_procurement_office"))
 
 
 func test_an_order_costs_more_and_is_flown_in() -> void:
 	var w := _world()
 	var office := _office(w)
-	var tank: UnitDef = _content().get_unit("ae_mbt")
-	var def: BuildingDef = _content().get_building("ae_procurement_office")
-	_cmd(w, SimCommand.make_produce(office.id, "ae_mbt"))
+	var tank: UnitDef = _content().get_unit("ph_mbt")
+	var def: BuildingDef = _content().get_building("ph_procurement_office")
+	_cmd(w, SimCommand.make_produce(office.id, "ph_mbt"))
 	w.step()
 	assert_eq(w.get_player(1).credits, 20000 - (tank.cost * (100 + def.procurement_percent)) / 100, "the premium wasn't charged")
 	for i: int in def.delivery_ticks - 2:
 		w.step()
-	assert_eq(_count(w, "ae_mbt"), 0, "the tank came before the delivery time")
-	var flights: int = _count(w, "ae_cargo_flight")
+	assert_eq(_count(w, "ph_mbt"), 0, "the tank came before the delivery time")
+	var flights: int = _count(w, "ph_cargo_flight")
 	for i: int in 30 * SimWorld.TICK_RATE:
 		w.step()
-		flights = maxi(flights, _count(w, "ae_cargo_flight"))
+		flights = maxi(flights, _count(w, "ph_cargo_flight"))
 	assert_eq(flights, 1, "no cargo flight came")
-	assert_eq(_count(w, "ae_mbt"), 1, "the tank wasn't dropped off")
+	assert_eq(_count(w, "ph_mbt"), 1, "the tank wasn't dropped off")
 
 
 func test_a_flight_shot_down_loses_the_order() -> void:
 	var w := _world()
 	var office := _office(w)
-	_cmd(w, SimCommand.make_produce(office.id, "ae_mbt"))
+	_cmd(w, SimCommand.make_produce(office.id, "ph_mbt"))
 	var shot: bool = false
-	for i: int in _content().get_building("ae_procurement_office").delivery_ticks + 30 * SimWorld.TICK_RATE:
+	for i: int in _content().get_building("ph_procurement_office").delivery_ticks + 30 * SimWorld.TICK_RATE:
 		w.step()
 		for id: int in w.entity_ids:
 			var e: SimEntity = w.entities[id]
-			if e.def_id == "ae_cargo_flight" and not shot:
+			if e.def_id == "ph_cargo_flight" and not shot:
 				w.apply_damage(e, 1000000, "anti_air", 0)
 				shot = true
 	assert_true(shot)
-	assert_eq(_count(w, "ae_mbt"), 0, "a downed flight still delivered")
+	assert_eq(_count(w, "ph_mbt"), 0, "a downed flight still delivered")
 
 
 func test_cancelling_refunds_the_full_price() -> void:
 	var w := _world()
 	var office := _office(w)
-	_cmd(w, SimCommand.make_produce(office.id, "ae_mbt"))
+	_cmd(w, SimCommand.make_produce(office.id, "ph_mbt"))
 	w.step()
 	var c := SimCommand.make_cancel(office.id, 0)
 	_cmd(w, c)
@@ -109,17 +109,17 @@ func test_cancelling_refunds_the_full_price() -> void:
 func test_emergency_procurement_halves_the_wait() -> void:
 	var w := _world()
 	var office := _office(w)
-	_cmd(w, SimCommand.make_choose_power("ae_emergency_procurement"))
+	_cmd(w, SimCommand.make_choose_power("ph_emergency_procurement"))
 	w.step()
-	_cmd(w, SimCommand.make_produce(office.id, "ae_mbt"))
-	_cmd(w, SimCommand.make_use_power("ae_emergency_procurement", 0, 0))
+	_cmd(w, SimCommand.make_produce(office.id, "ph_mbt"))
+	_cmd(w, SimCommand.make_use_power("ph_emergency_procurement", 0, 0))
 	w.step()
 	assert_true(w.get_player(1).procurement_rush)
 	var launched: int = -1
-	var delivery: int = _content().get_building("ae_procurement_office").delivery_ticks
+	var delivery: int = _content().get_building("ph_procurement_office").delivery_ticks
 	for i: int in delivery:
 		w.step()
-		if launched < 0 and _count(w, "ae_cargo_flight") > 0:
+		if launched < 0 and _count(w, "ph_cargo_flight") > 0:
 			launched = i
 	assert_true(launched > 0 and launched <= delivery / 2 + SimWorld.TICK_RATE, "the rushed flight left at tick %d" % launched)
 	assert_false(w.get_player(1).procurement_rush, "the rush wasn't used up")
@@ -128,8 +128,8 @@ func test_emergency_procurement_halves_the_wait() -> void:
 func _proc_hash() -> int:
 	var w := _world()
 	var office := _office(w)
-	_cmd(w, SimCommand.make_produce(office.id, "ae_mbt"))
-	_cmd(w, SimCommand.make_produce(office.id, "ae_ifv"))
+	_cmd(w, SimCommand.make_produce(office.id, "ph_mbt"))
+	_cmd(w, SimCommand.make_produce(office.id, "ph_ifv"))
 	for i: int in 90 * SimWorld.TICK_RATE:
 		w.step()
 	return w.state_hash()

@@ -22,7 +22,7 @@ func _world(rank: int = 1) -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "eu" if pid == 1 else "kp"
+		p.faction = "eu" if pid == 1 else "cn"
 		p.rank = rank
 		p.credits = 10000
 	return w
@@ -51,9 +51,9 @@ func _power(w: SimWorld, power: String, x_m: int = 120, y_m: int = 120) -> void:
 
 func test_the_eu_is_playable() -> void:
 	assert_true(MatchConfig.FACTIONS.has("eu"))
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "twin_ridge", "eu", 10000, false, "normal", "ae")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "twin_ridge", "eu", 10000, false, "normal", "ph")
 	assert_eq((sc["players"] as Array)[0]["faction"], "eu")
-	assert_eq((sc["players"] as Array)[1]["ai"], "ae_default")
+	assert_eq((sc["players"] as Array)[1]["ai"], "ph_default")
 
 
 func test_medics_heal_nearby_infantry_only() -> void:
@@ -62,7 +62,7 @@ func test_medics_heal_nearby_infantry_only() -> void:
 	var squad := _unit(w, "eu_rifle_squad", 1, 105, 100)
 	var far := _unit(w, "eu_rifle_squad", 1, 150, 100)
 	var apc := _unit(w, "eu_apc", 1, 100, 108)
-	var enemy := _unit(w, "kp_infantry_squad", 2, 100, 94)
+	var enemy := _unit(w, "cn_infantry_squad", 2, 100, 94)
 	for e: SimEntity in [squad, far, apc, enemy]:
 		e.hp = e.max_hp / 2
 	_run(w, SimWorld.TICK_RATE * 2 + 1)
@@ -91,7 +91,7 @@ func test_field_repair_restores_own_vehicles_in_the_area() -> void:
 	var w := _world()
 	var tank := _unit(w, "eu_mbt", 1, 120, 120)
 	var outside := _unit(w, "eu_mbt", 1, 200, 200)
-	var enemy := _unit(w, "kp_mbt", 2, 125, 120)
+	var enemy := _unit(w, "cn_mbt", 2, 125, 120)
 	for e: SimEntity in [tank, outside, enemy]:
 		e.hp = 300
 	_power(w, "eu_field_repair")
@@ -102,7 +102,7 @@ func test_field_repair_restores_own_vehicles_in_the_area() -> void:
 
 func test_cyber_defense_makes_jamming_miss_us_for_a_while() -> void:
 	var w := _world(3)
-	_unit(w, "kp_ew_vehicle", 2, 120, 120)
+	_unit(w, "cn_ew_vehicle", 2, 120, 120)
 	_run(w, 2)
 	assert_true(w.jam_level(1, Fx.from_int(120), Fx.from_int(125)) > 0, "the jammer should cover the point")
 	_power(w, "eu_cyber_defense")
@@ -123,7 +123,7 @@ func test_air_policing_sends_two_fighters() -> void:
 
 
 func test_eu_against_north_korea_builds_and_fights() -> void:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "twin_ridge", "eu", 10000, true, "normal", "kp")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "twin_ridge", "eu", 10000, true, "normal", "cn")
 	var runner := SimRunner.new()
 	runner.world = MatchSetup.build_from(_content(), sc, 7)
 	runner.players = [1, 2]

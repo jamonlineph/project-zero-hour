@@ -1,0 +1,27 @@
+{
+  "id": "cn_drone_launch_site",
+  "faction": "cn",
+  "name": "Drone Launch Site",
+  "armor_class": "structure",
+  "status": "first-pass numbers (docs/design/vertical-slice.md)",
+  "max_hp": 1400,
+  "cost": 1200,
+  "footprint_cells": [
+    5,
+    5
+  ],
+  "build_time_ms": 14000,
+  "power": -2,
+  "vision_cm": 5000,
+  "requires": [
+    "cn_logistics_hub"
+  ],
+  "produces": [
+    "cn_recon_drone",
+    "cn_loitering_team"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/cn_drone_launch_site.glb",
+    "icon": "res://assets/icons/buildings/cn_drone_launch_site.png"
+  }
+}

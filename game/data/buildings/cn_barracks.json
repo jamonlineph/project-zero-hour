@@ -1,0 +1,30 @@
+{
+  "id": "cn_barracks",
+  "faction": "cn",
+  "name": "Barracks",
+  "armor_class": "structure",
+  "status": "first-pass numbers (docs/design/vertical-slice.md)",
+  "max_hp": 1500,
+  "cost": 500,
+  "footprint_cells": [
+    5,
+    4
+  ],
+  "build_time_ms": 12000,
+  "power": -1,
+  "vision_cm": 5000,
+  "requires": [
+    "cn_power_plant"
+  ],
+  "produces": [
+    "cn_infantry_squad",
+    "cn_at_team",
+    "cn_spotter_officer",
+    "cn_infiltrators",
+    "cn_hero"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/cn_barracks.glb",
+    "icon": "res://assets/icons/buildings/cn_barracks.png"
+  }
+}

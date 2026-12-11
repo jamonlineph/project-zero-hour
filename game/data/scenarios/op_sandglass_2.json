@@ -7,61 +7,61 @@
     {
       "id": 1,
       "team": 1,
-      "faction": "ae",
+      "faction": "ph",
       "credits": 8000
     },
     {
       "id": 2,
       "team": 2,
-      "faction": "kp",
+      "faction": "cn",
       "credits": 6000,
-      "ai": "kp_default",
+      "ai": "cn_default",
       "difficulty": "normal",
       "personality": "rusher"
     }
   ],
   "spawns": [
     {
-      "def": "ae_command_hq",
+      "def": "ph_command_hq",
       "player": 1,
       "x_m": 20,
       "y_m": 46,
       "tag": "hq"
     },
     {
-      "def": "ae_engineer",
+      "def": "ph_engineer",
       "player": 1,
       "x_m": 32,
       "y_m": 40
     },
     {
-      "def": "ae_logistics_truck",
+      "def": "ph_logistics_truck",
       "player": 1,
       "x_m": 32,
       "y_m": 46
     },
     {
-      "def": "ae_procurement_office",
+      "def": "ph_procurement_office",
       "player": 1,
       "x_m": 30,
       "y_m": 82,
       "tag": "office"
     },
     {
-      "def": "kp_command_hq",
+      "def": "cn_command_hq",
       "player": 2,
       "x_m": 108,
       "y_m": 46,
       "tag": "enemy_hq"
     },
     {
-      "def": "kp_engineer",
+      "def": "cn_engineer",
       "player": 2,
       "x_m": 96,
       "y_m": 40
     },
     {
-      "def": "kp_logistics_truck",
+      "def": "cn_logistics_truck",
       "player": 2,
       "x_m": 96,
       "y_m": 46

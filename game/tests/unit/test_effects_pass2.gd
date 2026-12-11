@@ -63,7 +63,7 @@ func test_hits_and_deaths_leave_marks() -> void:
 	assert_eq(gv.marks.rings_made, 1, "a big blast had no shockwave")
 	gv.play_events([{"type": "hit", "x": Fx.from_int(60), "y": Fx.from_int(50), "radius": 0}] as Array[Dictionary])
 	assert_eq(gv.marks.scorches_made, 1, "a bullet left a scorch mark")
-	gv.play_events([{"type": "died", "id": 99, "def_id": "kp_mbt", "player": 2, "x": Fx.from_int(70),
+	gv.play_events([{"type": "died", "id": 99, "def_id": "cn_mbt", "player": 2, "x": Fx.from_int(70),
 		"y": Fx.from_int(50), "killer": 0}] as Array[Dictionary])
 	assert_eq(gv.marks.scorches_made, 2, "a destroyed tank left no scorch mark")
 	for i: int in 60:   # more than the pool: oldest marks are reused
@@ -129,7 +129,7 @@ func test_hurt_units_smoke_then_burn_and_stop_when_repaired() -> void:
 
 func test_a_destroyed_tank_burns_on_its_wreck() -> void:
 	var w := _world()
-	var tank: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("kp_mbt"), 1, Fx.from_int(50), Fx.from_int(50)))
+	var tank: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("cn_mbt"), 1, Fx.from_int(50), Fx.from_int(50)))
 	var gv: GameView = _view(w)
 	gv.sync(0.0)
 	var v: UnitView = gv.get_view(tank.id)
@@ -149,7 +149,7 @@ func test_superweapons_show_their_aim_and_land_big() -> void:
 	var w := _world()
 	var gv: GameView = _view(w)
 	gv.reveal_all = true
-	gv.play_events([{"type": "superweapon_fired", "player": 2, "def_id": "kp_heavy_missile_site",
+	gv.play_events([{"type": "superweapon_fired", "player": 2, "def_id": "cn_heavy_missile_site",
 		"x": Fx.from_int(80), "y": Fx.from_int(80)}] as Array[Dictionary])
 	assert_eq(gv.marks.targets_shown, 1, "no aim marker for a superweapon")
 	gv.play_events([{"type": "hit", "x": Fx.from_int(80), "y": Fx.from_int(80), "radius": Fx.from_int(15)}] as Array[Dictionary])

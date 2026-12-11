@@ -1,0 +1,29 @@
+{
+  "id": "ph_airbase",
+  "faction": "ph",
+  "name": "Airbase",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-04a)",
+  "max_hp": 2500,
+  "cost": 1500,
+  "footprint_cells": [
+    7,
+    6
+  ],
+  "build_time_ms": 20000,
+  "power": -3,
+  "vision_cm": 6000,
+  "requires": [
+    "ph_vehicle_depot"
+  ],
+  "produces": [
+    "ph_attack_heli",
+    "ph_fighter",
+    "ph_transport_heli"
+  ],
+  "_doc": "Aircraft built here come back here to rearm and repair (AirSystem).",
+  "visual": {
+    "model": "res://assets/models/buildings/ph_airbase.glb",
+    "icon": "res://assets/icons/buildings/ph_airbase.png"
+  }
+}

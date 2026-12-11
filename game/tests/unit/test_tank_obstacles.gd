@@ -1,5 +1,5 @@
 extends TestCase
-# Tank obstacles (P3-10b): North Korea's concrete blocks stop ground vehicles
+# Tank obstacles (P3-10b): China's concrete blocks stop ground vehicles
 # but not infantry. Vehicles path on their own grid, made when the first
 # obstacle goes down; nothing can be built on top; destroying one reopens it.
 
@@ -25,7 +25,7 @@ func _world() -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "us" if pid == 1 else "kp"
+		p.faction = "us" if pid == 1 else "cn"
 	w.map.add_obstacle_m(48, 0, 4, 16)
 	w.map.add_obstacle_m(48, 24, 4, 16)
 	return w
@@ -33,7 +33,7 @@ func _world() -> SimWorld:
 
 ## Two obstacles (4 x 4 m each) filling the gap.
 func _block_gap(w: SimWorld) -> Array[int]:
-	var def: BuildingDef = _content().get_building("kp_tank_obstacles")
+	var def: BuildingDef = _content().get_building("cn_tank_obstacles")
 	var ids: Array[int] = []
 	for y_m: int in [18, 22]:
 		var o: Vector2i = w.footprint_origin(def, Fx.from_int(50), Fx.from_int(y_m))
@@ -86,7 +86,7 @@ func test_maps_without_obstacles_keep_one_grid() -> void:
 func test_nothing_is_built_on_top_and_buildings_still_block_vehicles() -> void:
 	var w := _world()
 	_block_gap(w)
-	var barracks: BuildingDef = _content().get_building("kp_barracks")
+	var barracks: BuildingDef = _content().get_building("cn_barracks")
 	var over: Vector2i = w.footprint_origin(barracks, Fx.from_int(50), Fx.from_int(20))
 	assert_false(w.can_place(barracks, over), "a building fits on top of tank obstacles")
 	assert_eq(w.spawn_building(barracks, 2, over.x, over.y, true), 0)

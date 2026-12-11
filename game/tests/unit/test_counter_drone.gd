@@ -43,8 +43,8 @@ func _run(w: SimWorld, ticks: int) -> void:
 func test_laser_hits_drones_only() -> void:
 	var w := _world()
 	var laser: SimEntity = _spawn(w, "us_laser_cuas", 1, 50, 50)
-	var drone: SimEntity = _spawn(w, "kp_recon_drone", 2, 80, 50)
-	var tank: SimEntity = _spawn(w, "kp_mbt", 2, 70, 55)
+	var drone: SimEntity = _spawn(w, "cn_recon_drone", 2, 80, 50)
+	var tank: SimEntity = _spawn(w, "cn_mbt", 2, 70, 55)
 	_run(w, 30)
 	assert_eq(w.get_entity(drone.id), null, "the laser did not shoot down the drone")
 	assert_eq(tank.hp, tank.max_hp, "the laser hurt a tank")
@@ -54,10 +54,10 @@ func test_laser_hits_drones_only() -> void:
 func test_microwave_cone_hits_every_drone_inside_it() -> void:
 	var w := _world()
 	_armed(w, "hpm_emitter", 50, 100)
-	var a: SimEntity = _spawn(w, "kp_recon_drone", 2, 70, 100)   # straight ahead
-	var b: SimEntity = _spawn(w, "kp_recon_drone", 2, 72, 104)   # ~10 degrees off: inside
-	var c: SimEntity = _spawn(w, "kp_recon_drone", 2, 50, 124)   # 90 degrees off: outside
-	var tank: SimEntity = _spawn(w, "kp_mbt", 2, 68, 100)        # inside, but not a drone
+	var a: SimEntity = _spawn(w, "cn_recon_drone", 2, 70, 100)   # straight ahead
+	var b: SimEntity = _spawn(w, "cn_recon_drone", 2, 72, 104)   # ~10 degrees off: inside
+	var c: SimEntity = _spawn(w, "cn_recon_drone", 2, 50, 124)   # 90 degrees off: outside
+	var tank: SimEntity = _spawn(w, "cn_mbt", 2, 68, 100)        # inside, but not a drone
 	_run(w, 3)
 	assert_true(a.hp < a.max_hp and b.hp < b.max_hp, "drones inside the cone were not hit")
 	assert_eq(c.hp, c.max_hp, "a drone outside the cone was hit")
@@ -67,15 +67,15 @@ func test_microwave_cone_hits_every_drone_inside_it() -> void:
 func test_airburst_gun_splash_hits_nearby_drones() -> void:
 	var w := _world()
 	_armed(w, "cuas_airburst_gun", 50, 100)
-	var a: SimEntity = _spawn(w, "kp_recon_drone", 2, 75, 100)
-	var b: SimEntity = _spawn(w, "kp_recon_drone", 2, 77, 101)   # 2 m from a: inside the burst
+	var a: SimEntity = _spawn(w, "cn_recon_drone", 2, 75, 100)
+	var b: SimEntity = _spawn(w, "cn_recon_drone", 2, 77, 101)   # 2 m from a: inside the burst
 	_run(w, 8)   # vision and target acquisition take a few ticks; 1-2 shots can't kill a 50 hp drone
 	assert_true(a.hp < a.max_hp and b.hp < b.max_hp, "the burst did not hit both drones")
 
 
 func test_artillery_splash_does_not_hit_drones_overhead() -> void:
 	var w := _world()
-	var gun: SimEntity = _spawn(w, "kp_howitzer", 2, 20, 100)
+	var gun: SimEntity = _spawn(w, "cn_howitzer", 2, 20, 100)
 	gun.vision = Fx.from_int(200)
 	var tank: SimEntity = _spawn(w, "us_mbt", 1, 100, 100)
 	var drone: SimEntity = _spawn(w, "us_recon_drone", 1, 101, 101)

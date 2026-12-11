@@ -1,0 +1,30 @@
+{
+  "id": "ph_barracks",
+  "faction": "ph",
+  "name": "Barracks",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-02a, docs/design/factions.md: rich and fast)",
+  "max_hp": 1500,
+  "cost": 550,
+  "footprint_cells": [
+    5,
+    4
+  ],
+  "build_time_ms": 12000,
+  "power": -1,
+  "vision_cm": 5000,
+  "requires": [
+    "ph_power_plant"
+  ],
+  "produces": [
+    "ph_rifle_squad",
+    "ph_at_team",
+    "ph_sf_team",
+    "ph_guard_unit",
+    "ph_swarm_hunters"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/ph_barracks.glb",
+    "icon": "res://assets/icons/buildings/ph_barracks.png"
+  }
+}

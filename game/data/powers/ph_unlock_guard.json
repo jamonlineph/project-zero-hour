@@ -1,0 +1,9 @@
+{
+  "id": "ph_unlock_guard",
+  "faction": "ph",
+  "name": "Unlock: Presidential Guard",
+  "tier": 3,
+  "kind": "unlock",
+  "description": "Barracks can train the presidential guard detachment, elite assault infantry with missiles.",
+  "unit": "ph_guard_unit"
+}

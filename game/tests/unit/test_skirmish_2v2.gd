@@ -13,7 +13,7 @@ func _content() -> ContentDb:
 
 
 func test_the_config_has_two_teams_of_two() -> void:
-	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "eu", 10000, false, "hard", "kp", "rusher")
+	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "eu", 10000, false, "hard", "cn", "rusher")
 	var players: Array = sc["players"]
 	assert_eq(players.size(), 4)
 	var teams: Dictionary = {}
@@ -22,7 +22,7 @@ func test_the_config_has_two_teams_of_two() -> void:
 	assert_eq(teams, {1: 1, 2: 2, 3: 1, 4: 2})
 	assert_false(players[0].has("ai"), "you were given an AI")
 	assert_eq(players[2]["ai"], "eu_default", "the ally isn't of your faction")
-	assert_eq(players[1]["ai"], "kp_default")
+	assert_eq(players[1]["ai"], "cn_default")
 	assert_eq(players[3]["difficulty"], "hard")
 	assert_eq(players[3]["personality"], "rusher")
 	assert_true(MatchConfig.skirmish_2v2(_content(), "pine_ridge", "eu", 10000, true)["players"][0].has("ai"))
@@ -52,7 +52,7 @@ func _check_starts(map_id: String) -> void:
 
 
 func test_four_computers_play_a_2v2() -> void:
-	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000, true, "normal", "kp")
+	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000, true, "normal", "cn")
 	var runner := SimRunner.new()
 	runner.world = MatchSetup.build_from(_content(), sc, 11)
 	runner.players = [1, 2, 3, 4]
@@ -74,12 +74,12 @@ func test_four_computers_play_a_2v2() -> void:
 
 
 func test_the_ally_and_the_second_enemy_can_be_other_factions() -> void:
-	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000, false, "normal", "kp",
-		"balanced", "eu", "ae")
+	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000, false, "normal", "cn",
+		"balanced", "eu", "ph")
 	var factions: Array = (sc["players"] as Array).map(func(p: Dictionary) -> String: return p["faction"])
-	assert_eq(factions, ["us", "kp", "eu", "ae"], "seats 1-4 should be you, the enemy, your ally, the second enemy")
+	assert_eq(factions, ["us", "cn", "eu", "ph"], "seats 1-4 should be you, the enemy, your ally, the second enemy")
 	assert_eq(sc["players"][2]["ai"], "eu_default", "the ally plays its own faction's preset")
-	assert_eq(sc["players"][3]["ai"], "ae_default")
+	assert_eq(sc["players"][3]["ai"], "ph_default")
 	assert_false(sc["players"][0].has("ai"), "your seat got a computer")
 	# Each seat's base is its own faction's.
 	var w: SimWorld = MatchSetup.build_from(_content(), sc, 5)
@@ -88,23 +88,23 @@ func test_the_ally_and_the_second_enemy_can_be_other_factions() -> void:
 		var e: SimEntity = w.entities[id]
 		if e.def_id.ends_with("_command_hq"):
 			hqs[e.player_id] = e.def_id
-	assert_eq(hqs, {1: "us_command_hq", 2: "kp_command_hq", 3: "eu_command_hq", 4: "ae_command_hq"} as Dictionary[int, String])
+	assert_eq(hqs, {1: "us_command_hq", 2: "cn_command_hq", 3: "eu_command_hq", 4: "ph_command_hq"} as Dictionary[int, String])
 	# Left out, they follow your faction and the first enemy's, as before.
-	var plain: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000, false, "normal", "kp")
-	assert_eq((plain["players"] as Array).map(func(p: Dictionary) -> String: return p["faction"]), ["us", "kp", "us", "kp"])
+	var plain: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000, false, "normal", "cn")
+	assert_eq((plain["players"] as Array).map(func(p: Dictionary) -> String: return p["faction"]), ["us", "cn", "us", "cn"])
 
 
 ## LAN 2v2 (P3-14b): the seats with a person have no computer preset; the
 ## rest are filled by normal computers. Team 1 plays the host's faction.
 func test_lan_2v2_fills_empty_seats_with_computers() -> void:
 	var humans: Array[int] = [1, 2]
-	var sc: Dictionary = MatchConfig.lan_2v2(_content(), "salt_flats", "eu", "ae", 10000, humans)
+	var sc: Dictionary = MatchConfig.lan_2v2(_content(), "salt_flats", "eu", "ph", 10000, humans)
 	assert_eq(MatchConfig.human_ids(sc), [1, 2])
 	for p: Dictionary in sc["players"]:
 		var pid: int = int(p["id"])
-		assert_eq(str(p["faction"]), "eu" if pid % 2 == 1 else "ae", "player %d has the wrong faction" % pid)
+		assert_eq(str(p["faction"]), "eu" if pid % 2 == 1 else "ph", "player %d has the wrong faction" % pid)
 		if pid > 2:
 			assert_eq(str(p.get("ai", "")), str(p["faction"]) + "_default", "seat %d wasn't filled" % pid)
 			assert_eq(str(p.get("difficulty", "")), "normal")
 	var all_humans: Array[int] = [1, 2, 3, 4]
-	assert_eq(MatchConfig.human_ids(MatchConfig.lan_2v2(_content(), "pine_ridge", "us", "kp", 10000, all_humans)), [1, 2, 3, 4])
+	assert_eq(MatchConfig.human_ids(MatchConfig.lan_2v2(_content(), "pine_ridge", "us", "cn", 10000, all_humans)), [1, 2, 3, 4])

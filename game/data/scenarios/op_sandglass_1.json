@@ -7,38 +7,38 @@
     {
       "id": 1,
       "team": 1,
-      "faction": "ae",
+      "faction": "ph",
       "credits": 5000
     },
     {
       "id": 2,
       "team": 2,
-      "faction": "kp",
+      "faction": "cn",
       "credits": 0
     }
   ],
   "spawns": [
     {
-      "def": "ae_command_hq",
+      "def": "ph_command_hq",
       "player": 1,
       "x_m": 40,
       "y_m": 200,
       "tag": "hq"
     },
     {
-      "def": "ae_engineer",
+      "def": "ph_engineer",
       "player": 1,
       "x_m": 52,
       "y_m": 194
     },
     {
-      "def": "ae_logistics_truck",
+      "def": "ph_logistics_truck",
       "player": 1,
       "x_m": 52,
       "y_m": 200
     },
     {
-      "def": "ae_raider",
+      "def": "ph_raider",
       "player": 1,
       "x_m": 62,
       "y_m": 196,
@@ -46,7 +46,7 @@
       "step_y_m": 8
     },
     {
-      "def": "ae_rifle_squad",
+      "def": "ph_rifle_squad",
       "player": 1,
       "x_m": 56,
       "y_m": 212,
@@ -54,20 +54,20 @@
       "step_x_m": 6
     },
     {
-      "def": "kp_drone_launch_site",
+      "def": "cn_drone_launch_site",
       "player": 2,
       "x_m": 205,
       "y_m": 70,
       "tag": "launch_site"
     },
     {
-      "def": "kp_sam_site",
+      "def": "cn_sam_site",
       "player": 2,
       "x_m": 222,
       "y_m": 66
     },
     {
-      "def": "kp_infantry_squad",
+      "def": "cn_infantry_squad",
       "player": 2,
       "x_m": 196,
       "y_m": 76,
@@ -75,7 +75,7 @@
       "step_y_m": 6
     },
     {
-      "def": "kp_shorad",
+      "def": "cn_shorad",
       "player": 2,
       "x_m": 190,
       "y_m": 64
@@ -115,7 +115,7 @@
         "message": "Drone teams heading for the base!",
         "spawn": [
           {
-            "def": "kp_loitering_team",
+            "def": "cn_loitering_team",
             "player": 2,
             "x_m": 216,
             "y_m": 150,
@@ -127,7 +127,7 @@
             ]
           },
           {
-            "def": "kp_infantry_squad",
+            "def": "cn_infantry_squad",
             "player": 2,
             "x_m": 216,
             "y_m": 166,
@@ -149,7 +149,7 @@
         "message": "Armor coming from the north.",
         "spawn": [
           {
-            "def": "kp_mbt",
+            "def": "cn_mbt",
             "player": 2,
             "x_m": 216,
             "y_m": 110,

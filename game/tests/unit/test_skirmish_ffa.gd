@@ -13,7 +13,7 @@ func _content() -> ContentDb:
 
 
 func _scenario(watch: bool = false) -> Dictionary:
-	return MatchConfig.skirmish_ffa(_content(), "pine_ridge", "us", 10000, watch, "hard", "kp", "balanced", "eu", "ae")
+	return MatchConfig.skirmish_ffa(_content(), "pine_ridge", "us", 10000, watch, "hard", "cn", "balanced", "eu", "ph")
 
 
 func test_every_player_is_their_own_team() -> void:
@@ -25,9 +25,9 @@ func test_every_player_is_their_own_team() -> void:
 		teams[int(p["team"])] = true
 	assert_eq(teams.size(), 4, "two players share a team")
 	assert_false((players[0] as Dictionary).has("ai"), "you are a computer")
-	assert_eq(str(players[1]["faction"]), "kp")
+	assert_eq(str(players[1]["faction"]), "cn")
 	assert_eq(str(players[2]["faction"]), "eu")
-	assert_eq(str(players[3]["faction"]), "ae")
+	assert_eq(str(players[3]["faction"]), "ph")
 	assert_eq(str(players[3]["difficulty"]), "hard")
 	var w: SimWorld = MatchSetup.build_from(_content(), sc, 3)
 	for a: int in [1, 2, 3, 4]:

@@ -1,0 +1,19 @@
+{
+  "id": "ph_desert_lightning",
+  "faction": "ph",
+  "name": "Desert Lightning Command",
+  "description": "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them. Its own unit: the Dune Hunter, a fast wheeled tank hunter with anti-tank missiles.",
+  "upgrades": [
+    "ph_lightning_drills"
+  ],
+  "cost_percent": {
+    "ph_raider": -25
+  },
+  "banned": [
+    "ph_howitzer",
+    "ph_rocket_artillery"
+  ],
+  "units": {
+    "ph_dune_hunter": 2
+  }
+}

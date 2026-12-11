@@ -22,11 +22,11 @@ var crush_percent_per_s: int = 100
 ## Sovereign fund (P3-02b, FundSystem): the faction that earns interest, how
 ## often, how much of its unspent credits, the most per payment, and the
 ## power id that doubles that cap. An empty faction turns it off.
-var fund_faction: String = "ae"
+var fund_faction: String = "ph"
 var fund_interval_ticks: int = 60 * 15
 var fund_percent: int = 3
 var fund_cap: int = 300
-var fund_cap_doubler: String = "ae_unlock_fund"
+var fund_cap_doubler: String = "ph_unlock_fund"
 ## EU interoperability (P3-12c, InteropSystem): a unit of this faction with
 ## at least interop_min_types different unit types of its own side within
 ## interop_radius (itself included) reloads interop_reload_percent faster;

@@ -13,7 +13,7 @@ func _content() -> ContentDb:
 
 
 func _world(level: String) -> SimWorld:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, level, "kp")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, level, "cn")
 	return MatchSetup.build_from(_content(), sc, 5)
 
 
@@ -50,8 +50,8 @@ func test_income_buildings_pay_the_bonus() -> void:
 
 
 func test_brutal_plays_tighter_than_hard() -> void:
-	var hard: AiPlayer = AiPlayer.from_preset(_content(), "kp_default", 2, "hard")
-	var brutal: AiPlayer = AiPlayer.from_preset(_content(), "kp_default", 2, "brutal")
+	var hard: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2, "hard")
+	var brutal: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2, "brutal")
 	assert_eq(brutal.difficulty, "brutal")
 	assert_true(brutal.think_interval <= hard.think_interval)
 	assert_true(brutal.max_gatherers > hard.max_gatherers)

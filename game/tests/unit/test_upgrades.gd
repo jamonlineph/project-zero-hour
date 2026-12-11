@@ -21,7 +21,7 @@ func _world(credits: int = 10000) -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "us" if pid == 1 else "kp"
+		p.faction = "us" if pid == 1 else "cn"
 		p.credits = credits
 	return w
 
@@ -48,7 +48,7 @@ func _run(w: SimWorld, ticks: int) -> void:
 
 
 func _power(w: SimWorld, player: int) -> void:
-	_building(w, "us_microreactor" if player == 1 else "kp_power_plant", player, 80, 80)
+	_building(w, "us_microreactor" if player == 1 else "cn_power_plant", player, 80, 80)
 
 
 func test_upgrades_load_with_valid_references() -> void:
@@ -57,10 +57,10 @@ func test_upgrades_load_with_valid_references() -> void:
 	assert_eq(u.scope, "global")
 	assert_eq(u.researched_at, "us_vehicle_depot")
 	assert_eq(u.effects["max_hp_percent"], 15)
-	assert_eq(_content().get_upgrade("kp_ifv_cage_kit").attachment, "upg_cage")
-	var kit: UpgradeDef = _content().get_upgrade("ae_ifv_aps_kit")
+	assert_eq(_content().get_upgrade("cn_ifv_cage_kit").attachment, "upg_cage")
+	var kit: UpgradeDef = _content().get_upgrade("ph_ifv_aps_kit")
 	assert_eq(kit.scope, "unit")
-	assert_true(kit.applies_to.has("ae_ifv") and kit.applies_to.has("ae_mbt"))
+	assert_true(kit.applies_to.has("ph_ifv") and kit.applies_to.has("ph_mbt"))
 	assert_eq(_content().get_upgrade("eu_modular_armor").researched_at, "eu_vehicle_works")
 
 
@@ -96,7 +96,7 @@ func test_research_rules() -> void:
 	var hub: SimEntity = _building(w, "us_logistics_hub", 1, 40, 20)
 	_command(w, SimCommand.make_research(hub.id, "us_composite_armor"))      # wrong building
 	_command(w, SimCommand.make_research(hub.id, "us_self_driving_trucks"))  # needs rank 5
-	_command(w, SimCommand.make_research(depot.id, "kp_reactive_armor"))     # other faction
+	_command(w, SimCommand.make_research(depot.id, "cn_reactive_armor"))     # other faction
 	w.step()
 	assert_eq(hub.building.research_id, "")
 	assert_eq(depot.building.research_id, "")
@@ -139,21 +139,21 @@ func test_per_unit_kits_apply_only_to_chosen_units_and_charge_each() -> void:
 
 func test_kits_need_their_building() -> void:
 	var w := _world()
-	var ifv: SimEntity = _unit(w, "kp_ifv", 2, 100, 100)
-	_command(w, SimCommand.make_upgrade_unit([ifv.id], "kp_ifv_cage_kit"), 2)
+	var ifv: SimEntity = _unit(w, "cn_ifv", 2, 100, 100)
+	_command(w, SimCommand.make_upgrade_unit([ifv.id], "cn_ifv_cage_kit"), 2)
 	w.step()
 	assert_eq(ifv.cage_hits, 0, "bought a kit without a vehicle plant")
-	_building(w, "kp_vehicle_plant", 2, 20, 20)
-	_command(w, SimCommand.make_upgrade_unit([ifv.id], "kp_ifv_cage_kit"), 2)
+	_building(w, "cn_vehicle_plant", 2, 20, 20)
+	_command(w, SimCommand.make_upgrade_unit([ifv.id], "cn_ifv_cage_kit"), 2)
 	w.step()
 	assert_eq(ifv.cage_hits, 2)
 
 
 func test_range_upgrade_extends_weapons() -> void:
 	var w := _world()
-	w.get_player(2).upgrades.append("kp_extended_range_shells")
-	var gun: SimEntity = _unit(w, "kp_howitzer", 2, 100, 100)
-	assert_eq(gun.weapons[0].max_range, (_content().get_weapon("kp_howitzer_152").max_range * 115) / 100)
+	w.get_player(2).upgrades.append("cn_extended_range_shells")
+	var gun: SimEntity = _unit(w, "cn_howitzer", 2, 100, 100)
+	assert_eq(gun.weapons[0].max_range, (_content().get_weapon("cn_howitzer_152").max_range * 115) / 100)
 
 
 func test_commands_round_trip() -> void:

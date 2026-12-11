@@ -100,7 +100,7 @@ func test_an_order_given_without_shift_drops_the_route() -> void:
 func test_a_queued_attack_follows_the_move() -> void:
 	var w := _world()
 	var tank: int = _spawn(w, "us_mbt", 1, 20, 100)
-	var enemy: int = _spawn(w, "kp_infantry_squad", 2, 75, 100)
+	var enemy: int = _spawn(w, "cn_infantry_squad", 2, 75, 100)
 	_spawn(w, "us_logistics_truck", 1, 62, 112)   # spots the enemy: queued attacks need a visible target too
 	_move(w, [tank], 40, 100)
 	w.step()
@@ -125,7 +125,7 @@ func test_a_queued_attack_follows_the_move() -> void:
 func test_a_queued_attack_on_a_dead_target_is_skipped() -> void:
 	var w := _world()
 	var tank: int = _spawn(w, "us_mbt", 1, 20, 100)
-	var enemy: int = _spawn(w, "kp_infantry_squad", 2, 75, 140)
+	var enemy: int = _spawn(w, "cn_infantry_squad", 2, 75, 140)
 	_spawn(w, "us_logistics_truck", 1, 64, 132)   # spots the enemy
 	_move(w, [tank], 40, 100)
 	w.step()
@@ -209,7 +209,7 @@ func _route_hash() -> int:
 	var w := _world()
 	var a: int = _spawn(w, "us_mbt", 1, 40, 40)
 	var b: int = _spawn(w, "us_ifv", 1, 46, 44)
-	_spawn(w, "kp_infantry_squad", 2, 120, 120)
+	_spawn(w, "cn_infantry_squad", 2, 120, 120)
 	_move(w, [a, b], 100, 40)
 	_command(w, SimCommand.make_attack_move([a, b], Fx.from_int(120), Fx.from_int(110)), true)
 	_move(w, [a, b], 60, 140, true)

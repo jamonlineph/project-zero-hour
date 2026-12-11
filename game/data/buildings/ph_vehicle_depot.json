@@ -1,0 +1,35 @@
+{
+  "id": "ph_vehicle_depot",
+  "faction": "ph",
+  "name": "Vehicle Depot",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-02a, docs/design/factions.md: rich and fast)",
+  "max_hp": 2500,
+  "cost": 2000,
+  "footprint_cells": [
+    7,
+    6
+  ],
+  "build_time_ms": 20000,
+  "power": -2,
+  "vision_cm": 5000,
+  "requires": [
+    "ph_logistics_hub"
+  ],
+  "produces": [
+    "ph_mbt",
+    "ph_logistics_truck",
+    "ph_raider",
+    "ph_ifv",
+    "ph_rocket_artillery",
+    "ph_laser_cuas",
+    "ph_shorad",
+    "ph_howitzer",
+    "ph_dune_hunter",
+    "ph_hero"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/ph_vehicle_depot.glb",
+    "icon": "res://assets/icons/buildings/ph_vehicle_depot.png"
+  }
+}

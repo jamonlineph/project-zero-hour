@@ -2,7 +2,7 @@
   "id": "standoff_missile",
   "name": "Stand-off Missile",
   "kind": "missile",
-  "_doc": "UAE rank-5 strike (P3-02a): four heavy missiles from beyond the map edge; air defense can shoot them down.",
+  "_doc": "Philippine rank-5 strike (P3-02a): four heavy missiles from beyond the map edge; air defense can shoot them down.",
   "max_hp": 120,
   "speed_cm_per_s": 6000,
   "radius_cm": 80,

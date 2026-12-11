@@ -24,7 +24,7 @@ func _neutrals(w: SimWorld) -> int:
 
 
 func test_the_neutral_side_survives_the_victory_check() -> void:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "ae", 10000, true, "normal", "eu")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "ph", 10000, true, "normal", "eu")
 	var w: SimWorld = MatchSetup.build_from(_content(), sc, 1)
 	var before: int = _neutrals(w)
 	assert_true(before > 0, "the map has no neutral objects to check")
@@ -37,7 +37,7 @@ func test_the_neutral_side_survives_the_victory_check() -> void:
 
 
 func test_asking_a_price_creates_no_player() -> void:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "ae", 10000, true, "normal", "eu")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "ph", 10000, true, "normal", "eu")
 	var w: SimWorld = MatchSetup.build_from(_content(), sc, 1)
-	ProductionSystem.price(w, "ae_vehicle_depot", _content().get_unit("ae_mbt"))   # no player given
+	ProductionSystem.price(w, "ph_vehicle_depot", _content().get_unit("ph_mbt"))   # no player given
 	assert_false(w.players.has(0), "a price check created a neutral player")

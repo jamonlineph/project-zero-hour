@@ -1,0 +1,22 @@
+{
+  "id": "ph_rifle_squad",
+  "faction": "ph",
+  "role": "basic_infantry",
+  "name": "Rifle Squad",
+  "armor_class": "infantry",
+  "status": "first-pass numbers (P3-02g: cost-efficiency matched to China's, class by class)",
+  "max_hp": 250,
+  "cost": 260,
+  "speed_cm_per_s": 400,
+  "radius_cm": 150,
+  "vision_cm": 4500,
+  "build_time_ms": 6000,
+  "requires": [],
+  "weapons": [
+    "ph_assault_rifles"
+  ],
+  "visual": {
+    "model": "res://assets/models/units/ph_rifle_squad.glb",
+    "icon": "res://assets/icons/units/ph_rifle_squad.png"
+  }
+}

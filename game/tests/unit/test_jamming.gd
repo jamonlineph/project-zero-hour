@@ -54,14 +54,14 @@ func _armed_drone(w: SimWorld, player: int, x_m: int, y_m: int, fiber: bool = fa
 
 
 func test_ew_vehicle_has_a_jamming_field() -> void:
-	var u: UnitDef = _content().get_unit("kp_ew_vehicle")
+	var u: UnitDef = _content().get_unit("cn_ew_vehicle")
 	assert_eq(u.jam_radius, Fx.from_int(40))
 	assert_true(u.spoof_radius > 0 and u.spoof_cooldown_ticks > 0)
 
 
 func test_enemy_drone_in_field_loses_control() -> void:
 	var w := _world()
-	_spawn(w, "kp_ew_vehicle", 2, 100, 100)
+	_spawn(w, "cn_ew_vehicle", 2, 100, 100)
 	var drone: SimEntity = _spawn(w, "us_recon_drone", 1, 80, 100)   # 20 m away: inside
 	drone.drone.endurance = 100000
 	_command(w, SimCommand.make_move([drone.id], Fx.from_int(180), Fx.from_int(100)), 1)
@@ -75,8 +75,8 @@ func test_enemy_drone_in_field_loses_control() -> void:
 
 func test_own_field_and_far_drones_are_not_jammed() -> void:
 	var w := _world()
-	_spawn(w, "kp_ew_vehicle", 2, 100, 100)
-	var own: SimEntity = _spawn(w, "kp_recon_drone", 2, 90, 100)
+	_spawn(w, "cn_ew_vehicle", 2, 100, 100)
+	var own: SimEntity = _spawn(w, "cn_recon_drone", 2, 90, 100)
 	var far: SimEntity = _spawn(w, "us_recon_drone", 1, 20, 20)
 	_run(w, 3)
 	assert_false(own.drone.jammed, "a field jammed its own side's drone")
@@ -85,7 +85,7 @@ func test_own_field_and_far_drones_are_not_jammed() -> void:
 
 func test_jammed_drone_crashes_when_endurance_runs_out() -> void:
 	var w := _world()
-	_spawn(w, "kp_ew_vehicle", 2, 100, 100)
+	_spawn(w, "cn_ew_vehicle", 2, 100, 100)
 	var drone: SimEntity = _spawn(w, "us_recon_drone", 1, 95, 100)
 	drone.drone.endurance = 40
 	_run(w, 50)
@@ -94,14 +94,14 @@ func test_jammed_drone_crashes_when_endurance_runs_out() -> void:
 
 func test_jammed_drones_cannot_fire_and_fiber_optic_is_immune() -> void:
 	var w := _world()
-	var ew: SimEntity = _spawn(w, "kp_ew_vehicle", 2, 100, 100)
-	var target: SimEntity = _spawn(w, "kp_infantry_squad", 2, 110, 100)
+	var ew: SimEntity = _spawn(w, "cn_ew_vehicle", 2, 100, 100)
+	var target: SimEntity = _spawn(w, "cn_infantry_squad", 2, 110, 100)
 	_armed_drone(w, 1, 105, 100)
 	_run(w, 30)
 	assert_true(target.hp == target.max_hp and ew.hp == ew.max_hp, "a jammed drone fired")
 	var w2 := _world()
-	var ew2: SimEntity = _spawn(w2, "kp_ew_vehicle", 2, 100, 100)
-	var target2: SimEntity = _spawn(w2, "kp_infantry_squad", 2, 110, 100)
+	var ew2: SimEntity = _spawn(w2, "cn_ew_vehicle", 2, 100, 100)
+	var target2: SimEntity = _spawn(w2, "cn_infantry_squad", 2, 110, 100)
 	var fiber: SimEntity = _armed_drone(w2, 1, 105, 100, true)
 	_run(w2, 30)
 	assert_false(fiber.drone.jammed)
@@ -112,8 +112,8 @@ func test_jammed_drones_cannot_fire_and_fiber_optic_is_immune() -> void:
 
 func test_guided_missiles_lose_lock_about_half_the_time() -> void:
 	var w := _world()
-	_spawn(w, "kp_ew_vehicle", 2, 150, 100)
-	var tank: SimEntity = _spawn(w, "kp_mbt", 2, 140, 100)
+	_spawn(w, "cn_ew_vehicle", 2, 150, 100)
+	var tank: SimEntity = _spawn(w, "cn_mbt", 2, 140, 100)
 	tank.max_hp = 1000000
 	tank.hp = 1000000
 	tank.weapons.clear()   # a harmless target: only the missile team shoots
@@ -134,8 +134,8 @@ func test_guided_missiles_lose_lock_about_half_the_time() -> void:
 
 func test_unguided_weapons_ignore_jamming() -> void:
 	var w := _world()
-	_spawn(w, "kp_ew_vehicle", 2, 150, 100)
-	var target: SimEntity = _spawn(w, "kp_mbt", 2, 140, 100)
+	_spawn(w, "cn_ew_vehicle", 2, 150, 100)
+	var target: SimEntity = _spawn(w, "cn_mbt", 2, 140, 100)
 	target.max_hp = 1000000
 	target.hp = 1000000
 	var tank: SimEntity = _spawn(w, "us_mbt", 1, 100, 100)
@@ -152,7 +152,7 @@ func test_unguided_weapons_ignore_jamming() -> void:
 
 func test_spoofing_sends_enemy_drones_astray_and_has_a_cooldown() -> void:
 	var w := _world()
-	var ew: SimEntity = _spawn(w, "kp_ew_vehicle", 2, 40, 100)
+	var ew: SimEntity = _spawn(w, "cn_ew_vehicle", 2, 40, 100)
 	var a: SimEntity = _spawn(w, "us_recon_drone", 1, 150, 100)   # 110 m away: outside the field
 	var b: SimEntity = _spawn(w, "us_recon_drone", 1, 152, 104)
 	var fiber: SimEntity = _armed_drone(w, 1, 150, 96, true)
@@ -176,7 +176,7 @@ func test_spoofing_sends_enemy_drones_astray_and_has_a_cooldown() -> void:
 
 func test_spoofed_armed_drone_can_attack_its_own_side() -> void:
 	var w := _world()
-	var ew: SimEntity = _spawn(w, "kp_ew_vehicle", 2, 60, 100)
+	var ew: SimEntity = _spawn(w, "cn_ew_vehicle", 2, 60, 100)
 	var drone: SimEntity = _armed_drone(w, 1, 120, 100)
 	var friend: SimEntity = _spawn(w, "us_rifle_squad", 1, 125, 100)
 	_run(w, 2)
@@ -189,13 +189,13 @@ func test_spoofed_armed_drone_can_attack_its_own_side() -> void:
 
 func _jam_hash() -> int:
 	var w := _world()
-	var ew: SimEntity = _spawn(w, "kp_ew_vehicle", 2, 100, 100)
+	var ew: SimEntity = _spawn(w, "cn_ew_vehicle", 2, 100, 100)
 	for i: int in 5:
 		var d: SimEntity = _spawn(w, "us_recon_drone", 1, 70 + i * 6, 100)
 		d.drone.endurance = 100000
 	for i: int in 3:
 		_spawn(w, "us_at_team", 1, 60, 80 + i * 10).vision = Fx.from_int(60)
-	_spawn(w, "kp_mbt", 2, 95, 90)
+	_spawn(w, "cn_mbt", 2, 95, 90)
 	_run(w, 50)
 	_command(w, SimCommand.make_spoof([ew.id], Fx.from_int(85), Fx.from_int(100)), 2)
 	_run(w, 300)
@@ -213,15 +213,15 @@ func test_spoof_command_round_trips() -> void:
 	assert_eq(back.target_x, Fx.from_int(10))
 
 
-## P3-01: North Korea's jamming station jams like the EW vehicle, but only
+## P3-01: China's jamming station jams like the EW vehicle, but only
 ## while it is finished and powered.
 func test_a_powered_jamming_station_jams_drones() -> void:
-	var def: BuildingDef = _content().get_building("kp_ew_station")
+	var def: BuildingDef = _content().get_building("cn_ew_station")
 	assert_eq(def.jam_radius, Fx.from_int(50))
 	var w := _world()
 	w.player_team[1] = 1
 	w.player_team[2] = 2
-	var plant: BuildingDef = _content().get_building("kp_power_plant")
+	var plant: BuildingDef = _content().get_building("cn_power_plant")
 	var o: Vector2i = w.footprint_origin(plant, Fx.from_int(140), Fx.from_int(140))
 	var plant_id: int = w.spawn_building(plant, 2, o.x, o.y, true)
 	var so: Vector2i = w.footprint_origin(def, Fx.from_int(100), Fx.from_int(100))

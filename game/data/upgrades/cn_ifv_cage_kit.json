@@ -1,0 +1,19 @@
+{
+  "id": "cn_ifv_cage_kit",
+  "_doc": "Per vehicle: softens the first two drone hits (works with P2-06).",
+  "faction": "cn",
+  "name": "Cage Armor Kit",
+  "scope": "unit",
+  "cost": 150,
+  "requires": [
+    "cn_vehicle_plant"
+  ],
+  "requires_rank": 1,
+  "applies_to": [
+    "cn_ifv"
+  ],
+  "effects": {
+    "cage_hits": 2
+  },
+  "attachment": "upg_cage"
+}

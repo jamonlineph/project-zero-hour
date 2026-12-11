@@ -2,7 +2,7 @@
   "id": "strike_package_jet",
   "name": "Strike Package Jet",
   "kind": "aircraft",
-  "_doc": "The UAE's superweapon (P3-03): each jet drops 3 bombs along its run.",
+  "_doc": "The Philippines' superweapon (P3-03): each jet drops 3 bombs along its run.",
   "max_hp": 500,
   "speed_cm_per_s": 6500,
   "radius_cm": 300,

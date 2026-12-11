@@ -117,7 +117,7 @@ msgstr ". Requiere rango de comandante %d."
 msgid "2v2 with ally"
 msgstr "2c2 con aliado"
 
-#: game/data/buildings/kp_heavy_missile_site.json
+#: game/data/buildings/cn_heavy_missile_site.json
 msgid "A heavy ballistic missile that splits into 6 warheads over the target. Shoot it down before it arrives."
 msgstr "Un misil balístico pesado que se divide en 6 cabezas sobre el objetivo. Derríbalo antes de que llegue."
 
@@ -161,7 +161,7 @@ msgstr "Aliado: %s"
 msgid "America"
 msgstr "Estados Unidos"
 
-#: game/data/commands/kp_shock_armor.json
+#: game/data/commands/cn_shock_armor.json
 msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators. Its own unit: the Assault Tank, a slow, very heavy tank whose machine gun also shoots down drones."
 msgstr "Puños blindados: los carros de combate y los VCI aguantan un 15% más de daño, y los carros de combate cuestan un 10% menos. Los pelotones de infantería cuestan un 25% más y no hay infiltrados. Su unidad propia: el Tanque de Asalto, un tanque lento y muy pesado cuya ametralladora también derriba drones."
 
@@ -169,11 +169,11 @@ msgstr "Puños blindados: los carros de combate y los VCI aguantan un 15% más d
 msgid "Army"
 msgstr "Ejército"
 
-#: game/data/commands/kp_artillery_corps.json
+#: game/data/commands/cn_artillery_corps.json
 msgid "Artillery Corps"
 msgstr "Cuerpo de Artillería"
 
-#: game/data/units/kp_hero.json
+#: game/data/units/cn_hero.json
 msgid "Artillery Marshal"
 msgstr "Mariscal de Artillería"
 
@@ -249,11 +249,11 @@ msgstr "Edificios perdidos"
 msgid "Buy %s for %d selected unit(s)"
 msgstr "Comprar %s para %d unidad(es) seleccionada(s)"
 
-#: game/data/units/ae_sf_team.json
+#: game/data/units/ph_sf_team.json
 msgid "Call Strike"
 msgstr "Pedir ataque"
 
-#: game/data/units/ae_sf_team.json
+#: game/data/units/ph_sf_team.json
 msgid "Calls 2 guided rockets on a point the team can see within 70 m. Air defense can shoot them down."
 msgstr "Pide 2 cohetes guiados sobre un punto que el equipo vea a menos de 70 m. La defensa antiaérea puede derribarlos."
 
@@ -261,7 +261,7 @@ msgstr "Pide 2 cohetes guiados sobre un punto que el equipo vea a menos de 70 m.
 msgid "Calls 3 guided rockets on a point the team can see within 90 m. Air defense can shoot them down."
 msgstr "Pide 3 cohetes guiados sobre un punto que el equipo vea a menos de 90 m. La defensa antiaérea puede derribarlos."
 
-#: game/data/units/kp_hero.json
+#: game/data/units/cn_hero.json
 msgid "Calls 8 heavy rockets on a point the team can see within 150 m. They scatter; air defense can shoot them down."
 msgstr "Pide 8 cohetes pesados sobre un punto que el equipo vea a menos de 150 m. Se dispersan; la defensa antiaérea puede derribarlos."
 
@@ -284,6 +284,10 @@ msgstr "Alcanzando la partida… %d%%"
 #: game/src/editor/map_editor.gd
 msgid "Check"
 msgstr "Comprobar"
+
+#: game/src/data/match_config.gd
+msgid "China"
+msgstr "China"
 
 #: game/src/ui/commander_panel.gd
 msgid "Choose"
@@ -341,7 +345,7 @@ msgstr "Construcción terminada."
 msgid "Controls"
 msgstr "Controles"
 
-#: game/data/upgrades/kp_corps_gunnery.json
+#: game/data/upgrades/cn_corps_gunnery.json
 msgid "Corps Gunnery"
 msgstr "Artillería de cuerpo"
 
@@ -421,7 +425,7 @@ msgstr "Deseleccionar todo"
 msgid "Desert Crossroads"
 msgstr "Cruce del Desierto"
 
-#: game/data/commands/ae_desert_lightning.json
+#: game/data/commands/ph_desert_lightning.json
 msgid "Desert Lightning Command"
 msgstr "Mando Relámpago del Desierto"
 
@@ -437,7 +441,7 @@ msgstr "Prueba de determinismo (comparar un móvil con un ordenador)"
 msgid "Developer"
 msgstr "Desarrollo"
 
-#: game/data/units/ae_sf_team.json
+#: game/data/units/ph_sf_team.json
 msgid "Disable Building"
 msgstr "Inutilizar edificio"
 
@@ -449,11 +453,11 @@ msgstr "Pantalla"
 msgid "Draw"
 msgstr "Empate"
 
-#: game/data/units/ae_hero.json
+#: game/data/units/ph_hero.json
 msgid "Drone Swarm"
 msgstr "Enjambre de drones"
 
-#: game/data/commands/ae_swarm_command.json
+#: game/data/commands/ph_swarm_command.json
 msgid "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more. Its own unit: the Swarm Hunter Team, infantry that launch small loitering munitions at vehicles more often than other teams."
 msgstr "Primero los drones: los lanzadores de enjambres, los drones de reconocimiento y el complejo de drones cuestan un 25% menos, y los drones de enjambre golpean un 20% más fuerte. El blindaje pesado se compra con mesura: los carros de combate cuestan un 20% más. Su unidad propia: el Equipo Cazador de Enjambre, infantería que lanza pequeñas municiones merodeadoras contra vehículos más a menudo que otros equipos."
 
@@ -525,11 +529,11 @@ msgstr "Todos los de dentro se bajan"
 msgid "Exit all"
 msgstr "Salir todos"
 
-#: game/data/units/ae_hero.json
+#: game/data/units/ph_hero.json
 msgid "Falcon Command Vehicle"
 msgstr "Vehículo de mando Halcón"
 
-#: game/data/units/ae_hero.json
+#: game/data/units/ph_hero.json
 msgid "Field Command"
 msgstr "Mando de campaña"
 
@@ -553,7 +557,7 @@ msgstr "Disparar a"
 msgid "Fire here"
 msgstr "Disparar aquí"
 
-#: game/data/buildings/ae_strike_package.json
+#: game/data/buildings/ph_strike_package.json
 msgid "Four strike jets fly in from off the map and bomb the area. Fighters and air defense can shoot them down."
 msgstr "Cuatro aviones de ataque llegan desde fuera del mapa y bombardean la zona. Los cazas y la defensa antiaérea pueden derribarlos."
 
@@ -617,7 +621,7 @@ msgstr "Hackea un edificio enemigo a menos de 60 m: sin producción, investigaci
 msgid "Hard"
 msgstr "Difícil"
 
-#: game/data/buildings/kp_heavy_missile_site.json
+#: game/data/buildings/cn_heavy_missile_site.json
 msgid "Heavy Missile"
 msgstr "Misil pesado"
 
@@ -693,7 +697,7 @@ msgstr "Idioma"
 msgid "Laser Designation"
 msgstr "Designación láser"
 
-#: game/data/units/ae_hero.json
+#: game/data/units/ph_hero.json
 msgid "Launches 4 strike drones at a point the team can see within 100 m. Air defense can shoot them down."
 msgstr "Lanza 4 drones de ataque sobre un punto que el equipo vea a menos de 100 m. La defensa antiaérea puede derribarlos."
 
@@ -705,7 +709,7 @@ msgstr "Aprende lo básico en una misión corta: mover, construir, entrenar trop
 msgid "License: %s\n"
 msgstr "Licencia: %s\n"
 
-#: game/data/upgrades/ae_lightning_drills.json
+#: game/data/upgrades/ph_lightning_drills.json
 msgid "Lightning Drills"
 msgstr "Ejercicios relámpago"
 
@@ -745,7 +749,7 @@ msgstr "Nombre del mapa"
 msgid "Map: %s   (tap to change)"
 msgstr "Mapa: %s   (toca para cambiar)"
 
-#: game/data/commands/kp_artillery_corps.json
+#: game/data/commands/cn_artillery_corps.json
 msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. There are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter."
 msgstr "Cañones en masa: los obuses y la artillería de cohetes llegan un 15% más lejos y cuestan un 15% menos, y el puesto de artillería cuesta un 25% menos. No hay aviones de ataque. Su unidad propia: el Cañón de Largo Alcance, un enorme cañón autopropulsado que bombardea blancos desde muy atrás del frente sin necesidad de observador."
 
@@ -800,10 +804,6 @@ msgstr "Aún no hay mapas guardados."
 #: game/src/ui/main_menu.gd
 msgid "Normal"
 msgstr "Normal"
-
-#: game/src/data/match_config.gd
-msgid "North Korea"
-msgstr "Corea del Norte"
 
 #: game/src/editor/map_editor.gd
 msgid "Nothing to redo."
@@ -925,6 +925,10 @@ msgstr "Pausa"
 msgid "Paused"
 msgstr "En pausa"
 
+#: game/src/data/match_config.gd
+msgid "Philippines"
+msgstr "Filipinas"
+
 #: game/data/maps/pine_ridge/map.json
 msgid "Pine Ridge (2v2)"
 msgstr "Cresta de Pinos (2c2)"
@@ -1005,7 +1009,7 @@ msgstr "Salir al menú"
 msgid "Rally here"
 msgstr "Punto de reunión aquí"
 
-#: game/data/units/kp_hero.json
+#: game/data/units/cn_hero.json
 msgid "Rally the Troops"
 msgstr "Arengar a las tropas"
 
@@ -1097,7 +1101,7 @@ msgstr "Ribera"
 msgid "Rock"
 msgstr "Roca"
 
-#: game/data/powers/kp_rocket_barrage.json game/data/units/kp_hero.json
+#: game/data/powers/cn_rocket_barrage.json game/data/units/cn_hero.json
 msgid "Rocket Barrage"
 msgstr "Andanada de cohetes"
 
@@ -1121,11 +1125,11 @@ msgstr "En curso %d%%"
 msgid "Rusher"
 msgstr "Asaltante"
 
-#: game/data/units/kp_infiltrators.json
+#: game/data/units/cn_infiltrators.json
 msgid "Sabotage"
 msgstr "Sabotaje"
 
-#: game/data/units/ae_sf_team.json game/data/units/kp_infiltrators.json
+#: game/data/units/cn_infiltrators.json game/data/units/ph_sf_team.json
 msgid "Sabotages an enemy building within 8 m of its walls: no production, research, power or fire for 25 s."
 msgstr "Sabotea un edificio enemigo a menos de 8 m de sus muros: sin producción, investigación, energía ni fuego durante 25 s."
 
@@ -1181,11 +1185,11 @@ msgstr "Ajustes"
 msgid "Shadows"
 msgstr "Sombras"
 
-#: game/data/commands/kp_shock_armor.json
+#: game/data/commands/cn_shock_armor.json
 msgid "Shock Armor Corps"
 msgstr "Cuerpo Acorazado de Choque"
 
-#: game/data/upgrades/kp_shock_plating.json
+#: game/data/upgrades/cn_shock_plating.json
 msgid "Shock Plating"
 msgstr "Blindaje de choque"
 
@@ -1213,7 +1217,7 @@ msgstr "Ejército pequeño"
 msgid "Sound"
 msgstr "Sonido"
 
-#: game/data/commands/ae_desert_lightning.json
+#: game/data/commands/ph_desert_lightning.json
 msgid "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them. Its own unit: the Dune Hunter, a fast wheeled tank hunter with anti-tank missiles."
 msgstr "La velocidad es blindaje: los vehículos de incursión, los VCI y los equipos de fuerzas especiales se mueven un 15% más rápido, y los vehículos de incursión cuestan un 25% menos. Sin obuses ni artillería de cohetes: la fuerza avanza demasiado rápido para ellos. Su unidad propia: el Cazador de Dunas, un rápido cazacarros de ruedas con misiles antitanque."
 
@@ -1257,7 +1261,7 @@ msgstr "Fuerza inicial: %s"
 msgid "Stop"
 msgstr "Detener"
 
-#: game/data/buildings/ae_strike_package.json
+#: game/data/buildings/ph_strike_package.json
 msgid "Strike Package"
 msgstr "Paquete de ataque"
 
@@ -1289,11 +1293,11 @@ msgstr "Punto de suministro   quedan %d créditos"
 msgid "Surface detail"
 msgstr "Detalle de superficie"
 
-#: game/data/commands/ae_swarm_command.json
+#: game/data/commands/ph_swarm_command.json
 msgid "Swarm Command"
 msgstr "Mando de Enjambre"
 
-#: game/data/upgrades/ae_swarm_tuning.json
+#: game/data/upgrades/ph_swarm_tuning.json
 msgid "Swarm Tuning"
 msgstr "Ajuste de enjambre"
 
@@ -1393,10 +1397,6 @@ msgstr "Escribe primero la dirección del servidor."
 msgid "Type the room code first."
 msgstr "Escribe primero el código de la sala."
 
-#: game/src/data/match_config.gd
-msgid "UAE"
-msgstr "EAU"
-
 #: game/src/editor/map_editor.gd
 msgid "Undo"
 msgstr "Deshacer"
@@ -1413,11 +1413,11 @@ msgstr "Unidades fabricadas"
 msgid "Units lost"
 msgstr "Unidades perdidas"
 
-#: game/data/units/ae_hero.json
+#: game/data/units/ph_hero.json
 msgid "Units within 25 m get 30% of their health back and reload 20% faster for 15 s."
 msgstr "Las unidades a menos de 25 m recuperan el 30% de su salud y recargan un 20% más rápido durante 15 s."
 
-#: game/data/units/kp_hero.json
+#: game/data/units/cn_hero.json
 msgid "Units within 30 m get a quarter of their health back and reload 25% faster for 15 s."
 msgstr "Las unidades a menos de 30 m recuperan una cuarta parte de su salud y recargan un 25% más rápido durante 15 s."
 

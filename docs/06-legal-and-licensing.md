@@ -60,7 +60,7 @@ Note: purely AI-generated material may not be protected by copyright in some cou
 
 ## Real-world content
 
-**Real nations are fine:** America, the United Arab Emirates, North Korea and the European Union appear as factions. Their flags, emblems and leaders do not; team colors mark the sides.
+**Real nations are fine:** America, China, the Philippines and the European Union appear as factions. Their flags, emblems and leaders do not; team colors mark the sides. Stories and maps are fictional (invented islands and places, no real incidents or people), and the game will probably not be listed in mainland Chinese app stores (Q-12 in `tasks/QUESTIONS.md`).
 
 **Keep these out:**
 - real terrorist organizations

@@ -1,0 +1,17 @@
+{
+  "id": "cn_massed_fires",
+  "faction": "cn",
+  "name": "Massed Fires",
+  "scope": "global",
+  "cost": 1400,
+  "research_time_ms": 45000,
+  "researched_at": "cn_artillery_post",
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "cn_rocket_artillery"
+  ],
+  "effects": {
+    "range_percent": 15
+  }
+}
