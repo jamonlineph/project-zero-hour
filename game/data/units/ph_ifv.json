@@ -2,7 +2,7 @@
   "id": "ph_ifv",
   "faction": "ph",
   "role": "armored_transport",
-  "name": "8x8 Infantry Fighting Vehicle",
+  "name": "Amphibious Assault Vehicle",
   "armor_class": "light_vehicle",
   "status": "first-pass numbers (P3-02g: cost-efficiency matched to China's, class by class)",
   "max_hp": 680,

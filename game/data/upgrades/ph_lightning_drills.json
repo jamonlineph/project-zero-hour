@@ -2,7 +2,7 @@
   "id": "ph_lightning_drills",
   "_doc": "Granted by a faction Command (P5-02) at the start of a match, never researched.",
   "faction": "ph",
-  "name": "Lightning Drills",
+  "name": "Ranger Drills",
   "scope": "global",
   "cost": 0,
   "requires": [],

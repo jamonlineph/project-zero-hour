@@ -1,0 +1,11 @@
+{
+  "id": "ph_turboprop_strike",
+  "faction": "ph",
+  "name": "Turboprop Strike",
+  "tier": 3,
+  "kind": "strike",
+  "description": "3 turboprops strafe a line through the area. Fighters and air defense can shoot them down.",
+  "cooldown_s": 240,
+  "strike": "strike_turboprop",
+  "count": 3
+}

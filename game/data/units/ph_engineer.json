@@ -2,7 +2,7 @@
   "id": "ph_engineer",
   "faction": "ph",
   "role": "builder",
-  "name": "Engineering Vehicle",
+  "name": "Combat Engineer Truck",
   "armor_class": "light_vehicle",
   "status": "first-pass numbers (P3-02a, docs/design/factions.md: rich and fast)",
   "max_hp": 600,

@@ -1,7 +1,7 @@
 {
   "id": "ph_drone_complex",
   "faction": "ph",
-  "name": "Drone Industry Complex",
+  "name": "Drone Hangar",
   "armor_class": "structure",
   "status": "first-pass numbers (P3-02a, docs/design/factions.md: rich and fast)",
   "max_hp": 1400,

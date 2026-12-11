@@ -1,0 +1,29 @@
+{
+  "id": "ph_turboprop",
+  "faction": "ph",
+  "role": "strike_jet",
+  "name": "Close-Support Turboprop",
+  "armor_class": "aircraft",
+  "status": "first-pass numbers (P3-26c, docs/design/factions.md: defenders of the islands)",
+  "_doc": "A slow, cheap propeller plane that makes low strafing passes with guns and rockets. Placeholder model (the light combat jet's) until P3-26e.",
+  "max_hp": 500,
+  "cost": 900,
+  "turn_rate_deg_per_s": 140,
+  "speed_cm_per_s": 2200,
+  "radius_cm": 300,
+  "vision_cm": 6500,
+  "build_time_ms": 16000,
+  "requires": [],
+  "weapons": [
+    "ph_turboprop_rockets",
+    "ph_turboprop_guns"
+  ],
+  "flying": true,
+  "jet": true,
+  "pass_cm": 2500,
+  "rearm_s": 10,
+  "visual": {
+    "model": "res://assets/models/units/ph_fighter.glb",
+    "icon": "res://assets/icons/units/ph_fighter.png"
+  }
+}

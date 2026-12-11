@@ -1,7 +1,7 @@
 {
   "id": "ph_strike_package",
   "faction": "ph",
-  "name": "Strike Package Airfield",
+  "name": "Air Strike Wing",
   "armor_class": "structure",
   "status": "first-pass numbers (P3-03)",
   "max_hp": 3000,
@@ -23,8 +23,8 @@
     {
       "id": "ph_strike_package",
       "kind": "superweapon",
-      "name": "Strike Package",
-      "description": "Four strike jets fly in from off the map and bomb the area. Fighters and air defense can shoot them down.",
+      "name": "Air Strike Wing",
+      "description": "Four light attack jets fly in from off the map and bomb the area. Fighters and air defense can shoot them down.",
       "cooldown_s": 240,
       "strike": "strike_package_jet",
       "count": 4

@@ -133,6 +133,10 @@ msgstr "Mando de Caballería Aérea"
 msgid "Air Cavalry Training"
 msgstr "Instrucción de caballería aérea"
 
+#: game/data/buildings/ph_strike_package.json
+msgid "Air Strike Wing"
+msgstr "Ala de ataque aéreo"
+
 #: game/data/commands/eu_rapid_reaction.json
 msgid "Air-mobile: air-assault squads and transport and attack helicopters cost 20% less, and the helicopters fly 15% faster. No heavy breakthrough tanks. Its own unit: the Wheeled Gun Carrier, an eight-wheeled vehicle with a tank gun: fast, hard-hitting and lightly armored."
 msgstr "Aeromóvil: los pelotones de asalto aéreo y los helicópteros de transporte y de ataque cuestan un 20% menos, y los helicópteros vuelan un 15% más rápido. Sin carros pesados de ruptura. Su unidad propia: el Portacañón de Ruedas, un vehículo de ocho ruedas con cañón de tanque: rápido, contundente y de blindaje ligero."
@@ -209,6 +213,10 @@ msgstr "Radares de bastión"
 msgid "Battery saver (30 fps, lower resolution, no shadows or surface detail)"
 msgstr "Ahorro de batería (30 fps, menos resolución, sin sombras ni detalle de superficie)"
 
+#: game/data/units/ph_hero.json
+msgid "Bayanihan Rally"
+msgstr "Reagrupamiento Bayanihan"
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "Beaten"
 msgstr "Derrotado"
@@ -257,6 +265,10 @@ msgstr "Pedir ataque"
 msgid "Calls 2 guided rockets on a point the team can see within 70 m. Air defense can shoot them down."
 msgstr "Pide 2 cohetes guiados sobre un punto que el equipo vea a menos de 70 m. La defensa antiaérea puede derribarlos."
 
+#: game/data/units/ph_hero.json
+msgid "Calls 3 coastal missiles on a point the team can see within 120 m. Air defense can shoot them down."
+msgstr "Lanza 3 misiles costeros sobre un punto que el equipo vea a menos de 120 m. La defensa aérea puede derribarlos."
+
 #: game/data/units/us_hero.json
 msgid "Calls 3 guided rockets on a point the team can see within 90 m. Air defense can shoot them down."
 msgstr "Pide 3 cohetes guiados sobre un punto que el equipo vea a menos de 90 m. La defensa antiaérea puede derribarlos."
@@ -304,6 +316,10 @@ msgstr "Borrar"
 #: game/src/ui/commander_panel.gd
 msgid "Close"
 msgstr "Cerrar"
+
+#: game/data/units/ph_hero.json
+msgid "Coastal Strike"
+msgstr "Ataque costero"
 
 #: game/src/ui/settings_menu.gd
 msgid "Colorblind-safe team colors"
@@ -425,10 +441,6 @@ msgstr "Deseleccionar todo"
 msgid "Desert Crossroads"
 msgstr "Cruce del Desierto"
 
-#: game/data/commands/ph_desert_lightning.json
-msgid "Desert Lightning Command"
-msgstr "Mando Relámpago del Desierto"
-
 #: game/src/ui/match_stats.gd
 msgid "Destroyed"
 msgstr "Destruidos"
@@ -452,10 +464,6 @@ msgstr "Pantalla"
 #: game/src/main/main.gd
 msgid "Draw"
 msgstr "Empate"
-
-#: game/data/units/ph_hero.json
-msgid "Drone Swarm"
-msgstr "Enjambre de drones"
 
 #: game/data/commands/ph_swarm_command.json
 msgid "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more. Its own unit: the Swarm Hunter Team, infantry that launch small loitering munitions at vehicles more often than other teams."
@@ -529,14 +537,6 @@ msgstr "Todos los de dentro se bajan"
 msgid "Exit all"
 msgstr "Salir todos"
 
-#: game/data/units/ph_hero.json
-msgid "Falcon Command Vehicle"
-msgstr "Vehículo de mando Halcón"
-
-#: game/data/units/ph_hero.json
-msgid "Field Command"
-msgstr "Mando de campaña"
-
 #: game/src/view/voice_lines.gd
 msgid "Field commander deployed."
 msgstr "Comandante de campo desplegado."
@@ -558,8 +558,8 @@ msgid "Fire here"
 msgstr "Disparar aquí"
 
 #: game/data/buildings/ph_strike_package.json
-msgid "Four strike jets fly in from off the map and bomb the area. Fighters and air defense can shoot them down."
-msgstr "Cuatro aviones de ataque llegan desde fuera del mapa y bombardean la zona. Los cazas y la defensa antiaérea pueden derribarlos."
+msgid "Four light attack jets fly in from off the map and bomb the area. Fighters and air defense can shoot them down."
+msgstr "Cuatro aviones de ataque ligeros llegan desde fuera del mapa y bombardean la zona. Los cazas y la defensa aérea pueden derribarlos."
 
 #: game/src/ui/settings_menu.gd
 msgid "Frame rate limit"
@@ -620,6 +620,10 @@ msgstr "Hackea un edificio enemigo a menos de 60 m: sin producción, investigaci
 #: game/src/ui/main_menu.gd
 msgid "Hard"
 msgstr "Difícil"
+
+#: game/data/units/ph_hero.json
+msgid "Haribon Command Vehicle"
+msgstr "Vehículo de mando Haribon"
 
 #: game/data/buildings/cn_heavy_missile_site.json
 msgid "Heavy Missile"
@@ -697,10 +701,6 @@ msgstr "Idioma"
 msgid "Laser Designation"
 msgstr "Designación láser"
 
-#: game/data/units/ph_hero.json
-msgid "Launches 4 strike drones at a point the team can see within 100 m. Air defense can shoot them down."
-msgstr "Lanza 4 drones de ataque sobre un punto que el equipo vea a menos de 100 m. La defensa antiaérea puede derribarlos."
-
 #: game/data/operations.json
 msgid "Learn the basics in one short mission: move, build, train troops and attack."
 msgstr "Aprende lo básico en una misión corta: mover, construir, entrenar tropas y atacar."
@@ -709,9 +709,9 @@ msgstr "Aprende lo básico en una misión corta: mover, construir, entrenar trop
 msgid "License: %s\n"
 msgstr "Licencia: %s\n"
 
-#: game/data/upgrades/ph_lightning_drills.json
-msgid "Lightning Drills"
-msgstr "Ejercicios relámpago"
+#: game/data/commands/ph_desert_lightning.json
+msgid "Light and quick: patrol vehicles, amphibious assault vehicles and Scout Ranger teams move 15% faster, and patrol vehicles cost 25% less. No howitzers or coastal missile launchers. Its own unit: the Ranger Tank Hunter, a fast patrol vehicle with anti-tank missiles."
+msgstr "Ligeros y rápidos: los vehículos de patrulla, los vehículos de asalto anfibio y los equipos Scout Ranger se mueven un 15% más rápido, y los vehículos de patrulla cuestan un 25% menos. Sin obuses ni lanzamisiles costeros. Su propia unidad: el Cazatanques Ranger, un vehículo de patrulla rápido con misiles antitanque."
 
 #: game/src/ui/load_menu.gd game/src/ui/main_menu.gd
 msgid "Load game"
@@ -1017,6 +1017,10 @@ msgstr "Arengar a las tropas"
 msgid "Random"
 msgstr "Aleatorio"
 
+#: game/data/upgrades/ph_lightning_drills.json
+msgid "Ranger Drills"
+msgstr "Ejercicios de los Rangers"
+
 #: game/src/ui/commander_panel.gd game/src/ui/resource_bar.gd
 msgid "Rank %d"
 msgstr "Rango %d"
@@ -1161,6 +1165,10 @@ msgstr "Guardar repetición"
 msgid "Saved as %s. It's in the skirmish map list."
 msgstr "Guardado como %s. Ya está en la lista de mapas de escaramuza."
 
+#: game/data/commands/ph_desert_lightning.json
+msgid "Scout Ranger Command"
+msgstr "Mando de Scout Rangers"
+
 #: game/src/ui/touch_bar.gd
 msgid "Select every combat unit (Ctrl+A)"
 msgstr "Seleccionar todas las unidades de combate (Ctrl+A)"
@@ -1217,10 +1225,6 @@ msgstr "Ejército pequeño"
 msgid "Sound"
 msgstr "Sonido"
 
-#: game/data/commands/ph_desert_lightning.json
-msgid "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them. Its own unit: the Dune Hunter, a fast wheeled tank hunter with anti-tank missiles."
-msgstr "La velocidad es blindaje: los vehículos de incursión, los VCI y los equipos de fuerzas especiales se mueven un 15% más rápido, y los vehículos de incursión cuestan un 25% menos. Sin obuses ni artillería de cohetes: la fuerza avanza demasiado rápido para ellos. Su unidad propia: el Cazador de Dunas, un rápido cazacarros de ruedas con misiles antitanque."
-
 #: game/src/ui/command_menus.gd
 msgid "Spoof"
 msgstr "Engañar"
@@ -1260,10 +1264,6 @@ msgstr "Fuerza inicial: %s"
 #: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
 msgid "Stop"
 msgstr "Detener"
-
-#: game/data/buildings/ph_strike_package.json
-msgid "Strike Package"
-msgstr "Paquete de ataque"
 
 #: game/src/ui/unit_hints.gd
 msgid "Strong against: %s."

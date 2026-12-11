@@ -42,9 +42,23 @@ func _seconds_to_kill(attacker: String, target: String, shooters: int) -> float:
 
 
 func test_tanks_die_to_three_or_four_equal_tanks_in_four_to_six_seconds() -> void:
-	for pair: Array in [["us_mbt", "cn_mbt"], ["cn_mbt", "us_mbt"], ["ph_mbt", "eu_mbt"], ["eu_mbt", "ph_mbt"]]:
+	# The Philippines field a light tank instead (P3-26c); see the next test.
+	for pair: Array in [["us_mbt", "cn_mbt"], ["cn_mbt", "us_mbt"], ["eu_mbt", "us_mbt"], ["us_mbt", "eu_mbt"]]:
 		var three: float = _seconds_to_kill(pair[0], pair[1], 3)
 		var four: float = _seconds_to_kill(pair[0], pair[1], 4)
 		var mean: float = (three + four) * 0.5
 		assert_true(mean >= 4.0 and mean <= 6.0, "%s vs %s: %.1f s with three, %.1f s with four" % [pair[0], pair[1], three, four])
 		assert_true(four < three, "a fourth tank doesn't speed up the kill")
+
+
+## The Philippines' light tank (P3-26c, docs/design/combat.md): it dies to
+## three or four main battle tanks in about 2.5-4.5 s, and four light tanks
+## (about the price of three main battle tanks) kill one in about 4.5-7 s.
+func test_light_tanks_are_lighter_but_four_still_kill_a_main_battle_tank() -> void:
+	for mbt: String in ["us_mbt", "cn_mbt", "eu_mbt"]:
+		var three: float = _seconds_to_kill(mbt, "ph_mbt", 3)
+		var four: float = _seconds_to_kill(mbt, "ph_mbt", 4)
+		var mean: float = (three + four) * 0.5
+		assert_true(mean >= 2.5 and mean <= 4.5, "%s vs the light tank: %.1f s with three, %.1f s with four" % [mbt, three, four])
+		var light: float = _seconds_to_kill("ph_mbt", mbt, 4)
+		assert_true(light >= 4.5 and light <= 7.0, "four light tanks vs %s: %.1f s" % [mbt, light])

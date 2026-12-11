@@ -12,45 +12,45 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 
 | Role | America (`us_`) | Philippines (`ph_`, former UAE roster) | China (`cn_`, former North Korea roster) | EU (`eu_`) |
 |---|---|---|---|---|
-| Builder | Armored engineer vehicle `engineer` ✓ | Engineering vehicle `engineer` ✓ | Combat engineer vehicle `engineer` ✓ (also digs trenches) | Engineer tank `engineer` ✓ (repairs faster) |
-| Gatherer | Logistics truck `logistics_truck` ✓ (self-driving upgrade) | Contracted truck `logistics_truck` ✓ (a little faster) | Armored logistics truck `logistics_truck` ✓ | Logistics truck `logistics_truck` ✓ (repairs vehicles nearby) |
+| Builder | Armored engineer vehicle `engineer` ✓ | Combat engineer truck `engineer` ✓ | Combat engineer vehicle `engineer` ✓ (also digs trenches) | Engineer tank `engineer` ✓ (repairs faster) |
+| Gatherer | Logistics truck `logistics_truck` ✓ (self-driving upgrade) | Supply jeepney `logistics_truck` ✓ (normal truck numbers) | Armored logistics truck `logistics_truck` ✓ | Logistics truck `logistics_truck` ✓ (repairs vehicles nearby) |
 | Basic infantry | Rifle squad `rifle_squad` ✓ | Rifle squad `rifle_squad` ✓ | Infantry squad `infantry_squad` ✓ (cheap, mass) | Rifle squad `rifle_squad` ✓ |
-| Anti-tank infantry | Top-attack missile team `at_team` ✓ | Missile team `at_team` ✓ | Missile team `at_team` ✓ (Bulsae-class) | Missile team `at_team` ✓ |
-| Specialist | Sniper team `sniper_team` ✓: spots for the kill chain, detects stealth | Special forces team `sf_team` ✓: calls precision strikes, disables buildings | Infiltration team `infiltrators` ✓: stealthy, sabotage | Combat medic team `medics` ✓: heals infantry |
-| Elite (limit 1) | Special recon team `recon_team` ✓: marks targets for every long-range weapon | Presidential guard detachment `guard_unit` ✓: elite assault infantry | Artillery spotter officer `spotter_officer` ✓: doubles artillery accuracy nearby | Doctrine unit (see below) |
-| Light vehicle | JLTV-class `light_vehicle` ✓ (roof machine gun, carries one squad; P3-01) | Desert raider buggy `raider` ✓ (fast off-road) | Light utility truck `light_truck` ✓ (cheap, carries two squads; P3-01) | Boxer-class 8×8 `apc` ✓ |
-| Armored transport | Bradley-class IFV `ifv` ✓ | Rabdan-class 8×8 IFV `ifv` ✓ | VTT-323-class IFV `ifv` ✓ | CV90-class IFV `ifv` ✓ |
-| Main battle tank | Abrams-class `mbt` ✓ + active protection | Leclerc-class `mbt` ✓ | Chonma-class `mbt` ✓ + cage armor | Leopard 2A8-class `mbt` ✓ |
-| Artillery | HIMARS-class `rocket_artillery` ✓ (shoot and scoot) | Jobaria-class rocket launcher `rocket_artillery` ✓; G6-class wheeled howitzer `howitzer` ✓ (fast, wheeled) | Koksan-class long-range gun `howitzer` ✓; heavy rocket launcher `rocket_artillery` ✓ (KN-25-class; unguided, wide splash, no spotter needed; P3-01) | CAESAR-class truck howitzer `howitzer` ✓ (fast to deploy) |
-| Anti-air | M-SHORAD-class `shorad` ✓ | Pantsir-class `shorad` ✓ | Pongae-class missile vehicle `shorad` ✓ | IRIS-T-class `shorad` ✓ |
-| Counter-drone | Laser vehicle `laser_cuas` ✓ | Laser vehicle `laser_cuas` ✓ | Jamming vehicle `ew_vehicle` ✓ (jamming field) | Gun-drone interceptor truck `cuas_truck` ✓ |
-| Recon drone | Small recon drone `recon_drone` ✓ | Recon drone `recon_drone` ✓ | Recon drone `recon_drone` ✓ | Eurodrone-class MALE drone `recon_drone` ✓ |
-| Strike drones | Loitering munition team `loitering_team` ✓ (from the barracks; P3-01) | Swarm-drone truck `swarm_launcher` ✓ (Hunter-class) | Loitering munition team `loitering_team` ✓ | Loitering munition team `loitering_team` ✓ |
+| Anti-tank infantry | Top-attack missile team `at_team` ✓ | Anti-tank team `at_team` ✓ | Missile team `at_team` ✓ (Bulsae-class) | Missile team `at_team` ✓ |
+| Specialist | Sniper team `sniper_team` ✓: spots for the kill chain, detects stealth | Scout Ranger team `sf_team` ✓: calls precision strikes, disables buildings | Infiltration team `infiltrators` ✓: stealthy, sabotage | Combat medic team `medics` ✓: heals infantry |
+| Elite (limit 1) | Special recon team `recon_team` ✓: marks targets for every long-range weapon | Marine Raider team `guard_unit` ✓: elite assault infantry | Artillery spotter officer `spotter_officer` ✓: doubles artillery accuracy nearby | Doctrine unit (see below) |
+| Light vehicle | JLTV-class `light_vehicle` ✓ (roof machine gun, carries one squad; P3-01) | Jungle patrol vehicle `raider` ✓ (fast off-road) | Light utility truck `light_truck` ✓ (cheap, carries two squads; P3-01) | Boxer-class 8×8 `apc` ✓ |
+| Armored transport | Bradley-class IFV `ifv` ✓ | Amphibious assault vehicle `ifv` ✓ | VTT-323-class IFV `ifv` ✓ | CV90-class IFV `ifv` ✓ |
+| Main battle tank | Abrams-class `mbt` ✓ + active protection | Light tank `mbt` ✓ (P3-26c: cheaper, lighter, faster; no main battle tank) | Chonma-class `mbt` ✓ + cage armor | Leopard 2A8-class `mbt` ✓ |
+| Artillery | HIMARS-class `rocket_artillery` ✓ (shoot and scoot) | Coastal missile launcher `rocket_artillery` ✓ (P3-26c: few very long-range missiles, 200 m, hard on vehicles, needs a spotter); truck-mounted howitzer `howitzer` ✓ | Koksan-class long-range gun `howitzer` ✓; heavy rocket launcher `rocket_artillery` ✓ (KN-25-class; unguided, wide splash, no spotter needed; P3-01) | CAESAR-class truck howitzer `howitzer` ✓ (fast to deploy) |
+| Anti-air | M-SHORAD-class `shorad` ✓ | Air defense vehicle `shorad` ✓ | Pongae-class missile vehicle `shorad` ✓ | IRIS-T-class `shorad` ✓ |
+| Counter-drone | Laser vehicle `laser_cuas` ✓ | Anti-drone gun truck `laser_cuas` ✓ (P3-26c: an airburst gun, no laser) | Jamming vehicle `ew_vehicle` ✓ (jamming field) | Gun-drone interceptor truck `cuas_truck` ✓ |
+| Recon drone | Small recon drone `recon_drone` ✓ | Coast watch drone `recon_drone` ✓ (longer flights, wider view) | Recon drone `recon_drone` ✓ | Eurodrone-class MALE drone `recon_drone` ✓ |
+| Strike drones | Loitering munition team `loitering_team` ✓ (from the barracks; P3-01) | Swarm-drone truck `swarm_launcher` ✓ (moves to China in P3-26d) | Loitering munition team `loitering_team` ✓ | Loitering munition team `loitering_team` ✓ |
 | Attack helicopter | Apache-class `attack_heli` ✓ | Apache-class `attack_heli` ✓ | — | Tiger-class `attack_heli` ✓ |
-| Air transport | MV-75-class tiltrotor `tiltrotor` ✓ | Chinook-class `transport_heli` ✓ | Old transport helicopter `transport_heli` ✓ | NH90-class `transport_heli` ✓ |
-| Fighter / strike | F-35-class `stealth_fighter` ✓ + drone wingmen `wingman_drone` | Rafale-class `fighter` ✓ | Old strike jet `strike_jet` ✓ (cheap, fragile; from the hardened airstrip `cn_airstrip`) | Eurofighter-class `fighter` ✓ |
+| Air transport | MV-75-class tiltrotor `tiltrotor` ✓ | Utility helicopter `transport_heli` ✓ | Old transport helicopter `transport_heli` ✓ | NH90-class `transport_heli` ✓ |
+| Fighter / strike | F-35-class `stealth_fighter` ✓ + drone wingmen `wingman_drone` | Light combat jet `fighter` ✓; close-support turboprop `turboprop` ✓ (P3-26c: slow, cheap, strafes with guns and rockets, rearms at the airbase) | Old strike jet `strike_jet` ✓ (cheap, fragile; from the hardened airstrip `cn_airstrip`) | Eurofighter-class `fighter` ✓ |
 | Deception | — | — | Inflatable decoys: the Decoy Deployment power ✓ (`cn_decoy_tank`) | — |
 
 **EU doctrine units** (one per doctrine, chosen at match start): Heavy Armor → breakthrough tank `heavy_mbt`; Air Mobile → air-assault squad `air_assault` (dropped by helicopter: a finished squad is flown from the map edge to the barracks' rally point, P3-12b); Integrated Air Defense → long-range air-defense vehicle `lr_sam` (SAMP/T-class). In the game since P3-12b: `eu_heavy_mbt` (1,700 hp, 130 mm gun, crushes, 1,800 credits), `eu_air_assault` (rifles and anti-tank missiles, 450; walks until air transports exist) and `eu_lr_sam` (120 m anti-air missiles, 1,600). Each needs its doctrine (`requires_unlock`). **Transport helicopters (P3-04b):** each faction's airfield builds one (America and the UAE carry 3 squads, the EU 3, North Korea's old one 2). Infantry board it like an IFV, ride over rivers and cliffs, and get out on the nearest open ground with Unload; shot down, everyone aboard is lost. The EU's air-assault squads ride theirs into battle.
 
 ## Buildings
 
-| Role | America | UAE | North Korea | EU |
+| Role | America | Philippines (former UAE buildings until P3-26c is done) | China (former North Korea buildings) | EU |
 |---|---|---|---|---|
 | HQ | Command HQ `command_hq` ✓ | Command HQ `command_hq` ✓ | Command HQ `command_hq` ✓ | Coalition HQ `command_hq` ✓ |
-| Power | Microreactor `microreactor` ✓ | Solar-gas power plant `power_plant` ✓ | Power plant `power_plant` ✓ | Power station `power_station` ✓ |
+| Power | Microreactor `microreactor` ✓ | Geothermal plant `power_plant` ✓ | Power plant `power_plant` ✓ | Power station `power_station` ✓ |
 | Infantry | Barracks `barracks` ✓ | Barracks `barracks` ✓ | Barracks `barracks` ✓ (more barracks, cheaper squads) | Barracks `barracks` ✓ |
 | Supply drop-off | Logistics hub `logistics_hub` ✓ | Logistics hub `logistics_hub` ✓ | Logistics hub `logistics_hub` ✓ | Logistics hub `logistics_hub` ✓ |
 | Vehicles | Vehicle depot `vehicle_depot` ✓ | Vehicle depot `vehicle_depot` ✓ | Vehicle plant `vehicle_plant` ✓ | Vehicle works `vehicle_works` ✓ |
 | Air | Airbase `airbase` ✓ (rearm pads) | Airbase `airbase` ✓ | Hardened airstrip `airstrip` ✓ | Airbase `airbase` ✓ |
-| Drones | Drone operations center `drone_center` ✓ | Drone industry complex `drone_complex` ✓ | Drone launch site `drone_launch_site` ✓ | Drone center `drone_center` ✓ |
+| Drones | Drone operations center `drone_center` ✓ | Drone hangar `drone_complex` ✓ (coast watch drones) | Drone launch site `drone_launch_site` ✓ | Drone center `drone_center` ✓ |
 | Tech and upgrades | Battle network center `network_center` ✓ (researches Networked Fires: +15% range for rocket artillery and loitering teams) | Defense procurement office `procurement_office` ✓ (off-map orders) | Artillery command post `artillery_post` ✓ (90 m counter-battery radar; researches Massed Fires: +15% range for heavy rockets) | Joint command center `joint_command` ✓ (researches Joint Fires: +15% range for howitzers) |
-| Radar and intel | Space operations center `space_ops` ✓ (sees 120 m) | Intelligence center `intel_center` ✓ (sees 120 m) | Jamming station `ew_station` ✓ (jams drones within 50 m while powered; sees 80 m) | Satellite ground station `sat_station` ✓ (sees 120 m) |
+| Radar and intel | Space operations center `space_ops` ✓ (sees 120 m) | Coast watch center `intel_center` ✓ (sees 120 m) | Jamming station `ew_station` ✓ (jams drones within 50 m while powered; sees 80 m) | Satellite ground station `sat_station` ✓ (sees 120 m) |
 | Special | — | Landing pad: not needed; procurement deliveries land by the office (P3-02e) | Hardened gun position `gun_position` ✓ (a dug-in long-range gun, 2,600 hp) | Field hospital `eu_field_hospital` ✓ (heals infantry within 30 m) |
 | Ground defense | Hardened bunker `bunker` ✓ (can be garrisoned) | Fortified post `fortified_post` ✓ | Trench line `trench_line` ✓, tank obstacles `tank_obstacles` ✓, minefields `minefield` ✓ (engineer-built) | Bunker `bunker` ✓ |
 | Air defense | Long-range air-defense site `sam_site` ✓ | THAAD-class site `sam_site` ✓ (best against missiles) | Air-defense site `sam_site` ✓ | SAMP/T-class site `sam_site` ✓ (shares targets) |
-| Close-in defense | Gun turret `point_defense` ✓ (drones and aircraft) | Laser turret `point_defense` ✓ | Anti-aircraft gun nest `aa_guns` ✓ | Gun-missile turret `point_defense` ✓ |
-| Superweapon | Hypersonic battery `hypersonic_battery` ✓ | Strike package airfield `strike_package` ✓ | Heavy missile site `heavy_missile_site` ✓ | Cruise missile battery `cruise_battery` ✓ |
+| Close-in defense | Gun turret `point_defense` ✓ (drones and aircraft) | Gun turret `point_defense` ✓ (airburst gun) | Anti-aircraft gun nest `aa_guns` ✓ | Gun-missile turret `point_defense` ✓ |
+| Superweapon | Hypersonic battery `hypersonic_battery` ✓ | Air Strike Wing `strike_package` ✓ | Heavy missile site `heavy_missile_site` ✓ | Cruise missile battery `cruise_battery` ✓ |
 
 ## Heroes (P4-10, one per faction; our own designs)
 
@@ -59,8 +59,8 @@ A hero is a single elite unit: commander rank 3 to train, one per player at a ti
 | Faction | Hero | Trained at | Cost | Abilities |
 |---|---|---|---|---|
 | America | Pathfinder Commander (infantry; stealthy, sees stealth, carbine and anti-tank missile) | Barracks | 1500 | EMP Charge (12 m, up to 30 m away, 12 s); Laser Designation (3 guided rockets, 90 m) |
-| North Korea | Artillery Marshal (infantry officer; spotter) | Barracks | 1400 | Rocket Barrage (8 heavy rockets, 150 m); Rally the Troops (30 m: +25% health, reloads 25% faster, 15 s) |
-| UAE | Falcon Command Vehicle (fast wheeled; machine gun and counter-drone gun) | Vehicle depot | 1800 | Drone Swarm (4 strike drones, 100 m); Field Command (25 m: +30% health, reloads 20% faster, 15 s) |
+| China (former North Korea) | Artillery Marshal (infantry officer; spotter) | Barracks | 1400 | Rocket Barrage (8 heavy rockets, 150 m); Rally the Troops (30 m: +25% health, reloads 25% faster, 15 s) |
+| Philippines | Haribon Command Vehicle (fast wheeled; machine gun and counter-drone gun) | Vehicle depot | 1800 | Coastal Strike (3 coastal missiles, 120 m); Bayanihan Rally (25 m: +30% health, reloads 20% faster, 15 s) |
 | EU | Cyber Warfare Command Vehicle (wheeled; machine gun, jamming field) | Vehicle works | 1800 | Blackout (EMP, 18 m, up to 70 m away, 10 s); Cyber Intrusion (hacks a building within 60 m for 30 s) |
 
 ## Superweapons (one per faction, countdown visible to everyone)
@@ -72,8 +72,8 @@ In the game (P3-03): each is a building (5,000 credits, commander rank 3, one pe
 | Faction | Effect | Counterplay |
 |---|---|---|
 | America | One heavy, precise hit with a short warning | Hard to intercept; destroy the battery, or spread out |
-| UAE | Four strike jets fly in from off-map and fire stand-off missiles at a target area | Fighters and air-defense sites can shoot down jets or missiles |
-| North Korea | A heavy ballistic missile that splits into several conventional warheads | Intercept the missile before it splits |
+| Philippines | The Air Strike Wing: four light attack jets fly in from off-map and bomb a target area | Fighters and air-defense sites can shoot down the jets |
+| China (until P3-26d) | A heavy ballistic missile that splits into several conventional warheads | Intercept the missile before it splits |
 | EU | Twelve low-flying cruise missiles, hard to see until close | Short-range air defense near the target |
 
 ## Neutral buildings (capturable)

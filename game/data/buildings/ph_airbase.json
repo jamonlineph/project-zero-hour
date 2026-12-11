@@ -19,6 +19,7 @@
   "produces": [
     "ph_attack_heli",
     "ph_fighter",
+    "ph_turboprop",
     "ph_transport_heli"
   ],
   "_doc": "Aircraft built here come back here to rearm and repair (AirSystem).",

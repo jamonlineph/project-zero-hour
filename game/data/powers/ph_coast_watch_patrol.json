@@ -1,0 +1,11 @@
+{
+  "id": "ph_coast_watch_patrol",
+  "faction": "ph",
+  "name": "Coast Watch Patrol",
+  "tier": 1,
+  "kind": "reveal",
+  "description": "A patrol plane reveals an area for 20 s; it also counts as a spotter.",
+  "cooldown_s": 120,
+  "radius_cm": 3500,
+  "duration_s": 20
+}

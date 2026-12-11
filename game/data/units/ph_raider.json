@@ -2,7 +2,7 @@
   "id": "ph_raider",
   "faction": "ph",
   "role": "light_vehicle",
-  "name": "Desert Raider",
+  "name": "Jungle Patrol Vehicle",
   "armor_class": "light_vehicle",
   "status": "first-pass numbers (P3-02g: cost-efficiency matched to China's, class by class)",
   "max_hp": 390,

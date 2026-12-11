@@ -11,7 +11,7 @@ signal picked(faction: String, command: String)
 ## Three units that show what each faction is about (their build icons).
 const SIGNATURE: Dictionary = {
 	"us": ["us_mbt", "us_recon_drone", "us_stealth_fighter"],
-	"ph": ["ph_swarm_launcher", "ph_sf_team", "ph_dune_hunter"],
+	"ph": ["ph_rocket_artillery", "ph_sf_team", "ph_mbt"],
 	"cn": ["cn_rocket_artillery", "cn_infantry_squad", "cn_ew_vehicle"],
 	"eu": ["eu_heavy_mbt", "eu_medics", "eu_lr_sam"],
 }

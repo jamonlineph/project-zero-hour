@@ -1,0 +1,15 @@
+{
+  "id": "ph_turboprop_rockets",
+  "status": "first-pass stats (P3-26c)",
+  "damage": 80,
+  "damage_type": "high_explosive",
+  "range_cm": 4000,
+  "reload_ms": 900,
+  "projectile": "ballistic",
+  "targets": [
+    "ground"
+  ],
+  "projectile_speed_cm_per_s": 8000,
+  "splash_radius_cm": 400,
+  "ammo": 8
+}

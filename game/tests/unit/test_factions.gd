@@ -124,7 +124,7 @@ func _produced_by(faction: String, unit_id: String) -> bool:
 	return false
 
 
-func test_uae_strike_powers_launch_interceptable_strikes() -> void:
+func test_philippine_strike_powers_launch_interceptable_strikes() -> void:
 	var w := SimWorld.new(29, 256, 256)
 	w.damage_matrix = _content().damage_matrix
 	w.rules = _content().rules
@@ -137,7 +137,7 @@ func test_uae_strike_powers_launch_interceptable_strikes() -> void:
 		p.rank = 5
 		p.credits = 10000
 	var seq: int = 0
-	for power: String in ["ph_drone_swarm", "ph_standoff_strike"]:
+	for power: String in ["ph_turboprop_strike", "ph_coastal_salvo"]:
 		for c: SimCommand in [SimCommand.make_choose_power(power), SimCommand.make_use_power(power, Fx.from_int(180), Fx.from_int(128))]:
 			c.player_id = 1
 			seq += 1
@@ -145,14 +145,14 @@ func test_uae_strike_powers_launch_interceptable_strikes() -> void:
 			c.tick = w.tick
 			w.queue_command(c)
 			w.step()
-	var drones: int = 0
+	var planes: int = 0
 	var missiles: int = 0
 	for id: int in w.entity_ids:
 		var e: SimEntity = w.entities[id]
 		if e.strike != null and e.player_id == 1:
-			if e.def_id == "swarm_drone":
-				drones += 1
-			elif e.def_id == "standoff_missile":
+			if e.def_id == "strike_turboprop":
+				planes += 1
+			elif e.def_id == "coastal_missile":
 				missiles += 1
-	assert_eq(drones, 24, "the drone swarm")
-	assert_eq(missiles, 4, "the stand-off strike")
+	assert_eq(planes, 3, "the turboprop strike")
+	assert_eq(missiles, 4, "the coastal missile salvo")

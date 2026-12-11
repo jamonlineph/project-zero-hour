@@ -2,7 +2,7 @@
   "id": "ph_express_contracts",
   "_doc": "Faster contracted logistics.",
   "faction": "ph",
-  "name": "Express Contracts",
+  "name": "Jeepney Express Routes",
   "scope": "global",
   "cost": 800,
   "research_time_ms": 30000,

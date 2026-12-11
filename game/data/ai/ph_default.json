@@ -57,11 +57,11 @@
     ]
   },
   "power_priority": [
-    "ph_satellite_pass",
-    "ph_drone_swarm",
-    "ph_unlock_guard",
+    "ph_coast_watch_patrol",
+    "ph_turboprop_strike",
+    "ph_unlock_marines",
     "ph_laser_shield",
-    "ph_standoff_strike",
+    "ph_coastal_salvo",
     "ph_unlock_fund",
     "ph_emergency_procurement"
   ],

@@ -63,7 +63,11 @@
     "res://data/weapons/dune_hunter_missile.json",
     "res://data/weapons/cn_long_gun_shell.json",
     "res://data/weapons/eu_gun_105.json",
-    "res://data/weapons/eu_mortar_120.json"
+    "res://data/weapons/eu_mortar_120.json",
+    "res://data/weapons/ph_light_tank_gun.json",
+    "res://data/weapons/ph_coastal_missile.json",
+    "res://data/weapons/ph_turboprop_rockets.json",
+    "res://data/weapons/ph_turboprop_guns.json"
   ],
   "units": [
     "res://data/units/us_mbt.json",
@@ -152,7 +156,8 @@
     "res://data/units/cn_long_range_gun.json",
     "res://data/units/cn_assault_tank.json",
     "res://data/units/eu_wheeled_gun.json",
-    "res://data/units/eu_mortar_carrier.json"
+    "res://data/units/eu_mortar_carrier.json",
+    "res://data/units/ph_turboprop.json"
   ],
   "buildings": [
     "res://data/buildings/us_command_hq.json",
@@ -303,14 +308,15 @@
     "res://data/strikes/heavy_rocket.json",
     "res://data/strikes/strike_jet.json",
     "res://data/strikes/swarm_drone.json",
-    "res://data/strikes/standoff_missile.json",
     "res://data/strikes/precision_shell.json",
     "res://data/strikes/cruise_missile.json",
     "res://data/strikes/hypersonic_missile.json",
     "res://data/strikes/strike_package_jet.json",
     "res://data/strikes/heavy_ballistic_missile.json",
     "res://data/strikes/ph_cargo_flight.json",
-    "res://data/strikes/eu_assault_helicopter.json"
+    "res://data/strikes/eu_assault_helicopter.json",
+    "res://data/strikes/coastal_missile.json",
+    "res://data/strikes/strike_turboprop.json"
   ],
   "powers": [
     "res://data/powers/us_satellite_pass.json",
@@ -324,10 +330,10 @@
     "res://data/powers/cn_gps_jamming.json",
     "res://data/powers/cn_unlock_spotter_officer.json",
     "res://data/powers/cn_decoy_deployment.json",
-    "res://data/powers/ph_satellite_pass.json",
-    "res://data/powers/ph_drone_swarm.json",
-    "res://data/powers/ph_unlock_guard.json",
-    "res://data/powers/ph_standoff_strike.json",
+    "res://data/powers/ph_coast_watch_patrol.json",
+    "res://data/powers/ph_turboprop_strike.json",
+    "res://data/powers/ph_unlock_marines.json",
+    "res://data/powers/ph_coastal_salvo.json",
     "res://data/powers/ph_unlock_fund.json",
     "res://data/powers/eu_air_policing.json",
     "res://data/powers/eu_field_repair.json",

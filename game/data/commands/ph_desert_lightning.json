@@ -1,8 +1,8 @@
 {
   "id": "ph_desert_lightning",
   "faction": "ph",
-  "name": "Desert Lightning Command",
-  "description": "Speed is armor: raiders, IFVs and special-forces teams move 15% faster, and raiders cost 25% less. No howitzers or rocket artillery: the force moves too fast for them. Its own unit: the Dune Hunter, a fast wheeled tank hunter with anti-tank missiles.",
+  "name": "Scout Ranger Command",
+  "description": "Light and quick: patrol vehicles, amphibious assault vehicles and Scout Ranger teams move 15% faster, and patrol vehicles cost 25% less. No howitzers or coastal missile launchers. Its own unit: the Ranger Tank Hunter, a fast patrol vehicle with anti-tank missiles.",
   "upgrades": [
     "ph_lightning_drills"
   ],

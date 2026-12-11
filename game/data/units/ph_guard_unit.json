@@ -2,7 +2,7 @@
   "id": "ph_guard_unit",
   "faction": "ph",
   "role": "elite_infantry",
-  "name": "Presidential Guard Detachment",
+  "name": "Marine Raider Team",
   "armor_class": "infantry",
   "status": "first-pass numbers (P3-02a, docs/design/factions.md: rich and fast)",
   "max_hp": 380,
@@ -16,7 +16,7 @@
     "ph_guard_rifles",
     "ph_at_missile"
   ],
-  "requires_unlock": "ph_unlock_guard",
+  "requires_unlock": "ph_unlock_marines",
   "visual": {
     "model": "res://assets/models/units/ph_guard_unit.glb",
     "icon": "res://assets/icons/units/ph_guard_unit.png"

@@ -2,7 +2,7 @@
   "id": "ph_howitzer",
   "faction": "ph",
   "role": "artillery",
-  "name": "Wheeled Howitzer",
+  "name": "Truck-Mounted Howitzer",
   "armor_class": "light_vehicle",
   "status": "first-pass numbers (P3-02)",
   "_doc": "G6-class: a fast wheeled howitzer.",

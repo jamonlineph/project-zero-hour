@@ -15,8 +15,8 @@
 | Faction | Gatherer | Twist |
 |---|---|---|
 | America | Logistics truck | Self-driving upgrade: +25% speed, no crew to kill |
-| UAE | Contracted truck | A little faster than the others, otherwise the same load and price (since the 2026-11-30 balance pass; it used to carry more, load faster and cost less, which gave the UAE far more income). **Sovereign fund** pays interest on banked credits |
-| North Korea | Logistics truck | Armored: survives harassment better, but slower |
+| Philippines | Supply Jeepney | The normal truck numbers (P3-26c). Until then the UAE's contracted truck was a little faster than the others (since the 2026-11-30 balance pass; before that it carried more, loaded faster and cost less) |
+| China (until P3-26d) | Logistics truck | Armored: survives harassment better, but slower |
 | EU | Logistics truck | Repairs vehicles it drives past |
 
 ## Power (P1-16)
@@ -28,7 +28,7 @@ Buildings have `power` (positive = produces, negative = uses).
 | Consumption above production | Production is 50% slower; radar and powered defenses (lasers, air defense, jammers) switch off |
 | Destroying power plants | A valid strategy |
 
-Every faction uses power. The UAE's solar-gas plants are cheaper but weaker; North Korea's are tougher but use more space.
+Every faction uses power. The Philippines' geothermal plants (the UAE's solar-gas plants until P3-26c) are cheaper but weaker; China's (North Korea's) are tougher but use more space.
 
 ## Neutral capturable buildings (P3-08)
 

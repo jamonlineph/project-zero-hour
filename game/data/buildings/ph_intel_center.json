@@ -1,7 +1,7 @@
 {
   "id": "ph_intel_center",
   "faction": "ph",
-  "name": "Intelligence Center",
+  "name": "Coast Watch Center",
   "description": "Satellite and signals intelligence: sees 120 m around it.",
   "armor_class": "structure",
   "status": "first-pass numbers (P3-02, P3-12)",

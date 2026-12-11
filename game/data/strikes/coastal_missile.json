@@ -1,0 +1,18 @@
+{
+  "id": "coastal_missile",
+  "name": "Coastal Missile",
+  "kind": "missile",
+  "_doc": "The Philippines' coastal missiles (P3-26c): the Coastal Missile Salvo power and the Haribon's Coastal Strike. Air defense can shoot them down.",
+  "max_hp": 120,
+  "speed_cm_per_s": 5500,
+  "radius_cm": 80,
+  "vision_cm": 1500,
+  "payload": {
+    "damage": 450,
+    "damage_type": "anti_tank",
+    "splash_radius_cm": 600,
+    "splash_edge_percent": 40,
+    "count": 1,
+    "spread_cm": 900
+  }
+}

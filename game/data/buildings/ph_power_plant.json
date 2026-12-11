@@ -1,7 +1,7 @@
 {
   "id": "ph_power_plant",
   "faction": "ph",
-  "name": "Solar-Gas Power Plant",
+  "name": "Geothermal Plant",
   "armor_class": "structure",
   "status": "first-pass numbers (P3-02a, docs/design/factions.md: rich and fast)",
   "max_hp": 1100,

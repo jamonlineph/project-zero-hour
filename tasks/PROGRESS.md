@@ -6,6 +6,35 @@ Entries before 2026-12-11 use the old faction ids: `ae` / `ae_` (the UAE, now `p
 
 ---
 
+## 2026-12-11: P3-26c1 Philippine names and data swaps (Claude Code, branch claude/phase-0-wrapup)
+- Done: the `ph` roster now uses the Philippines' names and its simpler changes (ids kept; the id-to-name table is in `docs/design/factions.md`).
+  - Units:
+    - Light Tank: 800 credits, 900 hp, faster, a 105 mm gun.
+    - Coastal Missile Launcher: 200 m anti-tank missiles every 12 s, needs a spotter.
+    - Anti-Drone Gun Truck and Gun Turret: an airburst gun instead of the lasers.
+    - Coast Watch Drone: 150 s flights.
+    - Light Combat Jet: 1,600 credits.
+    - Supply Jeepney: normal truck numbers.
+  - The new Close-Support Turboprop (airbase): strafes with guns and rockets and rearms at home. It uses the jet's model until P3-26e.
+  - Haribon Command Vehicle: Coastal Strike with 3 new `coastal_missile` strikes, plus Bayanihan Rally.
+  - Powers:
+    - Coast Watch Patrol.
+    - Turboprop Strike: 3 new `strike_turboprop` planes.
+    - Coastal Missile Salvo.
+    - Unlock: Marine Raiders.
+  - Renamed buildings: Geothermal Plant, Coast Watch Center, Drone Hangar, Air Strike Wing. Scout Ranger Command (was Desert Lightning).
+  - The unused `standoff_missile` strike was removed. The faction picker shows the coastal launcher, Scout Rangers and light tank. The 9 Spanish strings that named removed things now translate the new names.
+- Tests:
+  - New `test_philippines.gd` (6 tests): the light tank is lighter and cheaper than every main tank; coastal missiles outrange every gun and need a spotter; no lasers left; the turboprop strafes a tank, runs dry, flies home and rearms; the Haribon calls 3 coastal missiles.
+  - `test_pace.gd`: the main-tank rule now covers America, China and the EU. A new light-tank rule: it dies to 3–4 main tanks in 2.5–4.5 s (measured 3.1–3.3), and four light tanks kill a main tank in 4.5–7 s (measured 5.5).
+  - `test_factions.gd`: the Philippine strike powers launch 3 turboprops and 4 coastal missiles.
+  - `test_jets.gd`: the turboprop is in the jet checks.
+  - `tools/run_tests.sh` -> 670 unit tests, 0 failed; smoke tests main, menus, LAN and watch ok. Golden replays unchanged (they use America and China).
+  - `python3 tools/check_repo.py` -> ok.
+- Not verified: balance. The Philippines' strength changes (cheaper light units, no main tank); the AI-vs-AI round-robins come in P3-26f. The computer doesn't build the turboprop yet (AI presets: P3-26f).
+- Next: P3-26c2 (Remittance Office, Reservist Mobilization, Scout Ranger stealth while still, Bayanihan).
+- For the owner: none.
+
 ## 2026-12-11: P3-26a/b China and the Philippines replace North Korea and the UAE: decision, designs and id rename (Claude Code, branch claude/phase-0-wrapup)
 - Done:
   - P3-26a: recorded the owner's change (Q-12) and the full designs and conversion tables for both new factions in `docs/design/factions.md`.

@@ -1,7 +1,7 @@
 {
   "id": "ph_export_armor",
   "faction": "ph",
-  "name": "Export Armor Package",
+  "name": "Add-On Armor Kit",
   "scope": "global",
   "cost": 1500,
   "research_time_ms": 45000,

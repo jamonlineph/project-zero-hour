@@ -1,25 +1,25 @@
 {
   "id": "ph_point_defense",
   "faction": "ph",
-  "name": "Laser Turret",
-  "description": "Burns drones and aircraft out of the sky close to your base.",
+  "name": "Gun Turret",
+  "description": "A fast-firing airburst gun that shoots down drones and aircraft close to your base.",
   "armor_class": "structure",
   "status": "first-pass numbers (P3-02, P3-12)",
   "max_hp": 900,
-  "cost": 900,
+  "cost": 800,
   "footprint_cells": [
     2,
     2
   ],
   "build_time_ms": 10000,
-  "power": -3,
+  "power": -2,
   "vision_cm": 5000,
   "requires": [
     "ph_barracks"
   ],
   "produces": [],
   "weapons": [
-    "pd_laser"
+    "cuas_airburst_gun"
   ],
   "visual": {
     "model": "res://assets/models/buildings/ph_point_defense.glb",

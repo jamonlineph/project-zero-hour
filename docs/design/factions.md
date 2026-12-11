@@ -145,6 +145,35 @@ What changes from the UAE's roster (P3-26c):
 | Desert Lightning Command | **Scout Ranger Command** | light infantry and patrol vehicles |
 | (new) | **Coastal Defense Command** | coastal missiles and air defense |
 
+
+**In the game so far (P3-26c1, 2026-12-11).** The ids stay as they were, so replays, art and tests keep working; only names and numbers changed. Placeholder art (the UAE's models) stays until P3-26e.
+
+| id | Name now | What changed |
+|---|---|---|
+| `ph_at_team` | Anti-Tank Team | name |
+| `ph_sf_team` | Scout Ranger Team | name (stealth while still: P3-26c2) |
+| `ph_guard_unit` | Marine Raider Team | name; unlocked by `ph_unlock_marines` |
+| `ph_raider` | Jungle Patrol Vehicle | name |
+| `ph_ifv` | Amphibious Assault Vehicle | name |
+| `ph_mbt` | Light Tank | 800 credits, 900 hp, 9.5 m/s, a 105 mm gun (`ph_light_tank_gun`) |
+| `ph_howitzer` | Truck-Mounted Howitzer | name |
+| `ph_rocket_artillery` | Coastal Missile Launcher | `ph_coastal_missile`: 330 anti-tank damage, 200 m, every 12 s, needs a spotter |
+| `ph_laser_cuas` | Anti-Drone Gun Truck | the airburst gun instead of the laser; 700 credits |
+| `ph_shorad` | Air Defense Vehicle | name |
+| `ph_recon_drone` | Coast Watch Drone | 150 s flights, 80 m view |
+| `ph_fighter` | Light Combat Jet | 1,600 credits, 600 hp |
+| `ph_turboprop` (new) | Close-Support Turboprop | airbase, 900 credits, strafes with guns and rockets, rearms at home |
+| `ph_transport_heli` | Utility Helicopter | name |
+| `ph_engineer` | Combat Engineer Truck | name (Bayanihan: P3-26c2) |
+| `ph_logistics_truck` | Supply Jeepney | the normal truck numbers |
+| `ph_dune_hunter` | Ranger Tank Hunter | name (Scout Ranger Command's unit) |
+| `ph_hero` | Haribon Command Vehicle | Coastal Strike (3 `coastal_missile`) and Bayanihan Rally |
+| `ph_power_plant`, `ph_intel_center`, `ph_point_defense`, `ph_strike_package` | Geothermal Plant, Coast Watch Center, Gun Turret (airburst gun), Air Strike Wing | names; the turret's gun |
+| `ph_drone_complex` | Drone Hangar | name; builds the coast watch drone (and the swarm truck until P3-26d moves it to China) |
+| `ph_desert_lightning` | Scout Ranger Command | name and text; same bonuses |
+
+Still the UAE's until P3-26c2: the procurement office, the sovereign fund, Emergency Procurement, the Laser Shield and the fund unlock (the Remittance Office, Reservist Mobilization and Unlock: Larger Remittances replace them), and Scout Ranger stealth and Bayanihan. The swarm-drone truck, the Swarm Hunter Team and Swarm Command stay with the Philippines until P3-26d moves them to China, which is also when the Coastal Defense Command arrives.
+
 ## European Union (`eu`): a coalition that adapts
 
 - **Fantasy:** a coalition army of many nations, well equipped and well supplied, that chooses how it fights.

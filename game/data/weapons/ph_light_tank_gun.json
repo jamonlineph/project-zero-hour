@@ -1,0 +1,12 @@
+{
+  "id": "ph_light_tank_gun",
+  "status": "first-pass stats (P3-26c): a 105 mm gun, lighter than the main battle tanks' guns",
+  "damage": 125,
+  "damage_type": "anti_tank",
+  "range_cm": 4500,
+  "reload_ms": 2700,
+  "projectile": "instant",
+  "targets": [
+    "ground"
+  ]
+}

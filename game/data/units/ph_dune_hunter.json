@@ -2,7 +2,7 @@
   "id": "ph_dune_hunter",
   "faction": "ph",
   "role": "tank_destroyer",
-  "name": "Dune Hunter",
+  "name": "Ranger Tank Hunter",
   "armor_class": "light_vehicle",
   "max_hp": 520,
   "cost": 900,

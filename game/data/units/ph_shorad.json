@@ -2,7 +2,7 @@
   "id": "ph_shorad",
   "faction": "ph",
   "role": "anti_air",
-  "name": "Gun-Missile Air Defense",
+  "name": "Air Defense Vehicle",
   "armor_class": "light_vehicle",
   "status": "first-pass numbers (P3-01a)",
   "max_hp": 500,

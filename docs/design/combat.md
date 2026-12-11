@@ -45,6 +45,7 @@ The structures column was cut to four fifths on 2026-12-05 (P4-23, pace below): 
 |---|---|---|
 | A 1v1 on Normal lasts about **12–18 minutes** | Computer vs computer, Normal: Riverside (America vs North Korea) 12.0 min on average over 6 matches (9.8–17.1), Old Frontier (UAE vs EU) 13.8 min (7.2–20.0). Before the change: 9.9 and 15.4 (one 30-minute stalemate) | `tests/tools/ai_matches.gd`, which prints each match's length and first contact and their averages |
 | A main tank dies to **3–4 equal tanks in about 4–6 s** | 6.0–6.5 s with three, 3.1–3.3 s with four (the shots land in 3-second volleys): 4.6–4.9 s on average for every faction's tank | `test_pace.gd` keeps it there |
+| The Philippines' **light tank** (P3-26c) dies to 3–4 main tanks in **about 2.5–4.5 s**; **four light tanks kill a main tank in about 4.5–7 s** | 3.1–3.3 s; 5.5 s (2026-12-11) | `test_pace.gd` |
 | **First contact around minute 3** | Riverside 3.5 min (the river and its two bridges), Old Frontier 1.6 min (scouts meet on the open ground; the main armies meet later) | `ai_matches.gd`: the first shot either side fires |
 
 Computer players attack sooner and more often than most people, so a match against a person runs longer than these. The lever used was the damage buildings take (all damage types alike), because unit fights were already on target and the economy is tied to faction balance; the faction balance was checked after the change (PROGRESS, 2026-12-05).

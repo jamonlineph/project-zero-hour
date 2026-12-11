@@ -1,21 +1,21 @@
 {
   "id": "ph_mbt",
   "faction": "ph",
-  "role": "main_battle_tank",
-  "name": "Main Battle Tank",
+  "role": "light_tank",
+  "name": "Light Tank",
   "armor_class": "heavy_armor",
   "crusher": true,
-  "status": "first-pass numbers (P3-02g: cost-efficiency matched to China's, class by class)",
-  "max_hp": 1150,
-  "cost": 1000,
-  "speed_cm_per_s": 820,
+  "status": "first-pass numbers (P3-26c, docs/design/factions.md: defenders of the islands)",
+  "max_hp": 900,
+  "cost": 800,
+  "speed_cm_per_s": 950,
   "turn_rate_deg_per_s": 100,
   "radius_cm": 310,
   "vision_cm": 5000,
-  "build_time_ms": 15000,
+  "build_time_ms": 12000,
   "requires": [],
   "weapons": [
-    "tank_cannon_120_autoloader"
+    "ph_light_tank_gun"
   ],
   "visual": {
     "model": "res://assets/models/units/ph_mbt.glb",

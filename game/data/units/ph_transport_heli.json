@@ -2,7 +2,7 @@
   "id": "ph_transport_heli",
   "faction": "ph",
   "role": "air_transport",
-  "name": "Transport Helicopter",
+  "name": "Utility Helicopter",
   "armor_class": "aircraft",
   "status": "first-pass numbers (P3-04b)",
   "_doc": "Unarmed transport for 3 squads. Shot down, everyone aboard is lost.",

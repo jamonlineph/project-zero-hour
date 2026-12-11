@@ -2,7 +2,7 @@
   "id": "ph_sf_team",
   "faction": "ph",
   "role": "special_forces",
-  "name": "Special Forces Team",
+  "name": "Scout Ranger Team",
   "armor_class": "infantry",
   "status": "first-pass numbers (P3-02g: cost-efficiency matched to China's, class by class)",
   "max_hp": 320,

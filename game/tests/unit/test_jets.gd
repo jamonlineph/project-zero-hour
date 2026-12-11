@@ -55,7 +55,7 @@ func _jet(w: SimWorld, player: int) -> Array[SimEntity]:
 
 
 func test_jets_and_airfields_are_data() -> void:
-	for pair: Array in [["us_airbase", "us_stealth_fighter"], ["ph_airbase", "ph_fighter"],
+	for pair: Array in [["us_airbase", "us_stealth_fighter"], ["ph_airbase", "ph_fighter"], ["ph_airbase", "ph_turboprop"],
 			["eu_airbase", "eu_fighter"], ["cn_airstrip", "cn_strike_jet"]]:
 		var u: UnitDef = _content().get_unit(pair[1])
 		assert_true(u != null and u.jet and u.flying and u.armor_class == "aircraft", pair[1])
@@ -229,7 +229,7 @@ func test_an_idle_jet_strafes_what_it_finds() -> void:
 
 
 func test_jets_need_a_pass_distance() -> void:
-	for id: String in ["us_stealth_fighter", "ph_fighter", "eu_fighter", "cn_strike_jet"]:
+	for id: String in ["us_stealth_fighter", "ph_fighter", "ph_turboprop", "eu_fighter", "cn_strike_jet"]:
 		var u: UnitDef = _content().get_unit(id)
 		assert_true(u.pass_distance > Fx.from_int(10), "%s passes too close" % id)
 		assert_true(u.turn_rate < Fx.ANGLE_FULL, "%s turns on the spot" % id)

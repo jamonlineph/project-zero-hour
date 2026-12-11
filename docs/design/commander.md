@@ -38,15 +38,15 @@ In the game (P2-09): powers are data in `game/data/powers/`; the Commander butto
 | Rank 3 | Rocket barrage (24 unguided heavy rockets on an area) · GPS jamming (enemy guided weapons scatter in an area for 20 s) · Unlock: artillery spotter officer |
 | Rank 5 | Decoy deployment (6 decoy tanks at a point) · Unlock: hardened gun position |
 
-### UAE
+### Philippines (the former UAE tree, P3-26c)
 
 | Tier | Options |
 |---|---|
-| Rank 1 | Satellite recon pass · Emergency procurement (the next off-map order arrives in half the time) |
-| Rank 3 | Drone swarm strike (24 small drones attack an area) · Laser shield (air-defense sites in an area also shoot down drones and shells for 30 s) · Unlock: presidential guard detachment |
-| Rank 5 | Stand-off missile strike (2 jets fire 4 missiles; interceptable) · Unlock: sovereign fund cap doubled |
+| Rank 1 | Coast Watch Patrol (a patrol plane reveals an area for 20 s and spots for it) · Emergency procurement (until P3-26c2 replaces procurement with the Remittance Office) |
+| Rank 3 | Turboprop Strike (3 turboprops strafe a line) · Laser shield (until P3-26c2: becomes Reservist Mobilization) · Unlock: Marine Raiders |
+| Rank 5 | Coastal Missile Salvo (4 coastal missiles, hard on vehicles; interceptable) · Unlock: sovereign fund cap doubled (until P3-26c2: becomes Unlock: Larger Remittances) |
 
-In the game (P3-02a): satellite pass (`ph_satellite_pass`), drone swarm strike (`ph_drone_swarm`: 24 `swarm_drone` strikes), the presidential guard unlock (`ph_unlock_guard`) and the stand-off strike (`ph_standoff_strike`: 4 `standoff_missile` strikes from the map edge). The sovereign-fund unlock (`ph_unlock_fund`) doubles the fund's cap (P3-02b). Emergency procurement (`ph_emergency_procurement`, kind `procurement_rush`, P3-02e): the next off-map order is flown in in half the time. The laser shield (`ph_laser_shield`, kind `laser_shield`, P3-02f): for 30 s, the UAE's air-defense sites inside a 60 m area also burn down enemy shells, rockets and missiles that come within 35 m of them, and hurt enemy drones there by a quarter of their health a second (`LaserShield`). The AI raises it over its base when enemies come near.
+In the game (P3-26c1): `ph_coast_watch_patrol` (reveal), `ph_turboprop_strike` (3 `strike_turboprop` aircraft, 6 hits each along the run), `ph_unlock_marines` (unit `ph_guard_unit`), `ph_coastal_salvo` (4 `coastal_missile` strikes from the map edge). `ph_emergency_procurement`, `ph_laser_shield` and `ph_unlock_fund` are still the UAE's until P3-26c2. Before P3-26c these were the UAE's satellite pass, 24-drone swarm strike, presidential guard unlock and stand-off missile strike.
 
 ### EU
 
