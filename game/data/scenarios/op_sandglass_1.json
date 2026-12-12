@@ -108,7 +108,7 @@
     "triggers": [
       {
         "at_s": 3,
-        "message": "Command: infantry can take the oil field west of the base. Banked credits earn interest in the sovereign fund."
+        "message": "Command: infantry can take the oil field west of the base. Build remittance offices for a steady income."
       },
       {
         "at_s": 150,

@@ -13,7 +13,7 @@
     "ph_power_plant",
     "ph_airbase",
     "ph_sam_site",
-    "ph_procurement_office",
+    "ph_remittance_office",
     "ph_intel_center"
   ],
   "unit_mix": {
@@ -40,11 +40,12 @@
   "counters": {
     "heavy_armor": [
       "ph_at_team",
+      "ph_rocket_artillery",
       "ph_mbt"
     ],
     "infantry": [
       "ph_ifv",
-      "ph_rocket_artillery"
+      "ph_howitzer"
     ],
     "light_vehicle": [
       "ph_mbt"
@@ -57,13 +58,13 @@
     ]
   },
   "power_priority": [
+    "ph_bayanihan_repairs",
     "ph_coast_watch_patrol",
     "ph_turboprop_strike",
     "ph_unlock_marines",
-    "ph_laser_shield",
+    "ph_reservists",
     "ph_coastal_salvo",
-    "ph_unlock_fund",
-    "ph_emergency_procurement"
+    "ph_unlock_remittances"
   ],
   "research": [
     "ph_export_armor"

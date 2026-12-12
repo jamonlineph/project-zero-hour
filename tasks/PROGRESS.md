@@ -6,6 +6,28 @@ Entries before 2026-12-11 use the old faction ids: `ae` / `ae_` (the UAE, now `p
 
 ---
 
+## 2026-12-12: P3-26c2 Philippine rules: Bayanihan, Remittance Office, Reservists, Scout Ranger stealth (Claude Code, branch claude/phase-0-wrapup)
+- Done: the Philippines' own mechanics replace the UAE's (numbers in `docs/design/factions.md`, "The new rules").
+  - **Bayanihan** (new `BayanihanSystem`, `bayanihan` block in rules.json):
+    - Rifle squads, anti-tank teams, Scout Rangers, Marine Raiders and the engineer truck (`"bayanihan": true`) standing still within 15 m of a building being built or repaired count as one more builder each (`ConstructionSystem`).
+    - Next to a damaged vehicle of their own, each repairs 0.5% of its max health a second.
+    - At most 3 count; moving units and an engineer busy on its own job don't.
+  - **Remittance Office** (`ph_remittance_office`): 1,200 credits, at most 2, pays 40 every 10 s (`IncomeSystem`, new `income_bonus` field); **Unlock: Larger Remittances** makes it 60.
+  - **Scout Rangers** are hidden while they stand still (`stealth_when_still`). `WorldPresence` keeps the stealth system running for such units, or they would never hide again after moving.
+  - **Powers:**
+    - Rank 1: Bayanihan Repairs, 25% back for vehicles and finished buildings in 30 m (`repair_area` with `"buildings": true`).
+    - Rank 3: Reservist Mobilization, 4 rifle squads at the HQ.
+    - The AI preset uses both and builds the office.
+  - **Retired:** the procurement office, cargo flight, Emergency Procurement, Laser Shield and sovereign fund (`sovereign_fund.faction` is now empty). Their code stays; their data moved to `game/tests/fixtures/`, and `test_procurement`, `test_laser_shield` and `test_fund` load it or set the fund rules themselves.
+  - New faction-picker lines for the Philippines. Docs: factions, commander, economy, mechanics, units-and-buildings and the architecture tick order.
+  - Golden replays and the determinism check regenerated: the rules hash changed (no fund faction, the Bayanihan rules are hashed).
+- Tests: new `test_bayanihan.gd` (7) and `test_remittance.gd` (6); `tools/run_tests.sh` -> 683 tests, 0 failed; smoke main, menus, LAN and watch ok; `python3 tools/check_repo.py` -> ok.
+- Not verified: no AI-vs-AI balance runs with the new rules yet (P3-26f). The Remittance Office uses the procurement office's model until P3-26e. The new power names have no Spanish yet (power texts are English-only, as before).
+- Next: P3-26d, China's own content (swarm drones and Swarm Command move to China; the Philippines get the Coastal Defense Command).
+- For the owner: none. CI's speed check failed twice on 58f65f3 (P3-26c1) with every test passing. It was runner noise in how the view scenes are measured, not a slowdown; recorded as P4-26.
+
+---
+
 ## 2026-12-11: P3-26c1 Philippine names and data swaps (Claude Code, branch claude/phase-0-wrapup)
 - Done: the `ph` roster now uses the Philippines' names and its simpler changes (ids kept; the id-to-name table is in `docs/design/factions.md`).
   - Units:

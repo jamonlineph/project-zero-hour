@@ -28,6 +28,10 @@ var abilities: Array[AbilityDef] = []
 ## credits paid to the owner every 10 s, and a healing aura (HealSystem).
 var capture_ticks: int = 0
 var income: int = 0
+## Remittance offices (P3-26c2): income rises by income_bonus_percent once
+## the owner has chosen the income_bonus_unlock power.
+var income_bonus_unlock: String = ""
+var income_bonus_percent: int = 0
 var heal_radius: int = 0
 var heal_percent_per_s: int = 0
 var heal_classes: PackedStringArray = []

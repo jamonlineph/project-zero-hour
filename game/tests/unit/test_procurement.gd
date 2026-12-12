@@ -2,7 +2,9 @@ extends TestCase
 # Philippine procurement (P3-02e): orders at the procurement office cost more
 # (procurement_percent), use no factory time, and a cargo flight drops them
 # off after the delivery time. Shot down on the way, the order is lost.
-# Emergency procurement halves the wait.
+# Emergency procurement halves the wait. No faction has procurement since
+# P3-26c2 (the Philippines' Remittance Office replaced the UAE's office): the
+# mechanic stays, tested with the old office from game/tests/fixtures/.
 
 var _db: ContentDb
 var _seq: int = 0
@@ -12,6 +14,10 @@ func _content() -> ContentDb:
 	if _db == null:
 		_db = ContentDb.new()
 		assert_true(_db.load_all(), ", ".join(_db.errors))
+		BuildingLoader.load_building(_db, "res://tests/fixtures/ph_procurement_office.json")
+		PowerLoader.load_strike(_db, "res://tests/fixtures/ph_cargo_flight.json")
+		PowerLoader.load_power(_db, "res://tests/fixtures/ph_emergency_procurement.json")
+		assert_true(_db.errors.is_empty(), ", ".join(_db.errors))
 	return _db
 
 
@@ -57,7 +63,6 @@ func test_the_office_is_data() -> void:
 	assert_eq(b.procurement_percent, 45)   # 30, then 50 in the 2026-11-30 pass; 45 since the 2026-12-01 recheck (P4-01)
 	assert_eq(b.delivery_ticks, 40 * SimWorld.TICK_RATE)
 	assert_true(_content().get_strike(b.delivery_strike) != null)
-	assert_true(AiPlayer.from_preset(_content(), "ph_default", 1).build_order.has("ph_procurement_office"))
 
 
 func test_an_order_costs_more_and_is_flown_in() -> void:

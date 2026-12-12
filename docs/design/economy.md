@@ -10,7 +10,7 @@
 - Supply sites are finite (for example 30,000 credits each) and placed by the map maker: 1 per base plus 2–4 contested.
 - A gatherer loads 300 credits in 3 s, drives to a drop-off building, and unloads in 2 s.
 - **Rule of thumb:** build the drop-off close to a supply site. The distance is the economy.
-- When sites run dry, income comes from contested sites, capturable oil fields and faction mechanics (the UAE's sovereign fund).
+- When sites run dry, income comes from contested sites, capturable oil fields and faction mechanics (the Philippines' remittance offices).
 
 | Faction | Gatherer | Twist |
 |---|---|---|
@@ -43,12 +43,23 @@ Infantry capture them in 5 s if no enemy infantry contests them.
 | Solar farm | +power |
 | Cell tower | Extends the kill-chain spotting range nearby |
 
-## Sovereign fund (UAE only, P3-12)
+## Remittance offices (Philippines only, P3-26c2)
+
+- Money sent home by Filipinos working abroad: each Remittance Office (`ph_remittance_office`, 1,200 credits, needs the logistics hub) pays 40 credits every 10 s whether you save or spend (`income_per_10s`, paid by `IncomeSystem` like a captured oil field).
+- At most 2 offices. The rank-5 power Unlock: Larger Remittances (`ph_unlock_remittances`) makes each pay 50% more (`income_bonus` in the building's data): 60 every 10 s.
+- An office pays back its price in 5 minutes. Two add 480 credits a minute (720 with the unlock).
+- They replace the UAE's sovereign fund and procurement office (below), which no faction has now.
+
+## Sovereign fund (retired; the UAE's, P3-12)
+
+No faction has it since P3-26c2 (`sovereign_fund.faction` is empty in rules.json). The code stays, tested by `test_fund.gd` with the numbers below set by the test.
 
 - Every minute, unspent credits earn 2% interest, up to 400 credits a minute (a rank-5 unlock doubles the cap).
 - It rewards a healthy economy without making turtling strong: the cap is reached at 20,000 banked credits.
 
-## Procurement (UAE only, P3-12)
+## Procurement (retired; the UAE's, P3-12)
+
+No faction has it since P3-26c2. The code stays, tested by `test_procurement.gd` with the old office, cargo flight and power loaded from `game/tests/fixtures/`.
 
 - The procurement office lists a few top-tier units that can be ordered off-map at +45% cost.
 - A transport aircraft delivers them to a landing pad after 40 s. It can be shot down, and the order is lost.

@@ -7,6 +7,9 @@ extends RefCounted
 ##   can't be seen or targeted by a team unless one of that team's detectors
 ##   ("detection_cm": snipers, recon drones) has it in range, any of that
 ##   team's units is within PROXIMITY, or it fired in the last REVEAL_TICKS.
+## - A unit that is stealthy only while still ("stealth_when_still": the
+##   Philippines' Scout Rangers, P3-26c2) loses it while it has somewhere to
+##   move to, and gets it back once it stops.
 ## - Rebuilt every tick into world.stealth_seen (entity id -> teams that see
 ##   it), derived from hashed state, so it isn't hashed itself.
 
@@ -19,6 +22,8 @@ static func step(world: SimWorld) -> void:
 	world.stealth_seen.clear()
 	for id: int in world.entity_ids:
 		var t: SimEntity = world.entities[id]
+		if t.stealth_when_still:
+			t.stealth = t.mover == null or not t.mover.has_target
 		if not t.stealth or t.dead:
 			continue
 		var teams: Dictionary[int, bool] = {}

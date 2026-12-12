@@ -151,7 +151,7 @@ What changes from the UAE's roster (P3-26c):
 | id | Name now | What changed |
 |---|---|---|
 | `ph_at_team` | Anti-Tank Team | name |
-| `ph_sf_team` | Scout Ranger Team | name (stealth while still: P3-26c2) |
+| `ph_sf_team` | Scout Ranger Team | name; hidden while standing still (`stealth_when_still`, P3-26c2) |
 | `ph_guard_unit` | Marine Raider Team | name; unlocked by `ph_unlock_marines` |
 | `ph_raider` | Jungle Patrol Vehicle | name |
 | `ph_ifv` | Amphibious Assault Vehicle | name |
@@ -164,7 +164,7 @@ What changes from the UAE's roster (P3-26c):
 | `ph_fighter` | Light Combat Jet | 1,600 credits, 600 hp |
 | `ph_turboprop` (new) | Close-Support Turboprop | airbase, 900 credits, strafes with guns and rockets, rearms at home |
 | `ph_transport_heli` | Utility Helicopter | name |
-| `ph_engineer` | Combat Engineer Truck | name (Bayanihan: P3-26c2) |
+| `ph_engineer` | Combat Engineer Truck | name; Bayanihan (P3-26c2) |
 | `ph_logistics_truck` | Supply Jeepney | the normal truck numbers |
 | `ph_dune_hunter` | Ranger Tank Hunter | name (Scout Ranger Command's unit) |
 | `ph_hero` | Haribon Command Vehicle | Coastal Strike (3 `coastal_missile`) and Bayanihan Rally |
@@ -172,7 +172,18 @@ What changes from the UAE's roster (P3-26c):
 | `ph_drone_complex` | Drone Hangar | name; builds the coast watch drone (and the swarm truck until P3-26d moves it to China) |
 | `ph_desert_lightning` | Scout Ranger Command | name and text; same bonuses |
 
-Still the UAE's until P3-26c2: the procurement office, the sovereign fund, Emergency Procurement, the Laser Shield and the fund unlock (the Remittance Office, Reservist Mobilization and Unlock: Larger Remittances replace them), and Scout Ranger stealth and Bayanihan. The swarm-drone truck, the Swarm Hunter Team and Swarm Command stay with the Philippines until P3-26d moves them to China, which is also when the Coastal Defense Command arrives.
+**The new rules (P3-26c2, 2026-12-12).**
+
+- **Bayanihan** (`BayanihanSystem`, `bayanihan` in rules.json): units with `"bayanihan": true` (rifle squads, anti-tank teams, Scout Rangers, Marine Raiders, the engineer truck) that stand still within 15 m of a building a builder is working on count as one more builder each; next to a damaged vehicle of their own, each repairs 0.5% of its max health a second. At most 3 count for one building or vehicle; moving units and an engineer busy on its own job don't count. Infantry don't repair each other.
+- **Remittance Office** (`ph_remittance_office`): 1,200 credits, needs the logistics hub, at most 2. Each pays 40 credits every 10 s (`IncomeSystem`), 60 with **Unlock: Larger Remittances** (`ph_unlock_remittances`, rank 5).
+- **Scout Rangers:** hidden (as stealthy units are, P3-09) while they stand still; seen as soon as they move or fire.
+- **Commander powers:**
+  - Rank 1: **Bayanihan Repairs** (`ph_bayanihan_repairs`, kind `repair_area` with `"buildings": true`) gives your vehicles and finished buildings in a 30 m area 25% of their health back. It takes Emergency Procurement's place.
+  - Rank 3: **Reservist Mobilization** (`ph_reservists`) brings 4 rifle squads to the HQ every 3 minutes. It takes the Laser Shield's place.
+- **Retired:** the procurement office, its cargo flight, Emergency Procurement, the Laser Shield and the sovereign fund (no faction has it: `sovereign_fund.faction` is empty). Their code stays, tested with their old data from `game/tests/fixtures/`.
+- **The faction picker** now reads "Defenders of the islands: light, quick and hard to pin down." / "Light tanks, coastal missiles, Scout Rangers, Bayanihan repairs. No heavy tanks."
+
+The swarm-drone truck, the Swarm Hunter Team and Swarm Command stay with the Philippines until P3-26d moves them to China, which is also when the Coastal Defense Command arrives.
 
 ## European Union (`eu`): a coalition that adapts
 

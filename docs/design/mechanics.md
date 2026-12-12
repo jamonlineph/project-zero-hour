@@ -68,7 +68,8 @@ Status: ✅ built · 🔄 in progress · ⬜ planned
 | Power tree | Spend points on powers and unlocks per faction ([commander.md](commander.md)) | P2-09 | ⬜ |
 | Superweapon | One per faction; a countdown visible to all players; can be intercepted or destroyed | P3-03 | ⬜ |
 | Sub-faction variants | Commands: the standard one and two more per faction, picked before a match; starting upgrades, price changes and ruled-out units (`docs/design/factions.md`, `CommandRules`) | P5-02 | ✅ |
-| Procurement and sovereign fund (UAE) | Off-map unit orders delivered by air; interest on banked credits | P3-02 | ✅ (fund P3-02b, procurement P3-02e: `docs/design/economy.md`) |
+| Procurement and sovereign fund (the UAE's; retired) | Off-map unit orders delivered by air; interest on banked credits | P3-02 | ✅ (fund P3-02b, procurement P3-02e); no faction has them since P3-26c2, code kept and tested (`docs/design/economy.md`) |
+| Remittance offices and Bayanihan (Philippines) | A flat income per office (at most 2); still infantry help build and repair | P3-26c2 | ✅ (`docs/design/economy.md`, `docs/design/factions.md`) |
 
 ## Modes and meta
 

@@ -19,8 +19,8 @@ const SIGNATURE: Dictionary = {
 const STYLE: Dictionary = {
 	"us": ["Expensive and precise: see first, strike from far away.",
 		"Sensors, precision fire, stealth aircraft. Costly units and a slow start."],
-	"ph": ["Rich and fast: buys the best, strikes with drones and special forces.",
-		"The strongest economy, drone swarms, air defense. Few units, costly losses."],
+	"ph": ["Defenders of the islands: light, quick and hard to pin down.",
+		"Light tanks, coastal missiles, Scout Rangers, Bayanihan repairs. No heavy tanks."],
 	"cn": ["Mass and firepower: artillery, jamming and fortifications.",
 		"Cheap infantry, massed rockets, jamming. Slow vehicles, a weak air force."],
 	"eu": ["A coalition: well-rounded, tough, adapts its doctrine.",

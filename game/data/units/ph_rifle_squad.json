@@ -18,5 +18,6 @@
   "visual": {
     "model": "res://assets/models/units/ph_rifle_squad.glb",
     "icon": "res://assets/icons/units/ph_rifle_squad.png"
-  }
+  },
+  "bayanihan": true
 }

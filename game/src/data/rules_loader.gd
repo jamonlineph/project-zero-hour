@@ -33,6 +33,10 @@ static func load_rules(db: ContentDb, path: String) -> void:
 	db.rules.interop_min_types = int(interop.get("min_types", 3))
 	db.rules.interop_reload_percent = clampi(int(interop.get("reload_percent", 0)), 0, 50)
 	db.rules.interop_doubler = str(interop.get("doubled_by", ""))
+	var bay: Dictionary = src.get("bayanihan", {}) if src.get("bayanihan", {}) is Dictionary else {}
+	db.rules.bayanihan_radius = Fx.from_ratio(int(bay.get("radius_cm", 0)), 100)
+	db.rules.bayanihan_max_helpers = clampi(int(bay.get("max_helpers", 0)), 0, 10)
+	db.rules.bayanihan_vehicle_permille = clampi(int(bay.get("vehicle_permille_per_s", 0)), 0, 100)
 	db.start_kit = src.get("start_kit", [])
 	db.start_army = src.get("start_army", {})
 	if src.has("skirmish_credits"):

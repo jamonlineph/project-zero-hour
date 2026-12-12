@@ -1,0 +1,8 @@
+{
+  "id": "ph_unlock_remittances",
+  "faction": "ph",
+  "name": "Unlock: Larger Remittances",
+  "tier": 5,
+  "kind": "unlock",
+  "description": "Each remittance office pays 50% more."
+}

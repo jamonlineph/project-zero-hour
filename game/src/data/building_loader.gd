@@ -40,6 +40,9 @@ static func load_building(db: ContentDb, path: String) -> void:
 			b.weapons.append(w)
 	b.capture_ticks = ContentDb.ms_to_ticks(int(src.get("capture_s", 0)) * 1000) if int(src.get("capture_s", 0)) > 0 else 0
 	b.income = int(src.get("income_per_10s", 0))
+	if src.get("income_bonus", null) is Dictionary:
+		b.income_bonus_unlock = str((src["income_bonus"] as Dictionary).get("unlock", ""))
+		b.income_bonus_percent = int((src["income_bonus"] as Dictionary).get("percent", 0))
 	if src.has("heal_aura") and src["heal_aura"] is Dictionary:
 		var ha: Dictionary = src["heal_aura"]
 		b.heal_radius = Fx.from_ratio(int(ha.get("radius_cm", 0)), 100)

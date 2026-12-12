@@ -1,0 +1,32 @@
+{
+  "id": "ph_remittance_office",
+  "faction": "ph",
+  "name": "Remittance Office",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-26c2, docs/design/factions.md: defenders of the islands)",
+  "_doc": "The Philippines' economy (P3-26c2): money sent home by Filipinos working abroad. Each office pays a flat income every 10 s whether you save or spend (IncomeSystem); at most 2. Replaces the UAE's procurement office and sovereign fund. Placeholder model (the procurement office's) until P3-26e.",
+  "description": "Money sent home from abroad: a steady income whether you save or spend. At most 2.",
+  "max_hp": 1600,
+  "cost": 1200,
+  "footprint_cells": [
+    6,
+    6
+  ],
+  "build_time_ms": 15000,
+  "power": -1,
+  "vision_cm": 4000,
+  "requires": [
+    "ph_logistics_hub"
+  ],
+  "produces": [],
+  "limit": 2,
+  "income_per_10s": 40,
+  "income_bonus": {
+    "unlock": "ph_unlock_remittances",
+    "percent": 50
+  },
+  "visual": {
+    "model": "res://assets/models/buildings/ph_procurement_office.glb",
+    "icon": "res://assets/icons/buildings/ph_procurement_office.png"
+  }
+}

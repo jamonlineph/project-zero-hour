@@ -40,5 +40,7 @@
   "visual": {
     "model": "res://assets/models/units/ph_sf_team.glb",
     "icon": "res://assets/icons/units/ph_sf_team.png"
-  }
+  },
+  "stealth_when_still": true,
+  "bayanihan": true
 }

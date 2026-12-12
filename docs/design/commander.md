@@ -42,11 +42,11 @@ In the game (P2-09): powers are data in `game/data/powers/`; the Commander butto
 
 | Tier | Options |
 |---|---|
-| Rank 1 | Coast Watch Patrol (a patrol plane reveals an area for 20 s and spots for it) · Emergency procurement (until P3-26c2 replaces procurement with the Remittance Office) |
-| Rank 3 | Turboprop Strike (3 turboprops strafe a line) · Laser shield (until P3-26c2: becomes Reservist Mobilization) · Unlock: Marine Raiders |
-| Rank 5 | Coastal Missile Salvo (4 coastal missiles, hard on vehicles; interceptable) · Unlock: sovereign fund cap doubled (until P3-26c2: becomes Unlock: Larger Remittances) |
+| Rank 1 | Coast Watch Patrol (a patrol plane reveals an area for 20 s and spots for it) · Bayanihan Repairs (your vehicles and buildings in an area get 25% of their health back) |
+| Rank 3 | Turboprop Strike (3 turboprops strafe a line) · Reservist Mobilization (4 free rifle squads at the HQ) · Unlock: Marine Raiders |
+| Rank 5 | Coastal Missile Salvo (4 coastal missiles, hard on vehicles; interceptable) · Unlock: Larger Remittances (remittance offices pay 50% more) |
 
-In the game (P3-26c1): `ph_coast_watch_patrol` (reveal), `ph_turboprop_strike` (3 `strike_turboprop` aircraft, 6 hits each along the run), `ph_unlock_marines` (unit `ph_guard_unit`), `ph_coastal_salvo` (4 `coastal_missile` strikes from the map edge). `ph_emergency_procurement`, `ph_laser_shield` and `ph_unlock_fund` are still the UAE's until P3-26c2. Before P3-26c these were the UAE's satellite pass, 24-drone swarm strike, presidential guard unlock and stand-off missile strike.
+In the game (P3-26c1): `ph_coast_watch_patrol` (reveal), `ph_turboprop_strike` (3 `strike_turboprop` aircraft, 6 hits each along the run), `ph_unlock_marines` (unit `ph_guard_unit`), `ph_coastal_salvo` (4 `coastal_missile` strikes from the map edge). Since P3-26c2: `ph_bayanihan_repairs` (kind `repair_area` with `"buildings": true`: 25% back for your vehicles and finished buildings within 30 m), `ph_reservists` (kind `reinforce`: 4 `ph_rifle_squad` at the HQ, every 180 s) and `ph_unlock_remittances` (unlock, used by `ph_remittance_office`). They replaced the UAE's emergency procurement, laser shield and fund unlock, which are test-only data now (`game/tests/fixtures/`). Before P3-26c these were the UAE's satellite pass, 24-drone swarm strike, presidential guard unlock and stand-off missile strike.
 
 ### EU
 

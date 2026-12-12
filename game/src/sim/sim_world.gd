@@ -309,6 +309,7 @@ func step() -> void:
 	ProductionSystem.step(self)
 	Upgrades.step(self)
 	HealSystem.step(self)
+	BayanihanSystem.step(self)
 	GatherSystem.step(self)
 	PathingSystem.step(self)
 	MovementSystem.step(self)

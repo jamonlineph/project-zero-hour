@@ -1,6 +1,8 @@
 extends TestCase
-# The Philippines' sovereign fund (P3-02b): interest on unspent credits once a
-# minute, capped; the rank-5 unlock doubles the cap.
+# The sovereign fund (P3-02b, the UAE's): interest on unspent credits once a
+# minute, capped; the rank-5 unlock doubles the cap. No faction has it since
+# P3-26c2 (the Philippines' Remittance Office replaced it); the mechanic
+# stays, tested here with its old numbers on the "ph" faction.
 
 var _db: ContentDb
 
@@ -9,6 +11,13 @@ func _content() -> ContentDb:
 	if _db == null:
 		_db = ContentDb.new()
 		assert_true(_db.load_all(), ", ".join(_db.errors))
+		_db.rules.fund_faction = "ph"
+		_db.rules.fund_interval_ticks = 60 * SimWorld.TICK_RATE
+		_db.rules.fund_percent = 3
+		_db.rules.fund_cap = 300
+		_db.rules.fund_cap_doubler = "ph_unlock_fund"
+		PowerLoader.load_power(_db, "res://tests/fixtures/ph_unlock_fund.json")
+		assert_true(_db.errors.is_empty(), ", ".join(_db.errors))
 	return _db
 
 
@@ -40,12 +49,18 @@ func _run(w: SimWorld, ticks: int) -> Array[Dictionary]:
 
 
 func test_rules_load_from_data() -> void:
-	var r: SimRules = _content().rules
-	assert_eq(r.fund_faction, "ph")
+	# The game's own data: the numbers load, but no faction has the fund.
+	var db := ContentDb.new()
+	assert_true(db.load_all(), ", ".join(db.errors))
+	var r: SimRules = db.rules
+	assert_eq(r.fund_faction, "")
+	assert_eq(r.fund_cap_doubler, "")
 	assert_eq(r.fund_interval_ticks, 60 * SimWorld.TICK_RATE)
 	assert_eq(r.fund_percent, 3)
 	assert_eq(r.fund_cap, 300)
-	assert_true(_content().powers.has(r.fund_cap_doubler), "the cap-doubling unlock is missing")
+	# The test's setup: the "ph" faction has it, with its old unlock.
+	assert_eq(_content().rules.fund_faction, "ph")
+	assert_true(_content().powers.has(_content().rules.fund_cap_doubler), "the cap-doubling unlock is missing")
 
 
 func test_the_uae_earns_interest_once_a_minute() -> void:

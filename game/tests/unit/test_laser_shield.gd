@@ -1,6 +1,8 @@
 extends TestCase
-# The Philippines' laser shield (P3-02f): for 30 s, air-defense sites inside the
-# power's area also burn down enemy shells and drones that come close.
+# The laser shield (P3-02f, the UAE's): for 30 s, air-defense sites inside the
+# power's area also burn down enemy shells and drones that come close. No
+# faction has it since P3-26c2 (Reservist Mobilization took its place); the
+# mechanic stays, tested with the old power from game/tests/fixtures/.
 
 var _db: ContentDb
 var _seq: int = 0
@@ -10,6 +12,8 @@ func _content() -> ContentDb:
 	if _db == null:
 		_db = ContentDb.new()
 		assert_true(_db.load_all(), ", ".join(_db.errors))
+		PowerLoader.load_power(_db, "res://tests/fixtures/ph_laser_shield.json")
+		assert_true(_db.errors.is_empty(), ", ".join(_db.errors))
 	return _db
 
 

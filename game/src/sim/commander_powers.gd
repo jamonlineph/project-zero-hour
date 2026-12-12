@@ -108,10 +108,14 @@ static func _use(world: SimWorld, c: SimCommand, def: PowerDef) -> bool:
 			UnitCommands.apply(world, patrol)
 		"repair_area":
 			# Field repair (P3-12a): own vehicles in the area get `percent` of
-			# their max hp back at once.
+			# their max hp back at once; with repairs_buildings (Bayanihan
+			# Repairs, P3-26c2) finished buildings too.
 			for t: SimEntity in world.query_radius(x, y, def.radius):
-				if t.player_id == c.player_id and not t.dead and t.building == null \
-						and t.armor_class in ["light_vehicle", "heavy_armor"]:
+				if t.player_id != c.player_id or t.dead:
+					continue
+				var vehicle: bool = t.building == null and t.armor_class in ["light_vehicle", "heavy_armor"]
+				var building: bool = def.repairs_buildings and t.building != null and t.building.built
+				if vehicle or building:
 					t.hp = mini(t.max_hp, t.hp + (t.max_hp * def.percent) / 100)
 		"laser_shield":
 			# Laser shield (P3-02f): air-defense sites in the area also burn

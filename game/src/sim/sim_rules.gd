@@ -21,12 +21,13 @@ var building_kill_xp_percent: int = 50
 var crush_percent_per_s: int = 100
 ## Sovereign fund (P3-02b, FundSystem): the faction that earns interest, how
 ## often, how much of its unspent credits, the most per payment, and the
-## power id that doubles that cap. An empty faction turns it off.
-var fund_faction: String = "ph"
+## power id that doubles that cap. An empty faction turns it off: since
+## P3-26c2 no faction has it (the Philippines' Remittance Office replaced it).
+var fund_faction: String = ""
 var fund_interval_ticks: int = 60 * 15
 var fund_percent: int = 3
 var fund_cap: int = 300
-var fund_cap_doubler: String = "ph_unlock_fund"
+var fund_cap_doubler: String = ""
 ## EU interoperability (P3-12c, InteropSystem): a unit of this faction with
 ## at least interop_min_types different unit types of its own side within
 ## interop_radius (itself included) reloads interop_reload_percent faster;
@@ -36,6 +37,13 @@ var interop_radius: int = 25 * Fx.ONE
 var interop_min_types: int = 3
 var interop_reload_percent: int = 10
 var interop_doubler: String = "eu_unlock_interop"
+## Bayanihan (P3-26c2, BayanihanSystem): units with "bayanihan" standing
+## still within bayanihan_radius help build and repair (each counts as one
+## more builder) and repair vehicles by bayanihan_vehicle_permille of max hp
+## a second each; at most bayanihan_max_helpers per target. 0 radius: off.
+var bayanihan_radius: int = 0
+var bayanihan_max_helpers: int = 0
+var bayanihan_vehicle_permille: int = 0
 
 
 func write_hash(h: SimHash) -> void:
@@ -58,3 +66,7 @@ func write_hash(h: SimHash) -> void:
 		h.add_int(interop_min_types)
 		h.add_int(interop_reload_percent)
 		h.add_string(interop_doubler)
+	if bayanihan_radius > 0:   # hashed only when on, so older rules hash as before
+		h.add_int(bayanihan_radius)
+		h.add_int(bayanihan_max_helpers)
+		h.add_int(bayanihan_vehicle_permille)

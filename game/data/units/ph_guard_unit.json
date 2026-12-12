@@ -20,5 +20,6 @@
   "visual": {
     "model": "res://assets/models/units/ph_guard_unit.glb",
     "icon": "res://assets/icons/units/ph_guard_unit.png"
-  }
+  },
+  "bayanihan": true
 }

@@ -1,0 +1,12 @@
+{
+  "id": "ph_bayanihan_repairs",
+  "faction": "ph",
+  "name": "Bayanihan Repairs",
+  "tier": 1,
+  "kind": "repair_area",
+  "description": "The whole community pitches in: your vehicles and buildings in an area get 25% of their health back.",
+  "cooldown_s": 180,
+  "radius_cm": 3000,
+  "percent": 25,
+  "buildings": true
+}

@@ -18,5 +18,6 @@
   "visual": {
     "model": "res://assets/models/units/ph_at_team.glb",
     "icon": "res://assets/icons/units/ph_at_team.png"
-  }
+  },
+  "bayanihan": true
 }

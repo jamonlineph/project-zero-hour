@@ -224,7 +224,7 @@
     "res://data/buildings/cn_tank_obstacles.json",
     "res://data/buildings/bridge.json",
     "res://data/buildings/cn_airstrip.json",
-    "res://data/buildings/ph_procurement_office.json"
+    "res://data/buildings/ph_remittance_office.json"
   ],
   "maps": [
     "res://data/maps/sandbox/map.json",
@@ -313,7 +313,6 @@
     "res://data/strikes/hypersonic_missile.json",
     "res://data/strikes/strike_package_jet.json",
     "res://data/strikes/heavy_ballistic_missile.json",
-    "res://data/strikes/ph_cargo_flight.json",
     "res://data/strikes/eu_assault_helicopter.json",
     "res://data/strikes/coastal_missile.json",
     "res://data/strikes/strike_turboprop.json"
@@ -334,7 +333,6 @@
     "res://data/powers/ph_turboprop_strike.json",
     "res://data/powers/ph_unlock_marines.json",
     "res://data/powers/ph_coastal_salvo.json",
-    "res://data/powers/ph_unlock_fund.json",
     "res://data/powers/eu_air_policing.json",
     "res://data/powers/eu_field_repair.json",
     "res://data/powers/eu_coalition_artillery.json",
@@ -344,8 +342,9 @@
     "res://data/powers/eu_doctrine_air_mobile.json",
     "res://data/powers/eu_doctrine_air_defense.json",
     "res://data/powers/eu_unlock_interop.json",
-    "res://data/powers/ph_emergency_procurement.json",
-    "res://data/powers/ph_laser_shield.json",
-    "res://data/powers/eu_unlock_second_doctrine.json"
+    "res://data/powers/eu_unlock_second_doctrine.json",
+    "res://data/powers/ph_bayanihan_repairs.json",
+    "res://data/powers/ph_reservists.json",
+    "res://data/powers/ph_unlock_remittances.json"
   ]
 }

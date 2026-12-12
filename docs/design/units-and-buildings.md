@@ -5,7 +5,7 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 - Names here are working names. "X-class" marks a real-world reference and **never appears in the game**.
 - IDs (`us_mbt` and so on) are the data file names in `game/data/units/` and `game/data/buildings/`. Prefixes: `us_` America, `ph_` the Philippines, `cn_` China, `eu_` EU (before 2026-12-11: `ae_` UAE and `kp_` North Korea). Until P3-26c and P3-26d, `ph_` and `cn_` still hold the former UAE and North Korea rosters described below; [factions.md](factions.md) has the new designs.
 - First-pass numbers for the Phase 2 matchup (America vs North Korea) are in [vertical-slice.md](vertical-slice.md). Ids marked ✓ already exist with placeholder art.
-- The UAE's first roster (P3-02a) is in `game/data/` with first-pass numbers: fewer, pricier, faster units. Its raider is simply fast until terrain types exist (P3-02d); the swarm-drone truck came in P3-02c; procurement (the Defense Procurement Office) in P3-02e.
+- The UAE's first roster (P3-02a) is in `game/data/` with first-pass numbers: fewer, pricier, faster units. Its raider is simply fast until terrain types exist (P3-02d); the swarm-drone truck came in P3-02c; procurement (the Defense Procurement Office) in P3-02e, retired in P3-26c2 for the Philippines' Remittance Office.
 - The EU's first roster (P3-12a) is in `game/data/` too: tough, well-rounded units, combat medics and logistics trucks with healing auras (`heal_aura`), and a patrol fighter for the air-policing power. Its three doctrine units arrived in P3-12b (below); the interoperability bonus comes in P3-12c.
 
 ## Units
@@ -35,7 +35,7 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 
 ## Buildings
 
-| Role | America | Philippines (former UAE buildings until P3-26c is done) | China (former North Korea buildings) | EU |
+| Role | America | Philippines (P3-26c) | China (former North Korea buildings) | EU |
 |---|---|---|---|---|
 | HQ | Command HQ `command_hq` ✓ | Command HQ `command_hq` ✓ | Command HQ `command_hq` ✓ | Coalition HQ `command_hq` ✓ |
 | Power | Microreactor `microreactor` ✓ | Geothermal plant `power_plant` ✓ | Power plant `power_plant` ✓ | Power station `power_station` ✓ |
@@ -44,9 +44,9 @@ Rosters as **role × faction** tables. Every faction fills the same roles in its
 | Vehicles | Vehicle depot `vehicle_depot` ✓ | Vehicle depot `vehicle_depot` ✓ | Vehicle plant `vehicle_plant` ✓ | Vehicle works `vehicle_works` ✓ |
 | Air | Airbase `airbase` ✓ (rearm pads) | Airbase `airbase` ✓ | Hardened airstrip `airstrip` ✓ | Airbase `airbase` ✓ |
 | Drones | Drone operations center `drone_center` ✓ | Drone hangar `drone_complex` ✓ (coast watch drones) | Drone launch site `drone_launch_site` ✓ | Drone center `drone_center` ✓ |
-| Tech and upgrades | Battle network center `network_center` ✓ (researches Networked Fires: +15% range for rocket artillery and loitering teams) | Defense procurement office `procurement_office` ✓ (off-map orders) | Artillery command post `artillery_post` ✓ (90 m counter-battery radar; researches Massed Fires: +15% range for heavy rockets) | Joint command center `joint_command` ✓ (researches Joint Fires: +15% range for howitzers) |
+| Tech and upgrades | Battle network center `network_center` ✓ (researches Networked Fires: +15% range for rocket artillery and loitering teams) | Remittance office `remittance_office` ✓ (40 credits every 10 s, at most 2; P3-26c2) | Artillery command post `artillery_post` ✓ (90 m counter-battery radar; researches Massed Fires: +15% range for heavy rockets) | Joint command center `joint_command` ✓ (researches Joint Fires: +15% range for howitzers) |
 | Radar and intel | Space operations center `space_ops` ✓ (sees 120 m) | Coast watch center `intel_center` ✓ (sees 120 m) | Jamming station `ew_station` ✓ (jams drones within 50 m while powered; sees 80 m) | Satellite ground station `sat_station` ✓ (sees 120 m) |
-| Special | — | Landing pad: not needed; procurement deliveries land by the office (P3-02e) | Hardened gun position `gun_position` ✓ (a dug-in long-range gun, 2,600 hp) | Field hospital `eu_field_hospital` ✓ (heals infantry within 30 m) |
+| Special | — | — (the UAE's procurement office is retired, P3-26c2) | Hardened gun position `gun_position` ✓ (a dug-in long-range gun, 2,600 hp) | Field hospital `eu_field_hospital` ✓ (heals infantry within 30 m) |
 | Ground defense | Hardened bunker `bunker` ✓ (can be garrisoned) | Fortified post `fortified_post` ✓ | Trench line `trench_line` ✓, tank obstacles `tank_obstacles` ✓, minefields `minefield` ✓ (engineer-built) | Bunker `bunker` ✓ |
 | Air defense | Long-range air-defense site `sam_site` ✓ | THAAD-class site `sam_site` ✓ (best against missiles) | Air-defense site `sam_site` ✓ | SAMP/T-class site `sam_site` ✓ (shares targets) |
 | Close-in defense | Gun turret `point_defense` ✓ (drones and aircraft) | Gun turret `point_defense` ✓ (airburst gun) | Anti-aircraft gun nest `aa_guns` ✓ | Gun-missile turret `point_defense` ✓ |

@@ -11,5 +11,6 @@
     "damage": 0,
     "damage_type": "high_explosive",
     "count": 1
-  }
+  },
+  "_fixture": "Test-only since P3-26c2: the UAE's retired mechanic, kept so its code stays tested. Not in index.json, not in the game."
 }

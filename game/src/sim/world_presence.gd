@@ -45,7 +45,7 @@ static func bits(e: SimEntity) -> int:
 		present |= STRIKE
 	if e.decoy_of != "":
 		present |= DECOY
-	if e.stealth:
+	if e.stealth or e.stealth_when_still:   # it may hide again once it stops (P3-26c2)
 		present |= STEALTH
 	if e.launcher != null:
 		present |= LAUNCHER

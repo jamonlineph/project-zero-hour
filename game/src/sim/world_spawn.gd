@@ -33,7 +33,9 @@ static func make_unit(world: SimWorld, def: UnitDef, id: int, player_id: int, x:
 		e.drone.fiber_optic = def.fiber_optic
 	e.spotter = def.spotter
 	e.crusher = def.crusher
-	e.stealth = def.stealth
+	e.stealth = def.stealth or def.stealth_when_still
+	e.stealth_when_still = def.stealth_when_still
+	e.bayanihan = def.bayanihan
 	e.detection = def.detection
 	if def.transport_capacity > 0:
 		e.garrison = SimGarrison.new()

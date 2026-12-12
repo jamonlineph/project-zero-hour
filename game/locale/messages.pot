@@ -160,6 +160,10 @@ msgstr ""
 msgid "4 coastal missiles on a point; they hit vehicles hardest. Air defense can shoot them down."
 msgstr ""
 
+#: game/data/powers/ph_reservists.json
+msgid "4 free reservist rifle squads at the HQ."
+msgstr ""
+
 #: game/data/powers/eu_cruise_strike.json
 msgid "4 low-flying cruise missiles on one target. Air defense can shoot them down."
 msgstr ""
@@ -436,6 +440,10 @@ msgstr ""
 msgid "Bayanihan Rally"
 msgstr ""
 
+#: game/data/powers/ph_bayanihan_repairs.json
+msgid "Bayanihan Repairs"
+msgstr ""
+
 #: game/src/ui/gauntlet_menu.gd
 msgid "Beaten"
 msgstr ""
@@ -657,7 +665,7 @@ msgid "Command: infantry can capture the data center. Garrisoned houses around t
 msgstr ""
 
 #: game/data/scenarios/op_sandglass_1.json
-msgid "Command: infantry can take the oil field west of the base. Banked credits earn interest in the sovereign fund."
+msgid "Command: infantry can take the oil field west of the base. Build remittance offices for a steady income."
 msgstr ""
 
 #: game/data/scenarios/op_sandglass_2.json
@@ -844,8 +852,8 @@ msgstr ""
 msgid "Defeat. All units, withdraw."
 msgstr ""
 
-#: game/data/buildings/ph_procurement_office.json
-msgid "Defense Procurement Office"
+#: game/src/ui/faction_picker.gd
+msgid "Defenders of the islands: light, quick and hard to pin down."
 msgstr ""
 
 #: game/src/ui/touch_bar.gd
@@ -964,16 +972,16 @@ msgstr ""
 msgid "EU"
 msgstr ""
 
+#: game/data/powers/ph_unlock_remittances.json
+msgid "Each remittance office pays 50% more."
+msgstr ""
+
 #: game/src/ui/main_menu.gd
 msgid "Easy"
 msgstr ""
 
 #: game/data/units/cn_ew_vehicle.json
 msgid "Electronic Warfare Vehicle"
-msgstr ""
-
-#: game/data/powers/ph_emergency_procurement.json
-msgid "Emergency Procurement"
 msgstr ""
 
 #: game/src/ui/replay_bar.gd
@@ -1106,10 +1114,6 @@ msgstr ""
 
 #: game/data/powers/eu_cyber_defense.json
 msgid "For 30 s your drones and guided weapons ignore jamming and spoofing."
-msgstr ""
-
-#: game/data/powers/ph_laser_shield.json
-msgid "For 30 s, your air-defense sites in the area also burn down enemy shells, rockets, missiles and drones that come within 35 m."
 msgstr ""
 
 #: game/data/buildings/ph_fortified_post.json
@@ -1444,10 +1448,6 @@ msgstr ""
 msgid "Laser Designation"
 msgstr ""
 
-#: game/data/powers/ph_laser_shield.json
-msgid "Laser Shield"
-msgstr ""
-
 #: game/data/operations.json
 msgid "Learn the basics in one short mission: move, build, train troops and attack."
 msgstr ""
@@ -1478,6 +1478,10 @@ msgstr ""
 
 #: game/data/commands/ph_desert_lightning.json
 msgid "Light and quick: patrol vehicles, amphibious assault vehicles and Scout Ranger teams move 15% faster, and patrol vehicles cost 25% less. No howitzers or coastal missile launchers. Its own unit: the Ranger Tank Hunter, a fast patrol vehicle with anti-tank missiles."
+msgstr ""
+
+#: game/src/ui/faction_picker.gd
+msgid "Light tanks, coastal missiles, Scout Rangers, Bayanihan repairs. No heavy tanks."
 msgstr ""
 
 #: game/src/ui/load_menu.gd game/src/ui/main_menu.gd
@@ -1614,6 +1618,10 @@ msgstr ""
 
 #: game/data/upgrades/eu_modular_armor.json
 msgid "Modular Armor"
+msgstr ""
+
+#: game/data/buildings/ph_remittance_office.json
+msgid "Money sent home from abroad: a steady income whether you save or spend. At most 2."
 msgstr ""
 
 #: game/data/units/eu_mortar_carrier.json
@@ -2012,6 +2020,10 @@ msgstr ""
 msgid "Rematch"
 msgstr ""
 
+#: game/data/buildings/ph_remittance_office.json
+msgid "Remittance Office"
+msgstr ""
+
 #: game/src/ui/settings_menu.gd
 msgid "Render scale"
 msgstr ""
@@ -2044,6 +2056,10 @@ msgstr ""
 msgid "Reserve Call-Up"
 msgstr ""
 
+#: game/data/powers/ph_reservists.json
+msgid "Reservist Mobilization"
+msgstr ""
+
 #: game/src/ui/settings_menu.gd
 msgid "Reset"
 msgstr ""
@@ -2058,10 +2074,6 @@ msgstr ""
 
 #: game/data/powers/us_satellite_pass.json
 msgid "Reveal an area for 20 s; it also counts as a spotter for the kill chain."
-msgstr ""
-
-#: game/src/ui/faction_picker.gd
-msgid "Rich and fast: buys the best, strikes with drones and special forces."
 msgstr ""
 
 #: game/data/units/eu_rifle_squad.json game/data/units/ph_rifle_squad.json game/data/units/us_rifle_squad.json
@@ -2504,10 +2516,6 @@ msgstr ""
 msgid "The main force is on the bridge. Well done, commander: the sky is opening."
 msgstr ""
 
-#: game/data/powers/ph_emergency_procurement.json
-msgid "The next off-map order from the procurement office arrives in half the time."
-msgstr ""
-
 #: game/data/scenarios/op_sandglass_1.json
 msgid "The oil is flowing. Now the launch site: it's well defended against aircraft, so go in on the ground."
 msgstr ""
@@ -2536,20 +2544,16 @@ msgstr ""
 msgid "The site is down. Enemy armor is coming for the bridge: hold it!"
 msgstr ""
 
-#: game/data/powers/ph_unlock_fund.json
-msgid "The sovereign fund pays up to twice as much interest each minute."
-msgstr ""
-
-#: game/src/ui/faction_picker.gd
-msgid "The strongest economy, drone swarms, air defense. Few units, costly losses."
-msgstr ""
-
 #: game/data/scenarios/op_long_watch_1.json
 msgid "The supply depot must stand"
 msgstr ""
 
 #: game/src/editor/map_doc.gd
 msgid "The supply site at (%d, %d) can't be reached."
+msgstr ""
+
+#: game/data/powers/ph_bayanihan_repairs.json
+msgid "The whole community pitches in: your vehicles and buildings in an area get 25% of their health back."
 msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json
@@ -2704,8 +2708,8 @@ msgstr ""
 msgid "Unlock: Full Interoperability"
 msgstr ""
 
-#: game/data/powers/ph_unlock_fund.json
-msgid "Unlock: Larger Sovereign Fund"
+#: game/data/powers/ph_unlock_remittances.json
+msgid "Unlock: Larger Remittances"
 msgstr ""
 
 #: game/data/powers/ph_unlock_marines.json
