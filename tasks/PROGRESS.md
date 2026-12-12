@@ -6,6 +6,19 @@ Entries before 2026-12-11 use the old faction ids: `ae` / `ae_` (the UAE, now `p
 
 ---
 
+## 2026-12-12: P3-26d2 Amphibious movement (Claude Code, branch claude/phase-0-wrapup)
+- Done: four units swim now: China's Amphibious Light Tank and Amphibious IFV (`cn_ifv`, renamed from Infantry Fighting Vehicle), and the Philippines' Amphibious Assault Vehicle (`ph_ifv`) and Haribon Command Vehicle (hero). Details in `docs/design/factions.md`, "Amphibious movement (P3-26d2)".
+  - **Data:** units take `"amphibious": true` (`UnitDef.amphibious`, `SimEntity.amphibious`). `rules.json` gets `"amphibious": {"water_speed_percent": 50}`: afloat they move at half speed (`MovementSystem`).
+  - **Their own path grid:** `SimMap` now remembers which cells `block_below` closed as deep water (`is_water`, `is_water_at`, `water_count`). `SimMap.amphibious` is a copy of the vehicles' grid (or the main one) with that water open, made by `make_amphibious()` when the first amphibious unit arrives on a map with water. Every later change (obstacles, buildings, tank obstacles, a collapsed bridge, cleared footprints) is repeated on it, the way `vehicles` works. `SimWorld.amphibious_pathfinder` runs over it, `pathfinder_for` gives it to amphibious units, and `SeparationSystem` pushes them on it. A group order mixing swimmers and tanks gives each its own route, since paths are only shared within one pathfinder.
+  - **Passengers:** `GarrisonSystem.exit_point`: a transport with no open cell beside it lets passengers out on the nearest open ground within 16 cells (32 m), or keeps them aboard if there is none. That also fixes helicopters unloading over water, which used to drop squads into it. A transport destroyed in deep water sinks with everyone aboard (`WorldDamage`, like a helicopter shot down).
+  - **AI:** no new code. Every unit plans its own path, so the computer's amphibious units take the water whenever it is shorter.
+  - **View:** amphibious units over deep water float with the hull 0.35 m under the surface (`GameView.water_level_m`, set in `main.gd` and the menu battle).
+  - Docs: factions.md, mechanics.md (new "Amphibious units" row), units-and-buildings.md, 02-architecture.md (the optional grids).
+- Tests: `tools/run_tests.sh` -> 703 tests, 3 failed before regenerating: the golden replays and the determinism hash (the rules hash now includes the water speed; replays regenerated with `tools/regen_golden_replays.sh`, determinism hash 904065033), and `test_counter_drone`, broken only by a temporary screenshot scenario I added to the data while the suite was reading it. After regenerating and removing that file: `test_replays`, `test_determinism_check`, `test_counter_drone`, `test_amphibious` (11 new tests), `test_transports`, `test_air_transports` -> 32 tests, 0 failed. Smoke main, menus, LAN and watch ok. `python3 tools/check_repo.py` -> ok.
+- Not verified: no AI-vs-AI balance runs with swimming units yet (P3-26f). No wake or splash effects, and the amphibious models are still placeholders (P3-26e). Not tried on a real phone.
+- Next: P3-26e, art and audio for China and the Philippines (models for the new units, invented insignia, voices), or P3-26f, balance runs, campaign text and the store listing.
+- For the owner: none. Design calls made under Q-9: half speed afloat; passengers can't get out more than 32 m from shore; a transport sunk in deep water takes its passengers with it.
+
 ## 2026-12-12: P3-26d1 China's roster, powers, superweapon, hero and Commands (Claude Code, branch claude/phase-0-wrapup)
 - Done: China plays as China now: drones, robots and guided rockets (numbers in `docs/design/factions.md`, "In the game so far (P3-26d1)").
   - **Moved from the Philippines:** the swarm-drone truck (now built at the drone launch site), the Swarm Hunter Team (barracks) and Swarm Command, with ids renamed `ph_` → `cn_`.

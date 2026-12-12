@@ -13,6 +13,10 @@ var _wreck_material: StandardMaterial3D
 var effects: CombatEffects
 ## Terrain height at (x, z) in meters (TerrainView.height_at); flat if unset.
 var ground_height: Callable
+## The map's water surface in meters (MapDef.water_level_cm), or -INF with no
+## water: amphibious units over deep water float on it (P3-26d2).
+var water_level_m: float = -INF
+const FLOAT_DRAFT_M: float = 0.35
 ## Developer videos (`--reveal`): draw every unit, ignoring the fog.
 var reveal_all: bool = false
 var sounds: GameSounds
@@ -70,6 +74,8 @@ func sync(alpha: float) -> void:
 		v.update_from_sim(e, alpha)
 		if ground_height.is_valid():
 			v.position.y = ground_height.call(v.position.x, v.position.z)
+			if e.amphibious:   # afloat: the hull rides a little under the surface
+				v.position.y = maxf(v.position.y, water_level_m - FLOAT_DRAFT_M)
 		v.visible = is_shown(e)
 		if v.visible:
 			v.update_status(e)

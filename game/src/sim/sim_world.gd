@@ -22,6 +22,9 @@ var map: SimMap             ## passability grid (see SimMap)
 var pathfinder: Pathfinder  ## A* over `map`, shared by all movers
 ## Over `map.vehicles` once tank obstacles exist (P3-10b); null until then.
 var vehicle_pathfinder: Pathfinder = null
+## Over `map.amphibious` once an amphibious unit is on a map with deep water
+## (P3-26d2); null until then.
+var amphibious_pathfinder: Pathfinder = null
 ## Stealthy entity id -> teams that can see it this tick (StealthSystem, P3-09).
 var stealth_seen: Dictionary[int, Dictionary] = {}
 var entities: Dictionary[int, SimEntity] = {}
@@ -79,6 +82,7 @@ func set_map(new_map: SimMap) -> void:
 	map = new_map
 	pathfinder = Pathfinder.new(new_map)
 	vehicle_pathfinder = null
+	amphibious_pathfinder = null
 	map_width = new_map.width_cells * SimMap.CELL
 	map_height = new_map.height_cells * SimMap.CELL
 	vision = SimVision.new(map_width, map_height)
@@ -109,6 +113,8 @@ func is_detected(player_id: int, t: SimEntity) -> bool:
 func spawn_unit(def: UnitDef, player_id: int, x: int, y: int, facing: int = 0) -> int:
 	var e: SimEntity = WorldSpawn.make_unit(self, def, _next_id, player_id, x, y, facing)
 	_next_id += 1
+	if e.amphibious and amphibious_pathfinder == null and map.make_amphibious():
+		amphibious_pathfinder = Pathfinder.new(map.amphibious)
 	entities[e.id] = e
 	entity_ids.append(e.id)
 	Upgrades.apply_global(self, e)
@@ -192,8 +198,11 @@ func spawn_building(def: BuildingDef, player_id: int, cx: int, cy: int, built: b
 
 
 ## The pathfinder for a ground unit: ground vehicles get their own once tank
-## obstacles exist (P3-10b); infantry walk through those.
+## obstacles exist (P3-10b); infantry walk through those. Amphibious units
+## (P3-26d2) get one that crosses deep water.
 func pathfinder_for(e: SimEntity) -> Pathfinder:
+	if e.amphibious and amphibious_pathfinder != null:
+		return amphibious_pathfinder
 	if vehicle_pathfinder != null and e.armor_class != "infantry":
 		return vehicle_pathfinder
 	return pathfinder

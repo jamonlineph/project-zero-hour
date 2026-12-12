@@ -4,6 +4,7 @@
   "role": "light_tank",
   "name": "Amphibious Light Tank",
   "armor_class": "heavy_armor",
+  "amphibious": true,
   "max_hp": 850,
   "cost": 750,
   "speed_cm_per_s": 900,

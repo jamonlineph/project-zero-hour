@@ -13,6 +13,8 @@
   "sovereign_fund": {"faction": "", "interval_s": 60, "percent": 3, "cap": 300, "cap_doubled_by": ""},
   "_bayanihan_doc": "Bayanihan (P3-26c2): units with \"bayanihan\": true (the Philippines' infantry and engineers) standing still within radius_cm of a building that a builder is working on count as one more builder each; next to a damaged vehicle of their own each repairs vehicle_permille_per_s of its max hp a second. At most max_helpers per target.",
   "bayanihan": {"radius_cm": 1500, "max_helpers": 3, "vehicle_permille_per_s": 5},
+  "_amphibious_doc": "Amphibious units (P3-26d2): units with \"amphibious\": true cross deep water on a path grid of their own, at water_speed_percent of their land speed while they are over it.",
+  "amphibious": {"water_speed_percent": 50},
   "_interop_doc": "EU interoperability (P3-12c): a unit of this faction with at least min_types different unit types of its own side within radius_cm (itself included) reloads reload_percent faster; doubled by the doubled_by power.",
   "interoperability": {"faction": "eu", "radius_cm": 2500, "min_types": 3, "reload_percent": 10, "doubled_by": "eu_unlock_interop"},
   "_start_kit_doc": "Skirmish starting units: [id pattern ({f} = faction id), dx_m, dy_m] from the start position. dx is mirrored for starts on the east half of the map.",

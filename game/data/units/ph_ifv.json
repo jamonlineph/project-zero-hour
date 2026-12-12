@@ -4,6 +4,7 @@
   "role": "armored_transport",
   "name": "Amphibious Assault Vehicle",
   "armor_class": "light_vehicle",
+  "amphibious": true,
   "status": "first-pass numbers (P3-02g: cost-efficiency matched to China's, class by class)",
   "max_hp": 680,
   "cost": 780,

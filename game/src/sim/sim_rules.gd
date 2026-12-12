@@ -44,6 +44,8 @@ var interop_doubler: String = "eu_unlock_interop"
 var bayanihan_radius: int = 0
 var bayanihan_max_helpers: int = 0
 var bayanihan_vehicle_permille: int = 0
+## Amphibious units (P3-26d2): speed over deep water, percent of their land speed.
+var amphibious_water_speed_percent: int = 100
 
 
 func write_hash(h: SimHash) -> void:
@@ -70,3 +72,5 @@ func write_hash(h: SimHash) -> void:
 		h.add_int(bayanihan_radius)
 		h.add_int(bayanihan_max_helpers)
 		h.add_int(bayanihan_vehicle_permille)
+	if amphibious_water_speed_percent != 100:   # hashed only when set, so older rules hash as before
+		h.add_int(amphibious_water_speed_percent)

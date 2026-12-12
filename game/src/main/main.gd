@@ -144,6 +144,8 @@ func _ready() -> void:
 	game_view.name = "GameView"
 	game_view.setup(world, content)
 	game_view.ground_height = terrain.height_at
+	if map_def.has_water():
+		game_view.water_level_m = map_def.water_level_cm / 100.0
 	game_view.reveal_all = DevCapture.reveal_requested() or viewer != null or watching
 	game_view.local_player_id = local_player
 	add_child(game_view)

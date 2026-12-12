@@ -7,7 +7,7 @@ Four sides: **America, China, the Philippines and the European Union**. The owne
 | ID | Faction | In one line | Playable |
 |---|---|---|---|
 | `us` | America | Expensive and precise: see first, strike from far away | Now (vertical slice) |
-| `cn` | China | Scale and systems: drones, unmanned vehicles, precision rockets, jamming | Now (vertical slice); China's roster since P3-26d1; amphibious movement comes with P3-26d2 |
+| `cn` | China | Scale and systems: drones, unmanned vehicles, precision rockets, jamming | Now (vertical slice); China's roster since P3-26d1; amphibious movement since P3-26d2 |
 | `ph` | Philippines | Defenders of the islands: light forces, coastal missiles, Bayanihan | Now; the Philippine roster since P3-26c |
 | `eu` | European Union | A coalition: well-rounded, tough, adapts its doctrine | Playable since P3-12a (base roster); doctrines since P3-12b; interoperability since P3-12c |
 
@@ -26,7 +26,7 @@ Four sides: **America, China, the Philippines and the European Union**. The owne
 
 ## China (`cn`): scale and systems
 
-Replaces North Korea (owner, 2026-12-11, [Q-12](../../tasks/QUESTIONS.md)). The conversion is backlog task P3-26d: China's roster, powers, superweapon, hero and Commands are in the game since P3-26d1 (2026-12-12; see "In the game so far" below). Still to come: amphibious movement (P3-26d2) and China's own art and sounds (P3-26e).
+Replaces North Korea (owner, 2026-12-11, [Q-12](../../tasks/QUESTIONS.md)). The conversion is backlog task P3-26d: China's roster, powers, superweapon, hero and Commands are in the game since P3-26d1 (2026-12-12; see "In the game so far" below). Amphibious movement followed in P3-26d2 (see "Amphibious movement" below). Still to come: China's own art and sounds (P3-26e).
 
 - **Fantasy:** a huge, modern military-industrial machine that fields more drones and unmanned vehicles than anyone else, and hits from far away once its sensors find you.
 - **Strengths:**
@@ -85,7 +85,7 @@ What changes from North Korea's roster (P3-26d):
 | `cn_swarm_launcher` (was `ph_swarm_launcher`) | Swarm-Drone Truck | built at the drone launch site; launches 5 swarm drones (`cn_swarm_drone`: 30 hp, 30 s of flight) at the nearest ground enemy it sees within 90 m, every 40 s. The drones are real flying units, so lasers, guns and rifles can shoot them down |
 | `cn_swarm_hunters` (was `ph_swarm_hunters`) | Swarm Hunter Team | barracks; Swarm Command's own unit |
 | `cn_robot_squad` (new) | Robot Squad | drone launch site, 175 credits, 180 hp, quick; never gains veterancy (`"veterancy": false`), but its kills still raise the commander's rank |
-| `cn_amphibious_tank` (was `cn_assault_tank`) | Amphibious Light Tank | Amphibious Assault Command's unit: 750 credits, 850 hp, 9 m/s, a light tank gun (`cn_light_tank_gun`) and a machine gun that also hits drones. It swims once P3-26d2 adds water crossing |
+| `cn_amphibious_tank` (was `cn_assault_tank`) | Amphibious Light Tank | Amphibious Assault Command's unit: 750 credits, 850 hp, 9 m/s, a light tank gun (`cn_light_tank_gun`) and a machine gun that also hits drones. Swims across deep water at half speed (P3-26d2) |
 | `cn_long_range_rockets` (was `cn_long_range_gun`) | Long-Range Rocket System | Rocket Force Command's unit: guided rockets (`cn_long_range_rocket`), 260 m, every 16 s, need a spotter |
 | `cn_rocket_artillery` | Guided Rocket Launcher | guided rockets (`cn_guided_rockets`), 160 m, every 12 s, need a spotter; no more scattering heavy rockets |
 | `cn_spotter_officer` | Forward Spotter Team | name (still unlocked at rank 3) |
@@ -97,6 +97,15 @@ What changes from North Korea's roster (P3-26d):
 | `cn_rocket_force` (was `cn_artillery_corps`) | Rocket Force Command | guided rocket launchers −15%, fire control center −25%; rocket launchers and howitzers +15% range (`cn_rocket_targeting`); no strike jets |
 | `cn_amphibious_assault` (was `cn_shock_armor`) | Amphibious Assault Command | IFVs −15%, main battle tanks +15%; IFVs and amphibious light tanks +15% health (`cn_assault_plating`); no infiltrators |
 | `cn_swarm_command` (was `ph_swarm_command`) | Swarm Command | swarm trucks, recon drones and the drone launch site −25%; swarm drones +20% damage (`cn_swarm_tuning`); main battle tanks +20% |
+
+### Amphibious movement (P3-26d2)
+
+Four units are marked `"amphibious": true`: China's **Amphibious Light Tank** and **Amphibious IFV** (`cn_ifv`, renamed from Infantry Fighting Vehicle), and the Philippines' **Amphibious Assault Vehicle** (`ph_ifv`) and the **Haribon Command Vehicle** hero. They cross deep water (the cells below a map's water level) on a path grid of their own, so a river is a shortcut for them while everyone else goes round by a bridge or a ford. Afloat they move at half their land speed (`rules.json` `amphibious.water_speed_percent`). Tank obstacles and buildings still stop them, and a collapsing bridge still takes them down with it.
+
+- **Passengers:** an amphibious IFV carries its two squads across. Unloading on the water puts them on the nearest open ground within 32 m; with no shore that close they stay aboard. A transport destroyed in deep water sinks with everyone aboard, like a helicopter shot down.
+- **The computer** needs no new orders: every unit finds its own route, so its amphibious units take the water when it is shorter.
+- **Look:** they float with the hull just under the surface. Wakes and splashes come with the art pass (P3-26e).
+
 
 - **Commander powers:** Swarm Raid (`cn_swarm_raid`, rank 1: 8 `swarm_drone` strikes from your side of the map) and Precision Rocket Salvo (`cn_precision_salvo`, rank 3: 6 `guided_rocket` strikes on a point your spotters or drones can see) took the places of the reserve call-up and the rocket barrage. Recon Drone Sweep, GPS Jamming, the spotter unlock and Decoy Deployment stay.
 - **Retired:** the minefield, the rocket barrage, the reserve call-up, the heavy ballistic missile and the scattering heavy rocket. The mine code and the scattering-rocket strike stay, tested with their old data from `game/tests/fixtures/`; no faction lays mines now, so the AI's `mines` preset setting is unused.

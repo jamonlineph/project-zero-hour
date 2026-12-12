@@ -97,6 +97,7 @@ static func load_unit(db: ContentDb, path: String) -> void:
 	u.stealth_when_still = bool(src.get("stealth_when_still", false))
 	u.bayanihan = bool(src.get("bayanihan", false))
 	u.veterancy = bool(src.get("veterancy", true))
+	u.amphibious = bool(src.get("amphibious", false))
 	u.detection = Fx.from_ratio(int(src.get("detection_cm", 0)), 100)
 	if src.has("rearm_s"):
 		u.rearm_ticks = ContentDb.ms_to_ticks(int(src["rearm_s"]) * 1000)

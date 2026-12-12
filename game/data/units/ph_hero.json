@@ -4,6 +4,7 @@
   "role": "hero",
   "name": "Haribon Command Vehicle",
   "armor_class": "light_vehicle",
+  "amphibious": true,
   "status": "first-pass numbers (P4-10 heroes, our own designs)",
   "_doc": "The Philippines' hero: an amphibious command vehicle (the haribon is the Philippine eagle) that calls coastal missiles and rallies the force around it.",
   "hero": true,

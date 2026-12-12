@@ -30,8 +30,10 @@ static func apply(world: SimWorld, target: SimEntity, amount: int, damage_type: 
 		return dealt
 	if target.hp <= 0:
 		target.dead = true
-		if target.garrison != null and target.mover != null and target.mover.flying:
-			# Shot down with passengers aboard (P3-04b): nobody gets out.
+		if target.garrison != null and target.mover != null \
+				and (target.mover.flying or world.map.is_water_at(target.x, target.y)):
+			# Shot down with passengers aboard (P3-04b), or sunk in deep water
+			# (an amphibious transport, P3-26d2): nobody gets out.
 			for oid: int in target.garrison.occupants:
 				var o: SimEntity = world.get_entity(oid)
 				if o != null and not o.dead:

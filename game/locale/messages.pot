@@ -312,6 +312,10 @@ msgstr ""
 msgid "Amphibious Assault Vehicle"
 msgstr ""
 
+#: game/data/units/cn_ifv.json
+msgid "Amphibious IFV"
+msgstr ""
+
 #: game/data/units/cn_amphibious_tank.json
 msgid "Amphibious Light Tank"
 msgstr ""
@@ -1360,7 +1364,7 @@ msgstr ""
 msgid "Incoming strike. Take cover."
 msgstr ""
 
-#: game/data/units/cn_ifv.json game/data/units/eu_ifv.json game/data/units/us_ifv.json
+#: game/data/units/eu_ifv.json game/data/units/us_ifv.json
 msgid "Infantry Fighting Vehicle"
 msgstr ""
 

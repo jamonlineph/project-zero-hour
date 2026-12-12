@@ -37,6 +37,8 @@ static func load_rules(db: ContentDb, path: String) -> void:
 	db.rules.bayanihan_radius = Fx.from_ratio(int(bay.get("radius_cm", 0)), 100)
 	db.rules.bayanihan_max_helpers = clampi(int(bay.get("max_helpers", 0)), 0, 10)
 	db.rules.bayanihan_vehicle_permille = clampi(int(bay.get("vehicle_permille_per_s", 0)), 0, 100)
+	var amph: Dictionary = src.get("amphibious", {}) if src.get("amphibious", {}) is Dictionary else {}
+	db.rules.amphibious_water_speed_percent = clampi(int(amph.get("water_speed_percent", 100)), 10, 100)
 	db.start_kit = src.get("start_kit", [])
 	db.start_army = src.get("start_army", {})
 	if src.has("skirmish_credits"):

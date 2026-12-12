@@ -6,7 +6,8 @@ extends RefCounted
 ## be shot, get out next to it with UNLOAD, and are thrown out hurt when it
 ## is destroyed. Transport helicopters (P3-04b) carry infantry over water and
 ## cliffs: passengers get out on the nearest open ground, and die with it if
-## it is shot down (WorldDamage).
+## it is shot down (WorldDamage). Amphibious transports (P3-26d2) do the same
+## over deep water: everyone aboard is lost if one is destroyed there.
 ##
 ## - Infantry given a GARRISON order walk to the structure and go inside once
 ##   within ENTER_RANGE of its walls, if it has room and is theirs or an empty
@@ -102,13 +103,30 @@ static func step(world: SimWorld) -> void:
 			s.player_id = 0
 
 
-## Everyone inside `s` comes out next to it.
+## Everyone inside `s` comes out next to it. A transport with no open ground
+## within reach (out on the water) keeps them aboard.
 static func unload(world: SimWorld, s: SimEntity) -> void:
+	if exit_point(world, s).x < 0:
+		return
 	for oid: int in s.garrison.occupants:
 		var o: SimEntity = world.get_entity(oid)
 		if o != null and not o.dead:
 			_leave(world, o, s)
 	s.garrison.occupants.clear()
+
+
+## Where passengers get out of `s`: the open cell next to it (its door side).
+## A transport with no open cell beside it (over water or cliffs) lets them
+## out on the nearest open ground within Pathfinder.NEAREST_RADIUS cells;
+## (-1, -1) if there is none.
+static func exit_point(world: SimWorld, s: SimEntity) -> Vector2i:
+	var p: Vector2i = world.approach_point(s, s.x, s.y + Fx.from_int(100))
+	if s.building != null or world.map.is_passable(SimMap.cell_coord(p.x), SimMap.cell_coord(p.y)):
+		return p
+	p = world.pathfinder.nearest_open_point(s.x, s.y)
+	if world.map.is_passable(SimMap.cell_coord(p.x), SimMap.cell_coord(p.y)):
+		return p
+	return Vector2i(-1, -1)
 	if s.garrison.neutral:
 		s.player_id = 0
 
@@ -132,8 +150,9 @@ static func _enter(world: SimWorld, e: SimEntity, s: SimEntity) -> void:
 static func _leave(world: SimWorld, e: SimEntity, s: SimEntity) -> void:
 	e.inside_id = 0
 	if s != null:
-		var p: Vector2i = world.approach_point(s, s.x, s.y + Fx.from_int(100))
-		e.x = p.x
-		e.y = p.y
+		var p: Vector2i = exit_point(world, s)
+		if p.x >= 0:
+			e.x = p.x
+			e.y = p.y
 	e.order = SimEntity.Order.IDLE
 	world.events.append({"type": "ungarrisoned", "id": e.id})
