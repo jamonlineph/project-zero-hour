@@ -56,7 +56,7 @@ func test_events_pick_the_right_announcement() -> void:
 	s.play_alert({"type": "rank_up", "player": 2, "rank": 2}, w, 1)
 	assert_true(heard.is_empty(), "another player's promotion was announced")
 	s.play_alert({"type": "rank_up", "player": 1, "rank": 2}, w, 1)
-	s.play_alert({"type": "built", "id": 5, "def_id": "cn_heavy_missile_site", "player": 2}, w, 1)
+	s.play_alert({"type": "built", "id": 5, "def_id": "cn_drone_mothership", "player": 2}, w, 1)
 	s.play_alert({"type": "produced", "id": 6, "def_id": "us_hero", "player": 1, "building": 3}, w, 1)
 	assert_eq(heard, [str(VoiceLines.TEXT["announcer_rank_up"]), str(VoiceLines.TEXT["announcer_superweapon_detected"]),
 		str(VoiceLines.TEXT["announcer_hero_ready"])] as Array[String])

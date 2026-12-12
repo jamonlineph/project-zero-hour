@@ -1,0 +1,23 @@
+{
+  "id": "cn_amphibious_assault",
+  "faction": "cn",
+  "name": "Amphibious Assault Command",
+  "description": "Marines first: IFVs and amphibious light tanks take 15% more damage before they go down, and IFVs cost 15% less. Main battle tanks cost 15% more, and there are no infiltrators. Its own unit: the Amphibious Light Tank, fast and light, with a machine gun that also shoots down drones.",
+  "upgrades": [
+    "cn_assault_plating"
+  ],
+  "cost_percent": {
+    "cn_ifv": -15,
+    "cn_mbt": 15
+  },
+  "banned": [
+    "cn_infiltrators"
+  ],
+  "units": {
+    "cn_amphibious_tank": 2
+  },
+  "ai_mix": {
+    "cn_ifv": 1,
+    "cn_mbt": -1
+  }
+}

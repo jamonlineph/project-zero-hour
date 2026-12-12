@@ -1,7 +1,7 @@
 {
   "id": "cn_massed_fires",
   "faction": "cn",
-  "name": "Massed Fires",
+  "name": "Rocket Ranging",
   "scope": "global",
   "cost": 1400,
   "research_time_ms": 45000,

@@ -2,9 +2,9 @@
   "id": "cn_hero",
   "faction": "cn",
   "role": "hero",
-  "name": "Artillery Marshal",
+  "name": "Joint Operations Commander",
   "armor_class": "infantry",
-  "status": "first-pass numbers (P4-10 heroes, our own designs)",
+  "status": "first-pass numbers (P3-26d1): an infantry officer and spotter who calls guided rockets and drones",
   "_doc": "China's hero: an officer who calls down rocket barrages and drives the troops around him on.",
   "hero": true,
   "requires_rank": 3,
@@ -23,25 +23,24 @@
   ],
   "abilities": [
     {
-      "id": "rocket_barrage",
+      "id": "precision_salvo",
       "kind": "strike",
-      "name": "Rocket Barrage",
-      "description": "Calls 8 heavy rockets on a point the team can see within 150 m. They scatter; air defense can shoot them down.",
+      "name": "Precision Salvo",
+      "description": "Calls 4 guided rockets on a point the team can see within 150 m. Air defense can shoot them down.",
       "range_cm": 15000,
-      "strike": "heavy_rocket",
-      "count": 8,
-      "cooldown_s": 100
+      "strike": "guided_rocket",
+      "count": 4,
+      "cooldown_s": 90
     },
     {
-      "id": "rally_troops",
-      "kind": "rally",
-      "name": "Rally the Troops",
-      "description": "Units within 30 m get a quarter of their health back and reload 25% faster for 15 s.",
-      "radius_cm": 3000,
-      "duration_s": 15,
-      "heal_percent": 25,
-      "reload_percent": 25,
-      "cooldown_s": 60
+      "id": "drone_swarm",
+      "kind": "strike",
+      "name": "Drone Swarm",
+      "description": "Launches 6 strike drones at a point the team can see within 100 m. Air defense can shoot them down.",
+      "range_cm": 10000,
+      "strike": "swarm_drone",
+      "count": 6,
+      "cooldown_s": 80
     }
   ],
   "visual": {

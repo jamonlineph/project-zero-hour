@@ -149,7 +149,7 @@ func test_superweapons_show_their_aim_and_land_big() -> void:
 	var w := _world()
 	var gv: GameView = _view(w)
 	gv.reveal_all = true
-	gv.play_events([{"type": "superweapon_fired", "player": 2, "def_id": "cn_heavy_missile_site",
+	gv.play_events([{"type": "superweapon_fired", "player": 2, "def_id": "cn_drone_mothership",
 		"x": Fx.from_int(80), "y": Fx.from_int(80)}] as Array[Dictionary])
 	assert_eq(gv.marks.targets_shown, 1, "no aim marker for a superweapon")
 	gv.play_events([{"type": "hit", "x": Fx.from_int(80), "y": Fx.from_int(80), "radius": Fx.from_int(15)}] as Array[Dictionary])

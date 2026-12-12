@@ -6,6 +6,49 @@ Entries before 2026-12-11 use the old faction ids: `ae` / `ae_` (the UAE, now `p
 
 ---
 
+## 2026-12-12: P3-26d1 China's roster, powers, superweapon, hero and Commands (Claude Code, branch claude/phase-0-wrapup)
+- Done: China plays as China now: drones, robots and guided rockets (numbers in `docs/design/factions.md`, "In the game so far (P3-26d1)").
+  - **Moved from the Philippines:** the swarm-drone truck (now built at the drone launch site), the Swarm Hunter Team (barracks) and Swarm Command, with ids renamed `ph_` → `cn_`.
+  - **New units and buildings:**
+    - Robot Squad (`cn_robot_squad`, 175 credits): never gains veterancy (new `"veterancy": false` in unit data, `SimEntity.no_veterancy`); its damage still raises the commander's rank.
+    - Unmanned Sentry Post (`cn_sentry_post`): an automatic gun that hits infantry, light vehicles and drones within 35 m. It replaces the minefield.
+    - Drone Mothership (`cn_drone_mothership`), the superweapon: 24 strike drones (`mothership_drone`) that fly from the building itself (new `"from_building": true` ability flag, `StrikeSystem.launch_from`), so air defense on the way can thin them.
+    - The Philippines' Coastal Radar Truck (`ph_radar_truck`), an unarmed spotter that sees 100 m.
+  - **Reworked:**
+    - The assault tank became the Amphibious Light Tank.
+    - The heavy rocket launcher became the Guided Rocket Launcher.
+    - The long-range gun became the Long-Range Rocket System; both rocket units need a spotter.
+    - The hero is the Joint Operations Commander: Precision Salvo (4 guided rockets) and Drone Swarm (6 drones).
+    - Renamed: Forward Spotter Team, Transport Helicopter, Armored Logistics Truck, Fire Control Center and Rocket Ranging.
+  - **Powers:** Swarm Raid (rank 1, 8 drones) and Precision Rocket Salvo (rank 3, 6 guided rockets on a spotted point) replace the reserve call-up and the 24-rocket barrage.
+  - **Commands:**
+    - Rocket Force Command (was the Artillery Corps).
+    - Amphibious Assault Command (was the Shock Armor Corps).
+    - Swarm Command. China now has three.
+    - The Philippines get the Coastal Defense Command.
+  - **AI presets, Gauntlet and picker:**
+    - China's AI builds robot squads and swarm trucks, uses Swarm Raid and lays no mines.
+    - Circuit (Gauntlet) plays China with Swarm Command; Ferryman plays the Philippines with Coastal Defense.
+    - New faction-picker lines for China.
+  - **Retired:** the minefield, rocket barrage, reserve call-up, heavy ballistic missile and scattering heavy rocket. The mine code and the heavy rocket stay, tested with their old data from `game/tests/fixtures/`.
+  - **Tests adapted to the design change, none weakened:**
+    - The mine tests load the fixture, and the AI mine test uses a test-only preset that lays three.
+    - The rally tests use the Philippine hero's Bayanihan Rally.
+    - The power tests cover Swarm Raid, Precision Salvo and the Philippine reservists.
+    - The superweapon tests check 24 drones starting at the mothership.
+    - The Command tests expect China's three Commands.
+    - The turtle personality's list of China's defenses includes the sentry post.
+  - **Other:**
+    - Spanish for the renamed Commands, the hero and the superweapon.
+    - Docs: factions (the old North Korea and UAE designs are gone; git history has them), commander, units-and-buildings, mechanics, ai-opponent and the architecture's strike notes.
+    - Golden replays and the determinism check regenerated: China's units, weapons and powers changed, so the replays' hashes changed.
+- Tests: new `test_china.gd` (8). `tools/run_tests.sh` -> 692 tests, 1 failed: the turtle personality's list of China's defenses now includes the sentry post, as it should. I added the post to that test's expected list; `test_personalities` -> 7 tests, 0 failed. Smoke main, menus, LAN and watch ok. `python3 tools/check_repo.py` -> ok.
+- Not verified: no AI-vs-AI balance runs for China's new roster yet (P3-26f). The robot squad, sentry post, mothership and radar truck use placeholder models from other units until P3-26e. The amphibious units don't swim yet (P3-26d2).
+- Next: P3-26d2, amphibious movement (a water path grid for amphibious units), or P3-26e, art and audio for both new factions.
+- For the owner: none. One design call, made under Q-9: China keeps three Commands rather than dropping one, because Swarm Command came over from the UAE and the plan you approved gave China all three.
+
+---
+
 ## 2026-12-12: P3-26c2 Philippine rules: Bayanihan, Remittance Office, Reservists, Scout Ranger stealth (Claude Code, branch claude/phase-0-wrapup)
 - Done: the Philippines' own mechanics replace the UAE's (numbers in `docs/design/factions.md`, "The new rules").
   - **Bayanihan** (new `BayanihanSystem`, `bayanihan` block in rules.json):

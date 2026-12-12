@@ -8,7 +8,7 @@ extends TestCase
 const MARKED: Array[String] = [
 	"us_mbt", "cn_mbt", "us_engineer", "us_ifv", "cn_howitzer", "ph_mbt", "eu_heavy_mbt", "us_shorad", "eu_mortar_carrier",
 	"us_logistics_truck", "us_rocket_artillery", "cn_ew_vehicle", "ph_ifv", "cn_light_truck", "ph_hero", "eu_apc",
-	"eu_howitzer", "eu_cuas_truck", "ph_shorad", "eu_lr_sam", "us_strike_launcher", "cn_long_range_gun", "eu_wheeled_gun",
+	"eu_howitzer", "eu_cuas_truck", "ph_shorad", "eu_lr_sam", "us_strike_launcher", "cn_long_range_rockets", "eu_wheeled_gun",
 	"us_attack_heli", "cn_transport_heli", "us_heavy_gunship", "us_tiltrotor",
 	"us_stealth_fighter", "ph_fighter", "cn_strike_jet", "eu_patrol_fighter",
 ]
@@ -17,9 +17,9 @@ const MARKED: Array[String] = [
 const TRUCK_PARTS: Dictionary = {
 	"ph_shorad": "rack_0", "cn_shorad": "rack_0", "eu_shorad": "radar_panel",
 	"us_strike_launcher": "tube_cap", "ph_howitzer": "spade_0", "eu_howitzer": "muzzle_brake",
-	"cn_long_range_gun": "spade_arm_0", "eu_lr_sam": "canister_3", "eu_cuas_truck": "gun_1",
+	"cn_long_range_rockets": "spade_arm_0", "eu_lr_sam": "canister_3", "eu_cuas_truck": "gun_1",
 	"eu_apc": "troop_glacis", "us_laser_cuas": "laser_mast", "cn_ew_vehicle": "ew_array_bar",
-	"us_rocket_artillery": "pod_1", "ph_swarm_launcher": "launcher_face", "us_logistics_truck": "crate_top_1",
+	"us_rocket_artillery": "pod_1", "cn_swarm_launcher": "launcher_face", "us_logistics_truck": "crate_top_1",
 }
 
 var _db: ContentDb
@@ -158,7 +158,7 @@ func test_role_mounts_break_the_truck_outline() -> void:
 	assert_true(_box(sam, "rack_1").end.x > _box(sam, "body").end.x + 0.3, "the SAM racks sit inside the body")
 	sam.free()
 	# Howitzers: the barrel reaches past the cab (the model faces +Z).
-	for id: String in ["ph_howitzer", "eu_howitzer", "cn_long_range_gun"]:
+	for id: String in ["ph_howitzer", "eu_howitzer", "cn_long_range_rockets"]:
 		var gun: Node3D = _model(id)
 		var muzzle: Vector3 = _to_model(gun, gun.find_child("muzzle_0", true, false)).origin
 		assert_true(muzzle.z > _box(gun, "cab").end.z, "%s's barrel doesn't reach past the cab" % id)

@@ -2,7 +2,7 @@
   "id": "cn_transport_heli",
   "faction": "cn",
   "role": "air_transport",
-  "name": "Old Transport Helicopter",
+  "name": "Transport Helicopter",
   "armor_class": "aircraft",
   "status": "first-pass numbers (P3-04b)",
   "_doc": "Cheap, slow and fragile; carries 2 squads.",

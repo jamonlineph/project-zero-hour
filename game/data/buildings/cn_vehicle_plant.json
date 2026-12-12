@@ -25,8 +25,8 @@
     "cn_shorad",
     "cn_light_truck",
     "cn_rocket_artillery",
-    "cn_long_range_gun",
-    "cn_assault_tank"
+    "cn_long_range_rockets",
+    "cn_amphibious_tank"
   ],
   "visual": {
     "model": "res://assets/models/buildings/cn_vehicle_plant.glb",

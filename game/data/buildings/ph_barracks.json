@@ -20,8 +20,7 @@
     "ph_rifle_squad",
     "ph_at_team",
     "ph_sf_team",
-    "ph_guard_unit",
-    "ph_swarm_hunters"
+    "ph_guard_unit"
   ],
   "visual": {
     "model": "res://assets/models/buildings/ph_barracks.glb",

@@ -30,13 +30,15 @@ In the game (P2-09): powers are data in `game/data/powers/`; the Commander butto
 | Rank 3 | Drone-wingman patrol (2 unmanned jets guard an area for 60 s) · Cyberattack (enemy minimap and radar off for 30 s) · Unlock: special recon team |
 | Rank 5 | Stealth-bomber glide-bomb strike (line of 6 bombs; interceptable) · Unlock: self-driving logistics upgrade |
 
-### North Korea
+### China (the former North Korean tree, P3-26d1)
 
 | Tier | Options |
 |---|---|
-| Rank 1 | Recon drone sweep (a drone flies a path revealing the ground) · Reserve call-up (3 free infantry squads at the HQ) |
-| Rank 3 | Rocket barrage (24 unguided heavy rockets on an area) · GPS jamming (enemy guided weapons scatter in an area for 20 s) · Unlock: artillery spotter officer |
-| Rank 5 | Decoy deployment (6 decoy tanks at a point) · Unlock: hardened gun position |
+| Rank 1 | Recon Drone Sweep (a drone flies a path revealing the ground) · Swarm Raid (8 strike drones dive on a point; interceptable) |
+| Rank 3 | Precision Rocket Salvo (6 guided rockets on a point your drones or spotters see; interceptable) · GPS Jamming (enemy guided weapons scatter in an area for 20 s) · Unlock: Forward Spotter Team |
+| Rank 5 | Decoy Deployment (6 decoy tanks at a point) · Unlock: hardened gun position (design only, not in the game yet) |
+
+In the game (P3-26d1): `cn_swarm_raid` (8 `swarm_drone` strikes from your side of the map, every 150 s) and `cn_precision_salvo` (6 `guided_rocket` strikes, `needs_spotted`, every 180 s) took the places of North Korea's reserve call-up (3 free squads) and rocket barrage (24 scattering heavy rockets), which are gone: the barrage was too close to another game's China. `cn_drone_sweep`, `cn_gps_jamming`, `cn_unlock_spotter_officer` (the Forward Spotter Team) and `cn_decoy_deployment` stay.
 
 ### Philippines (the former UAE tree, P3-26c)
 
@@ -76,3 +78,4 @@ Spending the starting point on a doctrine means rank 1's other powers wait for r
 - The effect resolves as interceptable sim entities where that makes sense.
 - Building a second superweapon site is not allowed (limit 1).
 - In the game since P3-03; see [units-and-buildings.md](units-and-buildings.md#superweapons-one-per-faction-countdown-visible-to-everyone).
+- China's Drone Mothership (P3-26d1) launches its 24 strike drones from the building itself (`"from_building": true` on the ability, `StrikeSystem.launch_from`), not from the map edge, so air defense between the mothership and the target can thin the swarm.

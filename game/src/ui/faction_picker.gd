@@ -12,7 +12,7 @@ signal picked(faction: String, command: String)
 const SIGNATURE: Dictionary = {
 	"us": ["us_mbt", "us_recon_drone", "us_stealth_fighter"],
 	"ph": ["ph_rocket_artillery", "ph_sf_team", "ph_mbt"],
-	"cn": ["cn_rocket_artillery", "cn_infantry_squad", "cn_ew_vehicle"],
+	"cn": ["cn_swarm_launcher", "cn_rocket_artillery", "cn_robot_squad"],
 	"eu": ["eu_heavy_mbt", "eu_medics", "eu_lr_sam"],
 }
 ## How each plays (docs/design/factions.md), in two short lines.
@@ -21,8 +21,8 @@ const STYLE: Dictionary = {
 		"Sensors, precision fire, stealth aircraft. Costly units and a slow start."],
 	"ph": ["Defenders of the islands: light, quick and hard to pin down.",
 		"Light tanks, coastal missiles, Scout Rangers, Bayanihan repairs. No heavy tanks."],
-	"cn": ["Mass and firepower: artillery, jamming and fortifications.",
-		"Cheap infantry, massed rockets, jamming. Slow vehicles, a weak air force."],
+	"cn": ["Scale and systems: drones, robots and guided rockets.",
+		"Swarm drones, robot squads, jamming, rockets that hit what drones see. Few heavy tanks."],
 	"eu": ["A coalition: well-rounded, tough, adapts its doctrine.",
 		"Tough tanks, the best repair, strong air defense. Slow to mass up."],
 }

@@ -1,0 +1,29 @@
+{
+  "id": "cn_sentry_post",
+  "faction": "cn",
+  "name": "Unmanned Sentry Post",
+  "description": "An automatic machine gun on a mast: it shoots infantry, light vehicles and drones that come within 35 m.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-26d1): replaces the minefield",
+  "max_hp": 900,
+  "cost": 450,
+  "footprint_cells": [
+    2,
+    2
+  ],
+  "build_time_ms": 8000,
+  "power": -1,
+  "vision_cm": 4500,
+  "requires": [
+    "cn_barracks"
+  ],
+  "produces": [],
+  "weapons": [
+    "raider_hmg"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/cn_aa_guns.glb",
+    "icon": "res://assets/icons/buildings/cn_aa_guns.png"
+  },
+  "_visual_doc": "Placeholder: the gun nest's model until P3-26e."
+}

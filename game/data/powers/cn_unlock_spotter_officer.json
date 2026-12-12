@@ -1,9 +1,9 @@
 {
   "id": "cn_unlock_spotter_officer",
   "faction": "cn",
-  "name": "Unlock: Artillery Spotter Officer",
+  "name": "Unlock: Forward Spotter Team",
   "tier": 3,
   "kind": "unlock",
-  "description": "Barracks can train the artillery spotter officer.",
+  "description": "Barracks can train the forward spotter team.",
   "unit": "cn_spotter_officer"
 }

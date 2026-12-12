@@ -128,7 +128,7 @@ game/assets/icons/buildings/cn_command_hq.png,Project Zero Hour contributors,"bl
 game/assets/icons/buildings/cn_drone_launch_site.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_drone_launch_site)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/cn_ew_station.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_ew_station)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/cn_gun_position.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_gun_position)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/buildings/cn_heavy_missile_site.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_heavy_missile_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/buildings/cn_drone_mothership.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_drone_mothership)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/cn_logistics_hub.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_logistics_hub)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/cn_minefield.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_minefield)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/buildings/cn_power_plant.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_power_plant)",CC-BY-SA-4.0,script,placeholder
@@ -170,9 +170,9 @@ game/assets/icons/units/ph_rifle_squad.png,Project Zero Hour contributors,"blend
 game/assets/icons/units/ph_rocket_artillery.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_rocket_artillery)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/ph_sf_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_sf_team)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/ph_shorad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_shorad)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/ph_swarm_drone.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_swarm_drone)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/ph_swarm_hunters.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_swarm_hunters)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/ph_swarm_launcher.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_swarm_launcher)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/cn_swarm_drone.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_swarm_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/cn_swarm_hunters.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_swarm_hunters)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/cn_swarm_launcher.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_swarm_launcher)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/ph_transport_heli.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_transport_heli)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/eu_air_assault.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_air_assault)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/eu_apc.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_apc)",CC-BY-SA-4.0,script,placeholder
@@ -197,7 +197,7 @@ game/assets/icons/units/eu_rifle_squad.png,Project Zero Hour contributors,"blend
 game/assets/icons/units/eu_shorad.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_shorad)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/eu_transport_heli.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_transport_heli)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/eu_wheeled_gun.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_wheeled_gun)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/cn_assault_tank.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_assault_tank)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/cn_amphibious_tank.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_amphibious_tank)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/cn_at_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_at_team)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/cn_engineer.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_engineer)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/cn_ew_vehicle.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_ew_vehicle)",CC-BY-SA-4.0,script,placeholder
@@ -209,7 +209,7 @@ game/assets/icons/units/cn_infiltrators.png,Project Zero Hour contributors,"blen
 game/assets/icons/units/cn_light_truck.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_light_truck)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/cn_logistics_truck.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_logistics_truck)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/cn_loitering_team.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_loitering_team)",CC-BY-SA-4.0,script,placeholder
-game/assets/icons/units/cn_long_range_gun.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_long_range_gun)",CC-BY-SA-4.0,script,placeholder
+game/assets/icons/units/cn_long_range_rockets.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_long_range_rockets)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/cn_mbt.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_mbt)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/cn_recon_drone.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_recon_drone)",CC-BY-SA-4.0,script,placeholder
 game/assets/icons/units/cn_rocket_artillery.png,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_rocket_artillery)",CC-BY-SA-4.0,script,placeholder
@@ -277,7 +277,7 @@ game/assets/models/buildings/cn_command_hq.glb,Project Zero Hour contributors,"b
 game/assets/models/buildings/cn_drone_launch_site.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_drone_launch_site)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/cn_ew_station.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_ew_station)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/cn_gun_position.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_gun_position)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/buildings/cn_heavy_missile_site.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_heavy_missile_site)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/buildings/cn_drone_mothership.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_drone_mothership)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/cn_logistics_hub.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_logistics_hub)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/cn_minefield.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_minefield)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/buildings/cn_power_plant.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_power_plant)",CC-BY-SA-4.0,script,placeholder
@@ -319,9 +319,9 @@ game/assets/models/units/ph_rifle_squad.glb,Project Zero Hour contributors,"blen
 game/assets/models/units/ph_rocket_artillery.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_rocket_artillery)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/ph_sf_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_sf_team)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/ph_shorad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_shorad)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/ph_swarm_drone.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_swarm_drone)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/ph_swarm_hunters.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_swarm_hunters)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/ph_swarm_launcher.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_swarm_launcher)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/cn_swarm_drone.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_swarm_drone)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/cn_swarm_hunters.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_swarm_hunters)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/cn_swarm_launcher.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_swarm_launcher)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/ph_transport_heli.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: ph_transport_heli)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/eu_air_assault.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_air_assault)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/eu_apc.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_apc)",CC-BY-SA-4.0,script,placeholder
@@ -346,7 +346,7 @@ game/assets/models/units/eu_rifle_squad.glb,Project Zero Hour contributors,"blen
 game/assets/models/units/eu_shorad.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_shorad)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/eu_transport_heli.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_transport_heli)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/eu_wheeled_gun.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: eu_wheeled_gun)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/cn_assault_tank.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_assault_tank)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/cn_amphibious_tank.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_amphibious_tank)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/cn_at_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_at_team)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/cn_engineer.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_engineer)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/cn_ew_vehicle.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_ew_vehicle)",CC-BY-SA-4.0,script,placeholder
@@ -358,7 +358,7 @@ game/assets/models/units/cn_infiltrators.glb,Project Zero Hour contributors,"ble
 game/assets/models/units/cn_light_truck.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_light_truck)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/cn_logistics_truck.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_logistics_truck)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/cn_loitering_team.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_loitering_team)",CC-BY-SA-4.0,script,placeholder
-game/assets/models/units/cn_long_range_gun.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_long_range_gun)",CC-BY-SA-4.0,script,placeholder
+game/assets/models/units/cn_long_range_rockets.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_long_range_rockets)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/cn_mbt.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_mbt)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/cn_recon_drone.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_recon_drone)",CC-BY-SA-4.0,script,placeholder
 game/assets/models/units/cn_rocket_artillery.glb,Project Zero Hour contributors,"blender/build_assets.py (procedural, spec: cn_rocket_artillery)",CC-BY-SA-4.0,script,placeholder

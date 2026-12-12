@@ -13,6 +13,13 @@ func _content() -> ContentDb:
 	if _db == null:
 		_db = ContentDb.new()
 		assert_true(_db.load_all(), ", ".join(_db.errors))
+		# No faction lays mines since P3-26d1; the mine code keeps its tests with the
+		# retired minefield (a fixture) and a test-only preset that lays three.
+		BuildingLoader.load_building(_db, "res://tests/fixtures/cn_minefield.json")
+		assert_true(_db.errors.is_empty(), ", ".join(_db.errors))
+		var preset: Dictionary = (_db.ai_presets["cn_default"] as Dictionary).duplicate(true)
+		preset["mines"] = {"def": "cn_minefield", "count": 3}
+		_db.ai_presets["test_cn_mines"] = preset
 	return _db
 
 
@@ -153,13 +160,13 @@ func test_minefields_go_ahead_of_the_base_until_the_preset_count() -> void:
 	assert_eq(AiArmy.mine_to_lay("", 3, [hq] as Array[SimEntity]), "", "a preset without mines laid one")
 
 
-func test_the_north_korean_ai_lays_mines_once_its_base_is_up() -> void:
+func test_an_ai_with_mines_lays_them_once_its_base_is_up() -> void:
 	var w := _world()
 	w.get_player(2).credits = 5000
 	var hq := _building(w, "cn_command_hq", 2, 40, 120)
 	_building(w, "cn_barracks", 2, 40, 96)
 	w.get_entity(w.spawn_unit(_content().get_unit("cn_engineer"), 2, Fx.from_int(52), Fx.from_int(120)))
-	var ai: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2)
+	var ai: AiPlayer = AiPlayer.from_preset(_content(), "test_cn_mines", 2)
 	assert_eq(ai.mine_def, "cn_minefield")
 	ai.build_order = PackedStringArray()   # the base is "done"
 	ai.superweapon = ""
@@ -167,7 +174,7 @@ func test_the_north_korean_ai_lays_mines_once_its_base_is_up() -> void:
 	assert_eq(built.size(), 1, "the AI didn't lay a minefield")
 	assert_eq((built[0] as SimCommand).def_id, "cn_minefield")
 	assert_true((built[0] as SimCommand).target_x > hq.x)
-	var rusher: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2, "normal", "rusher")
+	var rusher: AiPlayer = AiPlayer.from_preset(_content(), "test_cn_mines", 2, "normal", "rusher")
 	assert_eq(rusher.mine_count, 0, "a rusher spends on mines")
 
 

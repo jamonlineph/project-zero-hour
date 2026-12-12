@@ -1,0 +1,39 @@
+{
+  "id": "cn_drone_mothership",
+  "faction": "cn",
+  "name": "Drone Mothership",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-26d1)",
+  "max_hp": 3000,
+  "cost": 5000,
+  "footprint_cells": [
+    5,
+    5
+  ],
+  "build_time_ms": 45000,
+  "power": -4,
+  "vision_cm": 5000,
+  "requires": [
+    "cn_drone_launch_site"
+  ],
+  "produces": [],
+  "requires_rank": 3,
+  "limit": 1,
+  "abilities": [
+    {
+      "id": "cn_mothership_swarm",
+      "kind": "superweapon",
+      "name": "Drone Swarm Release",
+      "description": "Releases 24 strike drones that fly from the mothership and dive on the target area. Air defense can shoot them down on the way.",
+      "cooldown_s": 240,
+      "strike": "mothership_drone",
+      "count": 24,
+      "from_building": true
+    }
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/cn_drone_mothership.glb",
+    "icon": "res://assets/icons/buildings/cn_drone_mothership.png"
+  },
+  "_doc": "China's superweapon (P3-26d1): after its charge, releases a big swarm of strike drones that fly from the mothership to the target. Every drone can be shot down on the way. Placeholder model (the old missile site's) until P3-26e."
+}

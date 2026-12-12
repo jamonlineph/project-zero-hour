@@ -117,10 +117,6 @@ msgstr ". Requiere rango de comandante %d."
 msgid "2v2 with ally"
 msgstr "2c2 con aliado"
 
-#: game/data/buildings/cn_heavy_missile_site.json
-msgid "A heavy ballistic missile that splits into 6 warheads over the target. Shoot it down before it arrives."
-msgstr "Un misil balístico pesado que se divide en 6 cabezas sobre el objetivo. Derríbalo antes de que llegue."
-
 #: game/src/editor/map_editor.gd
 msgid "A map has at most 4 starts. Erase one first."
 msgstr "Un mapa tiene como mucho 4 inicios. Borra uno primero."
@@ -165,21 +161,17 @@ msgstr "Aliado: %s"
 msgid "America"
 msgstr "Estados Unidos"
 
-#: game/data/commands/cn_shock_armor.json
-msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators. Its own unit: the Assault Tank, a slow, very heavy tank whose machine gun also shoots down drones."
-msgstr "Puños blindados: los carros de combate y los VCI aguantan un 15% más de daño, y los carros de combate cuestan un 10% menos. Los pelotones de infantería cuestan un 25% más y no hay infiltrados. Su unidad propia: el Tanque de Asalto, un tanque lento y muy pesado cuya ametralladora también derriba drones."
+#: game/data/commands/cn_amphibious_assault.json
+msgid "Amphibious Assault Command"
+msgstr "Mando de Asalto Anfibio"
 
 #: game/src/ui/touch_bar.gd
 msgid "Army"
 msgstr "Ejército"
 
-#: game/data/commands/cn_artillery_corps.json
-msgid "Artillery Corps"
-msgstr "Cuerpo de Artillería"
-
-#: game/data/units/cn_hero.json
-msgid "Artillery Marshal"
-msgstr "Mariscal de Artillería"
+#: game/data/upgrades/cn_assault_plating.json
+msgid "Assault Plating"
+msgstr "Blindaje de asalto"
 
 #: game/src/ui/command_menus.gd
 msgid "Attack-move"
@@ -274,8 +266,8 @@ msgid "Calls 3 guided rockets on a point the team can see within 90 m. Air defen
 msgstr "Pide 3 cohetes guiados sobre un punto que el equipo vea a menos de 90 m. La defensa antiaérea puede derribarlos."
 
 #: game/data/units/cn_hero.json
-msgid "Calls 8 heavy rockets on a point the team can see within 150 m. They scatter; air defense can shoot them down."
-msgstr "Pide 8 cohetes pesados sobre un punto que el equipo vea a menos de 150 m. Se dispersan; la defensa antiaérea puede derribarlos."
+msgid "Calls 4 guided rockets on a point the team can see within 150 m. Air defense can shoot them down."
+msgstr "Pide 4 cohetes guiados sobre un punto que el equipo vea a menos de 150 m. La defensa antiaérea puede derribarlos."
 
 #: game/src/ui/settings_menu.gd
 msgid "Camera shake"
@@ -316,6 +308,14 @@ msgstr "Borrar"
 #: game/src/ui/commander_panel.gd
 msgid "Close"
 msgstr "Cerrar"
+
+#: game/data/commands/ph_coastal_defense.json
+msgid "Coastal Defense Command"
+msgstr "Mando de Defensa Costera"
+
+#: game/data/upgrades/ph_coastal_ranging.json
+msgid "Coastal Ranging"
+msgstr "Alcance costero"
 
 #: game/data/units/ph_hero.json
 msgid "Coastal Strike"
@@ -360,10 +360,6 @@ msgstr "Construcción terminada."
 #: game/src/ui/settings_menu.gd
 msgid "Controls"
 msgstr "Controles"
-
-#: game/data/upgrades/cn_corps_gunnery.json
-msgid "Corps Gunnery"
-msgstr "Artillería de cuerpo"
 
 #: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Could not connect to %s."
@@ -465,9 +461,17 @@ msgstr "Pantalla"
 msgid "Draw"
 msgstr "Empate"
 
-#: game/data/commands/ph_swarm_command.json
-msgid "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more. Its own unit: the Swarm Hunter Team, infantry that launch small loitering munitions at vehicles more often than other teams."
-msgstr "Primero los drones: los lanzadores de enjambres, los drones de reconocimiento y el complejo de drones cuestan un 25% menos, y los drones de enjambre golpean un 20% más fuerte. El blindaje pesado se compra con mesura: los carros de combate cuestan un 20% más. Su unidad propia: el Equipo Cazador de Enjambre, infantería que lanza pequeñas municiones merodeadoras contra vehículos más a menudo que otros equipos."
+#: game/data/units/cn_hero.json
+msgid "Drone Swarm"
+msgstr "Enjambre de drones"
+
+#: game/data/buildings/cn_drone_mothership.json
+msgid "Drone Swarm Release"
+msgstr "Suelta del enjambre"
+
+#: game/data/commands/cn_swarm_command.json
+msgid "Drones first: swarm-drone trucks, recon drones and the drone launch site cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more. Its own unit: the Swarm Hunter Team, infantry that launch small loitering munitions at vehicles more often than other teams."
+msgstr "Primero los drones: los camiones de enjambre, los drones de reconocimiento y el sitio de lanzamiento de drones cuestan un 25% menos, y los drones de enjambre golpean un 20% más fuerte. El blindaje pesado se compra con mesura: los carros de combate cuestan un 20% más. Su unidad propia: el Equipo Cazador de Enjambre, infantería que lanza pequeñas municiones merodeadoras contra vehículos más a menudo que otros equipos."
 
 #: game/data/units/us_hero.json
 msgid "EMP Charge"
@@ -613,6 +617,10 @@ msgstr "Escoltar"
 msgid "Guard this"
 msgstr "Proteger esto"
 
+#: game/data/commands/cn_rocket_force.json
+msgid "Guided fires: rocket launchers and howitzers reach 15% farther, guided rocket launchers cost 15% less, and the fire control center costs 25% less. There are no strike jets. Its own unit: the Long-Range Rocket System, guided rockets that reach 260 m once a drone or spotter sees the target."
+msgstr "Fuego guiado: los lanzacohetes y los obuses llegan un 15% más lejos, los lanzacohetes guiados cuestan un 15% menos y el centro de control de fuego cuesta un 25% menos. No hay aviones de ataque. Su unidad propia: el Sistema de Cohetes de Largo Alcance, cohetes guiados que llegan a 260 m cuando un dron o un observador ve el blanco."
+
 #: game/data/units/eu_hero.json
 msgid "Hacks an enemy building within 60 m: no production, research, power or fire for 30 s."
 msgstr "Hackea un edificio enemigo a menos de 60 m: sin producción, investigación, energía ni fuego durante 30 s."
@@ -625,10 +633,6 @@ msgstr "Difícil"
 msgid "Haribon Command Vehicle"
 msgstr "Vehículo de mando Haribon"
 
-#: game/data/buildings/cn_heavy_missile_site.json
-msgid "Heavy Missile"
-msgstr "Misil pesado"
-
 #: game/data/commands/us_air_cavalry.json
 msgid "Helicopters and jets carry the fight: attack helicopters, tiltrotors and stealth fighters cost 20% less and take 20% more damage before they go down, and airbases cost 20% less. The armored brigades are thinner: main battle tanks cost 20% more, and there is no rocket artillery. Its own unit: the Heavy Gunship, a big armored helicopter with guided missiles and rocket salvos."
 msgstr "Helicópteros y cazas llevan el combate: los helicópteros de ataque, los convertiplanos y los cazas furtivos cuestan un 20% menos y aguantan un 20% más de daño, y las bases aéreas cuestan un 20% menos. Las brigadas blindadas son más escasas: los carros de combate cuestan un 20% más y no hay artillería de cohetes. Su unidad propia: el Helicóptero Artillado Pesado, un gran helicóptero blindado con misiles guiados y salvas de cohetes."
@@ -640,6 +644,10 @@ msgstr "Colina"
 #: game/src/ui/command_menus.gd game/src/ui/radial_menu.gd
 msgid "Hold"
 msgstr "Mantener posición"
+
+#: game/data/commands/ph_coastal_defense.json
+msgid "Hold the coast: coastal missile launchers and air defense vehicles cost 15% less, and coastal missiles reach 15% farther. Jungle patrol vehicles cost 25% more. Its own unit: the Coastal Radar Truck, unarmed, which sees 100 m and spots targets for the coastal missiles."
+msgstr "Defender la costa: los lanzamisiles costeros y los vehículos antiaéreos cuestan un 15% menos, y los misiles costeros llegan un 15% más lejos. Los vehículos de patrulla de jungla cuestan un 25% más. Su unidad propia: el Camión Radar Costero, sin armas, que ve a 100 m y localiza blancos para los misiles costeros."
 
 #: game/data/commands/eu_bastion.json
 msgid "Hold the line: bunkers, point defenses and SAM sites cost 25% less, and air-defense vehicles reach 20% farther. No fighters. Its own unit: the Mortar Carrier, a tracked heavy mortar that fires quick shells on attackers in front of the line."
@@ -685,6 +693,10 @@ msgstr "Unido como jugador %d (equipo %d). Esperando a que el anfitrión empiece
 msgid "Joined room %s as player %d (team %d). Waiting for player 1 to start."
 msgstr "En la sala %s como jugador %d (equipo %d). Esperando a que el jugador 1 empiece."
 
+#: game/data/units/cn_hero.json
+msgid "Joint Operations Commander"
+msgstr "Comandante de Operaciones Conjuntas"
+
 #: game/src/ui/touch_bar.gd
 msgid "Jump to where you're under attack (Backspace)"
 msgstr "Ir a donde te atacan (Retroceso)"
@@ -700,6 +712,10 @@ msgstr "Idioma"
 #: game/data/units/us_hero.json
 msgid "Laser Designation"
 msgstr "Designación láser"
+
+#: game/data/units/cn_hero.json
+msgid "Launches 6 strike drones at a point the team can see within 100 m. Air defense can shoot them down."
+msgstr "Lanza 6 drones de ataque sobre un punto que el equipo vea a menos de 100 m. La defensa antiaérea puede derribarlos."
 
 #: game/data/operations.json
 msgid "Learn the basics in one short mission: move, build, train troops and attack."
@@ -749,9 +765,9 @@ msgstr "Nombre del mapa"
 msgid "Map: %s   (tap to change)"
 msgstr "Mapa: %s   (toca para cambiar)"
 
-#: game/data/commands/cn_artillery_corps.json
-msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. There are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter."
-msgstr "Cañones en masa: los obuses y la artillería de cohetes llegan un 15% más lejos y cuestan un 15% menos, y el puesto de artillería cuesta un 25% menos. No hay aviones de ataque. Su unidad propia: el Cañón de Largo Alcance, un enorme cañón autopropulsado que bombardea blancos desde muy atrás del frente sin necesidad de observador."
+#: game/data/commands/cn_amphibious_assault.json
+msgid "Marines first: IFVs and amphibious light tanks take 15% more damage before they go down, and IFVs cost 15% less. Main battle tanks cost 15% more, and there are no infiltrators. Its own unit: the Amphibious Light Tank, fast and light, with a machine gun that also shoots down drones."
+msgstr "Primero los infantes de marina: los VCI y los tanques ligeros anfibios aguantan un 15% más de daño, y los VCI cuestan un 15% menos. Los carros de combate cuestan un 15% más y no hay infiltrados. Su unidad propia: el Tanque Ligero Anfibio, rápido y ligero, con una ametralladora que también derriba drones."
 
 #: game/src/ui/hud.gd
 msgid "Menu"
@@ -969,6 +985,10 @@ msgstr "Red eléctrica sobrecargada."
 msgid "Powers used"
 msgstr "Poderes usados"
 
+#: game/data/units/cn_hero.json
+msgid "Precision Salvo"
+msgstr "Salva de precisión"
+
 #: game/data/commands/us_precision_strike.json
 msgid "Precision Strike Command"
 msgstr "Mando de Ataque de Precisión"
@@ -1008,10 +1028,6 @@ msgstr "Salir al menú"
 #: game/src/ui/radial_menu.gd
 msgid "Rally here"
 msgstr "Punto de reunión aquí"
-
-#: game/data/units/cn_hero.json
-msgid "Rally the Troops"
-msgstr "Arengar a las tropas"
 
 #: game/src/ui/main_menu.gd
 msgid "Random"
@@ -1061,6 +1077,10 @@ msgstr "Volviendo a la partida… %d%%"
 msgid "Relay server address"
 msgstr "Dirección del servidor"
 
+#: game/data/buildings/cn_drone_mothership.json
+msgid "Releases 24 strike drones that fly from the mothership and dive on the target area. Air defense can shoot them down on the way."
+msgstr "Suelta 24 drones de ataque que salen de la nave nodriza y se lanzan sobre la zona del objetivo. La defensa antiaérea puede derribarlos por el camino."
+
 #: game/src/ui/settings_menu.gd
 msgid "Render scale"
 msgstr "Escala de renderizado"
@@ -1105,9 +1125,13 @@ msgstr "Ribera"
 msgid "Rock"
 msgstr "Roca"
 
-#: game/data/powers/cn_rocket_barrage.json game/data/units/cn_hero.json
-msgid "Rocket Barrage"
-msgstr "Andanada de cohetes"
+#: game/data/commands/cn_rocket_force.json
+msgid "Rocket Force Command"
+msgstr "Mando de la Fuerza de Cohetes"
+
+#: game/data/upgrades/cn_rocket_targeting.json
+msgid "Rocket Force Targeting"
+msgstr "Puntería de la Fuerza de Cohetes"
 
 #: game/src/ui/online_menu.gd
 msgid "Room %s. Your friends join with this code."
@@ -1192,14 +1216,6 @@ msgstr "Ajustes"
 #: game/src/ui/settings_menu.gd
 msgid "Shadows"
 msgstr "Sombras"
-
-#: game/data/commands/cn_shock_armor.json
-msgid "Shock Armor Corps"
-msgstr "Cuerpo Acorazado de Choque"
-
-#: game/data/upgrades/cn_shock_plating.json
-msgid "Shock Plating"
-msgstr "Blindaje de choque"
 
 #: game/data/units/us_hero.json
 msgid "Shorts out enemy vehicles and drones within 12 m of a point up to 30 m away: they can't move or fire for 12 s."
@@ -1293,11 +1309,11 @@ msgstr "Punto de suministro   quedan %d créditos"
 msgid "Surface detail"
 msgstr "Detalle de superficie"
 
-#: game/data/commands/ph_swarm_command.json
+#: game/data/commands/cn_swarm_command.json
 msgid "Swarm Command"
 msgstr "Mando de Enjambre"
 
-#: game/data/upgrades/ph_swarm_tuning.json
+#: game/data/upgrades/cn_swarm_tuning.json
 msgid "Swarm Tuning"
 msgstr "Ajuste de enjambre"
 
@@ -1416,10 +1432,6 @@ msgstr "Unidades perdidas"
 #: game/data/units/ph_hero.json
 msgid "Units within 25 m get 30% of their health back and reload 20% faster for 15 s."
 msgstr "Las unidades a menos de 25 m recuperan el 30% de su salud y recargan un 20% más rápido durante 15 s."
-
-#: game/data/units/cn_hero.json
-msgid "Units within 30 m get a quarter of their health back and reload 25% faster for 15 s."
-msgstr "Las unidades a menos de 30 m recuperan una cuarta parte de su salud y recargan un 25% más rápido durante 15 s."
 
 #: game/src/ui/replay_menu.gd
 msgid "Unknown map"

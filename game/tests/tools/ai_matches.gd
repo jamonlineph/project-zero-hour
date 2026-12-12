@@ -9,7 +9,7 @@ extends SceneTree
 ## "flip" (with mirror=) puts player 1 in the east, to tell a side
 ## advantage apart from a player-order one.
 ## "vs=ph,cn" (with map=) sets player 1's and player 2's factions.
-## "cmd=us_air_cavalry,cn_shock_armor" (with vs= and map=) gives them those Commands (P5-02b).
+## "cmd=us_air_cavalry,cn_amphibious_assault" (with vs= and map=) gives them those Commands (P5-02b).
 ## Writes build/ai/results.json and prints a summary. Used for balance and
 ## map fairness checks (P2-12 needs neither side above 55% over 40 runs), and
 ## for pace (P4-23): each run's length and first contact (the first shot

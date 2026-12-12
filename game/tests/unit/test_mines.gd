@@ -10,6 +10,9 @@ func _content() -> ContentDb:
 	if _db == null:
 		_db = ContentDb.new()
 		assert_true(_db.load_all(), ", ".join(_db.errors))
+		# The minefield left the game in P3-26d1; it stays as a fixture so the code keeps its tests.
+		BuildingLoader.load_building(_db, "res://tests/fixtures/cn_minefield.json")
+		assert_true(_db.errors.is_empty(), ", ".join(_db.errors))
 	return _db
 
 

@@ -15,16 +15,26 @@ static func launch(world: SimWorld, def: StrikeDef, player_id: int, x: int, y: i
 	if def == null:
 		return 0
 	var from_x: int = home_edge(world, player_id)
+	return launch_from(world, def, player_id, x, y, from_x, y, 0 if from_x == 0 else Fx.ANGLE_HALF)
+
+
+## Like launch, but the strike starts at (from_x, from_y): a superweapon that
+## releases its strikes itself (P3-26d1: the Drone Mothership). Aircraft fly
+## back there afterwards. `facing` < 0: face the target.
+static func launch_from(world: SimWorld, def: StrikeDef, player_id: int, x: int, y: int, from_x: int, from_y: int,
+		facing: int = -1) -> int:
+	if def == null:
+		return 0
 	var e := SimEntity.new()
 	e.id = world.claim_entity_id()
 	e.player_id = player_id
 	e.def_id = def.id
 	e.armor_class = "aircraft"
-	e.x = from_x
-	e.y = clampi(y, 0, world.map_height)
+	e.x = clampi(from_x, 0, world.map_width)
+	e.y = clampi(from_y, 0, world.map_height)
 	e.prev_x = e.x
 	e.prev_y = e.y
-	e.facing = 0 if from_x == 0 else Fx.ANGLE_HALF
+	e.facing = facing if facing >= 0 else Fx.atan2_a(clampi(y, 0, world.map_height) - e.y, clampi(x, 0, world.map_width) - e.x)
 	e.prev_facing = e.facing
 	e.radius = def.radius
 	e.vision = def.vision
@@ -38,7 +48,7 @@ static func launch(world: SimWorld, def: StrikeDef, player_id: int, x: int, y: i
 	e.strike.aircraft = def.kind == "aircraft"
 	e.strike.dest_x = clampi(x, 0, world.map_width)
 	e.strike.dest_y = clampi(y, 0, world.map_height)
-	e.strike.exit_x = from_x
+	e.strike.exit_x = e.x
 	e.strike.exit_y = e.y
 	e.order = SimEntity.Order.MOVE
 	e.mover.order_move(e.strike.dest_x, e.strike.dest_y)

@@ -1,0 +1,17 @@
+{
+  "id": "cn_long_range_rocket",
+  "status": "first-pass stats (P3-26d1): guided rockets that reach far once a drone or spotter sees the target",
+  "damage": 300,
+  "damage_type": "high_explosive",
+  "range_cm": 26000,
+  "reload_ms": 16000,
+  "projectile": "guided",
+  "targets": [
+    "ground"
+  ],
+  "min_range_cm": 4000,
+  "projectile_speed_cm_per_s": 8000,
+  "splash_radius_cm": 600,
+  "splash_edge_percent": 40,
+  "needs_spotter": true
+}

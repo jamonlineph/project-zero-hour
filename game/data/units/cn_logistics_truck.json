@@ -2,7 +2,7 @@
   "id": "cn_logistics_truck",
   "faction": "cn",
   "role": "gatherer",
-  "name": "Logistics Truck",
+  "name": "Armored Logistics Truck",
   "armor_class": "light_vehicle",
   "status": "first-pass numbers (docs/design/vertical-slice.md)",
   "max_hp": 650,

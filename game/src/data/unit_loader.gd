@@ -96,6 +96,7 @@ static func load_unit(db: ContentDb, path: String) -> void:
 	u.stealth = bool(src.get("stealth", false))
 	u.stealth_when_still = bool(src.get("stealth_when_still", false))
 	u.bayanihan = bool(src.get("bayanihan", false))
+	u.veterancy = bool(src.get("veterancy", true))
 	u.detection = Fx.from_ratio(int(src.get("detection_cm", 0)), 100)
 	if src.has("rearm_s"):
 		u.rearm_ticks = ContentDb.ms_to_ticks(int(src["rearm_s"]) * 1000)
@@ -191,6 +192,7 @@ static func parse_ability(db: ContentDb, src: Variant, path: String) -> AbilityD
 	a.cooldown_ticks = ContentDb.ms_to_ticks(int(d.get("cooldown_s", 60)) * 1000)
 	a.strike_id = str(d.get("strike", ""))
 	a.count = maxi(1, int(d.get("count", 1)))
+	a.from_building = bool(d.get("from_building", false))
 	a.duration_ticks = ContentDb.ms_to_ticks(int(d.get("duration_s", 0)) * 1000)
 	a.radius = Fx.from_ratio(int(d.get("radius_cm", 0)), 100)
 	a.heal_percent = int(d.get("heal_percent", 0))

@@ -2,7 +2,7 @@
   "id": "cn_rocket_artillery",
   "faction": "cn",
   "role": "artillery",
-  "name": "Heavy Rocket Launcher",
+  "name": "Guided Rocket Launcher",
   "armor_class": "light_vehicle",
   "status": "first-pass numbers (P3-01)",
   "max_hp": 420,
@@ -13,7 +13,7 @@
   "build_time_ms": 18000,
   "requires": [],
   "weapons": [
-    "cn_heavy_rockets"
+    "cn_guided_rockets"
   ],
   "turn_rate_deg_per_s": 80,
   "_doc": "P3-01: unguided heavy rockets: wide splash, no spotter needed, long reload.",

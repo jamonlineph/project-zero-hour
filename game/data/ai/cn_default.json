@@ -25,7 +25,9 @@
     "cn_strike_jet": 1,
     "cn_rocket_artillery": 1,
     "cn_light_truck": 1,
-    "cn_transport_heli": 1
+    "cn_transport_heli": 1,
+    "cn_swarm_launcher": 1,
+    "cn_robot_squad": 2
   },
   "max_gatherers": 4,
   "gatherer_unit": "cn_logistics_truck",
@@ -53,9 +55,9 @@
     ]
   },
   "power_priority": [
-    "cn_reserve_callup",
+    "cn_swarm_raid",
     "cn_drone_sweep",
-    "cn_rocket_barrage",
+    "cn_precision_salvo",
     "cn_gps_jamming",
     "cn_unlock_spotter_officer"
   ],
@@ -64,9 +66,5 @@
     "cn_massed_fires"
   ],
   "_doc_v1": "v1 (P2-11): counters add weight to listed units per 3 visible enemies of an armor class; power_priority is the order points are spent; research is the order upgrades are bought.",
-  "superweapon": "cn_heavy_missile_site",
-  "mines": {
-    "def": "cn_minefield",
-    "count": 3
-  }
+  "superweapon": "cn_drone_mothership"
 }

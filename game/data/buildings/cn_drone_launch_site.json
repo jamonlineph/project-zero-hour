@@ -18,7 +18,9 @@
   ],
   "produces": [
     "cn_recon_drone",
-    "cn_loitering_team"
+    "cn_loitering_team",
+    "cn_robot_squad",
+    "cn_swarm_launcher"
   ],
   "visual": {
     "model": "res://assets/models/buildings/cn_drone_launch_site.glb",

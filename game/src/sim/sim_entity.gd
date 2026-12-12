@@ -46,6 +46,7 @@ var launcher: SimLauncher = null   ## swarm-drone launcher (P3-02c)
 var aircraft: SimAircraft = null   ## ammo and rearming (P3-04a)
 var stealth: bool = false       ## from the def (P3-09); hashed only when true
 var bayanihan: bool = false     ## from the def (P3-26c2, BayanihanSystem)
+var no_veterancy: bool = false  ## from the def's "veterancy": false (P3-26d1): earns its player XP, never ranks up
 var stealth_when_still: bool = false  ## from the def (P3-26c2): StealthSystem sets `stealth` while it stands still
 var detection: int = 0          ## from the def (P3-09)
 var revealed_until: int = 0     ## a stealthy unit that fired is visible until this tick

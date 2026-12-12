@@ -26,7 +26,8 @@
     "ph_shorad",
     "ph_howitzer",
     "ph_dune_hunter",
-    "ph_hero"
+    "ph_hero",
+    "ph_radar_truck"
   ],
   "visual": {
     "model": "res://assets/models/buildings/ph_vehicle_depot.glb",

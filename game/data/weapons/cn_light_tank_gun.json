@@ -1,0 +1,12 @@
+{
+  "id": "cn_light_tank_gun",
+  "status": "first-pass stats (P3-26d1): a light tank's 105 mm gun",
+  "damage": 120,
+  "damage_type": "anti_tank",
+  "range_cm": 4300,
+  "reload_ms": 2600,
+  "projectile": "instant",
+  "targets": [
+    "ground"
+  ]
+}

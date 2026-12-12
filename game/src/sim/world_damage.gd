@@ -49,6 +49,9 @@ static func apply(world: SimWorld, target: SimEntity, amount: int, damage_type: 
 static func _grant_xp(world: SimWorld, attacker: SimEntity, amount: int) -> void:
 	if amount <= 0:
 		return
+	if attacker.no_veterancy:   # robots (P3-26d1): the commander still learns from their kills
+		_grant_player_xp(world, attacker.player_id, amount)
+		return
 	attacker.xp += amount
 	var base: int = maxi(100, attacker.cost)
 	while attacker.vet_rank < 3 and attacker.xp >= base * world.rules.veterancy_xp_multipliers[attacker.vet_rank]:

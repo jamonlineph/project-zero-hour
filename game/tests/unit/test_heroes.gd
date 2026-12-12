@@ -111,22 +111,27 @@ func test_an_emp_stops_vehicles_not_infantry() -> void:
 
 
 func test_a_rally_heals_and_speeds_reloads() -> void:
+	# The rally is the Philippine hero's Bayanihan Rally since P3-26d1: 25 m, 30% health, 20% faster reloads for 15 s.
 	var w := _world()
-	var hero: SimEntity = _spawn(w, "cn_hero", 1, 100, 100)
-	var tank: SimEntity = _spawn(w, "cn_mbt", 1, 110, 100)
-	var far_tank: SimEntity = _spawn(w, "cn_mbt", 1, 180, 100)
+	var hero: SimEntity = _spawn(w, "ph_hero", 1, 100, 100)
+	var tank: SimEntity = _spawn(w, "ph_mbt", 1, 110, 100)
+	var far_tank: SimEntity = _spawn(w, "ph_mbt", 1, 140, 100)
 	tank.hp = tank.max_hp / 2
 	far_tank.hp = far_tank.max_hp / 2
 	var w0: SimWeapon = tank.weapons[0]
 	var normal: int = InteropSystem.reload_ticks(w, tank, w0)
-	_command(w, SimCommand.make_use_ability([hero.id], "rally_troops", hero.x, hero.y))
+	var used_at: int = w.tick
+	_command(w, SimCommand.make_use_ability([hero.id], "bayanihan_rally", hero.x, hero.y))
 	w.step()
-	assert_eq(tank.hp, tank.max_hp / 2 + tank.max_hp / 4, "the rally didn't heal a quarter")
-	assert_eq(far_tank.hp, far_tank.max_hp / 2, "the rally reached 80 m away")
+	assert_eq(tank.hp, tank.max_hp / 2 + tank.max_hp * 30 / 100, "the rally didn't heal 30%")
+	assert_eq(far_tank.hp, far_tank.max_hp / 2, "the rally reached 40 m away")
 	assert_true(InteropSystem.reload_ticks(w, tank, w0) < normal, "the rally didn't speed reloads")
 	_run(w, 16)
 	assert_eq(InteropSystem.reload_ticks(w, tank, w0), normal, "the rally never wore off")
-	assert_true(w.tick >= int(hero.ability_ready.get("rally_troops", 0)) - 45 * SimWorld.TICK_RATE)
+	var a: AbilityDef = AbilitySystem.find(w, hero, "bayanihan_rally")
+	var ready: int = int(hero.ability_ready.get("bayanihan_rally", 0))
+	assert_true(ready > w.tick, "the rally was ready again at once")
+	assert_true(ready <= used_at + 1 + a.cooldown_ticks, "the rally's cooldown is too long")
 
 
 func test_a_computer_trains_its_hero_once_it_can() -> void:
@@ -154,10 +159,10 @@ func test_a_computer_trains_its_hero_once_it_can() -> void:
 
 func test_a_computer_rallies_in_a_fight() -> void:
 	var w := _world()
-	var hero: SimEntity = _spawn(w, "cn_hero", 2, 100, 100)
-	_spawn(w, "cn_infantry_squad", 2, 106, 100)
-	_spawn(w, "cn_infantry_squad", 2, 100, 106)
-	var a: AbilityDef = AbilitySystem.find(w, hero, "rally_troops")
+	var hero: SimEntity = _spawn(w, "ph_hero", 2, 100, 100)
+	_spawn(w, "ph_rifle_squad", 2, 106, 100)
+	_spawn(w, "ph_rifle_squad", 2, 100, 106)
+	var a: AbilityDef = AbilitySystem.find(w, hero, "bayanihan_rally")
 	w.step()
 	assert_false(AiTactics._rally_worth(w, hero, a), "rallied with no enemy near")
 	_spawn(w, "us_rifle_squad", 1, 125, 100)

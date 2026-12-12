@@ -132,16 +132,8 @@ msgstr ""
 msgid "2 unmanned jets patrol an area for 60 s."
 msgstr ""
 
-#: game/data/powers/cn_rocket_barrage.json
-msgid "24 unguided heavy rockets scatter over an area."
-msgstr ""
-
 #: game/src/ui/menu_sides.gd
 msgid "2v2 with ally"
-msgstr ""
-
-#: game/data/powers/cn_reserve_callup.json
-msgid "3 free infantry squads at the HQ."
 msgstr ""
 
 #: game/data/powers/us_precision_rockets.json
@@ -172,6 +164,14 @@ msgstr ""
 msgid "6 decoy tanks appear at a point."
 msgstr ""
 
+#: game/data/powers/cn_precision_salvo.json
+msgid "6 guided rockets on a point your drones or spotters can see. Air defense can shoot them down."
+msgstr ""
+
+#: game/data/powers/cn_swarm_raid.json
+msgid "8 strike drones fly in from your side of the map and dive on a point. Air defense can shoot them down."
+msgstr ""
+
 #: game/data/units/eu_apc.json
 msgid "8x8 Armored Carrier"
 msgstr ""
@@ -194,10 +194,6 @@ msgstr ""
 
 #: game/data/buildings/eu_point_defense.json
 msgid "A gun and short-range missiles against drones and aircraft."
-msgstr ""
-
-#: game/data/buildings/cn_heavy_missile_site.json
-msgid "A heavy ballistic missile that splits into 6 warheads over the target. Shoot it down before it arrives."
 msgstr ""
 
 #: game/data/buildings/cn_gun_position.json
@@ -308,8 +304,20 @@ msgstr ""
 msgid "America"
 msgstr ""
 
+#: game/data/commands/cn_amphibious_assault.json
+msgid "Amphibious Assault Command"
+msgstr ""
+
 #: game/data/units/ph_ifv.json
 msgid "Amphibious Assault Vehicle"
+msgstr ""
+
+#: game/data/units/cn_amphibious_tank.json
+msgid "Amphibious Light Tank"
+msgstr ""
+
+#: game/data/buildings/cn_sentry_post.json
+msgid "An automatic machine gun on a mast: it shoots infantry, light vehicles and drones that come within 35 m."
 msgstr ""
 
 #: game/data/scenarios/op_training_1.json
@@ -336,6 +344,10 @@ msgstr ""
 msgid "Anti-Tank Team"
 msgstr ""
 
+#: game/data/units/cn_robot_squad.json
+msgid "Armed four-legged robots: cheap, quick and expendable. They never gain veterancy."
+msgstr ""
+
 #: game/data/scenarios/op_sandglass_1.json
 msgid "Armor coming from the north."
 msgstr ""
@@ -344,32 +356,16 @@ msgstr ""
 msgid "Armored Engineer Vehicle"
 msgstr ""
 
-#: game/data/commands/cn_shock_armor.json
-msgid "Armored fists: main battle tanks and IFVs take 15% more damage before they go down, and main battle tanks cost 10% less. Infantry squads cost 25% more, and there are no infiltrators. Its own unit: the Assault Tank, a slow, very heavy tank whose machine gun also shoots down drones."
+#: game/data/units/cn_logistics_truck.json
+msgid "Armored Logistics Truck"
 msgstr ""
 
 #: game/src/ui/touch_bar.gd
 msgid "Army"
 msgstr ""
 
-#: game/data/buildings/cn_artillery_post.json
-msgid "Artillery Command Post"
-msgstr ""
-
-#: game/data/commands/cn_artillery_corps.json
-msgid "Artillery Corps"
-msgstr ""
-
-#: game/data/units/cn_hero.json
-msgid "Artillery Marshal"
-msgstr ""
-
-#: game/data/units/cn_spotter_officer.json
-msgid "Artillery Spotter Officer"
-msgstr ""
-
-#: game/data/units/cn_assault_tank.json
-msgid "Assault Tank"
+#: game/data/upgrades/cn_assault_plating.json
+msgid "Assault Plating"
 msgstr ""
 
 #: game/data/units/eu_attack_heli.json game/data/units/ph_attack_heli.json game/data/units/us_attack_heli.json
@@ -405,7 +401,7 @@ msgid "Barracks can train Marine Raider teams, elite assault infantry with anti-
 msgstr ""
 
 #: game/data/powers/cn_unlock_spotter_officer.json
-msgid "Barracks can train the artillery spotter officer."
+msgid "Barracks can train the forward spotter team."
 msgstr ""
 
 #: game/data/powers/us_unlock_recon_team.json
@@ -525,7 +521,7 @@ msgid "Calls 3 guided rockets on a point the team can see within 90 m. Air defen
 msgstr ""
 
 #: game/data/units/cn_hero.json
-msgid "Calls 8 heavy rockets on a point the team can see within 150 m. They scatter; air defense can shoot them down."
+msgid "Calls 4 guided rockets on a point the team can see within 150 m. Air defense can shoot them down."
 msgstr ""
 
 #: game/src/ui/settings_menu.gd
@@ -550,10 +546,6 @@ msgstr ""
 
 #: game/src/ui/chat_box.gd
 msgid "Chat"
-msgstr ""
-
-#: game/src/ui/faction_picker.gd
-msgid "Cheap infantry, massed rockets, jamming. Slow vehicles, a weak air force."
 msgstr ""
 
 #: game/data/buildings/cn_aa_guns.json
@@ -624,12 +616,24 @@ msgstr ""
 msgid "Coast Watch Patrol"
 msgstr ""
 
+#: game/data/commands/ph_coastal_defense.json
+msgid "Coastal Defense Command"
+msgstr ""
+
 #: game/data/units/ph_rocket_artillery.json
 msgid "Coastal Missile Launcher"
 msgstr ""
 
 #: game/data/powers/ph_coastal_salvo.json
 msgid "Coastal Missile Salvo"
+msgstr ""
+
+#: game/data/units/ph_radar_truck.json
+msgid "Coastal Radar Truck"
+msgstr ""
+
+#: game/data/upgrades/ph_coastal_ranging.json
+msgid "Coastal Ranging"
 msgstr ""
 
 #: game/data/units/ph_hero.json
@@ -748,10 +752,6 @@ msgstr ""
 msgid "Coordinates the coalition's fires. Researches Joint Fires: longer range for howitzers."
 msgstr ""
 
-#: game/data/upgrades/cn_corps_gunnery.json
-msgid "Corps Gunnery"
-msgstr ""
-
 #: game/src/ui/lan_menu.gd game/src/ui/online_menu.gd
 msgid "Could not connect to %s."
 msgstr ""
@@ -773,7 +773,7 @@ msgid "Couldn't save the map."
 msgstr ""
 
 #: game/data/buildings/cn_artillery_post.json
-msgid "Counter-battery radar sees 90 m around it. Researches Massed Fires: longer range for heavy rocket launchers."
+msgid "Counter-battery radar sees 90 m around it. Researches Rocket Ranging: longer range for guided rocket launchers."
 msgstr ""
 
 #: game/src/ui/online_menu.gd
@@ -948,8 +948,20 @@ msgstr ""
 msgid "Drone Launch Site"
 msgstr ""
 
+#: game/data/buildings/cn_drone_mothership.json
+msgid "Drone Mothership"
+msgstr ""
+
 #: game/data/buildings/us_drone_center.json
 msgid "Drone Operations Center"
+msgstr ""
+
+#: game/data/units/cn_hero.json
+msgid "Drone Swarm"
+msgstr ""
+
+#: game/data/buildings/cn_drone_mothership.json
+msgid "Drone Swarm Release"
 msgstr ""
 
 #: game/data/scenarios/op_sandglass_1.json
@@ -960,8 +972,8 @@ msgstr ""
 msgid "Drone-Wingman Patrol"
 msgstr ""
 
-#: game/data/commands/ph_swarm_command.json
-msgid "Drones first: swarm-drone launchers, recon drones and the drone complex cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more. Its own unit: the Swarm Hunter Team, infantry that launch small loitering munitions at vehicles more often than other teams."
+#: game/data/commands/cn_swarm_command.json
+msgid "Drones first: swarm-drone trucks, recon drones and the drone launch site cost 25% less, and swarm drones hit 20% harder. Heavy armor is bought sparingly: main battle tanks cost 20% more. Its own unit: the Swarm Hunter Team, infantry that launch small loitering munitions at vehicles more often than other teams."
 msgstr ""
 
 #: game/data/units/us_hero.json
@@ -1069,7 +1081,7 @@ msgid "Ferry Crossing"
 msgstr ""
 
 #: game/data/gauntlet.json
-msgid "Ferryman holds the canal. Three bridges, and every one of them is covered."
+msgid "Ferryman holds the canal with coastal missiles and radar trucks. Three bridges, and every one of them is covered."
 msgstr ""
 
 #: game/data/buildings/eu_field_hospital.json game/data/buildings/field_hospital.json
@@ -1090,6 +1102,10 @@ msgstr ""
 
 #: game/data/commands/us_precision_strike.json
 msgid "Find, fix and finish from far away: rocket artillery and loitering-munition teams reach 20% farther and hit 15% harder, and recon drones, recon teams and the network center cost 25% less. No attack helicopters. Its own unit: the Precision Missile Launcher, which fires one heavy guided missile at a spotted target from farther than any other launcher."
+msgstr ""
+
+#: game/data/buildings/cn_artillery_post.json
+msgid "Fire Control Center"
 msgstr ""
 
 #: game/src/ui/command_menus.gd
@@ -1122,6 +1138,10 @@ msgstr ""
 
 #: game/data/ai/personalities.json
 msgid "Fortifies its base with extra defenses and attacks late, in big waves."
+msgstr ""
+
+#: game/data/units/cn_spotter_officer.json
+msgid "Forward Spotter Team"
 msgstr ""
 
 #: game/data/buildings/ph_strike_package.json
@@ -1216,6 +1236,14 @@ msgstr ""
 msgid "Guided Rocket Artillery"
 msgstr ""
 
+#: game/data/units/cn_rocket_artillery.json
+msgid "Guided Rocket Launcher"
+msgstr ""
+
+#: game/data/commands/cn_rocket_force.json
+msgid "Guided fires: rocket launchers and howitzers reach 15% farther, guided rocket launchers cost 15% less, and the fire control center costs 25% less. There are no strike jets. Its own unit: the Long-Range Rocket System, guided rockets that reach 260 m once a drone or spotter sees the target."
+msgstr ""
+
 #: game/data/buildings/ph_point_defense.json
 msgid "Gun Turret"
 msgstr ""
@@ -1272,18 +1300,6 @@ msgstr ""
 msgid "Heavy Gunship"
 msgstr ""
 
-#: game/data/buildings/cn_heavy_missile_site.json
-msgid "Heavy Missile"
-msgstr ""
-
-#: game/data/buildings/cn_heavy_missile_site.json
-msgid "Heavy Missile Site"
-msgstr ""
-
-#: game/data/units/cn_rocket_artillery.json
-msgid "Heavy Rocket Launcher"
-msgstr ""
-
 #: game/data/commands/us_air_cavalry.json
 msgid "Helicopters and jets carry the fight: attack helicopters, tiltrotors and stealth fighters cost 20% less and take 20% more damage before they go down, and airbases cost 20% less. The armored brigades are thinner: main battle tanks cost 20% more, and there is no rocket artillery. Its own unit: the Heavy Gunship, a big armored helicopter with guided missiles and rocket salvos."
 msgstr ""
@@ -1298,6 +1314,10 @@ msgstr ""
 
 #: game/src/ui/loading_screen.gd
 msgid "Hold ground keeps a unit in place; hold fire keeps it hidden."
+msgstr ""
+
+#: game/data/commands/ph_coastal_defense.json
+msgid "Hold the coast: coastal missile launchers and air defense vehicles cost 15% less, and coastal missiles reach 15% farther. Jungle patrol vehicles cost 25% more. Its own unit: the Coastal Radar Truck, unarmed, which sees 100 m and spots targets for the coastal missiles."
 msgstr ""
 
 #: game/data/scenarios/op_long_watch_1.json
@@ -1404,6 +1424,10 @@ msgstr ""
 msgid "Joint Fires"
 msgstr ""
 
+#: game/data/units/cn_hero.json
+msgid "Joint Operations Commander"
+msgstr ""
+
 #: game/src/ui/touch_bar.gd
 msgid "Jump to where you're under attack (Backspace)"
 msgstr ""
@@ -1446,6 +1470,10 @@ msgstr ""
 
 #: game/data/units/us_hero.json
 msgid "Laser Designation"
+msgstr ""
+
+#: game/data/units/cn_hero.json
+msgid "Launches 6 strike drones at a point the team can see within 100 m. Air defense can shoot them down."
 msgstr ""
 
 #: game/data/operations.json
@@ -1508,7 +1536,7 @@ msgstr ""
 msgid "Logistics Network"
 msgstr ""
 
-#: game/data/units/cn_logistics_truck.json game/data/units/eu_logistics_truck.json game/data/units/us_logistics_truck.json
+#: game/data/units/eu_logistics_truck.json game/data/units/us_logistics_truck.json
 msgid "Logistics Truck"
 msgstr ""
 
@@ -1528,8 +1556,8 @@ msgstr ""
 msgid "Long-Range Air-Defense Vehicle"
 msgstr ""
 
-#: game/data/units/cn_long_range_gun.json
-msgid "Long-Range Gun"
+#: game/data/units/cn_long_range_rockets.json
+msgid "Long-Range Rocket System"
 msgstr ""
 
 #: game/src/editor/map_editor.gd
@@ -1572,16 +1600,8 @@ msgstr ""
 msgid "Marine Raider Team"
 msgstr ""
 
-#: game/src/ui/faction_picker.gd
-msgid "Mass and firepower: artillery, jamming and fortifications."
-msgstr ""
-
-#: game/data/upgrades/cn_massed_fires.json
-msgid "Massed Fires"
-msgstr ""
-
-#: game/data/commands/cn_artillery_corps.json
-msgid "Massed guns: howitzers and rocket artillery reach 15% farther and cost 15% less, and the artillery post costs 25% less. There are no strike jets. Its own unit: the Long-Range Gun, a huge self-propelled gun that shells targets from deep behind the front without a spotter."
+#: game/data/commands/cn_amphibious_assault.json
+msgid "Marines first: IFVs and amphibious light tanks take 15% more damage before they go down, and IFVs cost 15% less. Main battle tanks cost 15% more, and there are no infiltrators. Its own unit: the Amphibious Light Tank, fast and light, with a machine gun that also shoots down drones."
 msgstr ""
 
 #: game/src/ui/hud.gd
@@ -1594,10 +1614,6 @@ msgstr ""
 
 #: game/data/maps/mill_river/map.json
 msgid "Mill River (2v2)"
-msgstr ""
-
-#: game/data/buildings/cn_minefield.json
-msgid "Minefield"
 msgstr ""
 
 #: game/src/editor/map_editor.gd
@@ -1710,10 +1726,6 @@ msgstr ""
 
 #: game/data/maps/old_town/map.json
 msgid "Old Town"
-msgstr ""
-
-#: game/data/units/cn_transport_heli.json
-msgid "Old Transport Helicopter"
 msgstr ""
 
 #: game/data/buildings/concrete_barrier.json
@@ -1896,8 +1908,16 @@ msgstr ""
 msgid "Precision Missile Launcher"
 msgstr ""
 
+#: game/data/powers/cn_precision_salvo.json
+msgid "Precision Rocket Salvo"
+msgstr ""
+
 #: game/data/powers/us_precision_rockets.json
 msgid "Precision Rocket Strike"
+msgstr ""
+
+#: game/data/units/cn_hero.json
+msgid "Precision Salvo"
 msgstr ""
 
 #: game/data/commands/us_precision_strike.json
@@ -1946,10 +1966,6 @@ msgstr ""
 
 #: game/src/ui/radial_menu.gd
 msgid "Rally here"
-msgstr ""
-
-#: game/data/units/cn_hero.json
-msgid "Rally the Troops"
 msgstr ""
 
 #: game/src/ui/main_menu.gd
@@ -2016,6 +2032,10 @@ msgstr ""
 msgid "Relay server address"
 msgstr ""
 
+#: game/data/buildings/cn_drone_mothership.json
+msgid "Releases 24 strike drones that fly from the mothership and dive on the target area. Air defense can shoot them down on the way."
+msgstr ""
+
 #: game/src/ui/pause_menu.gd
 msgid "Rematch"
 msgstr ""
@@ -2052,10 +2072,6 @@ msgstr ""
 msgid "Researches every upgrade, favors aircraft and attacks a little later."
 msgstr ""
 
-#: game/data/powers/cn_reserve_callup.json
-msgid "Reserve Call-Up"
-msgstr ""
-
 #: game/data/powers/ph_reservists.json
 msgid "Reservist Mobilization"
 msgstr ""
@@ -2088,12 +2104,24 @@ msgstr ""
 msgid "Road"
 msgstr ""
 
+#: game/data/units/cn_robot_squad.json
+msgid "Robot Squad"
+msgstr ""
+
 #: game/src/editor/map_editor.gd
 msgid "Rock"
 msgstr ""
 
-#: game/data/powers/cn_rocket_barrage.json game/data/units/cn_hero.json
-msgid "Rocket Barrage"
+#: game/data/commands/cn_rocket_force.json
+msgid "Rocket Force Command"
+msgstr ""
+
+#: game/data/upgrades/cn_rocket_targeting.json
+msgid "Rocket Force Targeting"
+msgstr ""
+
+#: game/data/upgrades/cn_massed_fires.json
+msgid "Rocket Ranging"
 msgstr ""
 
 #: game/src/ui/online_menu.gd
@@ -2176,6 +2204,10 @@ msgstr ""
 msgid "Say something; Enter sends"
 msgstr ""
 
+#: game/src/ui/faction_picker.gd
+msgid "Scale and systems: drones, robots and guided rockets."
+msgstr ""
+
 #: game/data/commands/ph_desert_lightning.json
 msgid "Scout Ranger Command"
 msgstr ""
@@ -2238,14 +2270,6 @@ msgstr ""
 
 #: game/src/ui/loading_screen.gd
 msgid "Shift queues orders: set waypoints for a flanking route."
-msgstr ""
-
-#: game/data/commands/cn_shock_armor.json
-msgid "Shock Armor Corps"
-msgstr ""
-
-#: game/data/upgrades/cn_shock_plating.json
-msgid "Shock Plating"
 msgstr ""
 
 #: game/data/units/us_shorad.json
@@ -2408,23 +2432,31 @@ msgstr ""
 msgid "Surface detail"
 msgstr ""
 
-#: game/data/commands/ph_swarm_command.json
+#: game/data/commands/cn_swarm_command.json
 msgid "Swarm Command"
 msgstr ""
 
-#: game/data/units/ph_swarm_drone.json
+#: game/data/units/cn_swarm_drone.json
 msgid "Swarm Drone"
 msgstr ""
 
-#: game/data/units/ph_swarm_hunters.json
+#: game/data/units/cn_swarm_hunters.json
 msgid "Swarm Hunter Team"
 msgstr ""
 
-#: game/data/upgrades/ph_swarm_tuning.json
+#: game/data/powers/cn_swarm_raid.json
+msgid "Swarm Raid"
+msgstr ""
+
+#: game/data/upgrades/cn_swarm_tuning.json
 msgid "Swarm Tuning"
 msgstr ""
 
-#: game/data/units/ph_swarm_launcher.json
+#: game/src/ui/faction_picker.gd
+msgid "Swarm drones, robot squads, jamming, rockets that hit what drones see. Few heavy tanks."
+msgstr ""
+
+#: game/data/units/cn_swarm_launcher.json
 msgid "Swarm-Drone Truck"
 msgstr ""
 
@@ -2620,7 +2652,7 @@ msgstr ""
 msgid "Training complete. Hold Shift to queue waypoints, Ctrl+right-click to shell the ground with artillery, Backspace to jump to an attack. Try a skirmish, the Operations or the Gauntlet next."
 msgstr ""
 
-#: game/data/units/eu_transport_heli.json
+#: game/data/units/cn_transport_heli.json game/data/units/eu_transport_heli.json
 msgid "Transport Helicopter"
 msgstr ""
 
@@ -2664,6 +2696,10 @@ msgstr ""
 msgid "Type the room code first."
 msgstr ""
 
+#: game/data/units/ph_radar_truck.json
+msgid "Unarmed. Sees 100 m and spots targets for the coastal missiles."
+msgstr ""
+
 #: game/src/editor/map_editor.gd
 msgid "Undo"
 msgstr ""
@@ -2684,10 +2720,6 @@ msgstr ""
 msgid "Units within 25 m get 30% of their health back and reload 20% faster for 15 s."
 msgstr ""
 
-#: game/data/units/cn_hero.json
-msgid "Units within 30 m get a quarter of their health back and reload 25% faster for 15 s."
-msgstr ""
-
 #: game/src/ui/replay_menu.gd
 msgid "Unknown map"
 msgstr ""
@@ -2701,7 +2733,7 @@ msgid "Unload"
 msgstr ""
 
 #: game/data/powers/cn_unlock_spotter_officer.json
-msgid "Unlock: Artillery Spotter Officer"
+msgid "Unlock: Forward Spotter Team"
 msgstr ""
 
 #: game/data/powers/eu_unlock_interop.json
@@ -2734,6 +2766,10 @@ msgstr ""
 
 #: game/data/powers/eu_doctrine_air_defense.json
 msgid "Unlocks the long-range air-defense vehicle; your air-defense vehicles reach 20% further. One doctrine per match."
+msgstr ""
+
+#: game/data/buildings/cn_sentry_post.json
+msgid "Unmanned Sentry Post"
 msgstr ""
 
 #: game/data/units/ph_transport_heli.json

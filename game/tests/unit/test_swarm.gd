@@ -32,7 +32,7 @@ func _drones(w: SimWorld, player: int) -> Array[SimEntity]:
 	var out: Array[SimEntity] = []
 	for id: int in w.entity_ids:
 		var e: SimEntity = w.entities[id]
-		if e.def_id == "ph_swarm_drone" and e.player_id == player and not e.dead:
+		if e.def_id == "cn_swarm_drone" and e.player_id == player and not e.dead:
 			out.append(e)
 	return out
 
@@ -43,20 +43,22 @@ func _run(w: SimWorld, ticks: int) -> void:
 
 
 func test_the_truck_is_data() -> void:
-	var u: UnitDef = _content().get_unit("ph_swarm_launcher")
-	assert_eq(u.launch_unit, "ph_swarm_drone")
+	var u: UnitDef = _content().get_unit("cn_swarm_launcher")
+	assert_eq(u.launch_unit, "cn_swarm_drone")
 	assert_eq(u.launch_count, 5)
 	assert_eq(u.launch_range, Fx.from_int(90))
 	assert_eq(u.launch_cooldown_ticks, 40 * SimWorld.TICK_RATE)
-	assert_true(_content().get_building("ph_drone_complex").produces.has("ph_swarm_launcher"))
-	var d: UnitDef = _content().get_unit("ph_swarm_drone")
+	assert_eq(u.faction, "cn", "the swarm truck is China's since P3-26d1")
+	assert_true(_content().get_building("cn_drone_launch_site").produces.has("cn_swarm_launcher"))
+	assert_false(_content().get_building("ph_drone_complex").produces.has("cn_swarm_launcher"))
+	var d: UnitDef = _content().get_unit("cn_swarm_drone")
 	assert_true(d.flying, "swarm drones must fly")
 	assert_eq(d.cost, 0, "swarm drones are only launched, never built")
 
 
 func test_it_launches_at_a_visible_enemy_then_waits_for_its_cooldown() -> void:
 	var w := _world()
-	var truck := _unit(w, "ph_swarm_launcher", 1, 60, 120)
+	var truck := _unit(w, "cn_swarm_launcher", 1, 60, 120)
 	var tank := _unit(w, "cn_mbt", 2, 100, 120)
 	tank.weapons.clear()
 	_run(w, SimVision.UPDATE_INTERVAL + 1)
@@ -73,14 +75,14 @@ func test_it_launches_at_a_visible_enemy_then_waits_for_its_cooldown() -> void:
 	# Still cooling down: no second swarm yet, however many drones are left.
 	var launched: int = 0
 	for id: int in w.entity_ids:
-		if w.entities[id].def_id == "ph_swarm_drone":
+		if w.entities[id].def_id == "cn_swarm_drone":
 			launched += 1
 	assert_true(launched <= 5, "a second swarm came before the cooldown")
 
 
 func test_no_launch_without_a_visible_ground_target_in_range() -> void:
 	var w := _world()
-	_unit(w, "ph_swarm_launcher", 1, 40, 120)
+	_unit(w, "cn_swarm_launcher", 1, 40, 120)
 	_unit(w, "cn_mbt", 2, 200, 120)          # out of range and out of sight
 	_unit(w, "cn_recon_drone", 2, 60, 125)   # in range, but flying
 	_run(w, SimWorld.TICK_RATE * 3)
@@ -89,7 +91,7 @@ func test_no_launch_without_a_visible_ground_target_in_range() -> void:
 
 func test_swarm_drones_crash_when_their_endurance_ends() -> void:
 	var w := _world()
-	_unit(w, "ph_swarm_launcher", 1, 60, 120)
+	_unit(w, "cn_swarm_launcher", 1, 60, 120)
 	var target := _unit(w, "cn_logistics_truck", 2, 100, 120)
 	target.max_hp = 1000000
 	target.hp = target.max_hp
@@ -102,7 +104,7 @@ func test_swarm_drones_crash_when_their_endurance_ends() -> void:
 
 func _swarm_hash() -> int:
 	var w := _world()
-	_unit(w, "ph_swarm_launcher", 1, 60, 120)
+	_unit(w, "cn_swarm_launcher", 1, 60, 120)
 	_unit(w, "cn_infantry_squad", 2, 95, 118)
 	_unit(w, "cn_infantry_squad", 2, 98, 124)
 	_run(w, SimWorld.TICK_RATE * 12)

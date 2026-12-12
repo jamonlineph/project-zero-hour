@@ -2,7 +2,7 @@
   "id": "cn_spotter_officer",
   "faction": "cn",
   "role": "elite_spotter",
-  "name": "Artillery Spotter Officer",
+  "name": "Forward Spotter Team",
   "_doc": "Commander rank-3 unlock (P2-09). Spots targets; the artillery accuracy bonus comes later.",
   "armor_class": "infantry",
   "status": "placeholder stats",

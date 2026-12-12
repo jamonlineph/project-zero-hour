@@ -15,6 +15,7 @@ var range: int = 0              ## fixed-point meters from the unit
 var cooldown_ticks: int = 0
 var strike_id: String = ""      ## strike: the StrikeDef
 var count: int = 1              ## strike: how many
+var from_building: bool = false ## superweapon: the strikes start at the building, not the map edge (P3-26d1: Drone Mothership)
 var duration_ticks: int = 0     ## disable, emp, rally: how long
 var radius: int = 0             ## emp, rally (P4-10, HeroAbilities): fixed-point meters around the point / the unit
 var heal_percent: int = 0       ## rally: health given back at once, percent of max

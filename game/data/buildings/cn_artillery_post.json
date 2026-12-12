@@ -1,8 +1,8 @@
 {
   "id": "cn_artillery_post",
   "faction": "cn",
-  "name": "Artillery Command Post",
-  "description": "Counter-battery radar sees 90 m around it. Researches Massed Fires: longer range for heavy rocket launchers.",
+  "name": "Fire Control Center",
+  "description": "Counter-battery radar sees 90 m around it. Researches Rocket Ranging: longer range for guided rocket launchers.",
   "armor_class": "structure",
   "status": "first-pass numbers (P3-01)",
   "max_hp": 1700,

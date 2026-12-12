@@ -9,6 +9,10 @@ func _content() -> ContentDb:
 	if _db == null:
 		_db = ContentDb.new()
 		assert_true(_db.load_all(), ", ".join(_db.errors))
+		# A plain missile for these tests: North Korea's old scattering rocket,
+		# test-only data since P3-26d1.
+		PowerLoader.load_strike(_db, "res://tests/fixtures/heavy_rocket.json")
+		assert_true(_db.errors.is_empty(), ", ".join(_db.errors))
 	return _db
 
 

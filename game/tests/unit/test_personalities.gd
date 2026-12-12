@@ -46,15 +46,16 @@ func test_a_turtle_builds_extra_defenses_and_attacks_late() -> void:
 	var turtle := _ai("turtle", "cn")
 	assert_true(turtle.first_attack_tick > plain.first_attack_tick)
 	assert_true(turtle.attack_wave_size > plain.attack_wave_size)
+	# The unmanned sentry post (P3-26d1) is one of China's defenses; the minefield it replaced never was.
 	assert_eq(AiPersonality.defensive_buildings(_content(), "cn"),
-		["cn_aa_guns", "cn_gun_position", "cn_sam_site", "cn_trench_line"] as Array[String])
+		["cn_aa_guns", "cn_gun_position", "cn_sam_site", "cn_sentry_post", "cn_trench_line"] as Array[String])
 	# Only defenses the order can reach: without an artillery post in the
 	# order, the gun position (which needs one) would stall it (P3-01).
 	var no_post: PackedStringArray = plain.build_order.duplicate()
 	while no_post.has("cn_artillery_post"):
 		no_post.remove_at(no_post.find("cn_artillery_post"))
 	assert_eq(AiPersonality.buildable_defenses(_content(), "cn", no_post),
-		["cn_aa_guns", "cn_sam_site", "cn_trench_line"] as Array[String])
+		["cn_aa_guns", "cn_sam_site", "cn_sentry_post", "cn_trench_line"] as Array[String])
 	var extra: Array[String] = AiPersonality.buildable_defenses(_content(), "cn", plain.build_order)
 	assert_true(plain.build_order.has("cn_artillery_post") == extra.has("cn_gun_position"))
 	assert_eq(turtle.build_order.size(), plain.build_order.size() + 2 * extra.size())

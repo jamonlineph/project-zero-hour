@@ -136,19 +136,35 @@ func test_drone_sweep_crosses_the_map() -> void:
 	assert_eq(_count(w, func(e: SimEntity) -> bool: return e.sensor), 0, "the sweep drone did not leave")
 
 
-func test_reserve_call_up_spawns_squads_at_the_hq() -> void:
-	var w := _world(1)
-	w.spawn_building(_content().get_building("cn_command_hq"), 2, 100, 50, true)
-	_choose(w, "cn_reserve_callup", 2)
-	_use(w, "cn_reserve_callup", 2)
-	assert_eq(_count(w, func(e: SimEntity) -> bool: return e.def_id == "cn_infantry_squad"), 3)
-
-
-func test_rocket_barrage_launches_24_rockets() -> void:
+func test_reservist_mobilization_spawns_squads_at_the_hq() -> void:
+	# China's Reserve Call-up left the game in P3-26d1; the Philippines' reservists are the
+	# "reinforce" power now.
 	var w := _world(3)
-	_choose(w, "cn_rocket_barrage", 2)
-	_use(w, "cn_rocket_barrage", 2, 60, 128)
-	assert_eq(_count(w, func(e: SimEntity) -> bool: return e.strike != null and e.player_id == 2), 24)
+	w.get_player(2).faction = "ph"
+	w.spawn_building(_content().get_building("ph_command_hq"), 2, 100, 50, true)
+	_choose(w, "ph_reservists", 2)
+	_use(w, "ph_reservists", 2)
+	assert_eq(_count(w, func(e: SimEntity) -> bool: return e.def_id == "ph_rifle_squad"), 4)
+
+
+func test_swarm_raid_sends_8_drones() -> void:
+	var w := _world(1)
+	_choose(w, "cn_swarm_raid", 2)
+	_use(w, "cn_swarm_raid", 2, 60, 128)
+	assert_eq(_count(w, func(e: SimEntity) -> bool: return e.strike != null and e.player_id == 2), 8)
+	assert_true(int(w.get_player(2).power_ready.get("cn_swarm_raid", 0)) > w.tick, "no cooldown")
+
+
+func test_precision_salvo_needs_a_spotted_point() -> void:
+	var w := _world(3)
+	_choose(w, "cn_precision_salvo", 2)
+	_use(w, "cn_precision_salvo", 2, 60, 128)
+	assert_eq(_count(w, func(e: SimEntity) -> bool: return e.strike != null), 0, "fired at an unspotted point")
+	assert_eq(int(w.get_player(2).power_ready.get("cn_precision_salvo", 0)), 0, "a failed use started the cooldown")
+	w.spawn_unit(_content().get_unit("cn_spotter_officer"), 2, Fx.from_int(50), Fx.from_int(128))
+	w.step()
+	_use(w, "cn_precision_salvo", 2, 60, 128)
+	assert_eq(_count(w, func(e: SimEntity) -> bool: return e.strike != null and e.player_id == 2), 6)
 
 
 func test_gps_jamming_jams_an_area_for_a_while() -> void:
@@ -211,9 +227,9 @@ func test_decoy_deployment_needs_rank_5() -> void:
 
 
 func test_commands_round_trip() -> void:
-	var c := SimCommand.from_dict(SimCommand.make_use_power("cn_rocket_barrage", Fx.from_int(5), Fx.from_int(6)).to_dict())
+	var c := SimCommand.from_dict(SimCommand.make_use_power("cn_swarm_raid", Fx.from_int(5), Fx.from_int(6)).to_dict())
 	assert_eq(c.type, SimCommand.Type.USE_POWER)
-	assert_eq(c.def_id, "cn_rocket_barrage")
+	assert_eq(c.def_id, "cn_swarm_raid")
 	assert_eq(c.target_y, Fx.from_int(6))
 
 
@@ -222,14 +238,15 @@ func _power_hash() -> int:
 	w.spawn_building(_content().get_building("cn_command_hq"), 2, 100, 50, true)
 	for p: String in ["us_satellite_pass", "us_precision_rockets", "us_wingman_patrol"]:
 		_choose(w, p, 1)
-	for p: String in ["cn_rocket_barrage", "cn_gps_jamming", "cn_reserve_callup"]:
+	w.spawn_unit(_content().get_unit("cn_spotter_officer"), 2, Fx.from_int(55), Fx.from_int(120))
+	for p: String in ["cn_swarm_raid", "cn_gps_jamming", "cn_precision_salvo"]:
 		_choose(w, p, 2)
 	_use(w, "us_satellite_pass", 1, 200, 100)
 	_use(w, "us_precision_rockets", 1, 200, 100)
 	_use(w, "us_wingman_patrol", 1, 180, 120)
-	_use(w, "cn_rocket_barrage", 2, 60, 120)
+	_use(w, "cn_swarm_raid", 2, 60, 120)
 	_use(w, "cn_gps_jamming", 2, 70, 120)
-	_use(w, "cn_reserve_callup", 2)
+	_use(w, "cn_precision_salvo", 2, 60, 120)
 	for i: int in 600:
 		w.step()
 	return w.state_hash()
