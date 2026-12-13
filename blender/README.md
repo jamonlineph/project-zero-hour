@@ -24,10 +24,12 @@ Set `BLENDER=/path/to/blender` if Blender isn't on your PATH. Tested with Blende
 | File | Purpose |
 |---|---|
 | `build_assets.py` | Entry point: reads specs, builds, exports, renders, updates the manifest |
-| `sf_generators.py` | One generator per archetype: `tracked`, `wheeled`, `infantry`, `drone`, `building` |
+| `sf_generators.py` | One generator per archetype: `tracked`, `wheeled`, `infantry`, `robots`, `drone`, `building` |
 | `sf_common.py` | Shapes, materials, glTF export, camera/lights, sprite-sheet stitching, manifest |
 | `specs/placeholders.json` | Asset specs: id, category, archetype, faction, sizes in meters, options |
 | `sf_rig.py` | The shared infantry rig and its 9 animations (P2-16) |
+| `sf_cargo2.py` | More wheeled-vehicle mounts (`jeepney`, `coastal`, `radar`) and the bow, trim vane and water jets of amphibious vehicles (P3-26e1) |
+| `sf_robots.py` | The robot squad: four-legged robots on a rig of their own with the same 9 animations (P3-26e1) |
 | `export_blend.py` | Exports hand-made `art_source/**/<id>.blend` files the same way (P2-15) |
 | `tests/make_test_blends.py` | Fixtures for `tools/test_export_blend.sh` |
 

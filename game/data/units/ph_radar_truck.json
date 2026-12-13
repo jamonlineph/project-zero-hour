@@ -17,8 +17,8 @@
   "spotter": true,
   "weapons": [],
   "visual": {
-    "model": "res://assets/models/units/ph_shorad.glb",
-    "icon": "res://assets/icons/units/ph_shorad.png"
+    "model": "res://assets/models/units/ph_radar_truck.glb",
+    "icon": "res://assets/icons/units/ph_radar_truck.png"
   },
   "_visual_doc": "Placeholder: the air defense vehicle's model until P3-26e."
 }

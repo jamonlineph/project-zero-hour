@@ -6,6 +6,30 @@ Entries before 2026-12-11 use the old faction ids: `ae` / `ae_` (the UAE, now `p
 
 ---
 
+## 2026-12-13: P3-26e1 Models and icons for China's and the Philippines' new units (Claude Code, branch claude/phase-0-wrapup)
+- Done: the units and buildings that came with the faction change now have shapes of their own instead of borrowed placeholders (details in `docs/04-art-pipeline.md`, "China's and the Philippines' new models").
+  - **Philippines:**
+    - The light tank, lower and smaller than a main battle tank.
+    - The amphibious assault vehicle, now tracked.
+    - The supply jeepney (`cargo: jeepney`).
+    - The coastal missile launcher on four axles (`cargo: coastal`).
+    - The coastal radar truck (`cargo: radar`, its own model now).
+    - The close-support turboprop (jet `prop: true`: straight wings, one fin, a propeller).
+    - The Remittance Office (`sf_roles` role `remittance`: a kiosk, a team awning and sign, parcels).
+  - **China:**
+    - The amphibious light tank.
+    - The robot squad: new archetype `robots` in `blender/sf_robots.py`, three four-legged robots on their own rig with the 9 infantry animations, so `InfantryAnimator` and `test_infantry_anims` treat them like a squad.
+    - The unmanned sentry post (style `sentry`).
+    - The Drone Mothership (style `mothership`, six drones on a launch deck).
+  - **Amphibious vehicles:** a bow wedge, a trim vane and water jets (`sf_cargo2.amphibious_parts`).
+  - New code is in `blender/sf_cargo2.py` and `blender/sf_robots.py`. `build_assets.py` treats `robots` as rigged. Every model is within its triangle budget; the robots have 1212 triangles.
+  - Data for the radar truck, turboprop, robot squad, sentry post and Remittance Office points at the new models and icons. The old procurement office model stays for its test fixture.
+  - Manifest rows updated.
+- Tests: `tools/run_tests.sh` -> see the commit; `python3 tools/check_repo.py` -> ok. Art only: no sim or data numbers changed, so no golden replay change.
+- Not verified: not looked at on a real phone. The Philippine units still use the desert colors and the old insignia (P3-26e2).
+- Next: P3-26e2, invented insignia and faction colors for China and the Philippines; then e3 voices and e4 picker cards and Spanish.
+- For the owner: none.
+
 ## 2026-12-12: P3-26d2 Amphibious movement (Claude Code, branch claude/phase-0-wrapup)
 - Done: four units swim now: China's Amphibious Light Tank and Amphibious IFV (`cn_ifv`, renamed from Infantry Fighting Vehicle), and the Philippines' Amphibious Assault Vehicle (`ph_ifv`) and Haribon Command Vehicle (hero). Details in `docs/design/factions.md`, "Amphibious movement (P3-26d2)".
   - **Data:** units take `"amphibious": true` (`UnitDef.amphibious`, `SimEntity.amphibious`). `rules.json` gets `"amphibious": {"water_speed_percent": 50}`: afloat they move at half speed (`MovementSystem`).

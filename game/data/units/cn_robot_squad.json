@@ -18,8 +18,8 @@
   ],
   "veterancy": false,
   "visual": {
-    "model": "res://assets/models/units/cn_infantry_squad.glb",
-    "icon": "res://assets/icons/units/cn_infantry_squad.png"
+    "model": "res://assets/models/units/cn_robot_squad.glb",
+    "icon": "res://assets/icons/units/cn_robot_squad.png"
   },
   "_visual_doc": "Placeholder: the infantry squad's model until P3-26e."
 }

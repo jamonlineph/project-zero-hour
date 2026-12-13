@@ -22,8 +22,8 @@
     "raider_hmg"
   ],
   "visual": {
-    "model": "res://assets/models/buildings/cn_aa_guns.glb",
-    "icon": "res://assets/icons/buildings/cn_aa_guns.png"
+    "model": "res://assets/models/buildings/cn_sentry_post.glb",
+    "icon": "res://assets/icons/buildings/cn_sentry_post.png"
   },
   "_visual_doc": "Placeholder: the gun nest's model until P3-26e."
 }

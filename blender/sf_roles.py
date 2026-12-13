@@ -14,7 +14,10 @@ shape alone, in any faction. Our own designs from generic building anatomy:
 - logistics: a tower crane over stacks of shipping containers;
 - drones: a catapult rail angled at the sky with a drone on it;
 - radar (intel and space buildings): a big radome on a drum;
-- hospital: tents with a pitched top.
+- hospital: tents with a pitched top;
+- remittance (the Philippines' Remittance Office, P3-26e1): a service
+  window under an awning, a big sign on two posts and a stack of parcels
+  waiting to be sent home, on the front apron.
 
 Everything stays inside the building's base slab. The role comes from the
 building id (role_of), so specs need no new field.
@@ -40,6 +43,7 @@ ROLES = [
     ("_ew_station", "radar"),
     ("_sat_station", "radar"),
     ("_field_hospital", "hospital"),
+    ("_remittance_office", "remittance"),
 ]
 
 
@@ -180,6 +184,24 @@ def hospital(m, base, w, d, h):
         prism_x(f"tent_{i}", [(y - 0.9, 0.3), (y + 0.9, 0.3), (y, 1.9)], w * 0.32, m["accent"], x=-w * 0.28, parent=base)
 
 
+def remittance(m, base, w, d, h):
+    """A service window, a sign on posts and a stack of parcels in front."""
+    y = -d * 0.4
+    kiosk = box("service_kiosk", (w * 0.26, 1.2, 2.2), (-w * 0.24, y, 1.4), m["accent"], base)
+    box("service_window", (w * 0.18, 0.06, 0.7), (-w * 0.24, y - 0.62, 1.6), m["glass"], kiosk)
+    box("service_awning", (w * 0.3, 0.9, 0.08), (-w * 0.24, y - 0.9, 2.3), m["team"], kiosk)
+    for i, sx in enumerate((-1, 1)):
+        box(f"sign_post_{i}", (0.15, 0.15, h + 1.2), (w * 0.08 + sx * w * 0.12, y, 0.3 + (h + 1.2) / 2), m["metal"], base)
+    box("sign_board", (w * 0.32, 0.15, 1.1), (w * 0.08, y, 0.3 + h + 0.9), m["team"], base)
+    # Parcels of different sizes on a pallet, two layers high.
+    box("parcel_pallet", (w * 0.22, 1.6, 0.15), (w * 0.34, y + 0.2, 0.38), m["dark"], base)
+    sizes = ((0.9, 0.7, 0.6), (0.7, 0.8, 0.6), (0.8, 0.6, 0.5), (0.6, 0.6, 0.45))
+    for i, (bw, bd, bh) in enumerate(sizes):
+        x = w * 0.34 + (-0.5 if i % 2 == 0 else 0.5) * w * 0.09
+        z = 0.45 + (0 if i < 2 else 0.6) + bh / 2
+        box(f"parcel_{i}", (bw, bd, bh), (x, y + 0.2 + (0.3 if i in (1, 2) else -0.3), z), m["body"] if i % 2 else m["accent"], base)
+
+
 ROLE_SHAPES = {
     "barracks": barracks,
     "factory": factory,
@@ -190,6 +212,7 @@ ROLE_SHAPES = {
     "drones": drones,
     "radar": radar,
     "hospital": hospital,
+    "remittance": remittance,
 }
 
 

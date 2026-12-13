@@ -23,7 +23,7 @@
   "pass_cm": 2500,
   "rearm_s": 10,
   "visual": {
-    "model": "res://assets/models/units/ph_fighter.glb",
-    "icon": "res://assets/icons/units/ph_fighter.png"
+    "model": "res://assets/models/units/ph_turboprop.glb",
+    "icon": "res://assets/icons/units/ph_turboprop.png"
   }
 }

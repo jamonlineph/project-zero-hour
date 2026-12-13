@@ -26,7 +26,7 @@
     "percent": 50
   },
   "visual": {
-    "model": "res://assets/models/buildings/ph_procurement_office.glb",
-    "icon": "res://assets/icons/buildings/ph_procurement_office.png"
+    "model": "res://assets/models/buildings/ph_remittance_office.glb",
+    "icon": "res://assets/icons/buildings/ph_remittance_office.png"
   }
 }
