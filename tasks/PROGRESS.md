@@ -25,7 +25,7 @@ Entries before 2026-12-11 use the old faction ids: `ae` / `ae_` (the UAE, now `p
   - New code is in `blender/sf_cargo2.py` and `blender/sf_robots.py`. `build_assets.py` treats `robots` as rigged. Every model is within its triangle budget; the robots have 1212 triangles.
   - Data for the radar truck, turboprop, robot squad, sentry post and Remittance Office points at the new models and icons. The old procurement office model stays for its test fixture.
   - Manifest rows updated.
-- Tests: `tools/run_tests.sh` -> see the commit; `python3 tools/check_repo.py` -> ok. Art only: no sim or data numbers changed, so no golden replay change.
+- Tests: `tools/run_tests.sh` -> 703 tests, 0 failed; smoke main, menu, LAN and watch ok. `python3 tools/check_repo.py` -> ok. Art only: no sim or data numbers changed, so no golden replay change.
 - Not verified: not looked at on a real phone. The Philippine units still use the desert colors and the old insignia (P3-26e2).
 - Next: P3-26e2, invented insignia and faction colors for China and the Philippines; then e3 voices and e4 picker cards and Spanish.
 - For the owner: none.
