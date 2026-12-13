@@ -112,7 +112,7 @@ func _run_lan_six() -> void:
 	_check(host.human_players() == [1, 2, 3, 4, 5, 6], "lan6: the host counts %s" % str(host.human_players()))
 	var watcher: NetSession = clients[5]
 	_check(watcher.watching, "lan6: a seventh device got a seat")
-	var sc: Dictionary = MatchConfig.lan_2v2(_db, "long_valley", "us", "kp", 10000, host.human_players())
+	var sc: Dictionary = MatchConfig.lan_2v2(_db, "long_valley", "us", "cn", 10000, host.human_players())
 	_check(MatchConfig.human_ids(sc) == [1, 2, 3, 4, 5, 6], "lan6: the match has people in seats %s" % str(MatchConfig.human_ids(sc)))
 	var got: Dictionary = {}
 	for c: NetSession in clients:
@@ -160,7 +160,7 @@ func _run_online_watchers() -> void:
 	_check(await _pump_all(all, func() -> bool: return b.local_player_id == 2 and early.watching, 5000),
 		"relay: seat %d for the player; the watcher %s" % [b.local_player_id, "watches" if early.watching else "doesn't watch"])
 	_check(a.human_players() == [1, 2], "relay: the watcher took a seat (%s)" % str(a.human_players()))
-	var sc: Dictionary = MatchConfig.lan(_db, "twin_ridge", "us", "kp", 10000)
+	var sc: Dictionary = MatchConfig.lan(_db, "twin_ridge", "us", "cn", 10000)
 	var got: Dictionary = {}
 	for s: NetSession in [b, early]:
 		s.match_received.connect(func(cfg: Dictionary) -> void: got[s.name] = cfg)

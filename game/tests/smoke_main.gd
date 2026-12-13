@@ -630,7 +630,7 @@ func _check_sell_button(main: Node, world: SimWorld, selection: SelectionControl
 func _check_spoof_button(main: Node, world: SimWorld, selection: SelectionController) -> PackedStringArray:
 	var problems: PackedStringArray = []
 	var hud: Hud = main.get("hud")
-	var def: UnitDef = world.content.get_unit("kp_ew_vehicle")
+	var def: UnitDef = world.content.get_unit("cn_ew_vehicle")
 	var id: int = world.spawn_unit(def, 1, Fx.from_int(30), Fx.from_int(60))
 	for i: int in 5:
 		await process_frame

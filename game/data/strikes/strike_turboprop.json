@@ -1,0 +1,18 @@
+{
+  "id": "strike_turboprop",
+  "name": "Strike Turboprop",
+  "kind": "aircraft",
+  "_doc": "The Philippines' Turboprop Strike power (P3-26c): slow propeller planes that strafe a line with many small hits.",
+  "max_hp": 450,
+  "speed_cm_per_s": 3500,
+  "radius_cm": 280,
+  "vision_cm": 3000,
+  "payload": {
+    "damage": 110,
+    "damage_type": "high_explosive",
+    "splash_radius_cm": 500,
+    "splash_edge_percent": 40,
+    "count": 6,
+    "spread_cm": 2400
+  }
+}

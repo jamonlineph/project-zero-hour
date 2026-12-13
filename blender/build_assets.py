@@ -65,7 +65,7 @@ def manifest_row(rel_path, spec_id):
 def build_one(spec, palette, args):
     common.reset_scene()
     ARCHETYPES[spec["archetype"]](spec, palette)
-    rigged = spec["archetype"] == "infantry"
+    rigged = spec["archetype"] in ("infantry", "robots")   # robots have a rig too (P3-26e1)
     if not rigged:
         sf_finish.bevel()   # applied on export; a rig keeps its modifiers, so infantry skip it
     sf_finish.bake_shading()

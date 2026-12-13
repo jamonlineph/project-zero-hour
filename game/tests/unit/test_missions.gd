@@ -13,16 +13,16 @@ func _content() -> ContentDb:
 	return _db
 
 
-## America (player 1) against a North Korean post (player 2) on the sandbox.
+## America (player 1) against a Chinese post (player 2) on the sandbox.
 func _scenario(objectives: Array, triggers: Array = []) -> Dictionary:
 	return {
 		"id": "test_mission", "map": "sandbox",
 		"players": [{"id": 1, "team": 1, "faction": "us", "credits": 1000},
-			{"id": 2, "team": 2, "faction": "kp", "credits": 0}],
+			{"id": 2, "team": 2, "faction": "cn", "credits": 0}],
 		"spawns": [
 			{"def": "us_command_hq", "player": 1, "x_m": 20, "y_m": 20, "tag": "my_hq"},
 			{"def": "us_rifle_squad", "player": 1, "x_m": 30, "y_m": 40, "tag": "scouts"},
-			{"def": "kp_sam_site", "player": 2, "x_m": 100, "y_m": 70, "tag": "radar"},
+			{"def": "cn_sam_site", "player": 2, "x_m": 100, "y_m": 70, "tag": "radar"},
 		],
 		"mission": {"objectives": objectives, "triggers": triggers},
 	}
@@ -138,7 +138,7 @@ func test_optional_objectives_dont_decide() -> void:
 func test_a_trigger_spawns_attackers_at_a_time() -> void:
 	var w := _world(_scenario(
 		[{"id": "kill", "text": "Destroy the radar", "kind": "destroy", "tag": "radar"}],
-		[{"at_s": 3, "spawn": [{"def": "kp_infantry_squad", "player": 2, "x_m": 110, "y_m": 100, "count": 3,
+		[{"at_s": 3, "spawn": [{"def": "cn_infantry_squad", "player": 2, "x_m": 110, "y_m": 100, "count": 3,
 			"step_x_m": 3, "tag": "wave", "attack_m": [20, 20]}]}]))
 	_run(w, 2)
 	assert_true(_tagged(w, "wave") == null, "the wave came early")
@@ -151,7 +151,7 @@ func test_a_trigger_spawns_attackers_at_a_time() -> void:
 func _mission_hash() -> int:
 	var w := _world(_scenario(
 		[{"id": "kill", "text": "Destroy the radar", "kind": "destroy", "tag": "radar"}],
-		[{"at_s": 2, "spawn": [{"def": "kp_infantry_squad", "player": 2, "x_m": 110, "y_m": 100, "count": 2,
+		[{"at_s": 2, "spawn": [{"def": "cn_infantry_squad", "player": 2, "x_m": 110, "y_m": 100, "count": 2,
 			"step_x_m": 3, "tag": "wave", "attack_m": [20, 20]}]}]))
 	_run(w, 30)
 	return w.state_hash()
@@ -168,7 +168,7 @@ func test_build_objectives_count_finished_things() -> void:
 	_run(w, 1)
 	assert_eq(w.mission.objective("squads").status, SimMission.PENDING, "one squad counted as two")
 	w.spawn_unit(_content().get_unit("us_rifle_squad"), 1, Fx.from_int(34), Fx.from_int(44))
-	w.spawn_unit(_content().get_unit("kp_infantry_squad"), 2, Fx.from_int(90), Fx.from_int(90))   # not ours
+	w.spawn_unit(_content().get_unit("cn_infantry_squad"), 2, Fx.from_int(90), Fx.from_int(90))   # not ours
 	_run(w, 1)
 	assert_eq(w.mission.objective("squads").status, SimMission.DONE)
 	var rax: SimEntity = w.get_entity(w.spawn_building(_content().get_building("us_barracks"), 1, 30, 30, false))

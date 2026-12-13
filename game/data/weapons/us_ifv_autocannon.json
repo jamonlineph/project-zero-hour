@@ -1,7 +1,7 @@
 {
   "id": "us_ifv_autocannon",
-  "status": "placeholder stats (docs/design/vertical-slice.md)",
-  "damage": 25,
+  "status": "AI-tested numbers (P4-01 2026-12-08: brought to parity in cost-efficiency with the other factions)",
+  "damage": 28,
   "damage_type": "autocannon",
   "range_cm": 4000,
   "reload_ms": 800,

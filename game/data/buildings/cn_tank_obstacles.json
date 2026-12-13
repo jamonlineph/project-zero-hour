@@ -1,0 +1,27 @@
+{
+  "id": "cn_tank_obstacles",
+  "faction": "cn",
+  "name": "Tank Obstacles",
+  "description": "Rows of concrete blocks. Stops every ground vehicle; infantry walk between them.",
+  "armor_class": "structure",
+  "_doc": "P3-10b: engineers build it; it blocks ground vehicles (their own pathfinding grid), not infantry. Only demolition really clears it: high hit points, armored.",
+  "status": "first-pass numbers (P3-10b)",
+  "max_hp": 1400,
+  "cost": 150,
+  "footprint_cells": [
+    2,
+    2
+  ],
+  "build_time_ms": 6000,
+  "power": 0,
+  "vision_cm": 600,
+  "requires": [
+    "cn_barracks"
+  ],
+  "produces": [],
+  "blocks_vehicles": true,
+  "visual": {
+    "model": "res://assets/models/buildings/cn_tank_obstacles.glb",
+    "icon": "res://assets/icons/buildings/cn_tank_obstacles.png"
+  }
+}

@@ -26,15 +26,15 @@ func test_every_skin_has_its_plates() -> void:
 
 
 func test_each_faction_wears_its_own_skin() -> void:
-	assert_true(UiTheme.for_faction("us") != UiTheme.for_faction("kp"))
+	assert_true(UiTheme.for_faction("us") != UiTheme.for_faction("cn"))
 	assert_true(UiTheme.for_faction("us") == UiTheme.for_faction("us"), "skins are built once")
 	assert_true(UiTheme.for_faction("martians") == UiTheme.get_theme(), "an unknown faction gets the menus' skin")
-	assert_true(UiTheme.accent("kp") != UiTheme.accent("us"))
+	assert_true(UiTheme.accent("cn") != UiTheme.accent("us"))
 	var layer := CanvasLayer.new()
 	var label := Label.new()
 	layer.add_child(label)
-	UiTheme.apply_to_layer(layer, "ae")
-	assert_true(label.theme == UiTheme.for_faction("ae"))
+	UiTheme.apply_to_layer(layer, "ph")
+	assert_true(label.theme == UiTheme.for_faction("ph"))
 	UiTheme.apply_to_layer(layer, "eu")
 	assert_true(label.theme == UiTheme.for_faction("eu"), "the layer wasn't re-skinned")
 	layer.free()

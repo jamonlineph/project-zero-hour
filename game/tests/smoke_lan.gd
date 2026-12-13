@@ -82,7 +82,7 @@ func _run() -> void:
 		"the watcher still has a seat (%s)" % str(host.human_players()))
 	var watched: Array[Dictionary] = []
 	watcher.match_received.connect(func(cfg: Dictionary) -> void: watched.append(cfg))
-	var sc: Dictionary = MatchConfig.skirmish(_db, "twin_ridge", "us", 10000, false, "normal", "kp")
+	var sc: Dictionary = MatchConfig.skirmish(_db, "twin_ridge", "us", 10000, false, "normal", "cn")
 	(sc["players"] as Array)[1].erase("ai")
 	host.start_match({"scenario": sc, "seed": 4242})
 	_check(await _pump_all(three, func() -> bool: return not watched.is_empty(), 5000), "the watcher never got the match")
@@ -185,7 +185,7 @@ func _run_relay() -> void:
 	b.join_room(a.room_code.to_lower())
 	_check(await _pump_all(all, func() -> bool: return b.local_player_id == 2 and a.human_players() == [1, 2], 5000),
 		"relay: the joiner got seat %d; the room has %s" % [b.local_player_id, str(a.human_players())])
-	var sc: Dictionary = MatchConfig.lan(_db, "twin_ridge", "us", "kp", 10000)
+	var sc: Dictionary = MatchConfig.lan(_db, "twin_ridge", "us", "cn", 10000)
 	var received: Array[Dictionary] = []
 	b.match_received.connect(func(cfg: Dictionary) -> void: received.append(cfg))
 	a.start_match({"scenario": sc, "seed": 99})
@@ -324,7 +324,7 @@ func _run_2v2() -> void:
 		_check(await _pump_all(sessions, func() -> bool: return seats.size() == i, 5000), "2v2: client %d got no seat" % i)
 	_check(seats == [2, 3], "2v2: seats %s, not [2, 3]" % str(seats))
 	_check(sessions[0].human_players() == [1, 2, 3], "2v2: the host sees players %s" % str(sessions[0].human_players()))
-	var sc: Dictionary = MatchConfig.lan_2v2(_db, "pine_ridge", "us", "kp", 10000, sessions[0].human_players())
+	var sc: Dictionary = MatchConfig.lan_2v2(_db, "pine_ridge", "us", "cn", 10000, sessions[0].human_players())
 	_check(MatchConfig.human_ids(sc) == [1, 2, 3], "2v2: humans %s in the config" % str(MatchConfig.human_ids(sc)))
 	var received: Array[Dictionary] = []
 	for i: int in [1, 2]:

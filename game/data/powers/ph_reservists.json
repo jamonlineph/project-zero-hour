@@ -1,0 +1,11 @@
+{
+  "id": "ph_reservists",
+  "faction": "ph",
+  "name": "Reservist Mobilization",
+  "tier": 3,
+  "kind": "reinforce",
+  "description": "4 free reservist rifle squads at the HQ.",
+  "cooldown_s": 180,
+  "unit": "ph_rifle_squad",
+  "count": 4
+}

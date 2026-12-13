@@ -1,0 +1,9 @@
+{
+  "id": "ph_unlock_marines",
+  "faction": "ph",
+  "name": "Unlock: Marine Raiders",
+  "tier": 3,
+  "kind": "unlock",
+  "description": "Barracks can train Marine Raider teams, elite assault infantry with anti-tank missiles.",
+  "unit": "ph_guard_unit"
+}

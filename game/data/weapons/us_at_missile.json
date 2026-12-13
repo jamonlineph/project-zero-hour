@@ -1,7 +1,7 @@
 {
   "id": "us_at_missile",
-  "status": "placeholder stats (docs/design/vertical-slice.md)",
-  "damage": 140,
+  "status": "AI-tested numbers (P4-01 2026-12-08: brought to parity in cost-efficiency with the other factions)",
+  "damage": 150,
   "damage_type": "anti_tank",
   "range_cm": 4500,
   "reload_ms": 4000,
@@ -9,5 +9,5 @@
   "targets": [
     "ground"
   ],
-  "projectile_speed_cm_per_s": 6000
+  "projectile_speed_cm_per_s": 8000
 }

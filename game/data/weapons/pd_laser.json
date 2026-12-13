@@ -1,6 +1,6 @@
 {
   "id": "pd_laser",
-  "status": "first-pass stats: the UAE's laser turret against drones and aircraft",
+  "status": "first-pass stats: the Philippines' laser turret against drones and aircraft",
   "damage": 45,
   "damage_type": "anti_air",
   "range_cm": 5000,

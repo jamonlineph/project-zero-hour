@@ -38,7 +38,7 @@ func _command(world: SimWorld, c: SimCommand, player: int = 1) -> void:
 func _setup(world: SimWorld) -> Array[SimEntity]:
 	var tank: SimEntity = _spawn(world, "us_mbt", 1, 100, 100)
 	_spawn(world, "us_engineer", 1, 160, 110)   # the spotter
-	var prey: SimEntity = _spawn(world, "kp_engineer", 2, 157, 100)
+	var prey: SimEntity = _spawn(world, "cn_engineer", 2, 157, 100)
 	return [tank, prey]
 
 
@@ -80,7 +80,7 @@ func test_the_chase_ends_at_the_leash() -> void:
 	var tank: SimEntity = _spawn(w, "us_mbt", 1, 100, 100)
 	for sx: int in [150, 190, 230, 270]:
 		_spawn(w, "us_engineer", 1, sx, 135)   # eyes along the road
-	var truck: SimEntity = _spawn(w, "kp_light_truck", 2, 157, 100)   # faster than the tank
+	var truck: SimEntity = _spawn(w, "cn_light_truck", 2, 157, 100)   # faster than the tank
 	_command(w, SimCommand.make_move([truck.id], Fx.from_int(295), Fx.from_int(100)), 2)
 	var farthest: int = 0
 	var chased: bool = false
@@ -97,7 +97,7 @@ func test_the_chase_ends_at_the_leash() -> void:
 func test_hold_fire_shoots_only_when_told() -> void:
 	var w := _world()
 	var tank: SimEntity = _spawn(w, "us_mbt", 1, 100, 100)
-	var prey: SimEntity = _spawn(w, "kp_engineer", 2, 130, 100)   # in range
+	var prey: SimEntity = _spawn(w, "cn_engineer", 2, 130, 100)   # in range
 	_command(w, SimCommand.make_set_stance([tank.id], SimEntity.Stance.HOLD_FIRE))
 	var fired: int = 0
 	for i: int in 8 * SimWorld.TICK_RATE:

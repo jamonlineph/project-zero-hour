@@ -30,8 +30,10 @@ static func apply(world: SimWorld, target: SimEntity, amount: int, damage_type: 
 		return dealt
 	if target.hp <= 0:
 		target.dead = true
-		if target.garrison != null and target.mover != null and target.mover.flying:
-			# Shot down with passengers aboard (P3-04b): nobody gets out.
+		if target.garrison != null and target.mover != null \
+				and (target.mover.flying or world.map.is_water_at(target.x, target.y)):
+			# Shot down with passengers aboard (P3-04b), or sunk in deep water
+			# (an amphibious transport, P3-26d2): nobody gets out.
 			for oid: int in target.garrison.occupants:
 				var o: SimEntity = world.get_entity(oid)
 				if o != null and not o.dead:
@@ -48,6 +50,9 @@ static func apply(world: SimWorld, target: SimEntity, amount: int, damage_type: 
 
 static func _grant_xp(world: SimWorld, attacker: SimEntity, amount: int) -> void:
 	if amount <= 0:
+		return
+	if attacker.no_veterancy:   # robots (P3-26d1): the commander still learns from their kills
+		_grant_player_xp(world, attacker.player_id, amount)
 		return
 	attacker.xp += amount
 	var base: int = maxi(100, attacker.cost)

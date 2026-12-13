@@ -28,6 +28,10 @@ var abilities: Array[AbilityDef] = []
 ## credits paid to the owner every 10 s, and a healing aura (HealSystem).
 var capture_ticks: int = 0
 var income: int = 0
+## Remittance offices (P3-26c2): income rises by income_bonus_percent once
+## the owner has chosen the income_bonus_unlock power.
+var income_bonus_unlock: String = ""
+var income_bonus_percent: int = 0
 var heal_radius: int = 0
 var heal_percent_per_s: int = 0
 var heal_classes: PackedStringArray = []
@@ -35,7 +39,7 @@ var heal_classes: PackedStringArray = []
 ## rail depot makes its owner's vehicles build this many percent faster.
 var spotter: bool = false
 var vehicle_build_bonus_percent: int = 0
-## Procurement (P3-02e, UAE): orders here cost this much more and are flown
+## Procurement (P3-02e, Philippines): orders here cost this much more and are flown
 ## in by `delivery_strike` (a cargo flight) after delivery_ticks, instead of
 ## being built. 0 = an ordinary factory.
 var procurement_percent: int = 0
@@ -47,7 +51,7 @@ var walkable: bool = false
 ## Stops ground vehicles only; infantry walk through (tank obstacles, P3-10b).
 var blocks_vehicles: bool = false
 ## A jamming field around the building while it is finished and powered
-## (North Korea's jamming station, P3-01); 0 = none.
+## (China's jamming station, P3-01); 0 = none.
 var jam_radius: int = 0
 var jam_strength: int = 1
 ## A map bridge (P3-11): collapses at 0 hp instead of dying; builders repair it.

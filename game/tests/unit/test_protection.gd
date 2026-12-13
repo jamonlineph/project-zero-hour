@@ -45,8 +45,8 @@ func _missile(w: SimWorld, t: SimEntity, attacker_id: int = 0, player: int = 2) 
 
 func test_data_gives_tanks_their_protection() -> void:
 	assert_eq(_content().get_unit("us_mbt").aps_charges, 2)
-	assert_eq(_content().get_unit("kp_mbt").cage_hits, 2)
-	assert_true(_content().get_weapon("kp_loitering_munition").drone_attack)
+	assert_eq(_content().get_unit("cn_mbt").cage_hits, 2)
+	assert_true(_content().get_weapon("cn_loitering_munition").drone_attack)
 
 
 func test_aps_intercepts_most_missiles_and_spends_charges() -> void:
@@ -87,7 +87,7 @@ func test_unguided_shots_are_not_intercepted() -> void:
 	var w := _world()
 	var tank: SimEntity = _spawn(w, "us_mbt", 1, 100, 100)
 	tank.weapons.clear()
-	var enemy: SimEntity = _spawn(w, "kp_mbt", 2, 70, 100)
+	var enemy: SimEntity = _spawn(w, "cn_mbt", 2, 70, 100)
 	enemy.vision = Fx.from_int(60)
 	var intercepted: int = 0
 	for i: int in 150:
@@ -102,7 +102,7 @@ func test_unguided_shots_are_not_intercepted() -> void:
 
 func test_cage_softens_the_first_drone_hits_only() -> void:
 	var w := _world()
-	var tank: SimEntity = _spawn(w, "kp_mbt", 2, 100, 100)
+	var tank: SimEntity = _spawn(w, "cn_mbt", 2, 100, 100)
 	var full: int = w.damage_matrix.apply(200, "anti_tank", "heavy_armor")
 	var hp: int = tank.hp
 	w.apply_damage(tank, 200, "anti_tank", 0, true)
@@ -112,7 +112,7 @@ func test_cage_softens_the_first_drone_hits_only() -> void:
 	hp = tank.hp
 	w.apply_damage(tank, 200, "anti_tank", 0, true)
 	assert_eq(hp - tank.hp, full, "the third drone hit was still softened")
-	var t2: SimEntity = _spawn(w, "kp_mbt", 2, 120, 100)
+	var t2: SimEntity = _spawn(w, "cn_mbt", 2, 120, 100)
 	hp = t2.hp
 	w.apply_damage(t2, 200, "anti_tank", 0, false)
 	assert_eq(hp - t2.hp, full, "cage armor softened a non-drone hit")
@@ -121,10 +121,10 @@ func test_cage_softens_the_first_drone_hits_only() -> void:
 
 func test_loitering_munitions_count_as_drone_hits() -> void:
 	var w := _world()
-	var tank: SimEntity = _spawn(w, "kp_mbt", 2, 150, 100)
+	var tank: SimEntity = _spawn(w, "cn_mbt", 2, 150, 100)
 	tank.weapons.clear()
 	var team: SimEntity = _spawn(w, "us_at_team", 1, 50, 100)
-	team.weapons[0] = SimWeapon.from_def(_content().get_weapon("kp_loitering_munition"))
+	team.weapons[0] = SimWeapon.from_def(_content().get_weapon("cn_loitering_munition"))
 	team.vision = Fx.from_int(120)
 	for i: int in 300:
 		w.step()

@@ -18,7 +18,11 @@ import sf_roles  # noqa: E402  (a shape per building role, models pass 3b, P4-20
 import sf_vehicles  # noqa: E402  (tracked vehicles, art pass 2026-11-30)
 import sf_markings  # noqa: E402  (marking plates, P4-20c)
 import sf_cargo  # noqa: E402  (role mounts on wheeled vehicles, models pass 3c, P4-20c)
+import sf_cargo2  # noqa: E402  (China's and the Philippines' mounts, amphibious hulls, P3-26e1)
+import sf_robots  # noqa: E402  (China's robot squad, P3-26e1)
 from sf_common import TEAM_MATERIAL, box, chamfer_box, cylinder, empty, get_material, loft, prism_x, set_origin, sphere
+
+sf_cargo.BUILDERS.update(sf_cargo2.BUILDERS)
 
 
 def _materials(spec, palette):
@@ -145,6 +149,8 @@ def wheeled(spec, palette):
     elif cargo in sf_cargo.BUILDERS:
         dims = {"length": length, "width": width, "height": height, "body_z": body_z, "wheel_r": wheel_r, "top": body_z + height * 0.45}
         sf_cargo.BUILDERS[cargo](spec, m, body, dims)
+    if spec.get("amphibious"):   # it swims (P3-26d2)
+        sf_cargo2.amphibious_parts(m, body, y0, length / 2, width, wheel_r * 0.7, body_z + height * 0.15)
 
 
 def infantry(spec, palette):
@@ -336,4 +342,5 @@ ARCHETYPES = {
     "building": building,
     "heli": sf_aircraft.heli,
     "jet": sf_aircraft.jet,
+    "robots": sf_robots.robots,
 }

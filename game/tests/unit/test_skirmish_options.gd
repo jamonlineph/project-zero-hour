@@ -13,7 +13,7 @@ func _content() -> ContentDb:
 
 
 func _skirmish() -> Dictionary:
-	return MatchConfig.skirmish(_content(), "twin_ridge", "us", 10000, false, "normal", "kp")
+	return MatchConfig.skirmish(_content(), "twin_ridge", "us", 10000, false, "normal", "cn")
 
 
 func _count(world: SimWorld, player: int, def_id: String) -> int:
@@ -41,7 +41,7 @@ func test_superweapons_off_stops_everyone_building_them() -> void:
 	assert_true(silo.is_superweapon())
 	assert_eq(BaseCommands.blocker(w, 1, silo), "superweapons are off in this match")
 	assert_false(_content().get_building("us_barracks").is_superweapon())
-	var ai: AiPlayer = AiPlayer.from_preset(_content(), "kp_default", 2)
+	var ai: AiPlayer = AiPlayer.from_preset(_content(), "cn_default", 2)
 	assert_true(ai != null and ai.superweapon != "", "the computer preset has no superweapon to rule out")
 	w.get_player(2).rank = 5
 	assert_eq(ai._superweapon_to_build(w, AiPlayer._Mine.new(w, 2)), "", "the computer still plans a superweapon")
@@ -53,8 +53,8 @@ func test_a_starting_army_for_every_player() -> void:
 	var sc: Dictionary = SkirmishOptions.apply(_content(), _skirmish(), {"start": "army"})
 	var w: SimWorld = MatchSetup.build_from(_content(), sc, 1)
 	assert_eq(_count(w, 1, "us_mbt"), 2)
-	assert_eq(_count(w, 2, "kp_mbt"), 2)
-	assert_eq(_count(w, 2, "kp_infantry_squad"), 2)
+	assert_eq(_count(w, 2, "cn_mbt"), 2)
+	assert_eq(_count(w, 2, "cn_infantry_squad"), 2)
 	var plain: SimWorld = MatchSetup.build_from(_content(), _skirmish(), 1)
 	assert_eq(_count(plain, 1, "us_mbt"), 0)
 	# Each army stands on its own side of the map.
@@ -62,7 +62,7 @@ func test_a_starting_army_for_every_player() -> void:
 		var e: SimEntity = w.entities[id]
 		if e.def_id == "us_mbt":
 			assert_true(e.x < w.map_width / 2)
-		elif e.def_id == "kp_mbt":
+		elif e.def_id == "cn_mbt":
 			assert_true(e.x > w.map_width / 2)
 
 
@@ -97,8 +97,8 @@ func _salvage_world() -> SimWorld:
 
 func test_a_destroyed_vehicle_leaves_salvage_for_whoever_reaches_it() -> void:
 	var w := _salvage_world()
-	var tank: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("kp_mbt"), 2, Fx.from_int(100), Fx.from_int(100)))
-	var squad: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("kp_infantry_squad"), 2, Fx.from_int(40), Fx.from_int(40)))
+	var tank: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("cn_mbt"), 2, Fx.from_int(100), Fx.from_int(100)))
+	var squad: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("cn_infantry_squad"), 2, Fx.from_int(40), Fx.from_int(40)))
 	w.apply_damage(squad, 1000000, "high_explosive", 0)
 	w.apply_damage(tank, 1000000, "high_explosive", 0)
 	w.step()

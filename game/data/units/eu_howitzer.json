@@ -4,7 +4,7 @@
   "role": "artillery",
   "name": "Truck Howitzer",
   "armor_class": "light_vehicle",
-  "status": "first-pass numbers (P3-12a; cost-efficiency near North Korea's, class by class)",
+  "status": "first-pass numbers (P3-12a; cost-efficiency near China's, class by class)",
   "max_hp": 450,
   "cost": 1100,
   "speed_cm_per_s": 750,

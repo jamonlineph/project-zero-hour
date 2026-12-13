@@ -25,6 +25,11 @@ var max_gatherers: int = 4
 ## Unarmed spotters (recon drones) kept at once. Without a cap the AI kept
 ## replacing lost drones and spent a third of its credits on them (P2-12).
 var max_spotters: int = 2
+## Units that only heal (a healing aura and no weapons: the EU's medics)
+## wait until the army has this many armed units. Built from the start they
+## were a quarter of the EU computer's first units, and it lost most early
+## fights (P4-01, 2026-12-08).
+var support_after: int = 6
 var gatherer_unit: String = ""
 var attack_wave_size: int = 6
 var first_attack_tick: int = 2700
@@ -71,6 +76,7 @@ static func from_preset(content: ContentDb, id: String, player: int, level: Stri
 		ai.unit_mix[str(u)] = int(mix[u])
 	ai.max_gatherers = int(p.get("max_gatherers", 4))
 	ai.max_spotters = int(p.get("max_spotters", 2))
+	ai.support_after = int(p.get("support_after", 6))
 	ai.gatherer_unit = str(p.get("gatherer_unit", ""))
 	ai.attack_wave_size = int(p.get("attack_wave_size", 6))
 	ai.first_attack_tick = int(p.get("first_attack_after_s", 180)) * SimWorld.TICK_RATE

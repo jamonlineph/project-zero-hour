@@ -1,0 +1,24 @@
+{
+  "id": "ph_command_hq",
+  "faction": "ph",
+  "name": "Command HQ",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-02a, docs/design/factions.md: rich and fast)",
+  "max_hp": 5000,
+  "cost": 3000,
+  "footprint_cells": [
+    7,
+    6
+  ],
+  "build_time_ms": 60000,
+  "power": 5,
+  "vision_cm": 6000,
+  "requires": [],
+  "produces": [
+    "ph_engineer"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/ph_command_hq.glb",
+    "icon": "res://assets/icons/buildings/ph_command_hq.png"
+  }
+}

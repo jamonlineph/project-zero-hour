@@ -37,7 +37,7 @@ func _fired(w: SimWorld, shooter: SimEntity, ticks: int) -> int:
 ## rocket launcher's own 40 m sight.
 func _setup(w: SimWorld) -> Array[SimEntity]:
 	var launcher: SimEntity = _spawn(w, "us_rocket_artillery", 1, 30, 128)
-	var target: SimEntity = _spawn(w, "kp_mbt", 2, 130, 128)
+	var target: SimEntity = _spawn(w, "cn_mbt", 2, 130, 128)
 	target.weapons.clear()
 	target.max_hp = 1000000
 	target.hp = 1000000
@@ -69,7 +69,7 @@ func test_spotted_targets_can_be_hit_from_far_away() -> void:
 func test_targets_in_own_sight_need_no_spotter() -> void:
 	var w := _world()
 	var launcher: SimEntity = _spawn(w, "us_rocket_artillery", 1, 30, 128)
-	var target: SimEntity = _spawn(w, "kp_mbt", 2, 60, 128)   # 30 m: inside its own sight, beyond min range
+	var target: SimEntity = _spawn(w, "cn_mbt", 2, 60, 128)   # 30 m: inside its own sight, beyond min range
 	target.weapons.clear()
 	assert_true(_fired(w, launcher, 300) > 0)
 
@@ -79,7 +79,7 @@ func test_jammed_spotters_do_not_count() -> void:
 	var units: Array[SimEntity] = _setup(w)
 	var drone: SimEntity = _spawn(w, "us_recon_drone", 1, 125, 120)
 	drone.drone.endurance = 100000
-	_spawn(w, "kp_ew_vehicle", 2, 125, 122).weapons.clear()   # right under the drone
+	_spawn(w, "cn_ew_vehicle", 2, 125, 122).weapons.clear()   # right under the drone
 	assert_eq(_fired(w, units[0], 300), 0, "fired using a jammed spotter")
 
 

@@ -44,7 +44,7 @@ func _shots_at(world: SimWorld, ticks: int, x_m: int, y_m: int) -> int:
 
 func test_a_howitzer_shells_an_empty_point_until_stopped() -> void:
 	var w := _world()
-	var gun: int = _spawn(w, "kp_howitzer", 2, 40, 100)
+	var gun: int = _spawn(w, "cn_howitzer", 2, 40, 100)
 	_command(w, SimCommand.make_attack_ground([gun], Fx.from_int(140), Fx.from_int(100)), 2)
 	var shots: int = _shots_at(w, 20 * SimWorld.TICK_RATE, 140, 100)
 	assert_true(shots >= 2, "fired %d times at the point in 20 s" % shots)
@@ -56,7 +56,7 @@ func test_a_howitzer_shells_an_empty_point_until_stopped() -> void:
 
 func test_hidden_enemies_at_the_point_are_hit() -> void:
 	var w := _world()
-	var gun: int = _spawn(w, "kp_howitzer", 2, 40, 100)
+	var gun: int = _spawn(w, "cn_howitzer", 2, 40, 100)
 	var tank: SimEntity = w.get_entity(_spawn(w, "us_mbt", 1, 160, 100))   # 120 m away: in range, out of sight
 	assert_false(w.can_see(2, tank.x, tank.y), "the target should be out of sight")
 	var hp: int = tank.hp
@@ -68,7 +68,7 @@ func test_hidden_enemies_at_the_point_are_hit() -> void:
 
 func test_out_of_range_it_closes_in_then_holds() -> void:
 	var w := _world()
-	var gun: int = _spawn(w, "kp_howitzer", 2, 20, 100)
+	var gun: int = _spawn(w, "cn_howitzer", 2, 20, 100)
 	_command(w, SimCommand.make_attack_ground([gun], Fx.from_int(260), Fx.from_int(100)), 2)
 	var fired: bool = false
 	for i: int in 60 * SimWorld.TICK_RATE:
@@ -92,13 +92,13 @@ func test_units_without_area_weapons_ignore_it() -> void:
 	w.step()
 	assert_eq(w.get_entity(tank).order, SimEntity.Order.IDLE)
 	assert_false(GroundFire.can_any(w.get_entity(tank)))
-	assert_true(GroundFire.can_any(w.get_entity(_spawn(w, "kp_howitzer", 1, 40, 120))))
+	assert_true(GroundFire.can_any(w.get_entity(_spawn(w, "cn_howitzer", 1, 40, 120))))
 
 
 func test_splash_on_the_ground_spares_your_own_side() -> void:
 	var w := _world()
-	var gun: int = _spawn(w, "kp_howitzer", 2, 40, 100)
-	var friend: SimEntity = w.get_entity(_spawn(w, "kp_mbt", 2, 120, 100))
+	var gun: int = _spawn(w, "cn_howitzer", 2, 40, 100)
+	var friend: SimEntity = w.get_entity(_spawn(w, "cn_mbt", 2, 120, 100))
 	var hp: int = friend.hp
 	_command(w, SimCommand.make_attack_ground([gun], Fx.from_int(120), Fx.from_int(100)), 2)
 	for i: int in 20 * SimWorld.TICK_RATE:
@@ -114,7 +114,7 @@ func test_the_command_round_trips() -> void:
 
 func _hash() -> int:
 	var w := _world()
-	var gun: int = _spawn(w, "kp_howitzer", 2, 40, 100)
+	var gun: int = _spawn(w, "cn_howitzer", 2, 40, 100)
 	_spawn(w, "us_mbt", 1, 150, 104)
 	_spawn(w, "us_rifle_squad", 1, 146, 96)
 	_command(w, SimCommand.make_attack_ground([gun], Fx.from_int(150), Fx.from_int(100)), 2)

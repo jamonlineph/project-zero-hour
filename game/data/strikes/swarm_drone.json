@@ -2,7 +2,7 @@
   "id": "swarm_drone",
   "name": "Swarm Drone",
   "kind": "missile",
-  "_doc": "UAE drone swarm strike (P3-02a): small, slow, easy to shoot down one by one; many of them.",
+  "_doc": "Strike drones (P3-02a, China's since P3-26d): small, slow, easy to shoot down one by one; many of them. China's Swarm Raid power and the Joint Operations Commander launch them from the map edge.",
   "max_hp": 15,
   "speed_cm_per_s": 3500,
   "radius_cm": 40,

@@ -203,7 +203,7 @@ func test_houses_block_movement() -> void:
 ## stop vehicles, which go round through a gate, while infantry walk through.
 func test_old_frontier_barriers_stop_vehicles_only() -> void:
 	var sc: Dictionary = {"id": "t", "map": "old_frontier", "spawns": [],
-		"players": [{"id": 1, "team": 1, "faction": "us"}, {"id": 2, "team": 2, "faction": "kp"}]}
+		"players": [{"id": 1, "team": 1, "faction": "us"}, {"id": 2, "team": 2, "faction": "cn"}]}
 	var w: SimWorld = MatchSetup.build_from(_db(), sc, 3)
 	var barriers: int = 0
 	for id: int in w.entity_ids:

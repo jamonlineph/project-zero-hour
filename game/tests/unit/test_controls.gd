@@ -65,7 +65,7 @@ func test_select_army_takes_combat_units_only() -> void:
 	var squad: int = w.spawn_unit(db.get_unit("us_rifle_squad"), 1, Fx.from_int(30), Fx.from_int(20))
 	w.spawn_unit(db.get_unit("us_logistics_truck"), 1, Fx.from_int(40), Fx.from_int(20))   # unarmed
 	w.spawn_unit(db.get_unit("us_engineer"), 1, Fx.from_int(50), Fx.from_int(20))          # unarmed
-	w.spawn_unit(db.get_unit("kp_mbt"), 2, Fx.from_int(60), Fx.from_int(20))               # not ours
+	w.spawn_unit(db.get_unit("cn_mbt"), 2, Fx.from_int(60), Fx.from_int(20))               # not ours
 	w.spawn_building(db.get_building("us_bunker"), 1, 40, 40, true)                         # can't move
 	assert_eq(ControlGroups.army_ids(w, 1), [tank, squad] as Array[int])
 

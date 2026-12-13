@@ -1,0 +1,26 @@
+{
+  "id": "ph_logistics_hub",
+  "faction": "ph",
+  "name": "Logistics Hub",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-02a, docs/design/factions.md: rich and fast)",
+  "max_hp": 1800,
+  "cost": 1500,
+  "footprint_cells": [
+    6,
+    5
+  ],
+  "build_time_ms": 15000,
+  "power": -1,
+  "vision_cm": 5000,
+  "requires": [
+    "ph_command_hq"
+  ],
+  "produces": [],
+  "dropoff": true,
+  "free_unit": "ph_logistics_truck",
+  "visual": {
+    "model": "res://assets/models/buildings/ph_logistics_hub.glb",
+    "icon": "res://assets/icons/buildings/ph_logistics_hub.png"
+  }
+}

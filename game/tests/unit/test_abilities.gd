@@ -1,5 +1,5 @@
 extends TestCase
-# Unit abilities (P3-02f): the UAE special forces call strikes and disable
+# Unit abilities (P3-02f): the Philippine special forces call strikes and disable
 # buildings; cooldowns, range, sight and one use per command.
 
 var _db: ContentDb
@@ -54,7 +54,7 @@ func _strikes(w: SimWorld, player: int) -> int:
 
 
 func test_special_forces_have_both_abilities() -> void:
-	var u: UnitDef = _content().get_unit("ae_sf_team")
+	var u: UnitDef = _content().get_unit("ph_sf_team")
 	assert_eq(u.abilities.size(), 2)
 	assert_eq(u.abilities[0].kind, "strike")
 	assert_true(_content().strikes.has(u.abilities[0].strike_id), "the strike ability names a missing strike")
@@ -64,8 +64,8 @@ func test_special_forces_have_both_abilities() -> void:
 
 func test_a_strike_needs_sight_and_range_and_then_cools_down() -> void:
 	var w := _world()
-	var a := _unit(w, "ae_sf_team", 1, 50, 120)
-	var b := _unit(w, "ae_sf_team", 1, 52, 120)
+	var a := _unit(w, "ph_sf_team", 1, 50, 120)
+	var b := _unit(w, "ph_sf_team", 1, 52, 120)
 	w.step()   # vision
 	_use(w, [a], "sf_precision_strike", 200, 120)   # out of range and out of sight
 	assert_eq(_strikes(w, 1), 0)
@@ -81,9 +81,9 @@ func test_a_strike_needs_sight_and_range_and_then_cools_down() -> void:
 
 func test_disable_shuts_a_building_down_for_a_while() -> void:
 	var w := _world()
-	var sf := _unit(w, "ae_sf_team", 1, 100, 100)
-	var plant: SimEntity = w.get_entity(w.spawn_building(_content().get_building("kp_power_plant"), 2, 52, 46, true))
-	var barracks: SimEntity = w.get_entity(w.spawn_building(_content().get_building("kp_barracks"), 2, 52, 60, true))
+	var sf := _unit(w, "ph_sf_team", 1, 100, 100)
+	var plant: SimEntity = w.get_entity(w.spawn_building(_content().get_building("cn_power_plant"), 2, 52, 46, true))
+	var barracks: SimEntity = w.get_entity(w.spawn_building(_content().get_building("cn_barracks"), 2, 52, 60, true))
 	w.step()
 	var power_before: int = w.get_player(2).power_produced
 	assert_true(power_before > 0)
@@ -102,11 +102,11 @@ func test_disable_shuts_a_building_down_for_a_while() -> void:
 
 func test_a_disabled_barracks_stops_training() -> void:
 	var w := _world()
-	w.get_player(2).faction = "kp"
-	w.spawn_building(_content().get_building("kp_power_plant"), 2, 20, 20, true)
-	var barracks: SimEntity = w.get_entity(w.spawn_building(_content().get_building("kp_barracks"), 2, 60, 60, true))
-	var sf := _unit(w, "ae_sf_team", 1, 128, 120)
-	barracks.building.queue.append("kp_infantry_squad")
+	w.get_player(2).faction = "cn"
+	w.spawn_building(_content().get_building("cn_power_plant"), 2, 20, 20, true)
+	var barracks: SimEntity = w.get_entity(w.spawn_building(_content().get_building("cn_barracks"), 2, 60, 60, true))
+	var sf := _unit(w, "ph_sf_team", 1, 128, 120)
+	barracks.building.queue.append("cn_infantry_squad")
 	w.step()
 	var progress: int = barracks.building.queue_progress
 	assert_true(progress > 0)
@@ -126,7 +126,7 @@ func test_commands_round_trip() -> void:
 
 func _ability_hash() -> int:
 	var w := _world()
-	var sf := _unit(w, "ae_sf_team", 1, 50, 120)
+	var sf := _unit(w, "ph_sf_team", 1, 50, 120)
 	w.step()
 	_use(w, [sf], "sf_precision_strike", 80, 120)
 	for i: int in 60:

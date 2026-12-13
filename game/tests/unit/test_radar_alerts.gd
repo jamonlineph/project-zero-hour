@@ -13,7 +13,7 @@ func _content() -> ContentDb:
 
 
 func _world() -> SimWorld:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, "normal", "kp")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, "normal", "cn")
 	return MatchSetup.build_from(_content(), sc, 3)
 
 
@@ -35,7 +35,7 @@ func test_damage_to_our_units_raises_an_alert_there() -> void:
 func test_the_enemy_taking_damage_raises_nothing() -> void:
 	var w: SimWorld = _world()
 	var radar := RadarAlerts.new()
-	var enemy: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("kp_mbt"), 2, Fx.from_int(120), Fx.from_int(80)))
+	var enemy: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("cn_mbt"), 2, Fx.from_int(120), Fx.from_int(80)))
 	radar.observe(w, 1, 0)
 	enemy.hp -= 50
 	assert_false(radar.observe(w, 1, 300))
@@ -63,6 +63,6 @@ func test_nearby_hits_join_one_alert_and_far_ones_add_another() -> void:
 func test_deaths_from_events_raise_alerts() -> void:
 	var radar := RadarAlerts.new()
 	var events: Array[Dictionary] = [{"type": "died", "player": 1, "x": Fx.from_int(50), "y": Fx.from_int(60), "def_id": "us_mbt"},
-		{"type": "died", "player": 2, "x": Fx.from_int(10), "y": Fx.from_int(10), "def_id": "kp_mbt"}]
+		{"type": "died", "player": 2, "x": Fx.from_int(10), "y": Fx.from_int(10), "def_id": "cn_mbt"}]
 	assert_true(radar.observe_deaths(events, 1, 0))
 	assert_eq(radar.alerts.size(), 1, "an enemy's death raised our alert")

@@ -14,9 +14,9 @@
     {
       "id": 2,
       "team": 2,
-      "faction": "kp",
+      "faction": "cn",
       "credits": 10000,
-      "ai": "kp_default"
+      "ai": "cn_default"
     }
   ],
   "spawns": [
@@ -39,20 +39,20 @@
       "y_m": 46
     },
     {
-      "def": "kp_command_hq",
+      "def": "cn_command_hq",
       "player": 2,
       "x_m": 108,
       "y_m": 46
     },
     {
-      "def": "kp_engineer",
+      "def": "cn_engineer",
       "player": 2,
       "x_m": 96,
       "y_m": 40,
       "facing_deg": 180
     },
     {
-      "def": "kp_logistics_truck",
+      "def": "cn_logistics_truck",
       "player": 2,
       "x_m": 96,
       "y_m": 46,

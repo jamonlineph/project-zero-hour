@@ -128,11 +128,14 @@ def _tiltrotor_wing(m, body, size, width, deck_y, top):
 
 
 def jet(spec, palette):
-    """Fighter or strike jet; with "canopy": false, an unmanned wingman."""
+    """Fighter or strike jet; with "canopy": false, an unmanned wingman; with
+    "prop": true, a close-support turboprop (P3-26e1): long straight wings,
+    one tail fin, a propeller on the nose and rocket pods under the wings."""
     from sf_generators import _materials
     m = _materials(spec, palette)
     size = spec.get("size", 7.0)
     stealth = spec.get("stealth", False)
+    prop = spec.get("prop", False)
     length = size * 1.5
     width = size * 0.16
     h = size * 0.12
@@ -145,9 +148,11 @@ def jet(spec, palette):
         prism_x("canopy", [(y0 + length * 0.14, lift + h * 0.8), (y0 + length * 0.22, lift + h * 1.35),
                            (y0 + length * 0.34, lift + h * 1.3), (y0 + length * 0.4, lift + h * 0.95)], width * 0.55, m["glass"], parent=body)
     mk = sf_markings.materials()
-    sweep = 0.62 if stealth else 0.5
+    sweep = 0.62 if stealth else (0.06 if prop else 0.5)
     root_front, root_back = y0 + length * 0.42, y0 + length * 0.85
-    tip_x = size * (0.62 if stealth else 0.7)
+    if prop:   # straight wings, set further forward
+        root_front, root_back = y0 + length * 0.3, y0 + length * 0.5
+    tip_x = size * (0.62 if stealth else (0.95 if prop else 0.7))
     tip_front = root_front + tip_x * sweep * 1.2
     for side, sx in (("l", -1), ("r", 1)):
         outline = [(sx * width * 0.45, root_front), (sx * tip_x, tip_front), (sx * tip_x, tip_front + length * 0.08), (sx * width * 0.45, root_back)]
@@ -168,14 +173,25 @@ def jet(spec, palette):
         if sx > 0:
             tail.reverse()
         plate(f"stabilizer_{side}", tail, 0.06, lift + h * 0.5, m["accent"], body)
-        fin_x = sx * width * (0.55 if stealth else 0.35)
-        prism_x(f"fin_{side}", [(length / 2 - length * 0.2, lift + h), (length / 2 - length * 0.06, lift + h + size * 0.28),
-                                (length / 2 - length * 0.01, lift + h + size * 0.28), (length / 2, lift + h)], 0.06, m["accent"], x=fin_x, parent=body)
+        fin_x = 0.0 if prop else sx * width * (0.55 if stealth else 0.35)
+        if not prop or sx < 0:   # a turboprop has one fin, on the middle line
+            prism_x(f"fin_{side}", [(length / 2 - length * 0.2, lift + h), (length / 2 - length * 0.06, lift + h + size * 0.28),
+                                    (length / 2 - length * 0.01, lift + h + size * 0.28), (length / 2, lift + h)], 0.06, m["accent"], x=fin_x, parent=body)
         sf_markings.side(f"number_{side}", sx, abs(fin_x) + 0.03, length / 2 - length * 0.072, lift + h + size * 0.12,
                          *sf_markings.number_size(min(size * 0.09, length * 0.05)), mk["number"], body)
+        if prop:   # a rocket pod under each wing instead of intakes and nozzles
+            pod_x = sx * tip_x * 0.45
+            cylinder(f"wing_pod_{side}", h * 0.22, length * 0.16, (pod_x, (root_front + root_back) / 2, lift + h * 0.2), m["metal"], axis="Y", segments=8, parent=body)
+            continue
         box(f"intake_{side}", (width * 0.35, length * 0.18, h * 0.6), (sx * width * 0.6, y0 + length * 0.4, lift + h * 0.45), m["dark"], body)
         if not stealth:
             cylinder(f"nozzle_{side}", h * 0.32, length * 0.06, (sx * width * 0.22, length / 2 + length * 0.02, lift + h * 0.5), m["dark"], axis="Y", segments=8, parent=body)
+    if prop:   # the propeller: a spinner and four blades across the nose
+        nose = (0, y0 - 0.05, lift + h * 0.5)
+        sphere("spinner", h * 0.3, nose, m["metal"], scale=(1.0, 1.6, 1.0), parent=body)
+        for i, (bx, bz) in enumerate(((1, 0), (0, 1), (-1, 0), (0, -1))):
+            box(f"prop_blade_{i}", (0.12 + abs(bx) * size * 0.28, 0.04, 0.12 + abs(bz) * size * 0.28),
+                (bx * size * 0.15, y0 - 0.15, lift + h * 0.5 + bz * size * 0.15), m["dark"], body)
     if stealth:
         box("nozzle_slot", (width * 0.8, length * 0.04, h * 0.25), (0, length / 2 + length * 0.01, lift + h * 0.55), m["dark"], body)
     empty("muzzle_0", (0, y0 - 0.1, lift + h * 0.45), parent=body)

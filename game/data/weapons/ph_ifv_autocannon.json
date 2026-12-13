@@ -1,0 +1,14 @@
+{
+  "id": "ph_ifv_autocannon",
+  "status": "first-pass stats (P3-02a)",
+  "damage": 30,
+  "damage_type": "autocannon",
+  "range_cm": 4200,
+  "reload_ms": 900,
+  "projectile": "instant",
+  "targets": [
+    "ground",
+    "drone",
+    "air"
+  ]
+}

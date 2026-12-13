@@ -1,6 +1,6 @@
 class_name LaserShield
 extends RefCounted
-## The UAE's laser shield (P3-02f, commander power kind "laser_shield"):
+## The Philippines' laser shield (P3-02f, commander power kind "laser_shield"):
 ## for duration_ticks, a player's built air-defense sites (buildings with a
 ## weapon that targets aircraft or drones) inside the power's area also
 ## burn down enemy shells, rockets and missiles that come within

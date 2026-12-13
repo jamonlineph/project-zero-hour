@@ -20,13 +20,13 @@ static var rejoin: Dictionary = {}
 static var last_match: Dictionary = {}
 ## Faction ids that are playable in skirmish, with display names
 ## (docs/design/factions.md).
-const FACTIONS: Dictionary = {"us": "America", "ae": "UAE", "kp": "North Korea", "eu": "EU"}
+const FACTIONS: Dictionary = {"us": "America", "ph": "Philippines", "cn": "China", "eu": "EU"}
 
 
-## The opponent picked when none is given: North Korea, or America for a
-## North Korean player.
+## The opponent picked when none is given: China, or America for a
+## Chinese player.
 static func default_enemy(faction: String) -> String:
-	return "us" if faction == "kp" else "kp"
+	return "us" if faction == "cn" else "cn"
 
 
 ## A LAN 1v1 (P3-14a): two humans, no AI; player 1 hosts.

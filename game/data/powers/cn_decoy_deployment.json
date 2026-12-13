@@ -1,0 +1,11 @@
+{
+  "id": "cn_decoy_deployment",
+  "faction": "cn",
+  "name": "Decoy Deployment",
+  "tier": 5,
+  "kind": "decoys",
+  "description": "6 decoy tanks appear at a point.",
+  "cooldown_s": 180,
+  "unit": "cn_decoy_tank",
+  "count": 6
+}

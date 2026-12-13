@@ -45,8 +45,8 @@ func _run(w: SimWorld, ticks: int) -> void:
 
 
 func test_every_faction_has_one() -> void:
-	for pair: Array in [["us_airbase", "us_tiltrotor"], ["ae_airbase", "ae_transport_heli"],
-			["eu_airbase", "eu_transport_heli"], ["kp_airstrip", "kp_transport_heli"]]:
+	for pair: Array in [["us_airbase", "us_tiltrotor"], ["ph_airbase", "ph_transport_heli"],
+			["eu_airbase", "eu_transport_heli"], ["cn_airstrip", "cn_transport_heli"]]:
 		var u: UnitDef = _content().get_unit(pair[1])
 		assert_true(u != null and u.flying and u.transport_capacity >= 2, pair[1])
 		assert_true(_content().get_building(pair[0]).produces.has(pair[1]), "%s doesn't build %s" % pair)
@@ -71,8 +71,8 @@ func test_infantry_fly_over_a_wall_and_get_out_beyond_it() -> void:
 
 func test_shot_down_everyone_aboard_is_lost() -> void:
 	var w := _world()
-	var heli := _unit(w, "kp_transport_heli", 80, 120)
-	var squad := _unit(w, "kp_infantry_squad", 60, 120)
+	var heli := _unit(w, "cn_transport_heli", 80, 120)
+	var squad := _unit(w, "cn_infantry_squad", 60, 120)
 	_cmd(w, SimCommand.make_garrison([squad.id] as Array[int], heli.id))
 	_run(w, 10 * SimWorld.TICK_RATE)
 	assert_eq(squad.inside_id, heli.id)

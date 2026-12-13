@@ -1,0 +1,26 @@
+{
+  "id": "ph_logistics_truck",
+  "faction": "ph",
+  "role": "gatherer",
+  "name": "Supply Jeepney",
+  "armor_class": "light_vehicle",
+  "status": "first-pass numbers (P3-26c, docs/design/factions.md: defenders of the islands)",
+  "max_hp": 500,
+  "cost": 600,
+  "speed_cm_per_s": 700,
+  "turn_rate_deg_per_s": 140,
+  "radius_cm": 220,
+  "vision_cm": 3500,
+  "build_time_ms": 8000,
+  "requires": [],
+  "weapons": [],
+  "gatherer": {
+    "capacity": 300,
+    "load_ms": 3000,
+    "unload_ms": 2000
+  },
+  "visual": {
+    "model": "res://assets/models/units/ph_logistics_truck.glb",
+    "icon": "res://assets/icons/units/ph_logistics_truck.png"
+  }
+}

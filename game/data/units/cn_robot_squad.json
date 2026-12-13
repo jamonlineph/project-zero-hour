@@ -1,0 +1,25 @@
+{
+  "id": "cn_robot_squad",
+  "faction": "cn",
+  "role": "robot_infantry",
+  "name": "Robot Squad",
+  "armor_class": "infantry",
+  "status": "first-pass numbers (P3-26d1): armed four-legged robots; cheap and expendable, and they never gain veterancy",
+  "description": "Armed four-legged robots: cheap, quick and expendable. They never gain veterancy.",
+  "max_hp": 180,
+  "cost": 175,
+  "speed_cm_per_s": 520,
+  "radius_cm": 150,
+  "vision_cm": 4000,
+  "build_time_ms": 7000,
+  "requires": [],
+  "weapons": [
+    "assault_rifles"
+  ],
+  "veterancy": false,
+  "visual": {
+    "model": "res://assets/models/units/cn_robot_squad.glb",
+    "icon": "res://assets/icons/units/cn_robot_squad.png"
+  },
+  "_visual_doc": "Placeholder: the infantry squad's model until P3-26e."
+}

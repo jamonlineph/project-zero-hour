@@ -18,6 +18,7 @@ var radius: int = 0             ## fixed-point meters (reveal, jamming, sweep vi
 var duration_ticks: int = 0
 var count: int = 1
 var percent: int = 0            ## repair_area: percent of max hp restored (P3-12a)
+var repairs_buildings: bool = false  ## repair_area: buildings too, not only vehicles (P3-26c2: Bayanihan Repairs)
 var strike_id: String = ""
 var unit_id: String = ""        ## reinforce, wingmen, decoys, unlock
 ## Choosing one power of a group rules out the others (P3-12b: EU doctrines).

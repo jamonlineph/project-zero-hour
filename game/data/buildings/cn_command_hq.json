@@ -1,0 +1,24 @@
+{
+  "id": "cn_command_hq",
+  "faction": "cn",
+  "name": "Command HQ",
+  "armor_class": "structure",
+  "status": "first-pass numbers (docs/design/vertical-slice.md)",
+  "max_hp": 5000,
+  "cost": 3000,
+  "footprint_cells": [
+    7,
+    6
+  ],
+  "build_time_ms": 60000,
+  "power": 5,
+  "vision_cm": 6000,
+  "requires": [],
+  "produces": [
+    "cn_engineer"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/cn_command_hq.glb",
+    "icon": "res://assets/icons/buildings/cn_command_hq.png"
+  }
+}

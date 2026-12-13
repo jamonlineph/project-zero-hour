@@ -5,7 +5,8 @@ extends RefCounted
 ## Each tick a mover first turns toward its current waypoint by at most
 ## turn_rate. It moves at full speed only once it faces within FULL_SPEED_ANGLE
 ## of that heading; until then it creeps at SLOW_NUM/SLOW_DEN speed. Units
-## waiting for a path (needs_path) stand still.
+## waiting for a path (needs_path) stand still. Amphibious units (P3-26d2) over
+## deep water move at rules.amphibious_water_speed_percent.
 
 
 static func step(world: SimWorld) -> void:
@@ -27,6 +28,8 @@ static func step(world: SimWorld) -> void:
 			var turn: int = clampi(Fx.angle_diff(e.facing, heading), -m.turn_rate, m.turn_rate)
 			e.facing = Fx.wrap_angle(e.facing + turn)
 			var step_len: int = m.current_speed()
+			if e.amphibious and world.map.is_water_at(e.x, e.y):
+				step_len = (step_len * world.rules.amphibious_water_speed_percent) / 100
 			if absi(Fx.angle_diff(e.facing, heading)) > SimMover.FULL_SPEED_ANGLE:
 				step_len = (step_len * SimMover.SLOW_NUM) / SimMover.SLOW_DEN
 			if dist > step_len:

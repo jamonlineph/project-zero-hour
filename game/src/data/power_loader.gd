@@ -25,6 +25,7 @@ static func load_power(db: ContentDb, path: String) -> void:
 	p.duration_ticks = int(src.get("duration_s", 0)) * SimWorld.TICK_RATE
 	p.count = int(src.get("count", 1))
 	p.percent = int(src.get("percent", 0))
+	p.repairs_buildings = bool(src.get("buildings", false))
 	p.strike_id = str(src.get("strike", ""))
 	p.unit_id = str(src.get("unit", ""))
 	p.needs_spotted = bool(src.get("needs_spotted", false))

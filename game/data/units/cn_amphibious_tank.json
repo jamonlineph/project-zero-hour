@@ -1,0 +1,25 @@
+{
+  "id": "cn_amphibious_tank",
+  "faction": "cn",
+  "role": "light_tank",
+  "name": "Amphibious Light Tank",
+  "armor_class": "heavy_armor",
+  "amphibious": true,
+  "max_hp": 850,
+  "cost": 750,
+  "speed_cm_per_s": 900,
+  "turn_rate_deg_per_s": 100,
+  "radius_cm": 320,
+  "vision_cm": 4500,
+  "build_time_ms": 12000,
+  "requires": [],
+  "weapons": [
+    "cn_light_tank_gun",
+    "raider_hmg"
+  ],
+  "status": "first-pass numbers (P3-26d1): Amphibious Assault Command's own unit; it crosses water from P3-26d2",
+  "visual": {
+    "model": "res://assets/models/units/cn_amphibious_tank.glb",
+    "icon": "res://assets/icons/units/cn_amphibious_tank.png"
+  }
+}

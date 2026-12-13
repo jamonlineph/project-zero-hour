@@ -19,7 +19,7 @@ func _content() -> ContentDb:
 
 
 func test_a_returning_player_catches_up_and_takes_the_seat_back() -> void:
-	var sc: Dictionary = MatchConfig.lan(_content(), "twin_ridge", "us", "kp", 10000)
+	var sc: Dictionary = MatchConfig.lan(_content(), "twin_ridge", "us", "cn", 10000)
 	var a: SimRunner = _machine(sc, 1, true)
 	var b: SimRunner = _machine(sc, 2, true)
 	var links: Array = [_link(a, b), _link(b, a)]
@@ -66,9 +66,9 @@ func test_a_returning_player_catches_up_and_takes_the_seat_back() -> void:
 
 
 func test_the_seat_comes_back_only_from_the_agreed_tick() -> void:
-	var r: SimRunner = _machine(MatchConfig.lan(_content(), "twin_ridge", "us", "kp", 10000), 1, true)
+	var r: SimRunner = _machine(MatchConfig.lan(_content(), "twin_ridge", "us", "cn", 10000), 1, true)
 	r.local_players = [1, 2]
-	r.take_over(2, 0, AiPlayer.from_preset(_content(), "kp_default", 2))
+	r.take_over(2, 0, AiPlayer.from_preset(_content(), "cn_default", 2))
 	_run([r], 40)
 	assert_true(r.ai_holds(2, 40))
 	assert_true(r.hand_back(2, 60))

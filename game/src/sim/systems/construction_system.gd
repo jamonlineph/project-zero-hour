@@ -7,7 +7,8 @@ extends RefCounted
 ## 1 (diminishing returns). Health rises with progress (damage taken during
 ## construction is kept). A finished building may give a free unit.
 ## Repairs restore 1% of max health per second per builder and cost half the
-## building's price per 100% repaired.
+## building's price per 100% repaired. Bayanihan helpers standing nearby
+## count as more builders (P3-26c2, BayanihanSystem).
 
 const REACH: int = 2 * Fx.ONE
 const REPAIR_PERCENT_PER_SECOND: int = 1
@@ -39,7 +40,7 @@ static func step(world: SimWorld) -> void:
 	ids.sort()
 	for bid: int in ids:
 		var t: SimEntity = world.get_entity(bid)
-		var n: int = workers[bid]
+		var n: int = workers[bid] + BayanihanSystem.helpers(world, t)
 		if not t.building.built:
 			_advance(world, t, 2 + (n - 1))
 		elif world.tick % SimWorld.TICK_RATE == 0:

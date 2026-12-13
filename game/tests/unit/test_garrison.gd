@@ -80,7 +80,7 @@ func test_infantry_enter_and_claim_a_house_up_to_its_capacity() -> void:
 	assert_eq(tank.inside_id, 0, "a tank went inside")
 	assert_eq(a.x, h.x)
 	# The enemy can't walk into a house we hold.
-	var enemy := _unit(w, "kp_infantry_squad", 2, 100, 70)
+	var enemy := _unit(w, "cn_infantry_squad", 2, 100, 70)
 	enemy.weapons.clear()
 	_enter(w, [enemy], h, 2)
 	assert_eq(enemy.inside_id, 0)
@@ -93,7 +93,7 @@ func test_units_inside_fire_further_and_cannot_be_shot() -> void:
 	_enter(w, [squad], h, 1)
 	var rifle_range: int = squad.weapons[0].max_range
 	# An enemy squad just beyond normal rifle range of the house's center.
-	var enemy := _unit(w, "kp_infantry_squad", 2, 100, 100 + rifle_range / Fx.ONE + 3)
+	var enemy := _unit(w, "cn_infantry_squad", 2, 100, 100 + rifle_range / Fx.ONE + 3)
 	enemy.vision = Fx.from_int(60)
 	var enemy_hp: int = enemy.hp
 	_run(w, 90)
@@ -143,7 +143,7 @@ func test_town_houses_do_not_keep_a_player_alive() -> void:
 	w.victory_rule = "buildings"
 	var h := _house(w)
 	var squad := _unit(w, "us_rifle_squad", 1, 100, 125)
-	w.spawn_building(_content().get_building("kp_power_plant"), 2, 10, 10, true)
+	w.spawn_building(_content().get_building("cn_power_plant"), 2, 10, 10, true)
 	_enter(w, [squad], h, 1)
 	_run(w, SimWorld.TICK_RATE * 2)
 	assert_true(w.get_player(1).defeated, "a house kept a player with no buildings alive")
@@ -155,7 +155,7 @@ func _garrison_hash() -> int:
 	var w := _world()
 	var h := _house(w)
 	_enter(w, [_unit(w, "us_rifle_squad", 1, 100, 125), _unit(w, "us_rifle_squad", 1, 104, 125)], h, 1)
-	_unit(w, "kp_infantry_squad", 2, 100, 70)
+	_unit(w, "cn_infantry_squad", 2, 100, 70)
 	_run(w, 300)
 	return w.state_hash()
 

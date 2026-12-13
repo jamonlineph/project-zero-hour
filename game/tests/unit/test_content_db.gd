@@ -38,7 +38,7 @@ func test_units_have_sane_values() -> void:
 		assert_true(u.max_hp > 0, id)
 		assert_true(u.radius > 0, id)
 		assert_true(u.speed >= 0, id)
-		assert_true(u.faction in ["us", "ae", "kp", "eu"], "%s has unknown faction %s" % [id, u.faction])
+		assert_true(u.faction in ["us", "ph", "cn", "eu"], "%s has unknown faction %s" % [id, u.faction])
 
 
 func test_speed_converts_to_meters_per_tick() -> void:
@@ -74,13 +74,13 @@ func test_vertical_slice_roster_is_complete() -> void:
 	var units: PackedStringArray = [
 		"us_engineer", "us_logistics_truck", "us_rifle_squad", "us_at_team", "us_ifv", "us_mbt",
 		"us_rocket_artillery", "us_laser_cuas", "us_recon_drone",
-		"kp_engineer", "kp_logistics_truck", "kp_infantry_squad", "kp_at_team", "kp_ifv", "kp_mbt",
-		"kp_howitzer", "kp_ew_vehicle", "kp_recon_drone", "kp_loitering_team"]
+		"cn_engineer", "cn_logistics_truck", "cn_infantry_squad", "cn_at_team", "cn_ifv", "cn_mbt",
+		"cn_howitzer", "cn_ew_vehicle", "cn_recon_drone", "cn_loitering_team"]
 	var buildings: PackedStringArray = [
 		"us_command_hq", "us_microreactor", "us_barracks", "us_logistics_hub", "us_vehicle_depot",
 		"us_drone_center", "us_bunker", "us_sam_site",
-		"kp_command_hq", "kp_power_plant", "kp_barracks", "kp_logistics_hub", "kp_vehicle_plant",
-		"kp_drone_launch_site", "kp_trench_line", "kp_sam_site"]
+		"cn_command_hq", "cn_power_plant", "cn_barracks", "cn_logistics_hub", "cn_vehicle_plant",
+		"cn_drone_launch_site", "cn_trench_line", "cn_sam_site"]
 	var db := ContentDb.new()
 	db.load_all()
 	for id: String in units:

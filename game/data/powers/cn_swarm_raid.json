@@ -1,0 +1,11 @@
+{
+  "id": "cn_swarm_raid",
+  "faction": "cn",
+  "name": "Swarm Raid",
+  "tier": 1,
+  "kind": "strike",
+  "description": "8 strike drones fly in from your side of the map and dive on a point. Air defense can shoot them down.",
+  "cooldown_s": 150,
+  "strike": "swarm_drone",
+  "count": 8
+}

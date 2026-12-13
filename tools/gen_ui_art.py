@@ -7,7 +7,7 @@ Our own design, in the rugged military style the art direction asks for
 engraved inner line and corner rivets; buttons are raised plates with a bevel
 that lights from the top left. Each faction gets its own paint and accent:
 olive and amber (menus), slate and pale blue (America), sand and gold (the
-UAE), dark olive-brown and red (North Korea), green-grey and teal (the EU).
+Philippines), dark olive-brown and red (China), green-grey and teal (the EU).
 Everything is drawn here from shapes and seeded noise, four times larger and
 then scaled down for smooth edges (CC BY-SA 4.0).
 
@@ -34,8 +34,8 @@ SS = 4   # supersampling
 SKINS = {
     "neutral": {"plate": (0.17, 0.20, 0.15), "edge": (0.40, 0.43, 0.32), "accent": (0.96, 0.74, 0.26)},
     "us": {"plate": (0.16, 0.19, 0.23), "edge": (0.42, 0.48, 0.55), "accent": (0.62, 0.82, 1.0)},
-    "ae": {"plate": (0.26, 0.22, 0.15), "edge": (0.58, 0.50, 0.36), "accent": (1.0, 0.82, 0.42)},
-    "kp": {"plate": (0.19, 0.17, 0.12), "edge": (0.46, 0.40, 0.28), "accent": (1.0, 0.45, 0.32)},
+    "ph": {"plate": (0.26, 0.22, 0.15), "edge": (0.58, 0.50, 0.36), "accent": (1.0, 0.82, 0.42)},
+    "cn": {"plate": (0.19, 0.17, 0.12), "edge": (0.46, 0.40, 0.28), "accent": (1.0, 0.45, 0.32)},
     "eu": {"plate": (0.15, 0.19, 0.18), "edge": (0.38, 0.47, 0.45), "accent": (0.52, 0.92, 0.80)},
 }
 

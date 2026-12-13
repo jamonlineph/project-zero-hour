@@ -1,0 +1,10 @@
+{
+  "id": "ph_emergency_procurement",
+  "faction": "ph",
+  "name": "Emergency Procurement",
+  "tier": 1,
+  "kind": "procurement_rush",
+  "cooldown_s": 120,
+  "description": "The next off-map order from the procurement office arrives in half the time.",
+  "_fixture": "Test-only since P3-26c2: the UAE's retired mechanic, kept so its code stays tested. Not in index.json, not in the game."
+}

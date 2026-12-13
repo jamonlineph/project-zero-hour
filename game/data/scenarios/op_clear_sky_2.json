@@ -13,9 +13,9 @@
     {
       "id": 2,
       "team": 2,
-      "faction": "kp",
+      "faction": "cn",
       "credits": 4000,
-      "ai": "kp_default",
+      "ai": "cn_default",
       "difficulty": "easy",
       "personality": "balanced"
     }
@@ -55,31 +55,31 @@
       "y_m": 120
     },
     {
-      "def": "kp_command_hq",
+      "def": "cn_command_hq",
       "player": 2,
       "x_m": 220,
       "y_m": 128
     },
     {
-      "def": "kp_engineer",
+      "def": "cn_engineer",
       "player": 2,
       "x_m": 208,
       "y_m": 122
     },
     {
-      "def": "kp_logistics_truck",
+      "def": "cn_logistics_truck",
       "player": 2,
       "x_m": 208,
       "y_m": 128
     },
     {
-      "def": "kp_power_plant",
+      "def": "cn_power_plant",
       "player": 2,
       "x_m": 230,
       "y_m": 84
     },
     {
-      "def": "kp_airstrip",
+      "def": "cn_airstrip",
       "player": 2,
       "x_m": 206,
       "y_m": 60,

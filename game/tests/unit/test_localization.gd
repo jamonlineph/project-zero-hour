@@ -12,7 +12,7 @@ func test_spanish_is_offered_and_loaded() -> void:
 	assert_true(Loc.LANGUAGES.has("es"))
 	_use("es")
 	assert_eq(Loc.t("Settings"), "Ajustes")
-	assert_eq(Loc.t("North Korea"), "Corea del Norte")
+	assert_eq(Loc.t("Philippines"), "Filipinas")
 	assert_eq(Loc.t("Credits: %d") % 500, "Créditos: 500")
 	_use("en")
 

@@ -1,0 +1,23 @@
+{
+  "id": "ph_laser_cuas",
+  "faction": "ph",
+  "role": "counter_drone",
+  "name": "Anti-Drone Gun Truck",
+  "armor_class": "light_vehicle",
+  "status": "first-pass numbers (P3-26c, docs/design/factions.md: defenders of the islands)",
+  "max_hp": 480,
+  "cost": 700,
+  "speed_cm_per_s": 700,
+  "turn_rate_deg_per_s": 120,
+  "radius_cm": 260,
+  "vision_cm": 5500,
+  "build_time_ms": 14000,
+  "requires": [],
+  "weapons": [
+    "cuas_airburst_gun"
+  ],
+  "visual": {
+    "model": "res://assets/models/units/ph_laser_cuas.glb",
+    "icon": "res://assets/icons/units/ph_laser_cuas.png"
+  }
+}

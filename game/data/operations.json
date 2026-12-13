@@ -34,7 +34,7 @@
     {
       "id": "sandglass",
       "name": "Operation Sandglass",
-      "faction": "ae",
+      "faction": "ph",
       "summary": "Spring 2026: drones from the desert are hitting the coast's water plants. Find their source, and protect the supply line.",
       "missions": [
         "op_sandglass_1",
@@ -44,7 +44,7 @@
     {
       "id": "homecoming",
       "name": "Operation Homecoming",
-      "faction": "kp",
+      "faction": "cn",
       "summary": "Spring 2026: loyal forces are sent to bring a renegade border command home, or bring it down.",
       "missions": [
         "op_homecoming_1",

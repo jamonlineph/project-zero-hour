@@ -1,0 +1,18 @@
+{
+  "id": "cn_reactive_armor",
+  "faction": "cn",
+  "name": "Reactive Armor",
+  "scope": "global",
+  "cost": 1200,
+  "research_time_ms": 45000,
+  "researched_at": "cn_vehicle_plant",
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "cn_mbt",
+    "cn_ifv"
+  ],
+  "effects": {
+    "max_hp_percent": 15
+  }
+}
