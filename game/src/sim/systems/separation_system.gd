@@ -173,7 +173,9 @@ static func _try_move(world: SimWorld, e: SimEntity, nx: int, ny: int) -> void:
 	# Same as map.is_passable(cell_of(nx, ny)): `walk` is 0 for blocked,
 	# claimed and out-of-bounds cells (positions are >= 0 here).
 	var map: SimMap = world.map
-	if map.vehicles != null and e.armor_class != "infantry":
+	if e.amphibious and map.amphibious != null:
+		map = map.amphibious   # deep water is open to amphibious units (P3-26d2)
+	elif map.vehicles != null and e.armor_class != "infantry":
 		map = map.vehicles   # tank obstacles stop vehicles only (P3-10b)
 	if map.walk[(ny / SimMap.CELL + 1) * map.padded_width + nx / SimMap.CELL + 1] == 0:
 		return

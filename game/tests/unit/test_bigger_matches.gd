@@ -98,7 +98,7 @@ func test_six_computers_play_long_valley() -> void:
 
 
 func test_a_rematch_is_the_same_match_with_the_next_seed() -> void:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "kp", 10000)
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "cn", 10000)
 	sc["seed"] = 41
 	var again: Dictionary = PauseMenu.rematch_of(sc)
 	assert_eq(int(again["seed"]), 42)

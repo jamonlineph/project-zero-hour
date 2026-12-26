@@ -4,7 +4,7 @@ extends RefCounted
 ## Built by ContentDb from res://data/units/<id>.json. Treat it as read-only.
 
 var id: String = ""
-var faction: String = ""        ## "us" (America), "ae" (UAE), "kp" (North Korea) or "eu" (EU)
+var faction: String = ""        ## "us" (America), "ph" (Philippines), "cn" (China) or "eu" (EU)
 var role: String = ""           ## see docs/design/units-and-buildings.md
 var name: String = ""           ## generic display name (localization keys come later)
 var armor_class: String = ""    ## see docs/design/combat.md
@@ -25,6 +25,10 @@ var fiber_optic: bool = false   ## drones: immune to jamming and spoofing
 var spotter: bool = false       ## marks targets for kill-chain weapons (P2-04)
 var crusher: bool = false       ## hurts enemies it drives over (P3-07, CrushSystem)
 var stealth: bool = false       ## hidden unless detected (P3-09, StealthSystem)
+var bayanihan: bool = false    ## helps friendly builders and repairs vehicles nearby (P3-26c2, BayanihanSystem)
+var amphibious: bool = false  ## crosses deep water at rules.amphibious_water_speed_percent (P3-26d2)
+var veterancy: bool = true      ## false: never gains veterancy (P3-26d1: China's robot squads)
+var stealth_when_still: bool = false  ## hidden like `stealth`, but only while it isn't moving (P3-26c2: Scout Rangers)
 var detection: int = 0          ## fixed-point meters: sees stealthy units this close (P3-09)
 var transport_capacity: int = 0 ## infantry squads it carries (P3-06); 0 = not a transport
 var rearm_ticks: int = 0        ## aircraft (P3-04a, AirSystem): empty to full ammo at the airbase; 0 = not an aircraft

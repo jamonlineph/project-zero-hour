@@ -1,0 +1,24 @@
+{
+  "id": "cn_rocket_force",
+  "faction": "cn",
+  "name": "Rocket Force Command",
+  "description": "Guided fires: rocket launchers and howitzers reach 15% farther, guided rocket launchers cost 15% less, and the fire control center costs 25% less. There are no strike jets. Its own unit: the Long-Range Rocket System, guided rockets that reach 260 m once a drone or spotter sees the target.",
+  "upgrades": [
+    "cn_rocket_targeting"
+  ],
+  "cost_percent": {
+    "cn_rocket_artillery": -15,
+    "cn_artillery_post": -25
+  },
+  "banned": [
+    "cn_strike_jet"
+  ],
+  "units": {
+    "cn_long_range_rockets": 2
+  },
+  "ai_mix": {
+    "cn_rocket_artillery": 1,
+    "cn_recon_drone": 1,
+    "cn_mbt": -1
+  }
+}

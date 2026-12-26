@@ -13,7 +13,7 @@ func _content() -> ContentDb:
 
 
 func _world() -> SimWorld:
-	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, "normal", "kp")
+	var sc: Dictionary = MatchConfig.skirmish(_content(), "riverside", "us", 10000, false, "normal", "cn")
 	return MatchSetup.build_from(_content(), sc, 3)
 
 
@@ -21,7 +21,7 @@ func test_kills_count_for_both_sides() -> void:
 	var w: SimWorld = _world()
 	var stats := MatchStats.new()
 	var tank: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("us_mbt"), 1, Fx.from_int(120), Fx.from_int(100)))
-	var squad: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("kp_infantry_squad"), 2, Fx.from_int(126), Fx.from_int(100)))
+	var squad: SimEntity = w.get_entity(w.spawn_unit(_content().get_unit("cn_infantry_squad"), 2, Fx.from_int(126), Fx.from_int(100)))
 	w.events.clear()
 	w.apply_damage(squad, 1000000, "anti_tank", tank.id)
 	stats.observe(w, w.events)
@@ -36,7 +36,7 @@ func test_production_income_and_powers_count() -> void:
 	var events: Array[Dictionary] = [
 		{"type": "produced", "player": 1, "def_id": "us_mbt"},
 		{"type": "produced", "player": 1, "def_id": "us_mbt"},
-		{"type": "built", "player": 2, "def_id": "kp_barracks"},
+		{"type": "built", "player": 2, "def_id": "cn_barracks"},
 		{"type": "income", "player": 1, "amount": 300},
 		{"type": "income", "player": 1, "amount": 200},
 		{"type": "power_used", "player": 2, "power": "x"},

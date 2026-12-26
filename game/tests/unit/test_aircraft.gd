@@ -23,7 +23,7 @@ func _world() -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "us" if pid == 1 else "kp"
+		p.faction = "us" if pid == 1 else "cn"
 		p.credits = 20000
 	return w
 
@@ -53,7 +53,7 @@ func _cmd(w: SimWorld, c: SimCommand) -> void:
 
 
 func test_helicopters_and_airbases_are_data() -> void:
-	for f: String in ["us", "ae", "eu"]:
+	for f: String in ["us", "ph", "eu"]:
 		var u: UnitDef = _content().get_unit(f + "_attack_heli")
 		assert_true(u != null and u.flying and u.armor_class == "aircraft", "%s helicopter" % f)
 		assert_true(u.rearm_ticks > 0)
@@ -99,7 +99,7 @@ func test_ammo_never_refills_in_the_air() -> void:
 
 func test_rifles_and_autocannons_can_shoot_aircraft_but_tank_guns_cannot() -> void:
 	assert_true(DamageMatrix.can_target(_content().get_weapon("assault_rifles").targets, "aircraft"))
-	assert_true(DamageMatrix.can_target(_content().get_weapon("kp_ifv_autocannon").targets, "aircraft"))
+	assert_true(DamageMatrix.can_target(_content().get_weapon("cn_ifv_autocannon").targets, "aircraft"))
 	assert_true(DamageMatrix.can_target(_content().get_weapon("sam_interceptor").targets, "aircraft"))
 	assert_false(DamageMatrix.can_target(_content().get_weapon("tank_cannon_125").targets, "aircraft"))
 	assert_false(DamageMatrix.can_target(_content().get_weapon("heli_missiles").targets, "aircraft"))
@@ -108,7 +108,7 @@ func test_rifles_and_autocannons_can_shoot_aircraft_but_tank_guns_cannot() -> vo
 func _air_hash() -> int:
 	var w := _world()
 	var heli: SimEntity = _heli(w)[0]
-	w.spawn_unit(_content().get_unit("kp_mbt"), 2, Fx.from_int(120), Fx.from_int(120))
+	w.spawn_unit(_content().get_unit("cn_mbt"), 2, Fx.from_int(120), Fx.from_int(120))
 	_cmd(w, SimCommand.make_attack_move([heli.id], Fx.from_int(120), Fx.from_int(120)))
 	for i: int in 40 * SimWorld.TICK_RATE:
 		w.step()

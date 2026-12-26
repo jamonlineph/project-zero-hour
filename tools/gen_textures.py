@@ -105,8 +105,8 @@ def textures():
     out = {}
     # Vehicle camouflage per faction (docs/04-art-pipeline.md, faction looks).
     out["camo_us"] = weather(camo(["#b7a57c", "#7d7a52", "#8f7a55"], 55.0, 0.58, 0.6))
-    out["camo_ae"] = weather(camo(["#cdb98f", "#a89e88", "#b9a47a"], 40.0, 0.6, 0.62))
-    out["camo_kp"] = weather(camo(["#4d5a33", "#384426", "#5b5236"], 60.0, 0.57, 0.6))
+    out["camo_ph"] = weather(camo(["#cdb98f", "#a89e88", "#b9a47a"], 40.0, 0.6, 0.62))
+    out["camo_cn"] = weather(camo(["#4d5a33", "#384426", "#5b5236"], 60.0, 0.57, 0.6))
     out["camo_eu"] = weather(camo(["#6f7a68", "#4f5a4c", "#3f453d"], 50.0, 0.58, 0.6))
     # Shared materials: tinted by each material's own color in the game.
     grey = np.ones((SIZE, SIZE, 3)) * 0.78

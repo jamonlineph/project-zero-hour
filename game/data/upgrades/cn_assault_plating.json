@@ -1,0 +1,18 @@
+{
+  "id": "cn_assault_plating",
+  "_doc": "Granted by a faction Command (P5-02) at the start of a match, never researched.",
+  "faction": "cn",
+  "name": "Assault Plating",
+  "scope": "global",
+  "cost": 0,
+  "requires": [],
+  "requires_rank": 1,
+  "applies_to": [
+    "cn_ifv",
+    "cn_amphibious_tank"
+  ],
+  "effects": {
+    "max_hp_percent": 15
+  },
+  "granted": true
+}

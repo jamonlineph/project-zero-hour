@@ -139,13 +139,13 @@ func _run() -> void:
 			var expected: int = MatchConfig.FACTIONS.size() + (menu.get("content") as ContentDb).commands.size()
 			if picker.choices.size() != expected:
 				failures.append("the cards offer %d choices, not %d" % [picker.choices.size(), expected])
-			var kp_command: String = (menu.get("content") as ContentDb).commands_of("kp")[0]
-			var pick: Button = picker.find_child("Pick_kp_" + kp_command, true, false)
+			var cn_command: String = (menu.get("content") as ContentDb).commands_of("cn")[0]
+			var pick: Button = picker.find_child("Pick_cn_" + cn_command, true, false)
 			if pick == null:
-				failures.append("North Korea's card has no button for %s" % kp_command)
+				failures.append("China's card has no button for %s" % cn_command)
 			else:
 				pick.pressed.emit()
-				if str(menu.get("faction")) != "kp" or str(menu.get("command")) != kp_command or not faction_button.text.contains("·"):
+				if str(menu.get("faction")) != "cn" or str(menu.get("command")) != cn_command or not faction_button.text.contains("·"):
 					failures.append("picking a Command didn't set it (%s)" % faction_button.text)
 			await process_frame
 		faction_button.pressed.emit()

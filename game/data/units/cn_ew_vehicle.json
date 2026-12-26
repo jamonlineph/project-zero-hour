@@ -1,0 +1,28 @@
+{
+  "id": "cn_ew_vehicle",
+  "faction": "cn",
+  "role": "counter_drone",
+  "name": "Electronic Warfare Vehicle",
+  "armor_class": "light_vehicle",
+  "status": "first-pass numbers (docs/design/vertical-slice.md)",
+  "max_hp": 550,
+  "cost": 1000,
+  "speed_cm_per_s": 550,
+  "turn_rate_deg_per_s": 90,
+  "radius_cm": 280,
+  "vision_cm": 5500,
+  "build_time_ms": 14000,
+  "requires": [],
+  "weapons": [],
+  "jammer": {
+    "radius_cm": 4000,
+    "strength": 1,
+    "spoof_radius_cm": 2500,
+    "spoof_range_cm": 7000,
+    "spoof_cooldown_s": 30
+  },
+  "visual": {
+    "model": "res://assets/models/units/cn_ew_vehicle.glb",
+    "icon": "res://assets/icons/units/cn_ew_vehicle.png"
+  }
+}

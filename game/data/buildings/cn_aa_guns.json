@@ -1,0 +1,28 @@
+{
+  "id": "cn_aa_guns",
+  "faction": "cn",
+  "name": "Anti-Aircraft Gun Nest",
+  "description": "Cheap twin guns against drones and helicopters.",
+  "armor_class": "structure",
+  "status": "first-pass numbers (P3-01)",
+  "max_hp": 800,
+  "cost": 500,
+  "footprint_cells": [
+    2,
+    2
+  ],
+  "build_time_ms": 8000,
+  "power": 0,
+  "vision_cm": 4500,
+  "requires": [
+    "cn_barracks"
+  ],
+  "produces": [],
+  "weapons": [
+    "aa_gun_burst"
+  ],
+  "visual": {
+    "model": "res://assets/models/buildings/cn_aa_guns.glb",
+    "icon": "res://assets/icons/buildings/cn_aa_guns.png"
+  }
+}

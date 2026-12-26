@@ -30,23 +30,25 @@ In the game (P2-09): powers are data in `game/data/powers/`; the Commander butto
 | Rank 3 | Drone-wingman patrol (2 unmanned jets guard an area for 60 s) · Cyberattack (enemy minimap and radar off for 30 s) · Unlock: special recon team |
 | Rank 5 | Stealth-bomber glide-bomb strike (line of 6 bombs; interceptable) · Unlock: self-driving logistics upgrade |
 
-### North Korea
+### China (the former North Korean tree, P3-26d1)
 
 | Tier | Options |
 |---|---|
-| Rank 1 | Recon drone sweep (a drone flies a path revealing the ground) · Reserve call-up (3 free infantry squads at the HQ) |
-| Rank 3 | Rocket barrage (24 unguided heavy rockets on an area) · GPS jamming (enemy guided weapons scatter in an area for 20 s) · Unlock: artillery spotter officer |
-| Rank 5 | Decoy deployment (6 decoy tanks at a point) · Unlock: hardened gun position |
+| Rank 1 | Recon Drone Sweep (a drone flies a path revealing the ground) · Swarm Raid (8 strike drones dive on a point; interceptable) |
+| Rank 3 | Precision Rocket Salvo (6 guided rockets on a point your drones or spotters see; interceptable) · GPS Jamming (enemy guided weapons scatter in an area for 20 s) · Unlock: Forward Spotter Team |
+| Rank 5 | Decoy Deployment (6 decoy tanks at a point) · Unlock: hardened gun position (design only, not in the game yet) |
 
-### UAE
+In the game (P3-26d1): `cn_swarm_raid` (8 `swarm_drone` strikes from your side of the map, every 150 s) and `cn_precision_salvo` (6 `guided_rocket` strikes, `needs_spotted`, every 180 s) took the places of North Korea's reserve call-up (3 free squads) and rocket barrage (24 scattering heavy rockets), which are gone: the barrage was too close to another game's China. `cn_drone_sweep`, `cn_gps_jamming`, `cn_unlock_spotter_officer` (the Forward Spotter Team) and `cn_decoy_deployment` stay.
+
+### Philippines (the former UAE tree, P3-26c)
 
 | Tier | Options |
 |---|---|
-| Rank 1 | Satellite recon pass · Emergency procurement (the next off-map order arrives in half the time) |
-| Rank 3 | Drone swarm strike (24 small drones attack an area) · Laser shield (air-defense sites in an area also shoot down drones and shells for 30 s) · Unlock: presidential guard detachment |
-| Rank 5 | Stand-off missile strike (2 jets fire 4 missiles; interceptable) · Unlock: sovereign fund cap doubled |
+| Rank 1 | Coast Watch Patrol (a patrol plane reveals an area for 20 s and spots for it) · Bayanihan Repairs (your vehicles and buildings in an area get 25% of their health back) |
+| Rank 3 | Turboprop Strike (3 turboprops strafe a line) · Reservist Mobilization (4 free rifle squads at the HQ) · Unlock: Marine Raiders |
+| Rank 5 | Coastal Missile Salvo (4 coastal missiles, hard on vehicles; interceptable) · Unlock: Larger Remittances (remittance offices pay 50% more) |
 
-In the game (P3-02a): satellite pass (`ae_satellite_pass`), drone swarm strike (`ae_drone_swarm`: 24 `swarm_drone` strikes), the presidential guard unlock (`ae_unlock_guard`) and the stand-off strike (`ae_standoff_strike`: 4 `standoff_missile` strikes from the map edge). The sovereign-fund unlock (`ae_unlock_fund`) doubles the fund's cap (P3-02b). Emergency procurement (`ae_emergency_procurement`, kind `procurement_rush`, P3-02e): the next off-map order is flown in in half the time. The laser shield (`ae_laser_shield`, kind `laser_shield`, P3-02f): for 30 s, the UAE's air-defense sites inside a 60 m area also burn down enemy shells, rockets and missiles that come within 35 m of them, and hurt enemy drones there by a quarter of their health a second (`LaserShield`). The AI raises it over its base when enemies come near.
+In the game (P3-26c1): `ph_coast_watch_patrol` (reveal), `ph_turboprop_strike` (3 `strike_turboprop` aircraft, 6 hits each along the run), `ph_unlock_marines` (unit `ph_guard_unit`), `ph_coastal_salvo` (4 `coastal_missile` strikes from the map edge). Since P3-26c2: `ph_bayanihan_repairs` (kind `repair_area` with `"buildings": true`: 25% back for your vehicles and finished buildings within 30 m), `ph_reservists` (kind `reinforce`: 4 `ph_rifle_squad` at the HQ, every 180 s) and `ph_unlock_remittances` (unlock, used by `ph_remittance_office`). They replaced the UAE's emergency procurement, laser shield and fund unlock, which are test-only data now (`game/tests/fixtures/`). Before P3-26c these were the UAE's satellite pass, 24-drone swarm strike, presidential guard unlock and stand-off missile strike.
 
 ### EU
 
@@ -76,3 +78,4 @@ Spending the starting point on a doctrine means rank 1's other powers wait for r
 - The effect resolves as interceptable sim entities where that makes sense.
 - Building a second superweapon site is not allowed (limit 1).
 - In the game since P3-03; see [units-and-buildings.md](units-and-buildings.md#superweapons-one-per-faction-countdown-visible-to-everyone).
+- China's Drone Mothership (P3-26d1) launches its 24 strike drones from the building itself (`"from_building": true` on the ability, `StrikeSystem.launch_from`), not from the map edge, so air defense between the mothership and the target can thin the swarm.

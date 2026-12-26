@@ -45,6 +45,9 @@ def tracked(spec, palette):
     _running_gear(m, hull, length, width, track_w, track_h, fender_z)
     _hull_details(m, hull, length, width, height, hull_top, fender_z)
     _extras(spec, m, hull, width, length, hull_top)
+    if spec.get("amphibious"):   # it swims (P3-26d2): a boat bow, a trim vane, water jets
+        import sf_cargo2
+        sf_cargo2.amphibious_parts(m, hull, -half * 0.98, half * 0.97, width, track_h * 0.3, fender_z)
 
     if not spec.get("turret", True):
         # No turret to carry the team color: put it on the skirts.

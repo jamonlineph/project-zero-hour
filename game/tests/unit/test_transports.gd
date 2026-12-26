@@ -51,7 +51,7 @@ func _board(w: SimWorld, units: Array[SimEntity], t: SimEntity, player: int) -> 
 
 
 func test_ifvs_carry_two_squads() -> void:
-	for id: String in ["us_ifv", "kp_ifv", "ae_ifv", "eu_ifv", "eu_apc"]:
+	for id: String in ["us_ifv", "cn_ifv", "ph_ifv", "eu_ifv", "eu_apc"]:
 		assert_eq(_content().get_unit(id).transport_capacity, 2, id)
 	var w := _world()
 	var ifv := _unit(w, "us_ifv", 1, 100, 100)
@@ -91,14 +91,14 @@ func test_infantry_board_ride_along_and_get_out() -> void:
 func test_the_enemy_cannot_board_and_passengers_cannot_be_shot() -> void:
 	var w := _world()
 	var ifv := _unit(w, "us_ifv", 1, 100, 100)
-	var enemy := _unit(w, "kp_infantry_squad", 2, 100, 120)
+	var enemy := _unit(w, "cn_infantry_squad", 2, 100, 120)
 	enemy.weapons.clear()
 	_board(w, [enemy], ifv, 2)
 	assert_eq(enemy.inside_id, 0, "an enemy boarded our transport")
 	var squad := _unit(w, "us_rifle_squad", 1, 100, 115)
 	_board(w, [squad], ifv, 1)
 	assert_eq(squad.inside_id, ifv.id)
-	var shooter := _unit(w, "kp_infantry_squad", 2, 100, 125)
+	var shooter := _unit(w, "cn_infantry_squad", 2, 100, 125)
 	shooter.vision = Fx.from_int(60)
 	_run(w, 60)
 	assert_eq(squad.hp, squad.max_hp, "a passenger was hit directly")
@@ -118,8 +118,8 @@ func test_a_destroyed_transport_throws_its_passengers_out_hurt() -> void:
 
 func _ride_hash() -> int:
 	var w := _world()
-	var ifv := _unit(w, "kp_ifv", 2, 100, 100)
-	_board(w, [_unit(w, "kp_infantry_squad", 2, 100, 115), _unit(w, "kp_at_team", 2, 104, 115)], ifv, 2)
+	var ifv := _unit(w, "cn_ifv", 2, 100, 100)
+	_board(w, [_unit(w, "cn_infantry_squad", 2, 100, 115), _unit(w, "cn_at_team", 2, 104, 115)], ifv, 2)
 	_cmd(w, SimCommand.make_move([ifv.id], Fx.from_int(160), Fx.from_int(60)), 2)
 	_run(w, 200)
 	return w.state_hash()

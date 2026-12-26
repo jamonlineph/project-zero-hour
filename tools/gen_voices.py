@@ -34,8 +34,8 @@ rng = np.random.default_rng(20261201)
 VOICES = {
     "announcer": ("en-us+f3", 150, 52, (250, 3800)),
     "us": ("en-us+m3", 168, 38, (320, 3200)),
-    "ae": ("en+m5", 172, 46, (340, 3300)),
-    "kp": ("en+m7", 156, 30, (300, 2900)),
+    "ph": ("en+m5", 172, 46, (340, 3300)),
+    "cn": ("en+m7", 156, 30, (300, 2900)),
     "eu": ("en-gb+m2", 162, 42, (330, 3400)),
 }
 
@@ -63,12 +63,12 @@ REPLIES = {
         "move": ["Moving out.", "Roger, relocating.", "On the way."],
         "attack": ["Engaging.", "Target locked.", "Weapons free."],
     },
-    "ae": {
+    "ph": {
         "select": ["Ready for tasking.", "Awaiting your orders.", "At your service."],
         "move": ["Moving.", "Understood. En route.", "Proceeding now."],
         "attack": ["Attacking.", "Target in sight.", "Striking now."],
     },
-    "kp": {
+    "cn": {
         "select": ["Unit ready.", "At your command.", "Orders?"],
         "move": ["Advancing.", "Moving forward.", "At once."],
         "attack": ["Open fire!", "Destroy them!", "Firing now!"],

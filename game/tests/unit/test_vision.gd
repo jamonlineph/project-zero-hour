@@ -53,7 +53,7 @@ func test_cannot_target_unseen_enemies() -> void:
 	world.damage_matrix = db.damage_matrix
 	var tank: int = world.spawn_unit(db.get_unit("us_mbt"), 1, Fx.from_int(50), Fx.from_int(50))
 	world.get_entity(tank).vision = Fx.from_int(10)   # nearly blind
-	var enemy: int = world.spawn_unit(db.get_unit("kp_infantry_squad"), 2, Fx.from_int(90), Fx.from_int(50))
+	var enemy: int = world.spawn_unit(db.get_unit("cn_infantry_squad"), 2, Fx.from_int(90), Fx.from_int(50))
 	world.get_entity(enemy).weapons.clear()
 	for i: int in 60:
 		world.step()
@@ -84,7 +84,7 @@ func test_incremental_vision_matches_a_fresh_stamp() -> void:
 	for side: int in [1, 2]:
 		var ids: Array[int] = []
 		for i: int in 30:
-			var def: UnitDef = db.get_unit("us_rifle_squad" if side == 1 else "kp_mbt")
+			var def: UnitDef = db.get_unit("us_rifle_squad" if side == 1 else "cn_mbt")
 			var x: int = (20 + (i % 5) * 6) if side == 1 else (236 - (i % 5) * 6)
 			ids.append(w.spawn_unit(def, side, Fx.from_int(x), Fx.from_int(40 + (i / 5) * 25)))
 		var c := SimCommand.make_attack_move(ids, Fx.from_int(128), Fx.from_int(128))

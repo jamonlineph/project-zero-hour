@@ -1,0 +1,50 @@
+{
+  "id": "cn_hero",
+  "faction": "cn",
+  "role": "hero",
+  "name": "Joint Operations Commander",
+  "armor_class": "infantry",
+  "status": "first-pass numbers (P3-26d1): an infantry officer and spotter who calls guided rockets and drones",
+  "_doc": "China's hero: an officer who calls down rocket barrages and drives the troops around him on.",
+  "hero": true,
+  "requires_rank": 3,
+  "max_hp": 650,
+  "cost": 1400,
+  "speed_cm_per_s": 480,
+  "radius_cm": 80,
+  "vision_cm": 8000,
+  "build_time_ms": 30000,
+  "requires": [
+    "cn_barracks"
+  ],
+  "spotter": true,
+  "weapons": [
+    "cn_assault_rifles"
+  ],
+  "abilities": [
+    {
+      "id": "precision_salvo",
+      "kind": "strike",
+      "name": "Precision Salvo",
+      "description": "Calls 4 guided rockets on a point the team can see within 150 m. Air defense can shoot them down.",
+      "range_cm": 15000,
+      "strike": "guided_rocket",
+      "count": 4,
+      "cooldown_s": 90
+    },
+    {
+      "id": "drone_swarm",
+      "kind": "strike",
+      "name": "Drone Swarm",
+      "description": "Launches 6 strike drones at a point the team can see within 100 m. Air defense can shoot them down.",
+      "range_cm": 10000,
+      "strike": "swarm_drone",
+      "count": 6,
+      "cooldown_s": 80
+    }
+  ],
+  "visual": {
+    "model": "res://assets/models/units/cn_hero.glb",
+    "icon": "res://assets/icons/units/cn_hero.png"
+  }
+}

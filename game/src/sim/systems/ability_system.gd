@@ -76,7 +76,10 @@ static func _use(world: SimWorld, e: SimEntity, a: AbilityDef, c: SimCommand) ->
 			if sw == null:
 				return false
 			for i: int in a.count:
-				StrikeSystem.launch(world, sw, e.player_id, c.target_x, c.target_y)
+				if a.from_building:
+					StrikeSystem.launch_from(world, sw, e.player_id, c.target_x, c.target_y, e.x, e.y)
+				else:
+					StrikeSystem.launch(world, sw, e.player_id, c.target_x, c.target_y)
 			world.events.append({"type": "superweapon_fired", "player": e.player_id, "def_id": e.def_id,
 					"x": c.target_x, "y": c.target_y})
 			return true

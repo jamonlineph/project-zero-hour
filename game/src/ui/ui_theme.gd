@@ -32,8 +32,8 @@ const PANEL_MARGIN: int = 14    ## texture margins of panel.png (rim, rivets)
 const BUTTON_MARGIN: int = 7    ## and of button*.png (outline, bevel)
 ## Accent per skin, matching tools/gen_ui_art.py.
 const ACCENTS: Dictionary = {
-	"neutral": ACCENT, "us": Color(0.62, 0.82, 1.0), "ae": Color(1.0, 0.82, 0.42),
-	"kp": Color(1.0, 0.45, 0.32), "eu": Color(0.52, 0.92, 0.80),
+	"neutral": ACCENT, "us": Color(0.62, 0.82, 1.0), "ph": Color(1.0, 0.82, 0.42),
+	"cn": Color(1.0, 0.45, 0.32), "eu": Color(0.52, 0.92, 0.80),
 }
 
 static var _themes: Dictionary[String, Theme] = {}
@@ -44,7 +44,7 @@ static func get_theme() -> Theme:
 	return for_faction("neutral")
 
 
-## A faction's skin ("us", "ae", "kp", "eu"); anything else gets the menus' skin.
+## A faction's skin ("us", "ph", "cn", "eu"); anything else gets the menus' skin.
 static func for_faction(faction: String) -> Theme:
 	var skin: String = faction if ACCENTS.has(faction) else "neutral"
 	if not _themes.has(skin):

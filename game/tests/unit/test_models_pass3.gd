@@ -22,7 +22,7 @@ func _world() -> SimWorld:
 
 
 func test_each_faction_builds_in_its_own_style() -> void:
-	var signature: Dictionary = {"us": "curtain_wall", "kp": "camo_net", "ae": "canopy", "eu": "solar_0"}
+	var signature: Dictionary = {"us": "curtain_wall", "cn": "camo_net", "ph": "canopy", "eu": "solar_0"}
 	for f: String in signature:
 		var def: BuildingDef = _content().get_building(f + "_command_hq")
 		var model: Node3D = ModAssets.load_model(def.model_path)
@@ -81,7 +81,7 @@ func test_a_building_goes_up_in_scaffolding_then_comes_alive() -> void:
 	var w := _world()
 	var gv := GameView.new()
 	gv.setup(w, _content())
-	var def: BuildingDef = _content().get_building("kp_power_plant")
+	var def: BuildingDef = _content().get_building("cn_power_plant")
 	var id: int = w.spawn_building(def, 1, 40, 40, false)
 	gv.sync(0.0)
 	var v: UnitView = gv.get_view(id)

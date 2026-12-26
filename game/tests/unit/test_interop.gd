@@ -23,7 +23,7 @@ func _world(faction: String = "eu") -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = faction if pid == 1 else "kp"
+		p.faction = faction if pid == 1 else "cn"
 		p.rank = 5
 	return w
 
@@ -90,7 +90,7 @@ func _shots(mixed: bool) -> int:
 	if mixed:   # the squads shoot too, but only the tank's shots are counted
 		_unit(w, "eu_rifle_squad", 1, 96, 104)
 		_unit(w, "eu_at_team", 1, 96, 96)
-	var target := _unit(w, "kp_mbt", 2, 140, 100)
+	var target := _unit(w, "cn_mbt", 2, 140, 100)
 	target.weapons.clear()
 	target.max_hp = 1000000
 	target.hp = target.max_hp
@@ -114,7 +114,7 @@ func _interop_hash() -> int:
 	_unit(w, "eu_mbt", 1, 100, 100)
 	_unit(w, "eu_rifle_squad", 1, 110, 100)
 	_unit(w, "eu_at_team", 1, 100, 110)
-	_unit(w, "kp_mbt", 2, 140, 100)
+	_unit(w, "cn_mbt", 2, 140, 100)
 	_run(w, 30 * SimWorld.TICK_RATE)
 	return w.state_hash()
 

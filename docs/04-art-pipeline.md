@@ -128,7 +128,7 @@ Still to do: infantry, drones, the special building styles (bunker, trench, SAM,
 The owner found the first pass still poor. The second pass changes how every generated model is finished, and redoes the shapes that looked worst:
 
 - **Shared textures** (`tools/gen_textures.py`, numpy and Pillow, fixed seed): tileable 512 px images in `game/assets/textures/`:
-  - a camouflage per faction (`camo_us`, `camo_ae`, `camo_kp`, `camo_eu`), with grime, faint panel seams and a few chips
+  - a camouflage per faction (`camo_us`, `camo_ph`, `camo_cn`, `camo_eu`), with grime, faint panel seams and a few chips
   - `metal`, `rubber` (with tread), `concrete` and `roof`
   - `ground`, the terrain's detail layer
 - **The finishing pass** (`blender/sf_finish.py`, run by `build_assets.py` on every model):
@@ -246,6 +246,27 @@ Rebuild everything with `python3 tools/gen_textures.py`, then `tools/build_asset
   Plates named `insignia*` get the owner's insignia and plates named `number_*` get the unit's own number, 01 to 99 from its entity id (`Markings.number_of`). Materials are shared, one per faction and one per number, so a hundred tanks add no materials. Drones and infantry carry none, because they are too small to read. The icons hide the plates.
 - **Insignia** (`tools/gen_markings.py`): plain geometric marks of our own, white with a dark rim. America has a chevron under a bar, the UAE a diamond split by a bar, North Korea a sight ring (four ticks and a dot), and the EU a hexagon with three bars. They are not flags, stars, roundels or protected emblems (`docs/design/factions.md`). Numbers are stencil digits drawn from bars, with no font involved, ten to a row in `unit_numbers.png`. A top plate reads with its top toward the vehicle's front, and a side plate reads left to right from that side.
 - **Surface detail** (`ModelLook`, Settings → "Surface detail"): adds a tileable normal map to the shared textured materials, armor panels and rivets (`panels_n.png`) on vehicles and concrete blocks (`blocks_n.png`) on buildings. It costs a texture read per pixel, so only the High preset turns it on, and battery saver turns it off. Switching it changes every material already made.
+
+## China's and the Philippines' new models (2026-12-13, P3-26e1)
+
+The faction change (P3-26) brought units and buildings that had no shape of their own. Each now has one, so it reads apart from the others in its faction (specs in `blender/specs/placeholders.json`):
+
+- **Philippines:**
+  - light tank (`ph_mbt`): smaller and lower than a main battle tank, with a short gun;
+  - amphibious assault vehicle (`ph_ifv`): a tall tracked box with a small turret near the back and a rear door;
+  - supply jeepney (`ph_logistics_truck`, `cargo: jeepney`): an open passenger body on posts, a roof with a visor, crates on top, team bands, lamps and a grab rail;
+  - coastal missile launcher (`ph_rocket_artillery`, `cargo: coastal`): four axles and a raised frame of two missile canisters on a turntable, with outriggers;
+  - coastal radar truck (`ph_radar_truck`, `cargo: radar`): a shelter, a mast and a tilted flat array;
+  - close-support turboprop (`ph_turboprop`, jet `prop: true`): straight wings with pods, one central fin and a four-bladed propeller at the nose;
+  - Remittance Office (`ph_remittance_office`, role `remittance` in `sf_roles.py`): a service kiosk with a team awning and sign board, and a pallet of parcels.
+- **China:**
+  - amphibious light tank (`cn_amphibious_tank`): long and low with a big turret;
+  - robot squad (`cn_robot_squad`, archetype `robots`, `blender/sf_robots.py`): three four-legged robots with a gun on the back, on a rig of their own (`robot_rig`, one body bone and four leg bones per robot). They carry the same 9 animations as infantry (a diagonal trot to walk and run, a crouch to go prone, a roll and a nose drop to die), so `InfantryAnimator` drives them like a squad;
+  - unmanned sentry post (`cn_sentry_post`, style `sentry`): a post with a turret, a sensor housing, a camera ball and a solar panel;
+  - Drone Mothership (`cn_drone_mothership`, style `mothership`): a launch deck on pillars with six drones on team landing circles, a control cabin and an antenna mast.
+- **Amphibious vehicles** (spec `"amphibious": true`, `sf_cargo2.amphibious_parts`): a bow wedge under the front, a trim vane and two water jets at the back. They show on the amphibious tank, both IFVs and the Haribon.
+
+The Philippine units still wear the desert colors inherited from the UAE; faction colors and new insignia are P3-26e2.
 
 ## Flight and deaths (2026-12-07, P4-12b)
 

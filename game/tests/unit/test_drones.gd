@@ -36,10 +36,10 @@ func _move(w: SimWorld, ids: Array[int], x_m: int, y_m: int) -> void:
 
 func test_recon_drones_have_endurance_and_fly() -> void:
 	var us: UnitDef = _content().get_unit("us_recon_drone")
-	var kp: UnitDef = _content().get_unit("kp_recon_drone")
+	var cn: UnitDef = _content().get_unit("cn_recon_drone")
 	assert_eq(us.endurance_ticks, 90 * SimWorld.TICK_RATE)
-	assert_eq(kp.endurance_ticks, 120 * SimWorld.TICK_RATE)
-	assert_true(us.flying and kp.flying)
+	assert_eq(cn.endurance_ticks, 120 * SimWorld.TICK_RATE)
+	assert_true(us.flying and cn.flying)
 	assert_false(_content().get_unit("us_mbt").flying)
 
 

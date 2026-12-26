@@ -1,0 +1,23 @@
+{
+  "id": "cn_long_range_rockets",
+  "faction": "cn",
+  "role": "artillery",
+  "name": "Long-Range Rocket System",
+  "armor_class": "light_vehicle",
+  "max_hp": 550,
+  "cost": 1600,
+  "speed_cm_per_s": 550,
+  "turn_rate_deg_per_s": 60,
+  "radius_cm": 340,
+  "vision_cm": 3500,
+  "build_time_ms": 22000,
+  "requires": [],
+  "weapons": [
+    "cn_long_range_rocket"
+  ],
+  "status": "first-pass numbers (P3-26d1): Rocket Force Command's own unit",
+  "visual": {
+    "model": "res://assets/models/units/cn_long_range_rockets.glb",
+    "icon": "res://assets/icons/units/cn_long_range_rockets.png"
+  }
+}

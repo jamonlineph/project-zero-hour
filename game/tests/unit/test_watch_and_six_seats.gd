@@ -73,15 +73,15 @@ func test_a_lan_host_on_long_valley_starts_a_3v3_of_people() -> void:
 	assert_eq(LanMenu.seats_on(content.get_map("long_valley")), 6)
 	assert_eq(LanMenu.seats_on(content.get_map("twin_ridge")), 2)
 	var humans: Array[int] = [1, 2, 3, 4, 5, 6]
-	var sc: Dictionary = MatchConfig.lan_2v2(content, "long_valley", "us", "kp", 10000, humans, "", "")
+	var sc: Dictionary = MatchConfig.lan_2v2(content, "long_valley", "us", "cn", 10000, humans, "", "")
 	assert_eq(MatchConfig.human_ids(sc), humans)
 	assert_eq(str(sc["name"]), "LAN game 3v3")
 	for p: Dictionary in sc["players"]:
 		var pid: int = int(p["id"])
 		assert_eq(int(p["team"]), 1 if pid % 2 == 1 else 2)
-		assert_eq(str(p["faction"]), "us" if pid % 2 == 1 else "kp")
+		assert_eq(str(p["faction"]), "us" if pid % 2 == 1 else "cn")
 	var some: Array[int] = [1, 2, 4]
-	var mixed: Dictionary = MatchConfig.lan_2v2(content, "long_valley", "us", "kp", 10000, some)
+	var mixed: Dictionary = MatchConfig.lan_2v2(content, "long_valley", "us", "cn", 10000, some)
 	assert_eq(MatchConfig.human_ids(mixed), some, "the empty seats aren't computers")
 	assert_eq((mixed["players"] as Array).size(), 6)
 

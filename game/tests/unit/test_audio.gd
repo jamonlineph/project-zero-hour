@@ -33,7 +33,7 @@ func test_weapon_sounds_follow_the_weapon() -> void:
 	assert_true(db.load_all())
 	assert_eq(GameSounds.weapon_sound(db.get_weapon("tank_cannon_120")), "cannon")
 	assert_eq(GameSounds.weapon_sound(db.get_weapon("us_rocket_pod")), "missile")   # guided rockets since P2-04
-	assert_eq(GameSounds.weapon_sound(db.get_weapon("kp_howitzer_152")), "artillery")
+	assert_eq(GameSounds.weapon_sound(db.get_weapon("cn_howitzer_152")), "artillery")
 	assert_eq(GameSounds.weapon_sound(db.get_weapon("us_at_missile")), "missile")
 	assert_eq(GameSounds.weapon_sound(db.get_weapon("us_cuas_laser")), "laser")
 	assert_eq(GameSounds.weapon_sound(null), "rifle")
@@ -97,7 +97,7 @@ func test_our_units_ready_play_a_cue_others_dont() -> void:
 	var s := GameSounds.new()
 	tree.root.add_child(s)
 	var w := SimWorld.new(1, 64, 64)
-	s.play_alert({"type": "produced", "player": 2, "def_id": "kp_mbt"}, w, 1)
+	s.play_alert({"type": "produced", "player": 2, "def_id": "cn_mbt"}, w, 1)
 	assert_eq(s.played, 0, "an enemy's new unit played our cue")
 	s.play_alert({"type": "produced", "player": 1, "def_id": "us_mbt"}, w, 1)
 	assert_eq(s.played, 1)

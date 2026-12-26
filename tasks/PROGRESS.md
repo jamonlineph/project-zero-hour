@@ -2,7 +2,184 @@
 
 Newest entry at the top. Every session adds one entry using the template in [AGENTS.md](../AGENTS.md) section 8.
 
+Entries before 2026-12-11 use the old faction ids: `ae` / `ae_` (the UAE, now `ph`, the Philippines) and `kp` / `kp_` (North Korea, now `cn`, China).
+
 ---
+
+## 2026-12-13: P3-26e1 Models and icons for China's and the Philippines' new units (Claude Code, branch claude/phase-0-wrapup)
+- Done: the units and buildings that came with the faction change now have shapes of their own instead of borrowed placeholders (details in `docs/04-art-pipeline.md`, "China's and the Philippines' new models").
+  - **Philippines:**
+    - The light tank, lower and smaller than a main battle tank.
+    - The amphibious assault vehicle, now tracked.
+    - The supply jeepney (`cargo: jeepney`).
+    - The coastal missile launcher on four axles (`cargo: coastal`).
+    - The coastal radar truck (`cargo: radar`, its own model now).
+    - The close-support turboprop (jet `prop: true`: straight wings, one fin, a propeller).
+    - The Remittance Office (`sf_roles` role `remittance`: a kiosk, a team awning and sign, parcels).
+  - **China:**
+    - The amphibious light tank.
+    - The robot squad: new archetype `robots` in `blender/sf_robots.py`, three four-legged robots on their own rig with the 9 infantry animations, so `InfantryAnimator` and `test_infantry_anims` treat them like a squad.
+    - The unmanned sentry post (style `sentry`).
+    - The Drone Mothership (style `mothership`, six drones on a launch deck).
+  - **Amphibious vehicles:** a bow wedge, a trim vane and water jets (`sf_cargo2.amphibious_parts`).
+  - New code is in `blender/sf_cargo2.py` and `blender/sf_robots.py`. `build_assets.py` treats `robots` as rigged. Every model is within its triangle budget; the robots have 1212 triangles.
+  - Data for the radar truck, turboprop, robot squad, sentry post and Remittance Office points at the new models and icons. The old procurement office model stays for its test fixture.
+  - Manifest rows updated.
+- Tests: `tools/run_tests.sh` -> 703 tests, 0 failed; smoke main, menu, LAN and watch ok. `python3 tools/check_repo.py` -> ok. Art only: no sim or data numbers changed, so no golden replay change.
+- Not verified: not looked at on a real phone. The Philippine units still use the desert colors and the old insignia (P3-26e2).
+- Next: P3-26e2, invented insignia and faction colors for China and the Philippines; then e3 voices and e4 picker cards and Spanish.
+- For the owner: none.
+
+## 2026-12-12: P3-26d2 Amphibious movement (Claude Code, branch claude/phase-0-wrapup)
+- Done: four units swim now: China's Amphibious Light Tank and Amphibious IFV (`cn_ifv`, renamed from Infantry Fighting Vehicle), and the Philippines' Amphibious Assault Vehicle (`ph_ifv`) and Haribon Command Vehicle (hero). Details in `docs/design/factions.md`, "Amphibious movement (P3-26d2)".
+  - **Data:** units take `"amphibious": true` (`UnitDef.amphibious`, `SimEntity.amphibious`). `rules.json` gets `"amphibious": {"water_speed_percent": 50}`: afloat they move at half speed (`MovementSystem`).
+  - **Their own path grid:** `SimMap` now remembers which cells `block_below` closed as deep water (`is_water`, `is_water_at`, `water_count`). `SimMap.amphibious` is a copy of the vehicles' grid (or the main one) with that water open, made by `make_amphibious()` when the first amphibious unit arrives on a map with water. Every later change (obstacles, buildings, tank obstacles, a collapsed bridge, cleared footprints) is repeated on it, the way `vehicles` works. `SimWorld.amphibious_pathfinder` runs over it, `pathfinder_for` gives it to amphibious units, and `SeparationSystem` pushes them on it. A group order mixing swimmers and tanks gives each its own route, since paths are only shared within one pathfinder.
+  - **Passengers:** `GarrisonSystem.exit_point`: a transport with no open cell beside it lets passengers out on the nearest open ground within 16 cells (32 m), or keeps them aboard if there is none. That also fixes helicopters unloading over water, which used to drop squads into it. A transport destroyed in deep water sinks with everyone aboard (`WorldDamage`, like a helicopter shot down).
+  - **AI:** no new code. Every unit plans its own path, so the computer's amphibious units take the water whenever it is shorter.
+  - **View:** amphibious units over deep water float with the hull 0.35 m under the surface (`GameView.water_level_m`, set in `main.gd` and the menu battle).
+  - Docs: factions.md, mechanics.md (new "Amphibious units" row), units-and-buildings.md, 02-architecture.md (the optional grids).
+- Tests: `tools/run_tests.sh` -> 703 tests, 3 failed before regenerating: the golden replays and the determinism hash (the rules hash now includes the water speed; replays regenerated with `tools/regen_golden_replays.sh`, determinism hash 904065033), and `test_counter_drone`, broken only by a temporary screenshot scenario I added to the data while the suite was reading it. After regenerating and removing that file: `test_replays`, `test_determinism_check`, `test_counter_drone`, `test_amphibious` (11 new tests), `test_transports`, `test_air_transports` -> 32 tests, 0 failed. Smoke main, menus, LAN and watch ok. `python3 tools/check_repo.py` -> ok.
+- Not verified: no AI-vs-AI balance runs with swimming units yet (P3-26f). No wake or splash effects, and the amphibious models are still placeholders (P3-26e). Not tried on a real phone.
+- Next: P3-26e, art and audio for China and the Philippines (models for the new units, invented insignia, voices), or P3-26f, balance runs, campaign text and the store listing.
+- For the owner: none. Design calls made under Q-9: half speed afloat; passengers can't get out more than 32 m from shore; a transport sunk in deep water takes its passengers with it.
+
+## 2026-12-12: P3-26d1 China's roster, powers, superweapon, hero and Commands (Claude Code, branch claude/phase-0-wrapup)
+- Done: China plays as China now: drones, robots and guided rockets (numbers in `docs/design/factions.md`, "In the game so far (P3-26d1)").
+  - **Moved from the Philippines:** the swarm-drone truck (now built at the drone launch site), the Swarm Hunter Team (barracks) and Swarm Command, with ids renamed `ph_` → `cn_`.
+  - **New units and buildings:**
+    - Robot Squad (`cn_robot_squad`, 175 credits): never gains veterancy (new `"veterancy": false` in unit data, `SimEntity.no_veterancy`); its damage still raises the commander's rank.
+    - Unmanned Sentry Post (`cn_sentry_post`): an automatic gun that hits infantry, light vehicles and drones within 35 m. It replaces the minefield.
+    - Drone Mothership (`cn_drone_mothership`), the superweapon: 24 strike drones (`mothership_drone`) that fly from the building itself (new `"from_building": true` ability flag, `StrikeSystem.launch_from`), so air defense on the way can thin them.
+    - The Philippines' Coastal Radar Truck (`ph_radar_truck`), an unarmed spotter that sees 100 m.
+  - **Reworked:**
+    - The assault tank became the Amphibious Light Tank.
+    - The heavy rocket launcher became the Guided Rocket Launcher.
+    - The long-range gun became the Long-Range Rocket System; both rocket units need a spotter.
+    - The hero is the Joint Operations Commander: Precision Salvo (4 guided rockets) and Drone Swarm (6 drones).
+    - Renamed: Forward Spotter Team, Transport Helicopter, Armored Logistics Truck, Fire Control Center and Rocket Ranging.
+  - **Powers:** Swarm Raid (rank 1, 8 drones) and Precision Rocket Salvo (rank 3, 6 guided rockets on a spotted point) replace the reserve call-up and the 24-rocket barrage.
+  - **Commands:**
+    - Rocket Force Command (was the Artillery Corps).
+    - Amphibious Assault Command (was the Shock Armor Corps).
+    - Swarm Command. China now has three.
+    - The Philippines get the Coastal Defense Command.
+  - **AI presets, Gauntlet and picker:**
+    - China's AI builds robot squads and swarm trucks, uses Swarm Raid and lays no mines.
+    - Circuit (Gauntlet) plays China with Swarm Command; Ferryman plays the Philippines with Coastal Defense.
+    - New faction-picker lines for China.
+  - **Retired:** the minefield, rocket barrage, reserve call-up, heavy ballistic missile and scattering heavy rocket. The mine code and the heavy rocket stay, tested with their old data from `game/tests/fixtures/`.
+  - **Tests adapted to the design change, none weakened:**
+    - The mine tests load the fixture, and the AI mine test uses a test-only preset that lays three.
+    - The rally tests use the Philippine hero's Bayanihan Rally.
+    - The power tests cover Swarm Raid, Precision Salvo and the Philippine reservists.
+    - The superweapon tests check 24 drones starting at the mothership.
+    - The Command tests expect China's three Commands.
+    - The turtle personality's list of China's defenses includes the sentry post.
+  - **Other:**
+    - Spanish for the renamed Commands, the hero and the superweapon.
+    - Docs: factions (the old North Korea and UAE designs are gone; git history has them), commander, units-and-buildings, mechanics, ai-opponent and the architecture's strike notes.
+    - Golden replays and the determinism check regenerated: China's units, weapons and powers changed, so the replays' hashes changed.
+- Tests: new `test_china.gd` (8). `tools/run_tests.sh` -> 692 tests, 1 failed: the turtle personality's list of China's defenses now includes the sentry post, as it should. I added the post to that test's expected list; `test_personalities` -> 7 tests, 0 failed. Smoke main, menus, LAN and watch ok. `python3 tools/check_repo.py` -> ok.
+- Not verified: no AI-vs-AI balance runs for China's new roster yet (P3-26f). The robot squad, sentry post, mothership and radar truck use placeholder models from other units until P3-26e. The amphibious units don't swim yet (P3-26d2).
+- Next: P3-26d2, amphibious movement (a water path grid for amphibious units), or P3-26e, art and audio for both new factions.
+- For the owner: none. One design call, made under Q-9: China keeps three Commands rather than dropping one, because Swarm Command came over from the UAE and the plan you approved gave China all three.
+
+---
+
+## 2026-12-12: P3-26c2 Philippine rules: Bayanihan, Remittance Office, Reservists, Scout Ranger stealth (Claude Code, branch claude/phase-0-wrapup)
+- Done: the Philippines' own mechanics replace the UAE's (numbers in `docs/design/factions.md`, "The new rules").
+  - **Bayanihan** (new `BayanihanSystem`, `bayanihan` block in rules.json):
+    - Rifle squads, anti-tank teams, Scout Rangers, Marine Raiders and the engineer truck (`"bayanihan": true`) standing still within 15 m of a building being built or repaired count as one more builder each (`ConstructionSystem`).
+    - Next to a damaged vehicle of their own, each repairs 0.5% of its max health a second.
+    - At most 3 count; moving units and an engineer busy on its own job don't.
+  - **Remittance Office** (`ph_remittance_office`): 1,200 credits, at most 2, pays 40 every 10 s (`IncomeSystem`, new `income_bonus` field); **Unlock: Larger Remittances** makes it 60.
+  - **Scout Rangers** are hidden while they stand still (`stealth_when_still`). `WorldPresence` keeps the stealth system running for such units, or they would never hide again after moving.
+  - **Powers:**
+    - Rank 1: Bayanihan Repairs, 25% back for vehicles and finished buildings in 30 m (`repair_area` with `"buildings": true`).
+    - Rank 3: Reservist Mobilization, 4 rifle squads at the HQ.
+    - The AI preset uses both and builds the office.
+  - **Retired:** the procurement office, cargo flight, Emergency Procurement, Laser Shield and sovereign fund (`sovereign_fund.faction` is now empty). Their code stays; their data moved to `game/tests/fixtures/`, and `test_procurement`, `test_laser_shield` and `test_fund` load it or set the fund rules themselves.
+  - New faction-picker lines for the Philippines. Docs: factions, commander, economy, mechanics, units-and-buildings and the architecture tick order.
+  - Golden replays and the determinism check regenerated: the rules hash changed (no fund faction, the Bayanihan rules are hashed).
+- Tests: new `test_bayanihan.gd` (7) and `test_remittance.gd` (6); `tools/run_tests.sh` -> 683 tests, 0 failed; smoke main, menus, LAN and watch ok; `python3 tools/check_repo.py` -> ok.
+- Not verified: no AI-vs-AI balance runs with the new rules yet (P3-26f). The Remittance Office uses the procurement office's model until P3-26e. The new power names have no Spanish yet (power texts are English-only, as before).
+- Next: P3-26d, China's own content (swarm drones and Swarm Command move to China; the Philippines get the Coastal Defense Command).
+- For the owner: none. CI's speed check failed twice on 58f65f3 (P3-26c1) with every test passing. It was runner noise in how the view scenes are measured, not a slowdown; recorded as P4-26.
+
+---
+
+## 2026-12-11: P3-26c1 Philippine names and data swaps (Claude Code, branch claude/phase-0-wrapup)
+- Done: the `ph` roster now uses the Philippines' names and its simpler changes (ids kept; the id-to-name table is in `docs/design/factions.md`).
+  - Units:
+    - Light Tank: 800 credits, 900 hp, faster, a 105 mm gun.
+    - Coastal Missile Launcher: 200 m anti-tank missiles every 12 s, needs a spotter.
+    - Anti-Drone Gun Truck and Gun Turret: an airburst gun instead of the lasers.
+    - Coast Watch Drone: 150 s flights.
+    - Light Combat Jet: 1,600 credits.
+    - Supply Jeepney: normal truck numbers.
+  - The new Close-Support Turboprop (airbase): strafes with guns and rockets and rearms at home. It uses the jet's model until P3-26e.
+  - Haribon Command Vehicle: Coastal Strike with 3 new `coastal_missile` strikes, plus Bayanihan Rally.
+  - Powers:
+    - Coast Watch Patrol.
+    - Turboprop Strike: 3 new `strike_turboprop` planes.
+    - Coastal Missile Salvo.
+    - Unlock: Marine Raiders.
+  - Renamed buildings: Geothermal Plant, Coast Watch Center, Drone Hangar, Air Strike Wing. Scout Ranger Command (was Desert Lightning).
+  - The unused `standoff_missile` strike was removed. The faction picker shows the coastal launcher, Scout Rangers and light tank. The 9 Spanish strings that named removed things now translate the new names.
+- Tests:
+  - New `test_philippines.gd` (6 tests): the light tank is lighter and cheaper than every main tank; coastal missiles outrange every gun and need a spotter; no lasers left; the turboprop strafes a tank, runs dry, flies home and rearms; the Haribon calls 3 coastal missiles.
+  - `test_pace.gd`: the main-tank rule now covers America, China and the EU. A new light-tank rule: it dies to 3–4 main tanks in 2.5–4.5 s (measured 3.1–3.3), and four light tanks kill a main tank in 4.5–7 s (measured 5.5).
+  - `test_factions.gd`: the Philippine strike powers launch 3 turboprops and 4 coastal missiles.
+  - `test_jets.gd`: the turboprop is in the jet checks.
+  - `tools/run_tests.sh` -> 670 unit tests, 0 failed; smoke tests main, menus, LAN and watch ok. Golden replays unchanged (they use America and China).
+  - `python3 tools/check_repo.py` -> ok.
+- Not verified: balance. The Philippines' strength changes (cheaper light units, no main tank); the AI-vs-AI round-robins come in P3-26f. The computer doesn't build the turboprop yet (AI presets: P3-26f).
+- Next: P3-26c2 (Remittance Office, Reservist Mobilization, Scout Ranger stealth while still, Bayanihan).
+- For the owner: none.
+
+## 2026-12-11: P3-26a/b China and the Philippines replace North Korea and the UAE: decision, designs and id rename (Claude Code, branch claude/phase-0-wrapup)
+- Done:
+  - P3-26a: recorded the owner's change (Q-12) and the full designs and conversion tables for both new factions in `docs/design/factions.md`.
+  - P3-26b: renamed the faction ids with no gameplay change: `kp` → `cn` and `ae` → `ph`.
+    - Covered: data files and their contents, code, tests, AI presets, Commands, the start kits and `fund_faction` in rules.json, UI theme colors, assets (models, icons, voices, camo and insignia textures, `game/assets/ui/ph/` and `cn/`), `ASSET_MANIFEST.csv` and the `.import` files (re-imported).
+    - Players now see "China" and "Philippines" (`match_config.gd`, Spanish "China" and "Filipinas").
+    - Living docs updated (AGENTS.md, README, vision, legal, testing, architecture, units-and-buildings).
+    - Notes at the top of BACKLOG.md, PROGRESS.md and the screenshots README explain that older entries use `ae` and `kp`.
+  - Until P3-26c and P3-26d, `ph` and `cn` still play as the former UAE and North Korea rosters. The faction picker's style lines and the store listing still describe the old rosters; they change with the new content.
+  - Golden replays and the determinism check were regenerated: their hashes include unit and faction id strings, so only the ids changed them.
+- Tests:
+  - Same three AI-vs-AI matchups (2 games each) before and after the rename, with full unit stats: byte-identical apart from the ids.
+    - Riverside us vs cn: 13.1 and 14.4 min.
+    - Frostwood ph vs eu: 6.9 and 11.0 min.
+    - Twin Ridge cn vs ph: 5.2 and 5.4 min.
+  - `tools/run_tests.sh` -> 663 unit tests, 0 failed; smoke tests main, menus, LAN and watch ok. The first run caught a smoke-menu button name that still used `kp`; fixed and re-run.
+  - `python3 tools/check_repo.py` -> ok (446 assets).
+- Not verified: no new screenshots (art is unchanged); not run on a phone.
+- Next: P3-26c (Philippines content), then P3-26d (China), P3-26e (art and audio), P3-26f (AI, store text, balance).
+- For the owner: none. The China voices are still the old generated lines until P3-26e.
+
+## 2026-12-08: P4-01 balance pass on all nine 1v1 maps, P3-12d, P3-23e (Claude Code, branch claude/phase-0-wrapup)
+- Done: balanced the four factions using AI-vs-AI round-robins: every ordered pair of factions on all nine 1v1 maps, 2 games each, 216 games per round.
+  - Before: of decided games, the EU won 30%, the UAE 57%, North Korea 60% and America 53%.
+  - **EU.** Class by class (hp × damage per second / cost²) the EU was last in tanks, IFVs and rifles. Its computer also built medics as a quarter of its first units: by minute 5 it had 2–4 medics and 0–1 tanks against North Korea's 3–5 tanks.
+    - Tank 1,100 → 1,200 hp and 1,050 → 1,000 credits (1,250 hp would break `test_pace`'s 8-hit rule).
+    - IFV 850 → 800, and its gun reloads in 0.9 s.
+    - Rifle squad 230 → 250 hp.
+    - A new AI rule: no healer-only units until the army has `support_after` (default 6) armed units.
+    - Result: the EU at 53–54%. America dropped to 37%.
+  - **America.** Its rifle squad (250 hp), missile team (210 hp, missile 150 damage and 80 m/s) and IFV gun (28) were raised to the others' cost-efficiency. That alone didn't help: 32–33% in two 108-game runs.
+    - An economy and army probe found the cause. America out-earned North Korea until 2:30. Then North Korea's rank-3 barrage (24 heavy rockets) took America's army from 6,400 to 2,500 credits in one go.
+    - America's computer had spent its first point on the satellite reveal, and America has no damaging rank-3 power.
+    - With precision rockets bought first, America won 51% of 72 games against North Korea and the UAE. A third wingman jet only went to 56%, within noise, so it wasn't kept.
+  - Final round-robin with everything, a different seed per pairing: UAE 52%, North Korea 52%, America 50%, EU 45%; west 99, east 113.
+  - P3-23e, side fairness: mirror runs (America and North Korea, both orientations, 40 games per map) on Twin Ridge, Three Bridges, Riverside and Old Frontier came out west 79, east 79. The 18–6 side splits in the earlier round-robins came from every game on a map sharing two seeds.
+  - The golden replays and the determinism check were regenerated: the sandbox scenario has an American rifle squad, whose health changed.
+  - `docs/design/vertical-slice.md` has America's new numbers. `docs/design/ai-opponent.md` has `support_after`.
+  - P3-12 (EU) is done. The BACKLOG note for P4-10 now says spoken acknowledgements came with P4-15.
+- Tests: new `test_ai::test_healers_wait_for_an_armed_army`. `tools/run_tests.sh` -> 663 tests and the smoke tests pass once the replays were regenerated; `check_repo` ok.
+- Not verified: human play. These are AI-vs-AI numbers at normal difficulty; a person picks powers and armies differently.
+- Next: the EU is lowest (about 45% over 300 games against North Korea and the UAE); look at beta replays before changing it again. P5-02c, Command balance, on more maps.
+- For the owner: none.
 
 ## 2026-12-07: P4-20d running gear cheap enough for big battles (Claude Code, branch claude/phase-0-wrapup)
 - Done: CI's "Godot tests" job had failed its performance check since P4-20b: `view_300` was +66% to +100% over the baseline (3.1 ms a frame before P4-20b on CI, 7.1 ms after). The cause was the rolling wheels: every moving vehicle set the transform of each of its 14-16 wheels, sprockets and idlers every frame through `PartPivot`.

@@ -15,7 +15,7 @@ func _content() -> ContentDb:
 
 ## A 2v2 where player 1 is a person and everyone else a computer.
 func _runner() -> SimRunner:
-	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000, false, "normal", "kp")
+	var sc: Dictionary = MatchConfig.skirmish_2v2(_content(), "pine_ridge", "us", 10000, false, "normal", "cn")
 	var r := SimRunner.new()
 	r.world = MatchSetup.build_from(_content(), sc, 21)
 	r.players = [1, 2, 3, 4]

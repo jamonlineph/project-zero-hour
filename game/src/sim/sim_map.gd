@@ -27,6 +27,12 @@ var change_log: Array[Rect2i] = []
 ## only vehicles (tank obstacles), made when the first one is placed, so maps
 ## without them pay nothing. Every later change to this map is repeated on it.
 var vehicles: SimMap = null
+## Amphibious units' own grid (P3-26d2): the vehicles' grid (or this one) with
+## deep water open, made when the first amphibious unit arrives on a map with
+## water. Every later change to this map is repeated on it, like `vehicles`.
+var amphibious: SimMap = null
+var _water: PackedByteArray = PackedByteArray()        ## 1 = deep water (blocked by block_below)
+var _water_cells: int = 0
 
 
 func _init(width_m: int = 256, height_m: int = 256) -> void:
@@ -39,6 +45,8 @@ func _init(width_m: int = 256, height_m: int = 256) -> void:
 	_footprint.fill(0)
 	_heights.resize(count)
 	_heights.fill(0)
+	_water.resize(count)
+	_water.fill(0)
 	padded_width = width_cells + 2
 	walk.resize(padded_width * (height_cells + 2))
 	walk.fill(0)
@@ -79,6 +87,25 @@ static func cell_center(cx: int, cy: int) -> Vector2i:
 
 func is_blocked_terrain(cx: int, cy: int) -> bool:
 	return not in_bounds(cx, cy) or _blocked[index(cx, cy)] != 0
+
+
+## True for deep water (cells below the map's water level, block_below).
+func is_water(cx: int, cy: int) -> bool:
+	return in_bounds(cx, cy) and _water[index(cx, cy)] != 0
+
+
+## True if the fixed-point point (x, y) is over deep water.
+func is_water_at(x: int, y: int) -> bool:
+	return _water_cells > 0 and is_water(cell_coord(x), cell_coord(y))
+
+
+func has_water() -> bool:
+	return _water_cells > 0
+
+
+## Number of deep-water cells.
+func water_count() -> int:
+	return _water_cells
 
 
 func is_passable(cx: int, cy: int) -> bool:
@@ -140,7 +167,9 @@ func block_below(level: int) -> int:
 		for cx: int in width_cells:
 			if _blocked[index(cx, cy)] == 0 and _heights[index(cx, cy)] < level:
 				_block_cell(cx, cy)
+				_water[index(cx, cy)] = 1
 				blocked += 1
+	_water_cells += blocked
 	return blocked
 
 
@@ -150,6 +179,8 @@ func _block_cell(cx: int, cy: int) -> void:
 	change_log.append(Rect2i(cx, cy, 1, 1))
 	if vehicles != null:
 		vehicles._block_cell(cx, cy)
+	if amphibious != null:
+		amphibious._block_cell(cx, cy)
 
 
 ## Blocks every cell that overlaps the rectangle (meters, from its corner).
@@ -162,9 +193,14 @@ func add_obstacle_m(x_m: int, y_m: int, w_m: int, h_m: int) -> void:
 		for cx: int in range(maxi(x0, 0), mini(x1, width_cells - 1) + 1):
 			_blocked[index(cx, cy)] = 1
 			walk[padded_index(cx, cy)] = 0
+			if _water[index(cx, cy)] != 0:   # an obstacle in the water stops boats too
+				_water[index(cx, cy)] = 0
+				_water_cells -= 1
 	change_log.append(Rect2i(x0, y0, x1 - x0 + 1, y1 - y0 + 1))
 	if vehicles != null:
 		vehicles.add_obstacle_m(x_m, y_m, w_m, h_m)
+	if amphibious != null:
+		amphibious.add_obstacle_m(x_m, y_m, w_m, h_m)
 
 
 ## Claims a w x h cell rectangle for an entity. Fails (claims nothing) unless
@@ -182,6 +218,8 @@ func place_footprint(cx: int, cy: int, w: int, h: int, entity_id: int) -> bool:
 	change_log.append(Rect2i(cx, cy, w, h))
 	if vehicles != null:
 		vehicles.place_footprint(cx, cy, w, h, entity_id)
+	if amphibious != null:
+		amphibious.place_footprint(cx, cy, w, h, entity_id)
 	return true
 
 
@@ -195,7 +233,28 @@ func place_vehicle_block(cx: int, cy: int, w: int, h: int, entity_id: int) -> bo
 				return false
 	if vehicles == null:
 		vehicles = _copy()
+	if amphibious != null:   # tank obstacles stop amphibious vehicles too
+		amphibious.place_footprint(cx, cy, w, h, entity_id)
 	return vehicles.place_footprint(cx, cy, w, h, entity_id)
+
+
+## Makes the amphibious units' grid (P3-26d2) if this map has deep water and
+## it doesn't exist yet: the vehicles' grid (tank obstacles stop them) with
+## every deep-water cell open. Returns true if the grid exists afterwards.
+func make_amphibious() -> bool:
+	if amphibious != null:
+		return true
+	if _water_cells == 0:
+		return false
+	amphibious = (vehicles if vehicles != null else self)._copy()
+	amphibious._water = _water.duplicate()
+	amphibious._water_cells = _water_cells
+	for i: int in _water.size():
+		if _water[i] != 0:
+			amphibious._blocked[i] = 0
+			if amphibious._footprint[i] == 0:
+				amphibious.walk[amphibious.padded_index(i % width_cells, i / width_cells)] = 1
+	return true
 
 
 ## A copy of this grid with no change history (for the vehicles' grid).
@@ -206,6 +265,8 @@ func _copy() -> SimMap:
 	m._blocked = _blocked.duplicate()
 	m._footprint = _footprint.duplicate()
 	m._heights = _heights.duplicate()
+	m._water = _water.duplicate()
+	m._water_cells = _water_cells
 	m.walk = walk.duplicate()
 	m.padded_width = padded_width
 	return m
@@ -224,6 +285,8 @@ func claim_passable(cx: int, cy: int, w: int, h: int, entity_id: int) -> int:
 	change_log.append(Rect2i(cx, cy, w, h))
 	if vehicles != null:
 		vehicles.claim_passable(cx, cy, w, h, entity_id)
+	if amphibious != null:
+		amphibious.claim_passable(cx, cy, w, h, entity_id)
 	return n
 
 
@@ -243,6 +306,8 @@ func clear_footprint(entity_id: int) -> int:
 		change_log.append(area)
 	if vehicles != null:
 		released = maxi(released, vehicles.clear_footprint(entity_id))   # tank obstacles are only there
+	if amphibious != null:
+		released = maxi(released, amphibious.clear_footprint(entity_id))
 	return released
 
 

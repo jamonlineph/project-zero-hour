@@ -1,0 +1,25 @@
+{
+  "id": "cn_mbt",
+  "faction": "cn",
+  "role": "main_battle_tank",
+  "name": "Main Battle Tank",
+  "armor_class": "heavy_armor",
+  "crusher": true,
+  "status": "first-pass numbers (docs/design/vertical-slice.md)",
+  "max_hp": 1100,
+  "cost": 850,
+  "speed_cm_per_s": 700,
+  "turn_rate_deg_per_s": 80,
+  "radius_cm": 300,
+  "vision_cm": 4500,
+  "build_time_ms": 15000,
+  "requires": [],
+  "weapons": [
+    "tank_cannon_125"
+  ],
+  "cage_hits": 2,
+  "visual": {
+    "model": "res://assets/models/units/cn_mbt.glb",
+    "icon": "res://assets/icons/units/cn_mbt.png"
+  }
+}

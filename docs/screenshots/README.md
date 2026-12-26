@@ -2,6 +2,8 @@
 
 Captured on a machine without a GPU, through a virtual display and software OpenGL (see "Screenshots without a screen" in [../08-testing-and-qa.md](../08-testing-and-qa.md)). They use the Compatibility renderer, so lighting can differ slightly from phones.
 
+Screenshots taken before 2026-12-11 show the former factions: the UAE (now the `ph` id, the Philippines) and North Korea (now `cn`, China). Their commands use the old ids `ae` and `kp`; use `ph` and `cn` today.
+
 | File | What |
 |---|---|
 | `main_menu.png` | Main menu |

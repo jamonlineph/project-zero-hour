@@ -98,6 +98,8 @@ func _build_scene(content: ContentDb) -> void:
 	view.setup(world, content)
 	view.reveal_all = true
 	view.ground_height = terrain.height_at
+	if map_def.has_water():
+		view.water_level_m = map_def.water_level_cm / 100.0
 	scene.add_child(view)
 	view.sounds.muted = true
 	_camera = Camera3D.new()

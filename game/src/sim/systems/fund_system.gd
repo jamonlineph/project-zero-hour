@@ -1,6 +1,6 @@
 class_name FundSystem
 extends RefCounted
-## The UAE's sovereign fund (P3-02b, docs/design/factions.md): every
+## The Philippines' sovereign fund (P3-02b, docs/design/factions.md): every
 ## rules.fund_interval_ticks, a player of rules.fund_faction earns
 ## rules.fund_percent of their unspent credits, at most rules.fund_cap (twice
 ## that once they chose the rules.fund_cap_doubler unlock). Saving pays off,

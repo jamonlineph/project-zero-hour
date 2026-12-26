@@ -20,8 +20,8 @@ import sys
 from PIL import Image, ImageDraw
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FACTIONS = ["us", "ae", "kp", "eu"]
-NAMES = {"us": "America", "ae": "UAE", "kp": "North Korea", "eu": "EU"}
+FACTIONS = ["us", "ph", "cn", "eu"]
+NAMES = {"us": "America", "ph": "Philippines", "cn": "China", "eu": "EU"}
 CELL = 160        ## pixels per frame
 METERS = {"units": 18.0, "buildings": 40.0}   ## ground each frame covers
 LABEL = 16

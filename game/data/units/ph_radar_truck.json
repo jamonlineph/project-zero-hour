@@ -1,0 +1,24 @@
+{
+  "id": "ph_radar_truck",
+  "faction": "ph",
+  "role": "spotter_vehicle",
+  "name": "Coastal Radar Truck",
+  "armor_class": "light_vehicle",
+  "status": "first-pass numbers (P3-26d1): Coastal Defense Command's own unit",
+  "description": "Unarmed. Sees 100 m and spots targets for the coastal missiles.",
+  "max_hp": 450,
+  "cost": 700,
+  "speed_cm_per_s": 800,
+  "turn_rate_deg_per_s": 120,
+  "radius_cm": 260,
+  "vision_cm": 10000,
+  "build_time_ms": 12000,
+  "requires": [],
+  "spotter": true,
+  "weapons": [],
+  "visual": {
+    "model": "res://assets/models/units/ph_radar_truck.glb",
+    "icon": "res://assets/icons/units/ph_radar_truck.png"
+  },
+  "_visual_doc": "Placeholder: the air defense vehicle's model until P3-26e."
+}

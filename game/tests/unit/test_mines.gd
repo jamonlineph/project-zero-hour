@@ -10,6 +10,9 @@ func _content() -> ContentDb:
 	if _db == null:
 		_db = ContentDb.new()
 		assert_true(_db.load_all(), ", ".join(_db.errors))
+		# The minefield left the game in P3-26d1; it stays as a fixture so the code keeps its tests.
+		BuildingLoader.load_building(_db, "res://tests/fixtures/cn_minefield.json")
+		assert_true(_db.errors.is_empty(), ", ".join(_db.errors))
 	return _db
 
 
@@ -22,12 +25,12 @@ func _world() -> SimWorld:
 		w.player_team[pid] = pid
 		var p: SimPlayer = w.get_player(pid)
 		p.team = pid
-		p.faction = "kp" if pid == 1 else "us"
+		p.faction = "cn" if pid == 1 else "us"
 	return w
 
 
 func _mine(w: SimWorld, x_m: int, y_m: int) -> SimEntity:
-	var def: BuildingDef = _content().get_building("kp_minefield")
+	var def: BuildingDef = _content().get_building("cn_minefield")
 	var o: Vector2i = w.footprint_origin(def, Fx.from_int(x_m), Fx.from_int(y_m))
 	return w.get_entity(w.spawn_building(def, 1, o.x, o.y, true))
 
@@ -62,7 +65,7 @@ func test_it_blows_up_under_an_enemy_vehicle_once() -> void:
 	var w := _world()
 	var mine := _mine(w, 120, 120)
 	var tank := _unit(w, "us_mbt", 2, 120, 160)
-	var own := _unit(w, "kp_mbt", 1, 100, 140)
+	var own := _unit(w, "cn_mbt", 1, 100, 140)
 	_drive(w, own, 140, 140, 60)   # our own tank never sets it off
 	assert_false(mine.dead, "our own tank set off the mine")
 	var hp: int = tank.hp

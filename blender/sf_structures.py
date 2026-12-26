@@ -1,5 +1,6 @@
 """Special building styles for the art pass (2026-11-30): bunkers, trench
-lines, air-defense sites and tank obstacles, built from generic field
+lines, air-defense sites and tank obstacles, and since P3-26e1 China's
+Drone Mothership and unmanned sentry post, built from generic field
 fortification anatomy (our own designs). Same part names and pivots as the
 first versions (turret, barrel, muzzle_*), so the game sees no difference.
 """
@@ -102,4 +103,61 @@ def teeth(spec, m, w, d, h):
     box("team_post", (0.15, 0.15, h * 1.3), (w * 0.46, d * 0.46, 0.08 + h * 0.65), m["team"], base)
 
 
-STYLES = {"bunker": bunker, "trench": trench, "sam": sam, "teeth": teeth}
+def mothership(spec, m, w, d, h):
+    """China's Drone Mothership (P3-26e1): a long launch deck raised on
+    pillars, rows of strike drones parked on it with their motors out, a
+    control cabin with a glass front at the back and a tall antenna mast.
+    Team color marks the landing circles under the drones."""
+    base = chamfer_box("base", (w, d, 0.3), (0, 0, 0.15), m["metal"], 0.1)
+    deck_z = 0.3 + h * 0.45
+    deck = chamfer_box("launch_deck", (w * 0.92, d * 0.7, 0.35), (0, -d * 0.08, deck_z), m["body"], 0.06, base)
+    for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1), (0, -1), (0, 1))):
+        box(f"deck_pillar_{i}", (0.6, 0.6, deck_z - 0.3), (sx * w * 0.38, -d * 0.08 + sy * d * 0.28, 0.3 + (deck_z - 0.3) / 2), m["accent"], base)
+    top = deck_z + 0.18
+    for r in range(2):
+        for c in range(3):
+            x = (c - 1) * w * 0.28
+            y = -d * 0.08 + (r - 0.5) * d * 0.34
+            box(f"landing_circle_{r}{c}", (w * 0.2, w * 0.2, 0.03), (x, y, top + 0.015), m["team"], deck)
+            drone = chamfer_box(f"deck_drone_{r}{c}", (0.5, 1.0, 0.3), (x, y, top + 0.3), m["accent"], 0.05, deck)
+            for k, (ax, ay) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
+                box(f"deck_drone_{r}{c}_arm_{k}", (0.6, 0.08, 0.06), (x + ax * 0.35, y + ay * 0.35, top + 0.35), m["metal"], drone)
+                cylinder(f"deck_drone_{r}{c}_rotor_{k}", 0.28, 0.04, (x + ax * 0.62, y + ay * 0.35, top + 0.4), m["dark"], segments=10, parent=drone)
+    # Control cabin at the back with a glass front, and the antenna mast.
+    cab = chamfer_box("control_cabin", (w * 0.5, d * 0.22, h * 0.7), (-w * 0.18, d * 0.36, 0.3 + h * 0.35), m["accent"], 0.08, base)
+    box("cabin_glass", (w * 0.44, 0.06, h * 0.18), (-w * 0.18, d * 0.25 - 0.03, 0.3 + h * 0.52), m["glass"], cab)
+    box("cabin_team_roof", (w * 0.4, d * 0.16, 0.04), (-w * 0.18, d * 0.36, 0.3 + h * 0.7 + 0.02), m["team"], cab)
+    mast_h = h * 1.4
+    cylinder("antenna_mast", 0.12, mast_h, (w * 0.3, d * 0.38, 0.3 + mast_h / 2), m["metal"], segments=8, parent=base)
+    box("antenna_bar", (w * 0.3, 0.1, 0.1), (w * 0.3, d * 0.38, 0.3 + mast_h), m["metal"], base)
+    sphere("antenna_dome", 0.45, (w * 0.3, d * 0.38, 0.3 + mast_h * 0.7), m["glass"], parent=base)
+
+
+def sentry(spec, m, w, d, h):
+    """China's unmanned sentry post (P3-26e1): a small concrete footing, a
+    post with a team-colored band, and on top a turning sensor head with a
+    camera ball and a gun. A small solar panel feeds it."""
+    base = chamfer_box("base", (w, d, 0.25), (0, 0, 0.125), m["metal"], 0.08)
+    _frustum("footing", w * 0.5, d * 0.5, w * 0.36, d * 0.36, 0.25, 0.65, m["body"], base)
+    post_h = h * 0.6
+    cylinder("post", 0.22, post_h, (0, 0, 0.65 + post_h / 2), m["accent"], segments=10, parent=base)
+    cylinder("post_team_band", 0.24, 0.25, (0, 0, 0.65 + post_h * 0.6), m["team"], segments=10, parent=base)
+    head_z = 0.65 + post_h
+    turret = cylinder("turret", 0.4, 0.15, (0, 0, head_z + 0.07), m["metal"], segments=12, parent=base)
+    housing = chamfer_box("sensor_housing", (0.7, 0.9, 0.5), (0, 0.05, head_z + 0.4), m["body"], 0.06, turret)
+    sphere("camera_ball", 0.17, (0.22, -0.42, head_z + 0.5), m["glass"], parent=housing)
+    gun_l = 1.2
+    barrel = cylinder("barrel", 0.06, gun_l, (-0.12, -0.4 - gun_l / 2, head_z + 0.35), m["dark"], axis="Y", segments=8, parent=turret)
+    empty("muzzle_0", (-0.12, -0.4 - gun_l, head_z + 0.35), parent=barrel)
+    box("ammo_box", (0.3, 0.35, 0.3), (-0.45, 0.15, head_z + 0.3), m["accent"], turret)
+    set_origin(turret, (0, 0, head_z))
+    set_origin(barrel, (-0.12, -0.4, head_z + 0.35))
+    # A solar panel on its own short pole, tilted at the sky.
+    cylinder("solar_pole", 0.06, 1.2, (w * 0.32, d * 0.3, 0.25 + 0.6), m["metal"], segments=6, parent=base)
+    panel_at = (w * 0.32, d * 0.3, 1.5)
+    panel = box("solar_panel", (1.2, 0.8, 0.05), panel_at, m["glass"], base)
+    set_origin(panel, panel_at)
+    panel.rotation_euler = (0.5, 0, 0)
+
+
+STYLES = {"bunker": bunker, "trench": trench, "sam": sam, "teeth": teeth, "mothership": mothership, "sentry": sentry}

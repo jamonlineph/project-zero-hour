@@ -1,0 +1,12 @@
+{
+  "id": "cn_precision_salvo",
+  "faction": "cn",
+  "name": "Precision Rocket Salvo",
+  "tier": 3,
+  "kind": "strike",
+  "description": "6 guided rockets on a point your drones or spotters can see. Air defense can shoot them down.",
+  "cooldown_s": 180,
+  "strike": "guided_rocket",
+  "count": 6,
+  "needs_spotted": true
+}

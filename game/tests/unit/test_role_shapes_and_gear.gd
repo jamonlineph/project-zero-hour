@@ -5,17 +5,17 @@ extends TestCase
 
 ## The part that marks each role, by building.
 const ROLE_PARTS: Dictionary = {
-	"us_barracks": "tower_hut", "kp_barracks": "tower_hut", "ae_barracks": "tower_hut", "eu_barracks": "tower_hut",
-	"us_vehicle_depot": "gantry_beam", "kp_vehicle_plant": "gantry_beam",
-	"ae_vehicle_depot": "gantry_beam", "eu_vehicle_works": "gantry_beam",
-	"kp_power_plant": "stack_cooling", "ae_power_plant": "stack_cooling", "eu_power_station": "stack_cooling",
+	"us_barracks": "tower_hut", "cn_barracks": "tower_hut", "ph_barracks": "tower_hut", "eu_barracks": "tower_hut",
+	"us_vehicle_depot": "gantry_beam", "cn_vehicle_plant": "gantry_beam",
+	"ph_vehicle_depot": "gantry_beam", "eu_vehicle_works": "gantry_beam",
+	"cn_power_plant": "stack_cooling", "ph_power_plant": "stack_cooling", "eu_power_station": "stack_cooling",
 	"us_microreactor": "transformer_0",
-	"us_airbase": "tower_cab", "kp_airstrip": "tower_cab", "ae_airbase": "tower_cab", "eu_airbase": "tower_cab",
-	"us_logistics_hub": "crane_jib", "kp_logistics_hub": "crane_jib",
-	"ae_logistics_hub": "crane_jib", "eu_logistics_hub": "crane_jib",
-	"us_drone_center": "launch_rail", "kp_drone_launch_site": "launch_rail",
-	"ae_drone_complex": "launch_rail", "eu_drone_center": "launch_rail",
-	"us_network_center": "radome", "kp_ew_station": "radome", "ae_intel_center": "radome", "eu_sat_station": "radome",
+	"us_airbase": "tower_cab", "cn_airstrip": "tower_cab", "ph_airbase": "tower_cab", "eu_airbase": "tower_cab",
+	"us_logistics_hub": "crane_jib", "cn_logistics_hub": "crane_jib",
+	"ph_logistics_hub": "crane_jib", "eu_logistics_hub": "crane_jib",
+	"us_drone_center": "launch_rail", "cn_drone_launch_site": "launch_rail",
+	"ph_drone_complex": "launch_rail", "eu_drone_center": "launch_rail",
+	"us_network_center": "radome", "cn_ew_station": "radome", "ph_intel_center": "radome", "eu_sat_station": "radome",
 }
 
 var _db: ContentDb
@@ -67,7 +67,7 @@ func test_every_kind_of_building_has_its_own_outline() -> void:
 
 func test_a_role_part_stands_above_the_roof() -> void:
 	# The outline only changes if the part rises clear of the main block.
-	for id: String in ["us_vehicle_depot", "kp_power_plant", "eu_airbase", "ae_barracks", "us_drone_center", "kp_ew_station"]:
+	for id: String in ["us_vehicle_depot", "cn_power_plant", "eu_airbase", "ph_barracks", "us_drone_center", "cn_ew_station"]:
 		var model: Node3D = ModAssets.load_model(_content().get_building(id).model_path)
 		var part := model.find_child(str(ROLE_PARTS[id]) + "*", true, false) as Node3D
 		var main := model.find_child("main", true, false) as MeshInstance3D
@@ -102,7 +102,7 @@ func test_a_dish_turns_where_it_stands() -> void:
 func test_smoke_rises_from_the_top_of_the_stacks() -> void:
 	var w := _world()
 	var gv := _view(w)
-	var id: int = w.spawn_building(_content().get_building("kp_power_plant"), 1, 40, 40, true)
+	var id: int = w.spawn_building(_content().get_building("cn_power_plant"), 1, 40, 40, true)
 	gv.sync(0.0)
 	var motion: BuildingMotion = gv.get_view(id).building_motion
 	assert_true(motion.stacks.size() >= 3, "the chimneys and the cooling tower aren't all stacks")

@@ -1,0 +1,11 @@
+{
+  "id": "ph_coastal_salvo",
+  "faction": "ph",
+  "name": "Coastal Missile Salvo",
+  "tier": 5,
+  "kind": "strike",
+  "description": "4 coastal missiles on a point; they hit vehicles hardest. Air defense can shoot them down.",
+  "cooldown_s": 300,
+  "strike": "coastal_missile",
+  "count": 4
+}

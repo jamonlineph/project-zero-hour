@@ -1,0 +1,23 @@
+{
+  "id": "ph_coastal_defense",
+  "faction": "ph",
+  "name": "Coastal Defense Command",
+  "description": "Hold the coast: coastal missile launchers and air defense vehicles cost 15% less, and coastal missiles reach 15% farther. Jungle patrol vehicles cost 25% more. Its own unit: the Coastal Radar Truck, unarmed, which sees 100 m and spots targets for the coastal missiles.",
+  "upgrades": [
+    "ph_coastal_ranging"
+  ],
+  "cost_percent": {
+    "ph_rocket_artillery": -15,
+    "ph_shorad": -15,
+    "ph_raider": 25
+  },
+  "banned": [],
+  "units": {
+    "ph_radar_truck": 2
+  },
+  "ai_mix": {
+    "ph_rocket_artillery": 1,
+    "ph_shorad": 1,
+    "ph_raider": -1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "cn_logistics_hub",
+  "faction": "cn",
+  "name": "Logistics Hub",
+  "armor_class": "structure",
+  "status": "first-pass numbers (docs/design/vertical-slice.md)",
+  "max_hp": 1800,
+  "cost": 1500,
+  "footprint_cells": [
+    6,
+    5
+  ],
+  "build_time_ms": 15000,
+  "power": -1,
+  "vision_cm": 5000,
+  "requires": [
+    "cn_command_hq"
+  ],
+  "produces": [],
+  "dropoff": true,
+  "free_unit": "cn_logistics_truck",
+  "visual": {
+    "model": "res://assets/models/buildings/cn_logistics_hub.glb",
+    "icon": "res://assets/icons/buildings/cn_logistics_hub.png"
+  }
+}
